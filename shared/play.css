@@ -1,0 +1,77 @@
+/* שכבת משחק משותפת — ניצוץ, כוכבים ואלבום (22/12/2026). נטען עם shared/play.js. להסרה: למחוק את <link id="play-css">. */
+#pl-root{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;direction:rtl;font-family:inherit;pointer-events:none}
+#pl-root>*{pointer-events:auto}
+body{padding-bottom:84px}
+.pl-mas{all:unset;cursor:pointer;display:block;width:64px;height:70px;filter:drop-shadow(0 4px 0 rgba(59,42,107,.25));-webkit-tap-highlight-color:transparent}
+.pl-mas:focus-visible{outline:3px solid #7C5CFF;outline-offset:3px;border-radius:50%}
+.pl-nz{width:100%;height:100%;overflow:visible}
+.pl-nz .pl-eyes{transform-origin:60px 66px;animation:plBlink 4.5s infinite}
+.pl-nz .pl-tip{transform-origin:75px 9px;animation:plTw 2.4s ease-in-out infinite}
+@keyframes plBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes plTw{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.15)}}
+.pl-jump{animation:plJump .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes plJump{0%{transform:translateY(0)}35%{transform:translateY(-22px) scale(1.08,.94)}70%{transform:translateY(0) scale(.96,1.05)}100%{transform:none}}
+.pl-wob{animation:plWob .5s ease}
+@keyframes plWob{20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.pl-bub{position:absolute;bottom:76px;left:0;width:max-content;max-width:min(240px,70vw);background:#fff;color:#2A1F55;border:3px solid #3B2A6B;border-radius:18px 18px 18px 4px;
+  padding:8px 12px;font-size:15px;font-weight:800;line-height:1.35;box-shadow:0 4px 0 rgba(59,42,107,.2);opacity:0;transform:translateY(8px) scale(.9);transform-origin:left bottom;transition:.18s;pointer-events:none}
+.pl-bub.on{opacity:1;transform:none}
+.pl-hud{all:unset;cursor:pointer;position:absolute;left:72px;bottom:6px;display:flex;align-items:center;gap:8px;background:#2A1F55;color:#fff;border-radius:999px;
+  padding:6px 12px 6px 10px;min-height:44px;box-sizing:border-box;box-shadow:0 4px 0 #120B2E;font-size:14px;font-weight:800;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pl-hud:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
+.pl-st b{font-size:16px;color:#FFD54A}
+.pl-lv{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#CFC6FF}
+.pl-bar{display:block;width:52px;height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.pl-bar>i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#FFD54A,#FF8A1F);transition:width .5s}
+.pl-ms{display:flex;align-items:center;gap:3px}
+.pl-ms i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.pl-ms i.on{background:#3DDC84;box-shadow:0 0 6px #3DDC84}
+.pl-ms span{font-size:15px;margin-inline-start:2px}
+.pl-bump{animation:plBump .35s ease}
+@keyframes plBump{50%{transform:scale(1.1)}}
+.pl-pop{position:absolute;left:90px;bottom:52px;font-weight:900;font-size:20px;color:#FF8A1F;text-shadow:0 2px 0 #fff,0 0 8px #fff;animation:plPop 1.1s ease-out forwards;pointer-events:none}
+@keyframes plPop{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-46px)}}
+.pl-conf{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.pl-conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:plFall 1.4s ease-in forwards}
+@keyframes plFall{to{top:105%;transform:rotate(540deg) translateX(30px)}}
+/* home mascot (replaces the kit's drawing) */
+#homeMascot.pl-home svg{height:118px;width:auto;animation:plFloat 3s ease-in-out infinite}
+@keyframes plFloat{50%{transform:translateY(-6px)}}
+/* modal */
+.pl-modal{position:fixed;inset:0;z-index:80;background:rgba(26,16,64,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;animation:plFade .15s}
+@keyframes plFade{from{opacity:0}}
+.pl-card{position:relative;background:#FFFDF6;color:#2A1F55;border:4px solid #3B2A6B;border-radius:28px;box-shadow:0 8px 0 #3B2A6B;padding:22px 18px;width:min(420px,100%);max-height:88vh;overflow:auto;text-align:center;animation:plIn .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes plIn{from{transform:scale(.7);opacity:0}}
+.pl-card h3{margin:6px 0 4px;font-size:24px;font-weight:900}
+.pl-sub{margin:4px 0 12px;font-size:15px;font-weight:700;color:#5B4C8A}
+.pl-tiny{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#7A6DA8}
+.pl-btn{all:unset;cursor:pointer;display:inline-block;margin:4px;padding:12px 20px;border-radius:16px;background:#7C5CFF;color:#fff;font-weight:900;font-size:17px;box-shadow:0 5px 0 #4B32B8}
+.pl-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #4B32B8}
+.pl-btn:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
+.pl-ghost{background:#fff;color:#4B32B8;border:3px solid #7C5CFF;box-shadow:0 4px 0 #CFC6FF;padding:9px 16px;font-size:15px}
+.pl-x{all:unset;cursor:pointer;display:block;position:absolute;top:10px;left:12px;width:44px;height:44px;border-radius:50%;background:#EEE9FF;color:#3B2A6B;text-align:center;line-height:44px;font-weight:900}
+.pl-gift{all:unset;cursor:pointer;font-size:96px;line-height:1;display:inline-block;animation:plShake 1.1s ease-in-out infinite}
+@keyframes plShake{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg) scale(1.05)}80%{transform:rotate(10deg) scale(1.05)}90%{transform:rotate(-6deg)}}
+.pl-prize,.pl-big{font-size:96px;line-height:1.1;animation:plPrize .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes plPrize{from{transform:scale(0) rotate(-200deg)}}
+.pl-ahead{display:flex;align-items:center;gap:12px;text-align:right}
+.pl-ahead .pl-nz{width:84px;height:92px;flex:none}
+.pl-ahead h3{margin:0}.pl-ahead .pl-sub{margin:2px 0 6px}
+.pl-bar-l{width:100%;height:10px;background:#EEE9FF}
+.pl-hats{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.pl-hat{all:unset;cursor:pointer;width:48px;height:48px;border-radius:14px;background:#fff;border:3px solid #DDD5FF;font-size:26px;display:grid;place-items:center;line-height:1}
+.pl-hat.sel{border-color:#7C5CFF;background:#F3EFFF;box-shadow:0 3px 0 #7C5CFF}
+.pl-hat.pl-lock{font-size:16px;color:#9C91C8;cursor:default;opacity:.8}
+.pl-hat small{display:block;font-size:11px;font-weight:800}
+.pl-page{margin:12px 0 0;text-align:right}
+.pl-page h4{margin:0 0 6px;font-size:16px;font-weight:900}.pl-page h4 small{color:#7A6DA8;font-weight:700}
+.pl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pl-stk{aspect-ratio:1;display:grid;place-items:center;font-size:32px;background:#fff;border:3px solid #FFD54A;border-radius:16px;box-shadow:0 3px 0 #F2B705}
+.pl-stk.pl-lock{background:#F1EEF9;border:3px dashed #CFC6FF;box-shadow:none;color:#B9AFDF;font-size:22px;font-weight:900}
+.pl-how{margin:14px 0 8px;font-size:13px;font-weight:700;color:#5B4C8A;line-height:1.5}
+.pl-chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;background:#2A1F55;color:#fff;border-radius:999px;padding:9px 14px;min-height:46px;box-sizing:border-box;font-size:17px;font-weight:800;box-shadow:0 4px 0 #120B2E;-webkit-tap-highlight-color:transparent}
+.pl-chip b{color:#FFD54A}.pl-chip:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
+.pl-nohud .pl-pop{left:20px;bottom:48px}
+body:has(.pl-nohud){padding-bottom:64px}
+@media (prefers-reduced-motion:reduce){#pl-root *,.pl-modal,.pl-card,.pl-gift,.pl-prize,.pl-big,#homeMascot.pl-home svg,.pl-nz *{animation:none!important;transition:none!important}}
+@media print{#pl-root,.pl-modal,.pl-conf{display:none!important}body{padding-bottom:0}}

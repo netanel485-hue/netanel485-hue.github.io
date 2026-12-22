@@ -730,6 +730,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubMathTest small,#hubMathSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
 #hubMathTest .hx-ar,#hubMathSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#0E7C66}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=cae26d8f">
+<script id="play-js" src="../shared/play.js?v=cae26d8f" defer data-hud="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -2162,6 +2164,7 @@ function hubCheck(){
   const q=S.qs[S.idx];S.checked=true;
   const ok=S.selected===q.a;
   if(ok){S.correct++;S.streak=(S.streak||0)+1;}else S.streak=0;
+  if(window.Play)Play.answer(ok,true);
   if(ok&&S.mode==='train'){
     S.stars=(S.stars||0)+1;
     if(S.streak>=3||S.stars>=5){
@@ -4726,6 +4729,7 @@ function onTrainAnswer(btn){
 }
 function finishTrainAnswer(ok,q,btn){
   S.answered++;
+  if(window.Play)Play.answer(ok,true);
   if(window.hubMathAnswered)window.hubMathAnswered();
   const box=document.getElementById('tQ');
   const btns=box.querySelectorAll('.opt');
