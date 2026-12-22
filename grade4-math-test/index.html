@@ -524,7 +524,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
     <h1>🔢 חזרה למבחן: מספרים עד מיליון, שטח והיקף — כיתה ד׳</h1>
     <p>המבחן הקרוב · מספרים עד מיליון · גאומטריה: שטח והיקף · שאלות סגורות, בעיות מילוליות ושאלות פתוחות</p>
     <button class="sharebtn" onclick="shareApp()">📤 שיתוף</button>
-    <button class="tts-toggle" id="ttsToggle" aria-label="הקראה" onclick="ttsToggle()">🔊 הקראה פעילה</button>
+    <button class="tts-toggle" id="ttsToggle" aria-label="הקראה" onclick="ttsToggle()">🔈 הקראה אוטומטית כבויה</button>
   </header>
   <a id="frSheets" href="sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 
@@ -836,11 +836,11 @@ function normKey(q){
    play the Google TTS URL directly in an <audio> element (media playback
    needs no CORS). If Google fails entirely, fall back to speechSynthesis.
    Nothing is persisted except the on/off toggle (mathFracPrepV1:tts). */
-const TTS_KEY = "mathG4PrepV1:tts";
+const TTS_KEY = "mathG4PrepV1:tts2"; /* 22/12/2026: הקראה אוטומטית כבויה כברירת מחדל (רק בכיתה א׳ היא פועלת לבד). כפתורי 🔊 עובדים תמיד. */
 const TTS_MAX = 180;
 const ttsCache = new Map();
-let ttsOn = true;
-try { if (localStorage.getItem(TTS_KEY) === "off") ttsOn = false; } catch(e){}
+let ttsOn = false;
+try { if (localStorage.getItem(TTS_KEY) === "on") ttsOn = true; } catch(e){}
 let ttsAudio = null;
 let ttsSeq = 0;
 let ttsDead = false;
@@ -1016,7 +1016,7 @@ function ttsToggle(){
 }
 function ttsUpdateToggleBtn(){
   const b = $("ttsToggle"); if(!b) return;
-  b.textContent = ttsOn ? "🔊 הקראה פעילה" : "🔇 הקראה כבויה";
+  b.textContent = ttsOn ? "🔊 הקראה אוטומטית פועלת" : "🔈 הקראה אוטומטית כבויה";
   b.classList.toggle("off", !ttsOn);
 }
 /* speaker button (icon) + replay button (text) — both read the given text */
