@@ -481,6 +481,41 @@ body{--c:#7C3AED}
 .lgrid.tapg i{cursor:pointer}
 @media (max-width:420px){.pvt th{font-size:10.5px;min-width:38px;padding:3px 1px}.pvt td{font-size:20px;height:34px}.lbig{font-size:32px}.vcol{font-size:20px}}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=cae26d8f">
+<script id="play-js" src="../shared/play.js?v=cae26d8f" defer></script>
+<style id="kit-play-css">
+/* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
+html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
+html body h1,html body h2,html body h3,html body .cc-title,html body .parthead{font-weight:900;letter-spacing:-.2px}
+html body .kit-hero{border-radius:0 0 30px 30px;box-shadow:0 6px 0 rgba(0,0,0,.18);background-image:radial-gradient(circle at 12% 30%,rgba(255,255,255,.22) 0 3px,transparent 4px),radial-gradient(circle at 82% 70%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 55% 20%,rgba(255,255,255,.2) 0 2.5px,transparent 3.5px)}
+html body .card,html body .continuecard,html body .learncard{border:3px solid rgba(42,31,85,.13);border-radius:26px;box-shadow:0 6px 0 rgba(42,31,85,.12)}
+html body .tcard{border:3px solid rgba(42,31,85,.13);border-radius:24px;box-shadow:0 6px 0 rgba(42,31,85,.12);transition:transform .12s,box-shadow .12s}
+html body .tcard:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(42,31,85,.12)}
+html body .tcard .bar,html body .pbar{height:10px;border-radius:99px}
+html body .qtext{font-weight:800;color:#2A1F55}
+html body .opt{border:3px solid #DCD5F7;background:#fff;border-radius:18px;box-shadow:0 5px 0 #D2C9F5;font-weight:800;transition:transform .08s,box-shadow .08s}
+html body .opt:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #D2C9F5}
+html body .opt.right{background:#E3FBEE;border-color:#1FB872;box-shadow:0 5px 0 #13955A;color:#0B5E38;animation:kpPop .45s cubic-bezier(.3,1.7,.5,1)}
+html body .opt.right::after{content:"✓";margin-inline-start:8px;font-weight:900;color:#13955A}
+html body .opt.wrong{background:#FFEDEE;border-color:#FF6B7A;box-shadow:0 5px 0 #E04557;color:#9B1C2C;animation:kpShake .4s}
+html body .btn-main,html body .bigbtn,html body .continuebtn,html body .btn-primary{border-radius:18px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.25)!important;transition:transform .08s,box-shadow .08s}
+html body .btn-main:active,html body .bigbtn:active,html body .continuebtn:active,html body .btn-primary:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)!important}
+html body .openbox{border:3px solid #DCD5F7;border-radius:16px;font-weight:800}
+html body .openbox:focus{border-color:#7C5CFF;outline:none;box-shadow:0 0 0 4px rgba(124,92,255,.2)}
+html body .stepsbox,html body .explain,html body .step1box,html body .hintbox{border-radius:18px}
+html body .hintbtn,html body .ttsbtn,html body .tts-replay{border-radius:14px}
+html body .parthead{background:linear-gradient(135deg,var(--c,#0E7C66),#2A1F55);color:#fff;border-radius:22px;padding:10px 14px;box-shadow:0 6px 0 rgba(42,31,85,.25);margin:26px 0 14px}
+html body .parthead .pt{color:#fff}html body .parthead .pd{color:rgba(255,255,255,.85)}
+html body .parthead .pem{background:#fff;border-radius:16px;padding:4px;line-height:0;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+html body{counter-reset:kptile}
+html body .tcard{position:relative;counter-increment:kptile}
+html body .tcard::before{content:counter(kptile);position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;background:#FFB627;color:#2A1F55;border:3px solid #2A1F55;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 3px 0 #2A1F55;z-index:1}
+html body .tcard .nm{color:#2A1F55;font-weight:900}
+@keyframes kpPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes kpShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){html body .opt{animation:none!important}}
+@media print{html body{background:#fff!important}}
+</style>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#0E7C66"><span class="kh-pal" aria-hidden="true">📐</span><div class="kh-t"><div class="kh-title">מבחן בחשבון וגאומטריה</div><div class="kh-sub">כיתה ד׳ · מספרים עד מיליון · שטח והיקף</div></div><a class="kh-home" href="../grade4-learning/" aria-label="חזרה למרכז של כיתה ד׳">🏠</a></div>
@@ -489,7 +524,7 @@ body{--c:#7C3AED}
     <h1>🔢 חזרה למבחן: מספרים עד מיליון, שטח והיקף — כיתה ד׳</h1>
     <p>המבחן הקרוב · מספרים עד מיליון · גאומטריה: שטח והיקף · שאלות סגורות, בעיות מילוליות ושאלות פתוחות</p>
     <button class="sharebtn" onclick="shareApp()">📤 שיתוף</button>
-    <button class="tts-toggle" id="ttsToggle" aria-label="הקראה" onclick="ttsToggle()">🔊 הקראה פעילה</button>
+    <button class="tts-toggle" id="ttsToggle" aria-label="הקראה" onclick="ttsToggle()">🔈 הקראה אוטומטית כבויה</button>
   </header>
   <a id="frSheets" href="sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 
@@ -801,11 +836,11 @@ function normKey(q){
    play the Google TTS URL directly in an <audio> element (media playback
    needs no CORS). If Google fails entirely, fall back to speechSynthesis.
    Nothing is persisted except the on/off toggle (mathFracPrepV1:tts). */
-const TTS_KEY = "mathG4PrepV1:tts";
+const TTS_KEY = "mathG4PrepV1:tts2"; /* 22/12/2026: הקראה אוטומטית כבויה כברירת מחדל (רק בכיתה א׳ היא פועלת לבד). כפתורי 🔊 עובדים תמיד. */
 const TTS_MAX = 180;
 const ttsCache = new Map();
-let ttsOn = true;
-try { if (localStorage.getItem(TTS_KEY) === "off") ttsOn = false; } catch(e){}
+let ttsOn = false;
+try { if (localStorage.getItem(TTS_KEY) === "on") ttsOn = true; } catch(e){}
 let ttsAudio = null;
 let ttsSeq = 0;
 let ttsDead = false;
@@ -981,7 +1016,7 @@ function ttsToggle(){
 }
 function ttsUpdateToggleBtn(){
   const b = $("ttsToggle"); if(!b) return;
-  b.textContent = ttsOn ? "🔊 הקראה פעילה" : "🔇 הקראה כבויה";
+  b.textContent = ttsOn ? "🔊 הקראה אוטומטית פועלת" : "🔈 הקראה אוטומטית כבויה";
   b.classList.toggle("off", !ttsOn);
 }
 /* speaker button (icon) + replay button (text) — both read the given text */
@@ -2118,6 +2153,7 @@ function mountQuestion(host, q, opts, onResult){
     ex.innerHTML=`💡 <b>הסבר:</b> ${q.why}`; ex.style.display="block";
     speakAuto(qFeedbackText(q, finalCorrect));
     onResult(firstTry, finalCorrect);
+    if(window.Play) Play.answer(finalCorrect, firstTry);
   }
   if(q.open){
     optsDiv.innerHTML=`<div class="openhelp">✍️ שאלה פתוחה — כותבים את התשובה במשבצת, רק בספרות (אפשר עם פסיק של אלפים: 34,500).</div>`+openInputHTML()+`<div class="openmsg" aria-live="polite"></div><button class="btn btn-main openok" type="button">בדיקה ✅</button>`;
@@ -2365,6 +2401,7 @@ function showTest(){ if(!curTopic)return; setTabs("test");
 function gradeTest(){
  if(testSel.some(s=>s===null)){ alert("עוד לא ענית על כל השאלות 🙂"); return; }
  const score=gradeListQuiz(testQs, testSel, "qz");
+ if(window.Play) Play.result(Math.round(score/testQs.length*100));
  $("submitBtn").style.display="none";
  const box=$("result"); box.style.display="";
  $("scoreNum").textContent=score*10;
@@ -2398,6 +2435,7 @@ function gradeMock(){
  $("mockSubmit").style.display="none";
  const box=$("mockResult"); box.style.display="";
  const pct=Math.round(score/mockQs.length*100);
+ if(window.Play) Play.result(pct);
  $("mockScoreNum").textContent=pct;
  $("mockScoreMsg").textContent= pct>=90? "מדהים! 🏆 מוכן לגמרי למבחן!" : pct>=75? "מצוין! 💪" :
    pct>=55? "יפה! 👏 עוד תרגול בנושאים החלשים" : "ממשיכים להתאמן! 💡 רואים למטה על מה כדאי לחזור";
@@ -3137,7 +3175,7 @@ window.mountLesson=function(host,id){
     nx.textContent=i===S.length-1?"סיימתי 🎉":"הבא ➡";
     ready();
   }
-  nx.onclick=()=>{ if(restart){ restart=false; i=0; passed.fill(false); render(); return; } if(i<S.length-1){ i++; render(); } else { body.innerHTML=`<div class="ls-say">${mas("🏆")}כל הכבוד! סיימתם את השיעור. עכשיו אפשר לעבור לכרטיסי הלמידה למטה, ואחר כך לאימון.</div>`; msg.textContent=""; dots.innerHTML=S.map(()=>'<i class="done"></i>').join(""); nx.textContent="שיעור מחדש 🔁"; restart=true; } };
+  nx.onclick=()=>{ if(restart){ restart=false; i=0; passed.fill(false); render(); return; } if(i<S.length-1){ i++; render(); } else { if(window.Play) Play.lesson(); body.innerHTML=`<div class="ls-say">${mas("🏆")}כל הכבוד! סיימתם את השיעור. עכשיו אפשר לעבור לכרטיסי הלמידה למטה, ואחר כך לאימון.</div>`; msg.textContent=""; dots.innerHTML=S.map(()=>'<i class="done"></i>').join(""); nx.textContent="שיעור מחדש 🔁"; restart=true; } };
   bk.onclick=()=>{ if(i>0){ i--; render(); } };
   render();
 };

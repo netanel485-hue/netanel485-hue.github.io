@@ -1,0 +1,248 @@
+/* שכבת משחק משותפת לערכות הלמידה (22/12/2026).
+   ניצוץ (דמות מלווה), ניצוצות, דרגות, רצף תשובות, תיבות הפתעה ואלבום מדבקות.
+   הניצוצות נשמרים במכשיר בלבד (localStorage "playV1") ומשותפים לכל הערכות. הם לא מטבעות המרכז.
+   שימוש: <script id="play-js" src="../shared/play.js" defer></script>
+     data-hud="off": בלי פס הניצוצות (למרכזי הלמידה, שיש להם מטבעות משלהם).
+   הערכה מדווחת: Play.answer(נכון, בניסיון ראשון) · Play.result(אחוז) · Play.lesson().
+   להסרה מערכה: למחוק את <script id="play-js"> ואת <link id="play-css">. הקריאות ל-Play מוגנות ב-window.Play &&. */
+(function(){
+  'use strict';
+  if (window.Play) return;
+  var me = document.currentScript || document.getElementById('play-js');
+  var HUD = !(me && me.getAttribute('data-hud') === 'off');
+  var KEY = 'playV1';
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- state ---------- */
+  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:false};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+  /* ---------- rules (also exported for tests) ---------- */
+  function need(n){ return 15*n*(n+1)/2; }               /* total stars to reach level n+1 */
+  function levelOf(st){ var n=0; while (st >= need(n+1)) n++; return n+1; }
+  function levelProgress(st){ var L=levelOf(st), a=need(L-1), b=need(L); return {level:L, have:st-a, span:b-a}; }
+  var COMBO = {3:5, 5:10, 10:20};
+  var HATS = [{lvl:3,e:'🧢',n:'כובע מצחייה'},{lvl:6,e:'🎩',n:'מגבעת'},{lvl:10,e:'👑',n:'כתר'},{lvl:15,e:'🚀',n:'קסדת חלל'}];
+  var PAGES = [
+    {n:'חיות', e:['🦊','🐼','🦁','🐸','🐙','🦄','🐢','🦉']},
+    {n:'טעים', e:['🍕','🍉','🧁','🍦','🥨','🍩','🍓','🌮']},
+    {n:'חלל', e:['🪐','🌙','☄️','🛸','🌟','🌍','👽','🔭']},
+    {n:'ספורט', e:['⚽','🏀','🎾','🛹','🏓','🥇','🚴','🏆']}
+  ];
+  var ALL = [].concat.apply([], PAGES.map(function(p){return p.e;}));
+  var MISSION = 5;
+
+  /* ---------- sound (WebAudio, no files) ---------- */
+  var ac = null;
+  function tone(freqs, dur, type, vol){
+    if (S.mute) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ac.currentTime;
+      freqs.forEach(function(f, i){
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i*dur);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, t + i*dur + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (i+1)*dur + 0.08);
+        o.connect(g); g.connect(ac.destination); o.start(t + i*dur); o.stop(t + (i+1)*dur + 0.1);
+      });
+    } catch(e) {}
+  }
+  var SND = {
+    ok:    function(){ tone([660, 880], .09); },
+    bad:   function(){ tone([260, 220], .12, 'sine', .08); },
+    combo: function(){ tone([523, 659, 784, 1047], .07); },
+    box:   function(){ tone([784, 988, 1175, 1568, 2093], .06, 'sine', .1); },
+    level: function(){ tone([392, 523, 659, 784, 1047], .1); }
+  };
+
+  /* ---------- DOM ---------- */
+  var root, hud, bub, mas, bubT;
+  function mascotSVG(hat){
+    return '<svg class="pl-nz" viewBox="0 0 120 130" aria-hidden="true">' +
+      '<path d="M60 30 Q58 14 70 8" fill="none" stroke="#3B2A6B" stroke-width="4" stroke-linecap="round"/>' +
+      '<path class="pl-tip" d="M72 0 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#FF5DA2"/>' +
+      '<ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity=".12"/>' +
+      '<circle cx="60" cy="72" r="46" fill="#FFB627" stroke="#3B2A6B" stroke-width="4"/>' +
+      '<path d="M24 60 A40 40 0 0 1 70 30" fill="none" stroke="#FFE38A" stroke-width="9" stroke-linecap="round" opacity=".9"/>' +
+      '<path d="M100 84 A44 44 0 0 1 62 116" fill="none" stroke="#F08A12" stroke-width="7" stroke-linecap="round" opacity=".55"/>' +
+      '<g class="pl-eyes"><ellipse cx="44" cy="66" rx="10" ry="12" fill="#fff" stroke="#3B2A6B" stroke-width="3"/><ellipse cx="76" cy="66" rx="10" ry="12" fill="#fff" stroke="#3B2A6B" stroke-width="3"/>' +
+      '<circle class="pl-pup" cx="46" cy="68" r="5" fill="#3B2A6B"/><circle class="pl-pup" cx="78" cy="68" r="5" fill="#3B2A6B"/>' +
+      '<circle cx="48" cy="65" r="1.8" fill="#fff"/><circle cx="80" cy="65" r="1.8" fill="#fff"/></g>' +
+      '<ellipse cx="34" cy="84" rx="7" ry="4" fill="#FF7BAC" opacity=".55"/><ellipse cx="86" cy="84" rx="7" ry="4" fill="#FF7BAC" opacity=".55"/>' +
+      '<path class="pl-mouth" d="M48 86 Q60 98 72 86" fill="#3B2A6B" stroke="#3B2A6B" stroke-width="3" stroke-linejoin="round"/>' +
+      (hat ? '<text x="60" y="36" font-size="34" text-anchor="middle">' + hat + '</text>' : '') +
+      '</svg>';
+  }
+  function build(){
+    root = document.createElement('div'); root.id = 'pl-root'; root.className = HUD ? '' : 'pl-nohud';
+    root.innerHTML = !HUD ? '<button type="button" class="pl-chip" id="pl-chip" aria-label="אלבום המדבקות שלי">📒 <span>✨ <b id="pl-cn">0</b></span></button>' :
+      '<button type="button" class="pl-mas" id="pl-mas" aria-label="ניצוץ — פותחים את אלבום המדבקות">' + mascotSVG(S.hat) + '</button>' +
+      '<div class="pl-bub" id="pl-bub" role="status" aria-live="polite"></div>' +
+      (HUD ? '<button type="button" class="pl-hud" id="pl-hud" aria-label="הניצוצות שלי — אלבום">' +
+        '<span class="pl-st">✨ <b id="pl-n">0</b></span>' +
+        '<span class="pl-lv"><span id="pl-lvn">דרגה 1</span><i class="pl-bar"><i id="pl-fill"></i></i></span>' +
+        '<span class="pl-ms" id="pl-ms" aria-label="משימה"></span></button>' : '');
+    document.body.appendChild(root);
+    mas = root.querySelector('#pl-mas'); bub = root.querySelector('#pl-bub'); hud = root.querySelector('#pl-hud');
+    var chip = root.querySelector('#pl-chip');
+    if (mas) mas.onclick = openAlbum; if (hud) hud.onclick = openAlbum; if (chip) chip.onclick = openAlbum;
+    var hm = HUD && document.getElementById('homeMascot');
+    if (hm) { hm.innerHTML = mascotSVG(S.hat); hm.classList.add('pl-home'); }
+    paint();
+    if (HUD) setTimeout(function(){ say(pickLine(GREET), 2600); }, 700);
+  }
+  function paint(){
+    var cn = root && root.querySelector('#pl-cn'); if (cn) cn.textContent = S.stars.toLocaleString('he-IL');
+    if (!hud) return;
+    var p = levelProgress(S.stars);
+    root.querySelector('#pl-n').textContent = S.stars.toLocaleString('he-IL');
+    root.querySelector('#pl-lvn').textContent = 'דרגה ' + p.level;
+    root.querySelector('#pl-fill').style.width = Math.round(100*p.have/p.span) + '%';
+    var d = ''; for (var i=0;i<MISSION;i++) d += '<i class="' + (i < S.mission ? 'on' : '') + '"></i>';
+    root.querySelector('#pl-ms').innerHTML = d + '<span>🎁</span>';
+  }
+  function anim(el, cls){ if (!el || RM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function say(t, ms){
+    if (!bub) return;
+    bub.textContent = t; bub.classList.add('on');
+    clearTimeout(bubT); bubT = setTimeout(function(){ bub.classList.remove('on'); }, ms || 1700);
+  }
+  var lastPop = 0;
+  function pop(txt){
+    if (!root) return;
+    var now = Date.now(); if (now - lastPop < 250) return; lastPop = now;
+    var e = document.createElement('div'); e.className = 'pl-pop'; e.textContent = txt;
+    root.appendChild(e); setTimeout(function(){ e.remove(); }, 1100);
+  }
+  var lastConf = 0;
+  function confetti(n){
+    if (RM) return;
+    var now = Date.now(); if (now - lastConf < 900) return; lastConf = now;
+    var box = document.createElement('div'); box.className = 'pl-conf'; var cols = ['#FF5DA2','#FFB627','#2EC4B6','#7C5CFF','#3DDC84','#FF6B35'];
+    for (var i=0;i<(n||40);i++){
+      var s = document.createElement('i');
+      s.style.left = (Math.random()*100) + '%'; s.style.background = cols[i % cols.length];
+      s.style.animationDelay = (Math.random()*.3) + 's'; s.style.animationDuration = (1 + Math.random()*.9) + 's';
+      s.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+      box.appendChild(s);
+    }
+    document.body.appendChild(box); setTimeout(function(){ box.remove(); }, 2300);
+  }
+
+  /* ---------- lines ---------- */
+  var GREET = ['היי! אני ניצוץ — כל תשובה נכונה = ניצוצות ✨', 'יוצאים לדרך? 🚀', 'כל 5 שאלות = תיבת הפתעה 🎁'];
+  var YES = ['יש! ✨', 'אלוף! 🏆', 'בול! 🎯', 'וואו! 🤩', 'מעולה! 💪', 'צדקת! ✨'];
+  var NO = ['כמעט! נסו שוב 💪', 'לא נורא — טעויות עוזרות ללמוד 🌱', 'הצצה ברמז? 💡', 'אני איתך! 🤝'];
+  function pickLine(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  /* ---------- modal ---------- */
+  var waiting = [];
+  function later(fn){ if (document.getElementById('pl-modal')) waiting.push(fn); else fn(); }
+  function modal(html, cls){
+    var old = document.getElementById('pl-modal'); if (old) old.remove();
+    var m = document.createElement('div'); m.className = 'pl-modal ' + (cls||''); m.id = 'pl-modal';
+    m.innerHTML = '<div class="pl-card" role="dialog" aria-modal="true">' + html + '</div>';
+    m.addEventListener('click', function(e){ if (e.target === m || e.target.closest('[data-close]')) closeModal(); });
+    document.body.appendChild(m);
+    var f = m.querySelector('button'); if (f) try { f.focus({preventScroll:true}); } catch(e){}
+    return m;
+  }
+  function closeModal(){ var m = document.getElementById('pl-modal'); if (m) m.remove(); if (waiting.length) { var fn = waiting.shift(); setTimeout(fn, 250); } }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  function surpriseBox(){
+    var left = ALL.filter(function(x){ return S.stickers.indexOf(x) < 0; });
+    var prize = left.length ? left[Math.floor(Math.random()*left.length)] : null;
+    if (prize) S.stickers.push(prize); else S.stars += 10;
+    save(); paint();
+    var m = modal('<div class="pl-boxwrap"><button type="button" class="pl-gift" aria-label="פותחים את התיבה">🎁</button></div>' +
+      '<h3>משימה הושלמה!</h3><p class="pl-sub">לוחצים על התיבה כדי לפתוח</p>', 'pl-boxm');
+    m.querySelector('.pl-gift').onclick = function(){
+      SND.box(); confetti(60);
+      m.querySelector('.pl-boxwrap').innerHTML = '<div class="pl-prize">' + (prize || '✨') + '</div>';
+      m.querySelector('h3').textContent = prize ? 'מדבקה חדשה לאלבום!' : 'האלבום מלא! קיבלת 10 ניצוצות';
+      m.querySelector('.pl-sub').innerHTML = '<button type="button" class="pl-btn" data-alb>לאלבום 📒</button> <button type="button" class="pl-btn pl-ghost" data-close>ממשיכים ▶️</button>';
+      m.querySelector('[data-alb]').onclick = openAlbum;
+    };
+  }
+  function levelUp(L){
+    SND.level(); confetti(70);
+    var h = HATS.filter(function(x){ return x.lvl === L; })[0];
+    if (h) { S.hat = h.e; save(); refreshMascot(); }
+    modal('<div class="pl-big">' + (h ? h.e : '🌟') + '</div><h3>עלית לדרגה ' + L + '!</h3>' +
+      '<p class="pl-sub">' + (h ? 'ניצוץ קיבל ' + h.n + ' חדש!' : 'עוד ניצוצות — עוד הפתעות') + '</p>' +
+      '<button type="button" class="pl-btn" data-close>יאללה ממשיכים ▶️</button>', 'pl-lvm');
+  }
+  function refreshMascot(){
+    if (mas) mas.innerHTML = mascotSVG(S.hat);
+    var hm = document.getElementById('homeMascot'); if (hm && hm.classList.contains('pl-home')) hm.innerHTML = mascotSVG(S.hat);
+  }
+  function openAlbum(){
+    var p = levelProgress(S.stars), L = p.level;
+    var pages = PAGES.map(function(pg, i){
+      var got = pg.e.filter(function(x){ return S.stickers.indexOf(x) >= 0; }).length;
+      return '<section class="pl-page"><h4>' + pg.n + ' <small>' + got + '/8</small></h4><div class="pl-grid">' +
+        pg.e.map(function(x){ return S.stickers.indexOf(x) >= 0 ? '<span class="pl-stk">' + x + '</span>' : '<span class="pl-stk pl-lock">?</span>'; }).join('') +
+        '</div></section>';
+    }).join('');
+    var hats = '<button type="button" class="pl-hat' + (S.hat ? '' : ' sel') + '" data-hat="">🙂</button>' + HATS.map(function(h){
+      var ok = L >= h.lvl;
+      return '<button type="button" class="pl-hat' + (S.hat === h.e ? ' sel' : '') + (ok ? '' : ' pl-lock') + '" data-hat="' + (ok ? h.e : '') + '"' + (ok ? '' : ' disabled') + ' aria-label="' + h.n + (ok ? '' : ' — נפתח בדרגה ' + h.lvl) + '">' + (ok ? h.e : '🔒<small>' + h.lvl + '</small>') + '</button>';
+    }).join('');
+    var m = modal(
+      '<button type="button" class="pl-x" data-close aria-label="סגירה">✕</button>' +
+      '<div class="pl-ahead">' + mascotSVG(S.hat) + '<div><h3>האלבום שלי</h3>' +
+      '<p class="pl-sub">✨ ' + S.stars.toLocaleString('he-IL') + ' ניצוצות · דרגה ' + L + ' · ' + S.stickers.length + '/' + ALL.length + ' מדבקות</p>' +
+      '<i class="pl-bar pl-bar-l"><i style="width:' + Math.round(100*p.have/p.span) + '%"></i></i>' +
+      '<p class="pl-tiny">עוד ' + (p.span - p.have) + ' ✨ לדרגה ' + (L+1) + '</p></div></div>' +
+      '<div class="pl-hats" aria-label="כובעים לניצוץ">' + hats + '</div>' +
+      pages +
+      '<p class="pl-how">✨ תשובה נכונה בניסיון הראשון = 3 · בניסיון נוסף = 1 · 3 ברצף = בונוס · כל 5 שאלות = 🎁 · מבחן ושיעור = עוד ניצוצות</p>' +
+      '<button type="button" class="pl-btn pl-ghost" id="pl-mute">' + (S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים') + '</button>', 'pl-albm');
+    m.querySelectorAll('[data-hat]').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; S.hat = b.getAttribute('data-hat'); save(); refreshMascot(); openAlbum(); }; });
+    m.querySelector('#pl-mute').onclick = function(){ S.mute = !S.mute; save(); this.textContent = S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים'; };
+  }
+
+  /* ---------- public API ---------- */
+  function add(n){ var before = levelOf(S.stars); S.stars += n; var after = levelOf(S.stars); return after > before ? after : 0; }
+  function answer(ok, firstTry){
+    var up = 0, bonus = 0;
+    if (ok) {
+      S.combo++; if (S.combo > S.best) S.best = S.combo;
+      bonus = COMBO[S.combo] || 0;
+      up = add((firstTry ? 3 : 1) + bonus);
+    } else S.combo = 0;
+    S.mission++;
+    var boxNow = S.mission >= MISSION; if (boxNow) S.mission = 0;
+    save();
+    if (!root) return {stars:S.stars};
+    paint(); anim(hud || root.querySelector('#pl-chip'), 'pl-bump');
+    if (ok) {
+      SND.ok(); anim(mas, 'pl-jump'); pop('+' + ((firstTry ? 3 : 1) + bonus) + ' ✨');
+      if (bonus) { setTimeout(SND.combo, 180); confetti(36); say('🔥 ' + S.combo + ' ברצף! בונוס +' + bonus, 2000); }
+      else say(pickLine(YES));
+    } else { SND.bad(); anim(mas, 'pl-wob'); say(pickLine(NO), 2000); }
+    if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
+    if (boxNow) setTimeout(function(){ later(surpriseBox); }, 900);
+    return {stars:S.stars};
+  }
+  function result(pct){
+    var n = pct >= 90 ? 15 : pct >= 70 ? 8 : 3, up = add(n); save();
+    if (!root) return;
+    paint(); pop('+' + n + ' ✨');
+    if (pct >= 90) { confetti(70); SND.level(); say('מבחן מעולה! +' + n + ' ✨', 2600); }
+    else say(pct >= 70 ? 'יפה מאוד! +' + n + ' ✨' : 'כל תרגול מקדם! +' + n + ' ✨', 2600);
+    if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 900);
+  }
+  function lesson(){
+    var up = add(5); save(); if (!root) return;
+    paint(); pop('+5 ✨'); anim(mas, 'pl-jump'); SND.ok(); say('סיימת שיעור! +5 ✨', 2200);
+    if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
+  }
+  window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, say:say,
+    _t:{need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
