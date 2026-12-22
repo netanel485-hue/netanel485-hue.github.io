@@ -204,6 +204,8 @@ h1{color:var(--ink)}
 body{--c:#3B6FE0}
 .wrap>h1,.wrap>p.sub,.wrap>p.small:last-child{display:none!important}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer></script>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#3B6FE0"><span class="kh-pal" aria-hidden="true">📝</span><div class="kh-t"><div class="kh-title">חזרה למבדק</div><div class="kh-sub">כיתה ד׳ · מבדק תחילת שנה</div></div><a class="kh-home" href="../grade4-learning/" aria-label="חזרה למרכז של כיתה ד׳">🏠</a></div>
@@ -273,6 +275,7 @@ function answer(i,btn){
   answered=true;tot++;
   var btns=optsEl.children;
   if(i===cur.a){good++;btn.className='opt right';}
+  if(window.Play)Play.answer(i===cur.a,true);
   else{btn.className='opt wrong';btns[cur.a].className='opt right';}
   if(testMode&&i===cur.a)testScore++;
   scoreEl.textContent='נכונות: '+good+' · סך הכול: '+tot;

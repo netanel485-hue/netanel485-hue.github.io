@@ -198,6 +198,8 @@ textarea{font-size:19px}
   .kit-hero{box-shadow:none!important}
 }
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-lift="72"></script>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#1D4ED8"><span class="kh-pal" aria-hidden="true">🗽</span><div class="kh-t"><div class="kh-title">English Boost</div><div class="kh-sub">חיזוק דקדוק באנגלית · 10 דקות ביום</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
@@ -577,7 +579,7 @@ textarea{font-size:19px}
     var t = now(), ex = it.ex;
     var a = { ex: ex.id, topic: it.topicId, answer: String(L.answer).slice(0, 300), outcome: outcome, tag: tag, date: t, day: EB.dayKey(t),
       prod: ex.type !== 'choose', isNew: !L.seen[ex.id] };
-    S.attempts.push(a); L.attempt = a; L.results.push(EB.isCorrect(a)); save();
+    S.attempts.push(a); L.attempt = a; L.results.push(EB.isCorrect(a)); save(); if(window.Play)Play.answer(EB.isCorrect(a), true);
   }
   function saveVocab(k) {
     var it = cur(), ex = it.ex, v = (ex.vocab || [])[k];

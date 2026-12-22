@@ -252,6 +252,8 @@ body{--c:#d6336c}
 body>header h1{display:none!important}
 body>header{background:transparent!important;color:var(--ink,#1E4634)!important;box-shadow:none!important;padding:0 16px!important;margin:0 0 6px!important}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer></script>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#d6336c"><span class="kh-pal" aria-hidden="true">🔤</span><div class="kh-t"><div class="kh-title">משחק אנגלית</div><div class="kh-sub">כיתה א׳</div></div><a class="kh-home" href="../grade1-learning/" aria-label="חזרה למרכז של כיתה א׳">🏠</a></div>
@@ -643,6 +645,7 @@ function tapAnswer(choice, btn) {
   }
 }
 function checkWord(m, btn) {
+  if (!current.checked[m] && window.Play) Play.answer(true, true);
   current.checked[m] = true;
   var row = document.getElementById('row-' + m);
   if (row) row.className = 'row done';

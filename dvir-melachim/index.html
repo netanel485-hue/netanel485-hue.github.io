@@ -276,6 +276,8 @@ body>header{display:none!important}
 nav button{border-radius:14px}
 nav button:not(.off){background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer></script>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#0F766E"><span class="kh-pal" aria-hidden="true">📜</span><div class="kh-t"><div class="kh-title">מלכים א׳</div><div class="kh-sub">פרקים י״ז–כ״ב</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
@@ -949,6 +951,7 @@ function answer(i, btn){
   const btns = document.querySelectorAll('#qcard .opt');
   btns.forEach(b => b.disabled = true);
   const fb = document.getElementById('fb');
+  if(window.Play)Play.answer(i === q.a, true);
   if(i === q.a){
     good++;
     btn.classList.add('correct');

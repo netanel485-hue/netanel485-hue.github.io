@@ -1,7 +1,6 @@
 /* שכבת משחק משותפת — ניצוץ, כוכבים ואלבום (22/12/2026). נטען עם shared/play.js. להסרה: למחוק את <link id="play-css">. */
 #pl-root{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;direction:rtl;font-family:inherit;pointer-events:none}
 #pl-root>*{pointer-events:auto}
-body{padding-bottom:84px}
 .pl-mas{all:unset;cursor:pointer;display:block;width:64px;height:70px;filter:drop-shadow(0 4px 0 rgba(59,42,107,.25));-webkit-tap-highlight-color:transparent}
 .pl-mas:focus-visible{outline:3px solid #7C5CFF;outline-offset:3px;border-radius:50%}
 .pl-nz{width:100%;height:100%;overflow:visible}
@@ -72,6 +71,7 @@ body{padding-bottom:84px}
 .pl-chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;background:#2A1F55;color:#fff;border-radius:999px;padding:9px 14px;min-height:46px;box-sizing:border-box;font-size:17px;font-weight:800;box-shadow:0 4px 0 #120B2E;-webkit-tap-highlight-color:transparent}
 .pl-chip b{color:#FFD54A}.pl-chip:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
 .pl-nohud .pl-pop{left:20px;bottom:48px}
-body:has(.pl-nohud){padding-bottom:64px}
+
 @media (prefers-reduced-motion:reduce){#pl-root *,.pl-modal,.pl-card,.pl-gift,.pl-prize,.pl-big,#homeMascot.pl-home svg,.pl-nz *{animation:none!important;transition:none!important}}
-@media print{#pl-root,.pl-modal,.pl-conf{display:none!important}body{padding-bottom:0}}
+#pl-space{height:84px}.pl-nohud-space#pl-space{height:60px}
+@media print{#pl-root,.pl-modal,.pl-conf,#pl-space{display:none!important}}
