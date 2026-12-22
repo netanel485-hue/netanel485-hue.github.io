@@ -88,6 +88,8 @@ main.wide~.cb,.cb:has(+main.wide){max-width:1148px}
 .kbd{display:none}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off" data-sound="off"></script>
 </head>
 <body class="kit-themed" style="--c:#D9480F">
 <div class="kit-hero" role="banner" style="--c:#D9480F"><span class="kh-pal" aria-hidden="true">📖</span><div class="kh-t"><div class="kh-title">הבנת הנקרא בכתיבה</div><div class="kh-sub">קוראים ועונים במילים שלכם</div></div><a class="kh-home" id="homeLink" href="../" aria-label="חזרה">🏠</a></div>
@@ -1195,9 +1197,9 @@ function flash(){
     setTimeout(hide,1800);
     fc.onclick=function(){
       if(norm(fi.value)===norm(w)){ S.wanted[w].n=(S.wanted[w].n||0)+1; if(S.wanted[w].n>=3) delete S.wanted[w]; save();
-        fi.classList.add('ok'); fc.hidden=true; ff.innerHTML='<div class="fb ok">✅ תפסתם!</div>'; setTimeout(function(){ i++; show(); },800); }
+        fi.classList.add('ok'); fc.hidden=true; if(window.Play)Play.answer(true,tries===0); ff.innerHTML='<div class="fb ok">✅ תפסתם!</div>'; setTimeout(function(){ i++; show(); },800); }
       else if(++tries<2){ ff.innerHTML='<div class="fb bad">עוד לא. הסתכלו שוב.</div>'; fw.textContent=w; fi.hidden=true; fc.hidden=true; setTimeout(hide,2400); }
-      else { ff.innerHTML='<div class="fb mid">כותבים: <b>'+esc(w)+'</b></div>'; fc.hidden=true; setTimeout(function(){ i++; show(); },1800); }
+      else { if(window.Play)Play.answer(false,false); ff.innerHTML='<div class="fb mid">כותבים: <b>'+esc(w)+'</b></div>'; fc.hidden=true; setTimeout(function(){ i++; show(); },1800); }
     };
   };
   show();
@@ -1247,7 +1249,7 @@ function locate(){
     '<div class="card pcard">'+psgHtml(p,true)+'</div></div>';
   window.scrollTo(0,0); draftSave('loc'); bindSave();
   var fb=document.getElementById('locFb'), go=document.getElementById('go'), over=false;
-  var finish=function(pts,cls,msg){ over=true; cur.score+=pts; cur.loc=pts; draftSave('loc'); fb.innerHTML='<div class="fb '+cls+'">'+msg+'</div>';
+  var finish=function(pts,cls,msg){ over=true; if(window.Play)Play.answer(pts>0,true); cur.score+=pts; cur.loc=pts; draftSave('loc'); fb.innerHTML='<div class="fb '+cls+'">'+msg+'</div>';
     var t=app.querySelector('.sent[data-i="'+target+'"]'); if(t) t.classList.add('good'); go.hidden=false; go.scrollIntoView({block:'nearest'}); if(desk()){ try{go.focus();}catch(e){} } };
   each('.sent',function(el){ var hit=function(){ if(over) return;
       if(+el.getAttribute('data-i')===target){ finish(cur.locTry?0.5:1,'ok',cur.locTry?'✅ נכון! מצאתם בניסיון השני.':'✅ מצוין! מצאתם את המשפט.'); }
@@ -1332,7 +1334,7 @@ function write(){
   var typedAll=function(){ return kbs?[K.ki.value,K.aval.value,K.lachen.value].join(' '):ta.value; };
   var fullText=function(){ return kbs?(q.stem+' כי '+K.ki.value.trim()+' · אבל '+K.aval.value.trim()+' · לכן '+K.lachen.value.trim()):((q.st?q.st+' ':'')+ta.value.trim()); };
   var close=function(pts,mark){
-    var a={q:kbs?q.stem+' (כי / אבל / לכן)':q.q,a:fullText(),m:mark,pts:pts}; cur.score+=pts; cur.ans.push(a); flushTyping(); cur.typed[cur.qi]=typedNow(); draftSave('write');
+    var a={q:kbs?q.stem+' (כי / אבל / לכן)':q.q,a:fullText(),m:mark,pts:pts}; if(window.Play)Play.answer(pts>0,true); cur.score+=pts; cur.ans.push(a); flushTyping(); cur.typed[cur.qi]=typedNow(); draftSave('write');
     (kbs?[K.ki,K.aval,K.lachen]:[ta]).forEach(function(t){ t.readOnly=true; }); chk.hidden=true;
     var model=kbs?(q.stem+' כי '+q.model.ki.replace(/^כי /,'')+' '+q.stem+' אבל '+q.model.aval.replace(/^אבל /,'')+' '+q.stem+' לכן '+q.model.lachen.replace(/^לכן /,'')):q.model;
     fb.insertAdjacentHTML('beforeend','<div class="model"><b>'+(q.op||kbs?'דוגמה לתשובה טובה':'תשובה לדוגמה')+'</b>'+esc(model)+'</div>');

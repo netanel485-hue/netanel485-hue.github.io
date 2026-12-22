@@ -223,6 +223,8 @@ body{background:var(--bg)}
 button:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline-color:#F59E0B!important}
 #grid-ג{opacity:.6}
 </style>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1254,6 +1256,7 @@ function answer(q, chosen, btn, grid) {
     markBtn(btn, '✓', 'good');
     Array.prototype.forEach.call(grid.children, function (c) { c.disabled = true; });
     if (firstTry) { roundScore++; recordItem(q, true); } else recordItem(q, false);
+    if (window.Play) Play.answer(true, firstTry);
     praise();
     setTimeout(nextQ, 1200);
   } else {

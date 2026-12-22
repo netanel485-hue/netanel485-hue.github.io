@@ -2,6 +2,7 @@
    ניצוץ (דמות מלווה), ניצוצות, דרגות, רצף תשובות, תיבות הפתעה ואלבום מדבקות.
    הניצוצות נשמרים במכשיר בלבד (localStorage "playV1") ומשותפים לכל הערכות. הם לא מטבעות המרכז.
    שימוש: <script id="play-js" src="../shared/play.js" defer></script>
+     data-lift="72": מרימים את ניצוץ מעל פס תחתון קבוע.
      data-hud="off": בלי פס הניצוצות (למרכזי הלמידה, שיש להם מטבעות משלהם).
    הערכה מדווחת: Play.answer(נכון, בניסיון ראשון) · Play.result(אחוז) · Play.lesson().
    להסרה מערכה: למחוק את <script id="play-js"> ואת <link id="play-css">. הקריאות ל-Play מוגנות ב-window.Play &&. */
@@ -10,12 +11,14 @@
   if (window.Play) return;
   var me = document.currentScript || document.getElementById('play-js');
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
+  var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- state ---------- */
-  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:false};
+  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null};
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; } } catch(e) {}
+  function muted(){ return S.mute === null ? QUIET : !!S.mute; }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 
   /* ---------- rules (also exported for tests) ---------- */
@@ -36,7 +39,7 @@
   /* ---------- sound (WebAudio, no files) ---------- */
   var ac = null;
   function tone(freqs, dur, type, vol){
-    if (S.mute) return;
+    if (muted()) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       var t = ac.currentTime;
@@ -85,6 +88,10 @@
         '<span class="pl-st">✨ <b id="pl-n">0</b></span>' +
         '<span class="pl-lv"><span id="pl-lvn">דרגה 1</span><i class="pl-bar"><i id="pl-fill"></i></i></span>' +
         '<span class="pl-ms" id="pl-ms" aria-label="משימה"></span></button>' : '');
+    var lift = me && parseInt(me.getAttribute('data-lift'), 10);   /* פס תחתון קבוע בערכה: מרימים את ניצוץ מעליו */
+    if (lift > 0) root.style.bottom = 'calc(' + (10 + lift) + 'px + env(safe-area-inset-bottom, 0px))';
+    var sp = document.createElement('div'); sp.id = 'pl-space'; sp.setAttribute('aria-hidden', 'true'); if (!HUD) sp.className = 'pl-nohud-space';
+    document.body.appendChild(sp);   /* מקום בסוף הדף, כדי שניצוץ לא יסתיר את הכפתור האחרון */
     document.body.appendChild(root);
     mas = root.querySelector('#pl-mas'); bub = root.querySelector('#pl-bub'); hud = root.querySelector('#pl-hud');
     var chip = root.querySelector('#pl-chip');
@@ -201,9 +208,9 @@
       '<div class="pl-hats" aria-label="כובעים לניצוץ">' + hats + '</div>' +
       pages +
       '<p class="pl-how">✨ תשובה נכונה בניסיון הראשון = 3 · בניסיון נוסף = 1 · 3 ברצף = בונוס · כל 5 שאלות = 🎁 · מבחן ושיעור = עוד ניצוצות</p>' +
-      '<button type="button" class="pl-btn pl-ghost" id="pl-mute">' + (S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים') + '</button>', 'pl-albm');
+      '<button type="button" class="pl-btn pl-ghost" id="pl-mute">' + (muted() ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים') + '</button>', 'pl-albm');
     m.querySelectorAll('[data-hat]').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; S.hat = b.getAttribute('data-hat'); save(); refreshMascot(); openAlbum(); }; });
-    m.querySelector('#pl-mute').onclick = function(){ S.mute = !S.mute; save(); this.textContent = S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים'; };
+    m.querySelector('#pl-mute').onclick = function(){ S.mute = !muted(); save(); this.textContent = S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים'; };
   }
 
   /* ---------- public API ---------- */
