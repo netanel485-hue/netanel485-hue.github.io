@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- הקראה: Google TTS דוחה בקשות עם Referer של צד שלישי; בלי השורה הזאת ההקראה נכשלת -->
+<meta name="referrer" content="no-referrer">
+<title>מחולל דפי חזרה בחשבון — כיתה ד׳</title>
+<style>
+/* DESIGN-TOKENS-START */
+/* ==========================================================================
+   DESIGN TOKENS — מקור אמת אחד לכל מוצרי הלמידה
+   --------------------------------------------------------------------------
+   הפלטה הקנונית היא פלטת grade6 אחרי העיצוב המחודש (8/11/2026):
+   רקע קרם, כרטיסים ירוקים בהירים, טקסט ירוק כהה, מבטא אחד צהוב-כתום.
+   הערכים כאן מועתקים בדיוק מ־grade6 — אין לעצב מחדש בקובץ הזה.
+
+   כלל ברזל: לא עורכים את הבלוק המוזרק בתוך קובץ מוצר.
+   שינוי טוקן נעשה כאן בלבד, ואז מריצים:
+     node ~/workspace/hub-audit/inject-tokens.js <קובץ מוצר>
+   ובודקים סטייה לפני כל פרסום:
+     node ~/workspace/hub-audit/check-tokens-drift.js
+   אין תלות ריצה: אחרי ההזרקה הטוקנים חיים בתוך כל קובץ מוצר.
+   אין פונטים חיצוניים, אין URL-ים, אין תמונות.
+   ========================================================================== */
+
+:root {
+  /* --- צבעי רקע --- */
+  --bg: #FAF6EB;          /* רקע הדף — קרם */
+  --bar: #FFFDF7;         /* סרגל עליון — קרם בהיר יותר */
+  --card: #EAF4E6;        /* כרטיס — ירוק בהיר רך */
+  --card-focus: #FFFFFF;  /* כרטיס במוקד (שאלה פעילה) — לבן */
+
+  /* --- צבעי טקסט --- */
+  --ink: #1E4634;         /* טקסט ראשי — ירוק כהה */
+  --ink-soft: #4F6B5D;    /* טקסט משני — ירוק-אפור */
+  --muted: #7A8B7F;       /* טקסט חלש / כיתוב קטן */
+
+  /* --- קווים וגבולות --- */
+  --line: #D8E4D4;        /* גבול כרטיסים וכפתורים */
+
+  /* --- מבטא — צהוב-כתום אחד בלבד --- */
+  --accent: #F59E0B;      /* מבטא ראשי (מוקד, פס התקדמות) */
+  --accent-deep: #D97706; /* מבטא כהה — כפתורים ראשיים */
+  --accent-soft: #FDF3DC; /* רקע רך למבטא (בחירה, טיפ) */
+
+  /* --- מצבים: הצלחה / שגיאה / אזהרה --- */
+  --good: #2E7D4F;        /* ירוק הצלחה */
+  --good-bg: #DFF0E3;     /* רקע הצלחה */
+  --bad: #B3382E;         /* אדום שגיאה */
+  --bad-bg: #FBE7E3;      /* רקע שגיאה */
+  /* אזהרה: אין גוון חדש בפלטה — משתמשים במשפחת המבטא בלבד */
+  --warn: #D97706;        /* = --accent-deep */
+  --warn-bg: #FDF3DC;     /* = --accent-soft */
+
+  /* --- מצב מושבת (מועתק מחוקי הכפתורים ב־grade6) --- */
+  --disabled-bg: #E7EDE6;
+  --disabled-ink: #8A9A8F;
+
+  /* --- צל --- */
+  --shadow-card: 0 2px 12px rgba(30, 70, 50, .08);
+
+  /* --- רדיוסים (מועתקים מ־grade6) --- */
+  --radius-card: 24px;    /* כרטיס גדול */
+  --radius-md: 20px;      /* כרטיס נושא / חלונית */
+  --radius-btn: 16px;     /* כפתור ואפשרות תשובה */
+  --radius-sm: 12px;      /* שדה קלט / משוב */
+  --radius-pill: 999px;   /* צ'יפ / פס התקדמות */
+
+  /* --- מרווחים (סקאלה, מבוססת על הערכים הנפוצים ב־grade6) --- */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 20px;
+  --sp-xl: 28px;
+}
+
+/* ==========================================================================
+   שפת כפתורים משותפת — class-ים עצמאיים, לא דורסים class-ים קיימים.
+   .btn-primary / .btn-secondary / .btn-ghost / .btn-danger הם שמות חדשים
+   (אין אף מוצר שמגדיר אותם היום), והערכים מועתקים מ־grade6:
+   .btn-primary = .btn-main, .btn-secondary = .btn, .btn-ghost = .btn-ghost.
+   כפתור מסוכן (.btn-danger) חדש — משתמש ב־--bad הקיים, בלי גוון חדש.
+   ========================================================================== */
+
+/* בסיס משותף לכל הכפתורים */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-block;
+  border-radius: var(--radius-btn);
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+/* ראשי — הפעולה החשובה בעמוד (התחל / בדוק / המשך) */
+.btn-primary {
+  background: var(--accent-deep);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 14px 28px;
+}
+
+/* משני — פעולה רגילה (חזרה / דלג / ביטול) */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* שקט — פעולה זניחה, בלי מסגרת בולטת (סגירה / פרטים) */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  padding: 10px 16px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* מסוכן — פעולה הרסנית / בלתי הפיכה (מחיקת פרופיל) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+  border: none;
+}
+
+/* מצב מושבת — זהה לכל הכפתורים */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border: 2px solid var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+/* מוקד מקלדת נראה — אותו כלל כמו ב־grade6 */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* DESIGN-TOKENS-END */
+</style>
+<style id="rs-css">
+/* מחולל דפי חזרה — כיתה ד׳ (20/12/2026) */
+body{margin:0;background:var(--bg,#FFF8EC);color:#1f2d24;font-family:Arial,"Noto Sans Hebrew","Segoe UI",sans-serif}
+.rs-bar{max-width:820px;margin:0 auto;padding:14px 16px 6px}
+.rs-bar h1{font-size:1.35rem;margin:6px 0 4px}
+.rs-bar p{margin:0 0 10px;color:#4b5a50;font-size:.95rem;line-height:1.45}
+.rs-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rs-btns button{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;min-height:46px}
+#rsPrint{background:#0E7C66;color:#fff;border:0;box-shadow:0 4px 0 #075e4d}
+#rsNew{background:#fff;color:#075e4d;border:2px solid #0E7C66}
+.rs-opt{display:flex;align-items:center;gap:6px;font-size:.95rem;margin:10px 0 4px}
+.rs-opt input{width:20px;height:20px}
+.rs-seed{font-size:.85rem;color:#5d6b62;margin-top:6px}
+.rs-top{display:flex;justify-content:space-between;align-items:center}
+.rs-top a{text-decoration:none;font-size:1.4rem}
+#pages{padding:8px 0 40px}
+.page{width:210mm;height:297mm;padding:10mm 13mm 9mm;box-sizing:border-box;background:#fff;color:#111;overflow:hidden;
+  font:12.5pt/1.42 Arial,"Noto Sans Hebrew",sans-serif;display:flex;flex-direction:column;position:relative}
+.keypage{height:auto;min-height:0;overflow:visible}
+@media screen{
+  .page{margin:0 auto 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);zoom:var(--z,1)}
+  body:not(.withkey) .keypage{display:none}
+}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  #pages{padding:0}
+  .page{break-after:page;page-break-after:always;margin:0;box-shadow:none}
+  body:not(.withkey) .keypage{display:none}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+.ph{display:flex;justify-content:space-between;font-size:10pt;color:#333;border-bottom:1px solid #888;padding-bottom:1.5mm}
+.pt{background:#e2e2e2;text-align:center;font-size:15pt;margin:2.5mm 0 1mm;padding:1.6mm;border-radius:2mm;font-weight:700}
+.pf{margin-top:auto;font-size:8.5pt;color:#666;border-top:1px solid #999;padding-top:1.2mm;display:flex;justify-content:space-between}
+.ex{display:inline-block;white-space:nowrap;unicode-bidi:isolate}
+.bl{display:inline-block;width:15mm;border-bottom:1.2px solid #222;height:1.2em;vertical-align:-3px;margin:0 1mm}
+.bl.w{width:60mm}.bl.w2{display:block;width:100%;height:7mm;margin:0}.bl.s{width:12mm}.bl.m{width:26mm}
+.bx{display:inline-block;width:8mm;height:8.5mm;border:1.4px solid #222;border-radius:1.5mm;vertical-align:middle}.bx.w{width:20mm}
+.gb{display:inline-flex;align-items:center;justify-content:center;border:1.4px solid #222;border-radius:1.5mm;padding:.6mm 2mm;min-height:8mm}
+.ov{display:inline-block;width:12mm;height:8mm;border:1.4px solid #222;border-radius:50%;vertical-align:middle;margin:0 1.5mm}
+.qh{display:flex;gap:2mm;align-items:flex-start;font-weight:700;margin:2.6mm 0 1.8mm}
+.qn{flex:none;display:inline-flex;width:6.2mm;height:6.2mm;background:#222;color:#fff;transform:rotate(45deg);border-radius:1mm;align-items:center;justify-content:center;font-size:9.5pt;margin-top:.6mm}
+.qn>span{transform:rotate(-45deg)}
+.items{display:grid;gap:3mm 6mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.it{display:flex;gap:2mm;align-items:center;flex-wrap:wrap}
+.it>b{min-width:4.5mm;font-weight:700}
+.wd{font-weight:700}
+.card{border:1.3px solid #333;border-radius:3mm;padding:3mm 3mm 2.5mm;position:relative}
+.tab{position:absolute;top:-2.6mm;right:3mm;background:#fff;padding:0 1.5mm;font-weight:700;font-size:10.5pt}
+.pvt{border-collapse:collapse;width:100%;margin:1mm 0}
+.pvt th{background:#e8e8e8;font-size:9.5pt;border:1.2px solid #333;padding:1mm}
+.pvt td{border:1.2px solid #333;height:9mm;text-align:center;font-size:12.5pt}
+.pvt td:first-child{white-space:nowrap;padding:0 2mm;font-weight:700}
+.pvt.rt td{height:10mm}.pvt.sc{width:70%;margin:1mm auto}
+.nums{display:flex;gap:2.5mm;flex-wrap:wrap;direction:ltr}
+.ordl{display:flex;align-items:center;gap:1mm;direction:ltr;margin-top:2mm;width:100%}
+.ordl .lt{font-weight:700}
+.ordl .bl.m{width:22mm}
+.nl{margin:1mm 0 2mm}.nl svg{display:block}
+.seq{direction:rtl;display:inline-flex;align-items:center;gap:1mm}.seq .sp{margin:0 1.5mm;font-weight:700}
+.seq .bl.m{width:20mm}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.vgrid .card{padding:4mm 3mm 2mm}
+.vx{direction:ltr;font:700 15pt/1.45 "Courier New",monospace;margin:0 auto;display:table;white-space:pre}
+.vl{border-top:1.6px solid #222;width:70%;margin:0 auto}
+.vsp{height:22mm}
+.nw .it{flex-wrap:nowrap;font-size:11.5pt}
+.pv4 .it{flex-wrap:nowrap}.pv4 .bl.m{width:20mm}.nw .bx.w{width:15mm}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm}.shapes.s2{grid-template-columns:1fr 1fr}
+.shapes .bl.m{width:18mm}
+.shapes .card svg,.g2 .card svg{display:block;margin:1mm auto}
+.ln2{margin:1.8mm 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.wp{display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm}
+.wp .card{padding:4mm 3mm 2mm;font-size:12pt}
+.wl{border-bottom:1.1px solid #555;height:8.5mm}
+.ans{margin-top:2.5mm}
+.keypage h3{margin:3mm 0 1mm;font-size:12pt;border-bottom:1px solid #aaa}
+.keypage ul{margin:0;padding-right:5mm;columns:2;column-gap:8mm;font-size:10.5pt}
+.keypage li{margin:.6mm 0;break-inside:avoid}
+.page svg{direction:ltr}
+</style>
+</head>
+<body>
+<div class="rs-bar noprint">
+  <div class="rs-top"><h1>🖨️ מחולל דפי חזרה — כיתה ד׳</h1><a href="../" aria-label="חזרה להכנה למבחן">🏠</a></div>
+  <p>בכל לחיצה נוצרת סדרה חדשה של 6 עמודים באותו מבנה: מספרים עד מיליון (קריאה וכתיבה, ערך המקום, השוואה, עיגול, חיבור וחיסור, כפל וחילוק ב־10, 100, 1,000) ושטח והיקף. משתנים רק המספרים וההקשר.</p>
+  <div class="rs-btns"><button id="rsPrint" onclick="rsPrint()">🖨️ דפים חדשים והדפסה</button><button id="rsNew" onclick="rsNew()">🎲 רק דפים חדשים</button><button id="rsAgain" onclick="window.print()" style="background:#fff;border:2px solid #bbb;color:#333">הדפסת הדפים שעל המסך</button></div>
+  <label class="rs-opt"><input type="checkbox" id="rsKey"> לצרף דף תשובות להורה (בסוף)</label>
+  <div class="rs-seed">סדרה מס׳ <b id="rsSeed"></b> · אפשר לשמור את הקישור ולהדפיס אותה שוב</div>
+</div>
+<div id="pages"></div>
+<script id="rs-gen">
+/* מחולל דפי חזרה — כיתה ד׳: מספרים עד מיליון, שטח והיקף (20/12/2026) */
+let R=Math.random, LOG=[];
+function rng(s){let a=s>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const f=n=>n.toLocaleString('en-US');
+const LET='אבגדהוזחטיכלמנ';
+const E=s=>`<span class="ex" dir="ltr">${s}</span>`;
+const BL=c=>`<span class="bl ${c||''}"></span>`;
+const BXs='<span class="bx"></span>';
+const OV='<span class="ov"></span>';
+const it=(i,s)=>`<div class="it"><b>${LET[i]}.</b>${s}</div>`;
+const qh=(n,t)=>`<div class="qh"><span class="qn"><span>${n}</span></span><span>${t}</span></div>`;
+function lg(chk){LOG.push(chk);}
+function uniq(gen,n){const out=[],seen=new Set();for(let k=0;k<5000&&out.length<n;k++){const v=gen();const key=JSON.stringify(v);if(!seen.has(key)){seen.add(key);out.push(v);}}return out;}
+function rn(d,pz){let s=''+ri(1,9);for(let i=1;i<d;i++)s+=(R()<(pz||0))?'0':''+ri(0,9);return parseInt(s,10);}
+const P10=[1,10,100,1000,10000,100000,1000000];
+const PL=["יחידות","עשרות","מאות","אלפים","עשרות אלפים","מאות אלפים"];
+const dg=n=>String(n).split('').reverse().map(Number);
+/* Hebrew number words */
+const HF=["","אחת","שתיים","שלוש","ארבע","חמש","שש","שבע","שמונה","תשע","עשר","אחת־עשרה","שתים־עשרה","שלוש־עשרה","ארבע־עשרה","חמש־עשרה","שש־עשרה","שבע־עשרה","שמונה־עשרה","תשע־עשרה"];
+const HM=["","אחד","שניים","שלושה","ארבעה","חמישה","שישה","שבעה","שמונה","תשעה","עשרה","אחד־עשר","שנים־עשר","שלושה־עשר","ארבעה־עשר","חמישה־עשר","שישה־עשר","שבעה־עשר","שמונה־עשר","תשעה־עשר"];
+const HT=["","","עשרים","שלושים","ארבעים","חמישים","שישים","שבעים","שמונים","תשעים"];
+const HH=["","מאה","מאתיים","שלוש מאות","ארבע מאות","חמש מאות","שש מאות","שבע מאות","שמונה מאות","תשע מאות"];
+const HK=["","","","שלושת","ארבעת","חמשת","ששת","שבעת","שמונת","תשעת","עשרת"];
+function hp(n,m){const U=m?HM:HF,o=[],h=Math.floor(n/100),r=n%100;if(h)o.push(HH[h]);if(r>=20){o.push(HT[Math.floor(r/10)]);if(r%10)o.push(U[r%10]);}else if(r)o.push(U[r]);return o;}
+const jv=p=>p.length<2?p.join(' '):p.slice(0,-1).join(' ')+' ו'+p[p.length-1];
+function heb(n){if(n===1000000)return'מיליון';const th=Math.floor(n/1000),r=n%1000,p=[];
+  if(th===1)p.push('אלף');else if(th===2)p.push('אלפיים');else if(th>=3&&th<=10)p.push(HK[th]+' אלפים');else if(th>10)p.push(jv(hp(th,true))+' אלף');
+  return jv(p.concat(hp(r,false)));}
+
+/* ---------- page 1: reading, writing, place value ---------- */
+function pg1(){const key=[];let h='';
+  const A=uniq(()=>rn(ri(5,6),.4),5);
+  h+=qh(1,'כתבו את המספרים בספרות.')+'<div class="items">'+A.map((n,i)=>{key.push(`1${LET[i]}. ${E(f(n))}`);lg(`W2N("${heb(n)}")==${n}`);return it(i,`<span class="wd">${heb(n)}</span>${BL('m')}`);}).join('')+'</div>';
+  const B=uniq(()=>rn(ri(5,6),.35),3);
+  h+=qh(2,'כתבו את המספרים במילים.')+'<div class="items">'+B.map((n,i)=>{key.push(`2${LET[i]}. ${heb(n)}`);lg(`W2N("${heb(n)}")==${n}`);return it(i,`${E(f(n))}${BL('w2')}`);}).join('')+'</div>';
+  const C=uniq(()=>rn(ri(5,6),.25),4);
+  h+=qh(3,'כתבו כל מספר בטבלת ערך המקום.')+`<table class="pvt"><tr><th>המספר</th>${PL.map(p=>`<th>${p}</th>`).join('')}</tr>`+
+    C.map(n=>{key.push(`3. ${E(f(n))}: ${E(String(n).padStart(6,'·').split('').join(' | '))}`);return `<tr><td>${E(f(n))}</td>${'<td></td>'.repeat(6)}</tr>`;}).join('')+'</table>';
+  const D=uniq(()=>{const n=rn(6,.1);const d=dg(n);const ok=[];d.forEach((x,i)=>{if(x&&d.filter(y=>y===x).length===1)ok.push(i);});if(!ok.length)return null;return [n,pick(ok)];},12).filter(Boolean).slice(0,6);
+  h+=qh(4,'מה הערך של הספרה המודגשת? כתבו גם באיזה מקום היא נמצאת.')+'<div class="items c2 pv4">'+D.map(([n,p],i)=>{const s=f(n);let k=-1,cnt=-1;let out='';for(let j=s.length-1;j>=0;j--){if(s[j]!==',')cnt++;out=(cnt===p&&s[j]!==','?`<u><b>${s[j]}</b></u>`:s[j])+out;}
+    const v=dg(n)[p]*P10[p];key.push(`4${LET[i]}. ${E(f(v))} (${PL[p]})`);lg(`${dg(n)[p]}*10**${p}==${v} and str(${n})[len(str(${n}))-1-${p}]=="${dg(n)[p]}"`);return it(i,`${E(out)} &nbsp;ערך: ${BL('m')} מקום: ${BL('m')}`);}).join('')+'</div>';
+  return {t:'מספרים עד מיליון — קריאה, כתיבה וערך המקום',h,key};}
+
+/* ---------- page 2: decompose, compose, compare, order ---------- */
+const terms=n=>dg(n).map((x,i)=>x*P10[i]).filter(v=>v>0).reverse();
+function pg2(){const key=[];let h='';
+  const A=uniq(()=>{const n=rn(6,.35);return terms(n).length>=3?n:null;},8).filter(Boolean).slice(0,3);
+  h+=qh(1,'פרקו לפי ערך המקום.')+'<div class="items">'+A.map((n,i)=>{key.push(`1${LET[i]}. ${E(terms(n).map(f).join(' + '))}`);lg(`${terms(n).join('+')}==${n}`);return it(i,`${E(f(n)+' =')}${BL('w')}`);}).join('')+'</div>';
+  const B=uniq(()=>{const n=rn(6,.4);return terms(n).length>=3&&!dg(n).includes(1)?n:null;},12).filter(Boolean).slice(0,4);
+  h+=qh(2,'כתבו את המספר.')+'<div class="items">'+B.map((n,i)=>{let s;
+    if(i%2===0){s=E(shuf(terms(n)).map(f).join(' + ')+' =');lg(`${terms(n).join('+')}==${n}`);}
+    else{const d=dg(n);const w=d.map((x,j)=>x?`${x} ${PL[j]}`:null).filter(Boolean).reverse();s=w.slice(0,-1).join(', ')+' ו־'+w[w.length-1]+' =';lg(d.map((x,j)=>`${x}*10**${j}`).join('+')+`==${n}`);}
+    key.push(`2${LET[i]}. ${E(f(n))}`);return it(i,`${s} ${BL('m')}`);}).join('')+'</div>';
+  const C=uniq(()=>{const d=ri(5,6),a=rn(d,.2);const t=ri(0,4);let b;
+    if(t===0)b=rn(d-1,.2);else if(t===1){if(terms(a).length>3)return null;return [a,a,terms(a).map(f).join(' + ')];}else{const s=String(a).split('');const j=ri(1,d-1);s[j]=String((+s[j]+ri(1,8))%10);b=parseInt(s.join(''),10);}
+    return [a,b,null];},16).filter(Boolean).slice(0,8);
+  h+=qh(3,'השלימו את הסימן: &gt; , &lt; או =')+'<div class="items c2">'+C.map(([a,b,txt],i)=>{const sg=a>b?'&gt;':a<b?'&lt;':'=';key.push(`3${LET[i]}. ${E(sg)}`);lg(`${a}${a>b?'>':a<b?'<':'=='}${b}`);
+    return it(i,E(`${f(a)} ${OV} ${txt||f(b)}`));}).join('')+'</div>';
+  const D=[0,1].map(()=>{const d=ri(5,6),base=rn(d,.2),arr=[base];let k=0;while(arr.length<5&&k++<500){const s=String(base).split('');const a=ri(1,d-1),b=ri(1,d-1);[s[a],s[b]]=[s[b],s[a]];let v=parseInt(s.join(''),10);if(R()<.3)v+=pick([1000,-1000,10000]);if(v>0&&v<1000000&&!arr.includes(v))arr.push(v);}return shuf(arr);});
+  h+=qh(4,'סדרו את המספרים מהקטן לגדול.')+'<div class="items">'+D.map((arr,i)=>{const s=arr.slice().sort((x,y)=>x-y);key.push(`4${LET[i]}. ${E(s.map(f).join(' &lt; '))}`);lg(`sorted([${arr}])==[${s}]`);
+    return it(i,`<span class="nums">${arr.map(v=>`<span class="gb">${f(v)}</span>`).join('')}</span><div class="ordl">${'<span class="bl m"></span><span class="lt">&lt;</span>'.repeat(4)}<span class="bl m"></span></div>`);}).join('')+'</div>';
+  const n=ri(5,6);const dd=[];while(dd.length<n){const x=ri(0,9);if(!dd.includes(x))dd.push(x);}if(!dd.includes(0))dd[ri(1,n-1)]=0;
+  const big=parseInt(dd.slice().sort((a,b)=>b-a).join(''),10);let sm=dd.slice().sort((a,b)=>a-b);if(sm[0]===0){const j=sm.findIndex(x=>x>0);[sm[0],sm[j]]=[sm[j],sm[0]];}const smn=parseInt(sm.join(''),10);
+  key.push(`5. הגדול: ${E(f(big))} · הקטן: ${E(f(smn))}`);lg(`max(int(''.join(p)) for p in permutations("${dd.join('')}") if p[0]!="0")==${big}`);lg(`min(int(''.join(p)) for p in permutations("${dd.join('')}") if p[0]!="0")==${smn}`);
+  h+=qh(5,`בעזרת הספרות ${E(dd.join(', '))} (כל ספרה פעם אחת) בנו:`)+'<div class="items c2">'+it(0,`את המספר הגדול ביותר: ${BL('m')}`)+it(1,`את המספר הקטן ביותר: ${BL('m')}`)+'</div>';
+  return {t:'פירוק, הרכבה, השוואה וסידור',h,key};}
+
+/* ---------- page 3: number line, rounding, sequences ---------- */
+function svgNL(start,step,marks){const x0=30,dx=52,y=34;let s=`<svg viewBox="0 0 580 78" width="100%" font-family="Arial">`;
+  s+=`<line x1="12" y1="${y}" x2="568" y2="${y}" stroke="#222" stroke-width="2"/>`;
+  for(let i=0;i<=10;i++){const x=x0+i*dx;s+=`<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y+8}" stroke="#222" stroke-width="${i%5?1.4:2.4}"/>`;if(i===0||i===10)s+=`<text x="${x}" y="${y+26}" font-size="14" text-anchor="middle" font-weight="700">${f(start+i*step)}</text>`;}
+  marks.forEach(([k,l])=>{const x=x0+k*dx;s+=`<path d="M${x},2 L${x},${y-12}" stroke="#222" stroke-width="1.6"/><path d="M${x-5},${y-18} L${x},${y-10} L${x+5},${y-18}Z" fill="#222"/><text x="${x+9}" y="14" font-size="13" font-weight="700">${l}</text>`;});
+  return s+'</svg>';}
+const rt=(n,p)=>Math.round(n/P10[p])*P10[p];
+function pg3(){const key=[];let h='';
+  h+=qh(1,'איזה מספר מסמן כל חץ? כתבו מתחת לישר.');
+  [0,1].forEach(j=>{const step=j?pick([1000,10000,5000]):pick([10,100,1000]);let start=ri(1,60)*step*pick([1,10]);while(start+10*step>1000000)start=ri(1,9)*step;
+    const ks=shuf([1,2,3,4,6,7,8,9]).slice(0,3).sort((a,b)=>a-b);const labs=['א','ב','ג'].map(c=>String.fromCharCode(0)+c);
+    const marks=ks.map((k,i)=>[k,LET[i+j*3]]);h+=`<div class="nl">${svgNL(start,step,marks)}<div class="items c3">${marks.map(([k,l])=>`<div class="it"><b>${l}.</b>${BL('m')}</div>`).join('')}</div></div>`;
+    key.push(`1 (ישר ${j+1}). `+marks.map(([k,l])=>`${l}: ${E(f(start+k*step))}`).join(' · '));marks.forEach(([k])=>lg(`${start}+(${start+10*step}-${start})//10*${k}==${start+k*step}`));});
+  const N=uniq(()=>rn(6,.1),5);
+  h+=qh(2,'עגלו כל מספר לפי הכותרת.')+`<table class="pvt rt"><tr><th>המספר</th><th>לעשרת הקרובה</th><th>למאה הקרובה</th><th>לאלף הקרוב</th><th>לעשרת האלפים הקרובה</th></tr>`+
+    N.map((n,i)=>{const r=[1,2,3,4].map(p=>rt(n,p));key.push(`2${LET[i]}. ${E(f(n))}: ${r.map(v=>E(f(v))).join(' · ')}`);r.forEach((v,p)=>lg(`(${n}+10**${p+1}//2)//10**${p+1}*10**${p+1}==${v}`));return `<tr><td>${E(f(n))}</td><td></td><td></td><td></td><td></td></tr>`;}).join('')+'</table>';
+  const S=[0,1,2,3].map(i=>{const step=pick([100,1000,10000,500,2500,5000,250]),up=i%2===0;let a=rn(ri(5,6),.3);if(!up)a=Math.max(a,8*step+1000);const seq=[0,1,2,3,4,5].map(k=>a+(up?1:-1)*k*step);return {seq,hide:shuf([2,3,4,5]).slice(0,2).sort(),step,up};});
+  h+=qh(3,'השלימו את הסדרות וכתבו את הכלל.')+'<div class="items">'+S.map((o,i)=>{key.push(`3${LET[i]}. ${o.hide.map(k=>E(f(o.seq[k]))).join(' , ')} · הכלל: ${o.up?'+':'−'}${E(f(o.step))}`);o.hide.forEach(k=>lg(`${o.seq[0]}${o.up?'+':'-'}${k}*${o.step}==${o.seq[k]}`));
+    return it(i,`<span class="seq">${o.seq.map((v,k)=>o.hide.includes(k)?BL('m'):E(f(v))).join('<span class="sp">;</span>')}</span> &nbsp; הכלל: ${BL('s')}`);}).join('')+'</div>';
+  return {t:'ישר המספרים, עיגול וסדרות',h,key};}
+
+/* ---------- page 4: add/subtract vertically, ×÷10/100/1000 ---------- */
+function vbox(a,b,op){const w=Math.max(f(a).length,f(b).length)+2;const pad=s=>s.padStart(w,' ');return `<pre class="vx">${pad(f(a))}\n${pad(op+' '+f(b))}</pre><div class="vl"></div><div class="vsp"></div>`;}
+function pg4(){const key=[];let h='';
+  const ex=[];for(let i=0;i<3;i++){let a=rn(ri(5,6),.1),b=rn(ri(4,5),.1);while(a+b>1000000)a=rn(5,.1);ex.push([a,b,'+']);}
+  for(let i=0;i<3;i++){let a=i===2?pick([100000,200000,300000,400000,500000,60000,700000,80000]):rn(ri(5,6),.25),b=rn(ri(4,5),.1);if(b>=a)b=Math.floor(a/3)+ri(11,999);ex.push([a,b,'−']);}
+  h+=qh(1,'פתרו במאונך. בתרגילי החיסור — בדקו בחיבור.')+'<div class="vgrid">'+ex.map(([a,b,op],i)=>{const r=op==='+'?a+b:a-b;key.push(`1${LET[i]}. ${E(f(r))}`);lg(`${a}${op==='+'?'+':'-'}${b}==${r}`);return `<div class="card"><span class="tab">${LET[i]}</span>${vbox(a,b,op)}</div>`;}).join('')+'</div>';
+  const Q=[];const used=new Set();
+  while(Q.length<9){const m=pick([10,100,1000]),k=ri(0,3);let t,a;
+    if(k===0){const n=ri(12,m===1000?999:9999);if(n*m>1000000)continue;t=`${f(n)} × ${f(m)} = ${'□'}`;a=n*m;lg(`${n}*${m}==${a}`);}
+    else if(k===1){const r=ri(12,m===1000?999:9999),n=r*m;if(n>1000000)continue;t=`${f(n)} ÷ ${f(m)} = □`;a=r;lg(`${n}//${m}==${a} and ${n}%${m}==0`);}
+    else if(k===2){const r=ri(12,999),n=r*m;t=`□ × ${f(m)} = ${f(n)}`;a=r;lg(`${a}*${m}==${n}`);}
+    else{const r=ri(12,999),n=r*m;t=`${f(r)} × □ = ${f(n)}`;a=m;lg(`${r}*${a}==${n}`);}
+    if(used.has(t))continue;used.add(t);Q.push([t,a]);}
+  h+=qh(2,'השלימו את המספר החסר.')+'<div class="items c3 nw">'+Q.map(([t,a],i)=>{key.push(`2${LET[i]}. ${E(f(a))}`);return it(i,E(t.replace('□',BXs.replace('bx','bx w'))));}).join('')+'</div>';
+  const C=uniq(()=>{const z=ri(2,5);return R()<.5?['next',ri(1,98)*P10[z]-1]:['prev',ri(1,99)*P10[z]];},4).filter(([k,n])=>n>0&&n<1000000);
+  h+=qh(3,'כתבו את המספר הקודם ואת המספר העוקב.')+'<table class="pvt sc"><tr><th>הקודם</th><th>המספר</th><th>העוקב</th></tr>'+C.map(([k,n],i)=>{key.push(`3${LET[i]}. ${E(f(n-1))} · ${E(f(n+1))}`);lg(`${n}-1==${n-1} and ${n}+1==${n+1}`);return `<tr><td></td><td>${E(f(n))}</td><td></td></tr>`;}).join('')+'</table>';
+  return {t:'חיבור וחיסור, כפל וחילוק ב־10, 100, 1,000',h,key};}
+
+/* ---------- page 5: perimeter and area ---------- */
+function sRect(w,h_,lw,lh,sq){const S=Math.min(150/w,90/h_,14),W=w*S,H=h_*S;let s=`<svg viewBox="0 0 ${W+70} ${H+40}" width="${Math.min(W+70,230)}" font-family="Arial"><rect x="34" y="18" width="${W}" height="${H}" fill="#f3f3f3" stroke="#222" stroke-width="2"/>`;
+  s+=`<text x="${34+W/2}" y="13" font-size="13" text-anchor="middle" font-weight="700">${lw}</text>`;if(lh)s+=`<text x="${34+W+5}" y="${18+H/2+5}" font-size="13" font-weight="700">${lh}</text>`;return s+'</svg>';}
+function sCells(set,cols,rows){const c=16;let s=`<svg viewBox="0 0 ${cols*c+2} ${rows*c+2}" width="${cols*c+2}">`;for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const on=set.has(r*cols+k);s+=`<rect x="${1+k*c}" y="${1+r*c}" width="${c}" height="${c}" fill="${on?'#9a9a9a':'#fff'}" stroke="${on?'#222':'#bbb'}" stroke-width="${on?1.2:.7}"/>`;}return s+'</svg>';}
+function rPoly(cols,rows,size){for(let t=0;t<300;t++){const set=new Set([Math.floor(rows/2)*cols+Math.floor(cols/2)]);while(set.size<size){const a=[...set],b=pick(a),r=Math.floor(b/cols),c=b%cols;const nb=pick([[r-1,c],[r+1,c],[r,c-1],[r,c+1]]);if(nb[0]>=0&&nb[0]<rows&&nb[1]>=0&&nb[1]<cols)set.add(nb[0]*cols+nb[1]);}
+  const seen=new Set(),st=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if((r===0||c===0||r===rows-1||c===cols-1)&&!set.has(r*cols+c)){st.push(r*cols+c);seen.add(r*cols+c);}
+  while(st.length){const b=st.pop(),r=Math.floor(b/cols),c=b%cols;[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([rr,cc])=>{if(rr>=0&&rr<rows&&cc>=0&&cc<cols){const k=rr*cols+cc;if(!set.has(k)&&!seen.has(k)){seen.add(k);st.push(k);}}});}
+  if(seen.size+set.size===rows*cols)return set;}return null;}
+function pPer(set,cols){let p=0;set.forEach(b=>{const r=Math.floor(b/cols),c=b%cols;[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([rr,cc])=>{if(cc<0||cc>=cols||!set.has(rr*cols+cc))p++;});});return p;}
+function pg5(){const key=[];let h='';
+  const u=pick(['ס״מ','מ׳']),ua=u==='ס״מ'?'סמ״ר':'מ״ר';
+  const sh=[];const a1=ri(6,15),b1=ri(2,a1-1);sh.push([a1,b1]);const s2=ri(3,12);sh.push([s2,s2]);const a3=ri(5,20),b3=ri(3,a3-1);sh.push([a3,b3]);
+  h+=qh(1,`חשבו את ההיקף ואת השטח של כל צורה (המידות ב${u==='ס״מ'?'סנטימטרים':'מטרים'}).`)+'<div class="shapes">'+sh.map(([a,b],i)=>{const sq=a===b;key.push(`1${LET[i]}. היקף ${E(f(2*(a+b)))} ${u} · שטח ${E(f(a*b))} ${ua}`);lg(`2*(${a}+${b})==${2*(a+b)} and ${a}*${b}==${a*b}`);
+    return `<div class="card"><span class="tab">${LET[i]}${sq?' — ריבוע':' — מלבן'}</span>${sRect(a,b,`${a} ${u}`,sq?null:`${b} ${u}`,sq)}<div class="ln2">היקף: ${BL('m')} ${u}</div><div class="ln2">שטח: ${BL('m')} ${ua}</div></div>`;}).join('')+'</div>';
+  const G=[];while(G.length<2){const s=rPoly(9,6,ri(8,16));if(s)G.push(s);}
+  h+=qh(2,'כל משבצת היא יחידת שטח, וצלע של משבצת היא יחידת אורך. מה השטח ומה ההיקף של כל צורה?')+'<div class="g2">'+G.map((s,i)=>{const P=pPer(s,9);key.push(`2${LET[i]}. שטח ${s.size} · היקף ${P}`);lg(`True  # cells ${s.size} ${P}`);
+    return `<div class="card"><span class="tab">${LET[i]}</span>${sCells(s,9,6)}<div class="ln2">שטח: ${BL('s')} &nbsp; היקף: ${BL('s')}</div></div>`;}).join('')+'</div>';
+  const M=[];{const a=ri(4,15),b=ri(2,a-1);M.push([`שטח של מלבן הוא ${f(a*b)} ${ua}. אורכו ${a} ${u}. מה רוחבו?`,`${b} ${u}`]);lg(`${a*b}//${a}==${b}`);}
+  {const s=ri(3,25);M.push([`היקף של ריבוע הוא ${4*s} ${u}. מה אורך הצלע שלו?`,`${s} ${u}`]);lg(`${4*s}//4==${s}`);}
+  {const a=ri(6,30),b=ri(2,a-1);M.push([`היקף של מלבן הוא ${2*(a+b)} ${u}. אורכו ${a} ${u}. מה רוחבו?`,`${b} ${u}`]);lg(`${2*(a+b)}//2-${a}==${b}`);}
+  {const s=ri(3,12);M.push([`שטח של ריבוע הוא ${s*s} ${ua}. מה אורך הצלע שלו?`,`${s} ${u}`]);lg(`${s}*${s}==${s*s}`);}
+  h+=qh(3,'מצאו את הצלע החסרה.')+'<div class="items c2">'+M.map(([t,a],i)=>{key.push(`3${LET[i]}. ${a}`);return it(i,`<span>${t}<br>${BL('m')}</span>`);}).join('')+'</div>';
+  return {t:'היקף ושטח — מלבן, ריבוע ומשבצות',h,key};}
+
+/* ---------- page 6: composite shapes + word problems ---------- */
+function sL(W,H,cw,ch,labs){const S=Math.min(170/W,105/H),pts=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]].map(p=>[30+p[0]*S,18+p[1]*S]);
+  let s=`<svg viewBox="0 0 ${W*S+70} ${H*S+44}" width="${Math.min(W*S+70,250)}" font-family="Arial"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#f3f3f3" stroke="#222" stroke-width="2"/>`;
+  pts.forEach((p,i)=>{if(labs[i]===null)return;const q=pts[(i+1)%6];const ex=q[0]-p[0],ey=q[1]-p[1],el=Math.hypot(ex,ey),fl=i===1?-1:1,nx=fl*ey/el,ny=-fl*ex/el;s+=`<text x="${(p[0]+q[0])/2+nx*(8+5*String(labs[i]).length)}" y="${(p[1]+q[1])/2+ny*12+5}" font-size="13" text-anchor="middle" font-weight="700">${labs[i]}</text>`;});return s+'</svg>';}
+const TW=["נווה הדקלים","כפר השושנים","גבעת הזית","רמת האלונים","עין התאנה","מצפה הים"];
+function pg6(){const key=[];let h='';
+  const u=pick(['ס״מ','מ׳']),ua=u==='ס״מ'?'סמ״ר':'מ״ר';
+  const L=[0,1].map(j=>{const W=ri(8,16),H=ri(6,12),cw=ri(Math.ceil(W*.3),W-Math.ceil(W*.3)),ch=ri(Math.ceil(H*.3),H-Math.ceil(H*.3));return {W,H,cw,ch};});
+  h+=qh(1,`חשבו את השטח ואת ההיקף של כל צורה. כל הפינות ישרות (המידות ב${u==='ס״מ'?'סנטימטרים':'מטרים'}).`)+'<div class="shapes s2">'+L.map((o,i)=>{const labs=[o.W-o.cw,o.ch,i?null:o.cw,o.H-o.ch,o.W,o.H];const A=o.W*o.H-o.cw*o.ch,P=2*(o.W+o.H);
+    key.push(`1${LET[i]}. שטח ${E(f(A))} ${ua} · היקף ${E(f(P))} ${u}${i?` (הצלע החסרה: ${o.cw})`:''}`);lg(`${o.W}*${o.H}-${o.cw}*${o.ch}==${A} and ${[o.W-o.cw,o.ch,o.cw,o.H-o.ch,o.W,o.H].join('+')}==${P}`);
+    return `<div class="card"><span class="tab">${LET[i]}</span>${sL(o.W,o.H,o.cw,o.ch,labs)}<div class="ln2">שטח: ${BL('m')} ${ua} &nbsp; היקף: ${BL('m')} ${u}</div></div>`;}).join('')+'</div>';
+  const P=[];
+  {const [c1,c2]=shuf(TW);let a=rn(5,.2),b=rn(5,.2);if(a<b)[a,b]=[b,a];if(a===b)a+=1000;P.push([`ביישוב ${c1} גרים ${f(a)} תושבים, וביישוב ${c2} גרים ${f(b)} תושבים. בכמה תושבים יותר גרים ב${c1}?`,`${f(a-b)} תושבים`]);lg(`${a}-${b}==${a-b}`);}
+  {const a=rn(6,.3),b=rn(5,.2),c=rn(5,.2);const x=a-b+c;if(a>b){P.push([`בספרייה העירונית היו ${f(a)} ספרים. השנה הוציאו ${f(b)} ספרים ישנים וקנו ${f(c)} ספרים חדשים. כמה ספרים יש עכשיו בספרייה?`,`${f(x)} ספרים`]);lg(`${a}-${b}+${c}==${x}`);}
+   else{P.push([`במבצע התרמה נאספו ביום הראשון ${f(a)} ש״ח, וביום השני ${f(b)} ש״ח. כמה כסף נאסף ביחד?`,`${f(a+b)} ש״ח`]);lg(`${a}+${b}==${a+b}`);}}
+  {const a=ri(20,60),b=ri(10,a-1),r=ri(2,5);P.push([`התלמידים רצו ${r} סיבובים מסביב למגרש מלבני שאורכו ${a} מ׳ ורוחבו ${b} מ׳. כמה מטרים רצו?`,`${f(r*2*(a+b))} מ׳`]);lg(`${r}*2*(${a}+${b})==${r*2*(a+b)}`);}
+  {const a=ri(3,8),b=ri(2,a-1),pr=pick([20,25,30,40,50]);P.push([`רצפה של חדר מלבני היא ${a} מ׳ על ${b} מ׳. כל מ״ר של ריצוף עולה ${pr} ש״ח. כמה יעלה לרצף את כל החדר?`,`${f(a*b*pr)} ש״ח`]);lg(`${a}*${b}*${pr}==${a*b*pr}`);}
+  h+=qh(2,'פתרו את הבעיות. כתבו תרגיל ותשובה במשפט.')+'<div class="wp">'+P.map(([t,a],i)=>{key.push(`2${LET[i]}. ${a}`);return `<div class="card"><span class="tab">${LET[i]}</span>${t}<div class="wl"></div><div class="wl"></div><div class="ans">תשובה: ${BL('w')}</div></div>`;}).join('')+'</div>';
+  return {t:'צורות מורכבות ובעיות מילוליות',h,key};}
+const PAGES=[pg1,pg2,pg3,pg4,pg5,pg6];
+function build(seed){R=rng(seed);LOG=[];const pages=PAGES.map((fn,i)=>{const p=fn();p.i=i;return p;});return{pages,log:LOG};}
+
+</script>
+<script id="rs-ui">
+/* ממשק: דף חדש, הדפסה, מספר סדרה בכתובת */
+function pageHTML(p,seed){return `<section class="page pg${p.i+1}"><div class="ph"><span>שם: ________________</span><span>תאריך: ___________</span><span>עמוד ${p.i+1} מתוך 6</span></div><div class="pt">${p.t}</div>${p.h}<div class="pf"><span>דפי חזרה בחשבון · כיתה ד׳</span><span>סדרה מס׳ ${seed}</span></div></section>`;}
+function keyHTML(b,seed){return `<section class="page keypage"><div class="pt">דף תשובות להורה · סדרה מס׳ ${seed}</div>`+b.pages.map(p=>`<h3>עמוד ${p.i+1} — ${p.t}</h3><ul>${p.key.map(k=>`<li>${k}</li>`).join('')}</ul>`).join('')+'</section>';}
+let SEED=0;
+function rsRender(seed){SEED=seed;const b=build(seed);document.getElementById('pages').innerHTML=b.pages.map(p=>pageHTML(p,seed)).join('')+keyHTML(b,seed);
+  document.getElementById('rsSeed').textContent=seed;try{history.replaceState(null,'','#s='+seed);}catch(e){}}
+function rsNewSeed(){return 1+Math.floor(Math.random()*999999);}
+function rsNew(){rsRender(rsNewSeed());window.scrollTo(0,0);}
+function rsPrint(){rsRender(rsNewSeed());setTimeout(()=>window.print(),150);}
+function rsFit(){const z=Math.min(1,(document.documentElement.clientWidth-16)/794);document.documentElement.style.setProperty('--z',z.toFixed(3));}
+(function(){const m=/s=(\d+)/.exec(location.hash);const k=document.getElementById('rsKey');
+  try{k.checked=localStorage.getItem('rs4-key')==='1';}catch(e){}
+  document.body.classList.toggle('withkey',k.checked);
+  k.addEventListener('change',()=>{document.body.classList.toggle('withkey',k.checked);try{localStorage.setItem('rs4-key',k.checked?'1':'0');}catch(e){}});
+  rsFit();addEventListener('resize',rsFit);rsRender(m?+m[1]:rsNewSeed());})();
+</script>
+</body></html>
