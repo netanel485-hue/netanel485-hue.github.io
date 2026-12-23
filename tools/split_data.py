@@ -24,6 +24,8 @@ LOADER = r'''<script id="hub-data-loader">
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
   var FILES=__FILES__;
+  /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
+  var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
   window.hubDataReady=false;
   function show(msg){ try{ if(!toast){ toast=document.createElement('div'); toast.id='hubDataToast';
@@ -40,13 +42,14 @@ LOADER = r'''<script id="hub-data-loader">
   },true);
   function merge(name,data){
     var tgt=FILES[name].get(); if(!tgt||!tgt.topics) return;
+    if(data._book){ for(var bk in data._book) tgt[bk]=data._book[bk]; }
     tgt.topics.forEach(function(t){ var d=data[t.id]; if(d) for(var k in d) t[k]=d[k]; });
     var hid=FILES[name].hidden||[]; hid.forEach(function(t){ var d=data[t.id]; if(d) for(var k in d) t[k]=d[k]; });
   }
   function load(){
     failed=false;
     var names=Object.keys(FILES);
-    Promise.all(names.map(function(n){ return fetch('data/'+FILES[n].file).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ merge(n,d); }); }))
+    Promise.all(names.map(function(n){ return fetch('data/'+((EN&&FILES[n].en)||FILES[n].file)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ merge(n,d); }); }))
     .then(function(){ ready=true; window.hubDataReady=true; hide(); try{ window.dispatchEvent(new Event('hub-data-ready')); }catch(e){}
       if(pending){ var p=pending; pending=null; setTimeout(function(){ try{ p.click(); }catch(e){} },0); } })
     .catch(function(){ failed=true; if(pending) show('📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב'); });
@@ -76,6 +79,7 @@ def split(hub):
     os.makedirs(ddir, exist_ok=True)
     blocks = list(find_data(s))
     files = {}
+    en_files = {}
     out, pos = [], 0
     for name, a, b, obj in blocks:
         fn = os.path.join(ddir, name.lower() + '.json')
@@ -91,22 +95,26 @@ def split(hub):
         open(fn, 'w', encoding='utf-8').write(txt)
         ver = hashlib.sha1(txt.encode()).hexdigest()[:8]
         files[name] = (name.lower() + '.json?v=' + ver)
+        efn = os.path.join(ddir, 'en', name.lower() + '.json')
+        if os.path.exists(efn):
+            etxt = open(efn, encoding='utf-8').read()
+            en_files[name] = 'en/' + name.lower() + '.json?v=' + hashlib.sha1(etxt.encode()).hexdigest()[:8]
         out.append(s[pos:a]); out.append(json.dumps(obj, ensure_ascii=False, separators=(',', ':'))); pos = b
     out.append(s[pos:])
     s = ''.join(out)
     # loader (replace previous copy)
     s = re.sub(r'<script id="hub-data-loader">.*?</script>\n', '', s, flags=re.S)
-    js_files = '{' + ','.join('%s:{file:%s,get:function(){try{return %s}catch(e){return null}}}' % (n, json.dumps(f), n) for n, f in files.items()) + '}'
+    js_files = '{' + ','.join('%s:{file:%s,%sget:function(){try{return %s}catch(e){return null}}}' % (n, json.dumps(f), ('en:%s,' % json.dumps(en_files[n])) if n in en_files else '', n) for n, f in files.items()) + '}'
     loader = LOADER.replace('__FILES__', js_files)
     s = s.replace('</body>', loader + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     # service worker: precache the data files, new cache name
     swp = os.path.join(ROOT, hub, 'sw.js')
     w = open(swp, encoding='utf-8').read()
-    pre = ["'./'", "'index.html'", "'manifest.webmanifest'", "'icon.svg'"] + ["'data/%s'" % f for f in files.values()]
+    pre = ["'./'", "'index.html'", "'manifest.webmanifest'", "'icon.svg'"] + ["'data/%s'" % f for f in list(files.values()) + list(en_files.values())]
     w = re.sub(r"c\.addAll\(\[[^\]]*\]", "c.addAll([" + ','.join(pre) + "]", w, count=1)
     prefix = re.search(r"const C='([a-z0-9]+-)", w).group(1)
-    allh = hashlib.sha1((s + ''.join(files.values())).encode()).hexdigest()[:8]
+    allh = hashlib.sha1((s + ''.join(files.values()) + ''.join(en_files.values())).encode()).hexdigest()[:8]
     w = re.sub(r"const C='[a-z0-9]+-[0-9a-f]+'", "const C='%s%s'" % (prefix, allh), w, count=1)
     open(swp, 'w', encoding='utf-8').write(w)
     return len(s.encode()), files
