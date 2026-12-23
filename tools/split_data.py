@@ -124,9 +124,16 @@ def split(hub):
                 if fn.endswith('.json'):
                     vocab[fn[:-5]] = 'vocab/%s?v=%s' % (fn, hashlib.sha1(open(os.path.join(vdir, fn), 'rb').read()).hexdigest()[:8])
         data = {n[5:].lower(): {'he': 'data/' + files[n], 'en': 'data/' + en_files[n]} for n in en_files if n.startswith('DATA_')}
+        gdir = os.path.join(ROOT, hub, 'gloss')
+        gloss = {}
+        if os.path.isdir(gdir):
+            for fn in sorted(os.listdir(gdir)):
+                if fn.endswith('.json'):
+                    gloss[fn[:-5]] = 'gloss/%s?v=%s' % (fn, hashlib.sha1(open(os.path.join(gdir, fn), 'rb').read()).hexdigest()[:8])
+        extra += ["'%s'" % v for v in gloss.values()]
         extra += ["'%s'" % v for v in vocab.values()]
         init = ('<script id="hub-lang-init">if(window.LH){LH.init(%s);'
-                "[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>\n") % json.dumps({'vocab': vocab, 'data': data}, separators=(',', ':'))
+                "[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>\n") % json.dumps({'vocab': vocab, 'data': data, 'gloss': gloss}, separators=(',', ':'))
         s = s.replace('</body>', init + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     # service worker: precache the data files, new cache name

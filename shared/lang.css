@@ -111,3 +111,16 @@ html.lh-noscroll,html.lh-noscroll body{overflow:hidden}
 
 /* Words button inside a crowded top bar: never break the word */
 .topicbar .lh-words,.lh-words{white-space:nowrap;flex:none}
+
+/* ---- tap any word (bi mode) ---- */
+html.lh-bi .lh-wz{cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.lh-bi .lh-wz:active{background-color:rgba(37,99,235,.04)}
+.lh-wflash{position:fixed;z-index:9998;pointer-events:none;border-radius:5px;background:rgba(37,99,235,.18);box-shadow:0 0 0 1px rgba(37,99,235,.35)}
+.lh-wbub{min-width:0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+.lh-wbub .lh-x{order:9;margin:-8px -10px -8px 0}
+.lh-whe2{font-size:19px;font-weight:800}
+.lh-wen2{font-size:19px;font-weight:800;color:#1D4ED8}
+.lh-wmiss{font-size:14px;color:#475569}
+.lh-hint{margin:6px 0;padding:8px 12px;border-radius:12px;background:#EFF6FF;border:1.5px dashed #93C5FD;color:#1E3A8A;font-size:15px;font-weight:700;text-align:center}
+@media print{.lh-wflash,.lh-hint{display:none!important}}
+.lh-wbase{font-size:14px;color:#64748B}

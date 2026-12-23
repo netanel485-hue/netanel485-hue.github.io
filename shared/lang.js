@@ -21,7 +21,7 @@
     var m=/grade(\d+)/.exec(location.pathname);return m?'g'+m[1]+'lang':'lhlang';
   }
   function readMode(key){try{var v=localStorage.getItem(key);return v==='bi'||v==='en'?v:'he';}catch(e){return 'he';}}
-  var cfg={key:guessKey(),hub:'',vocab:{},data:{},topicOf:null,roots:null,mount:'#hubTopbar .h-top-nav',fmt:null};
+  var cfg={key:guessKey(),hub:'',vocab:{},gloss:{},data:{},topicOf:null,roots:null,mount:'#hubTopbar .h-top-nav',fmt:null};
   var MODE=readMode(cfg.key);
   function setHtmlClass(){DE.classList.remove('lh-he','lh-bi','lh-en');DE.classList.add('lh-'+MODE);}
   setHtmlClass();
@@ -294,8 +294,9 @@
   }
   function scan(){
     scanSched=false;
-    if(MODE==='bi'){sweepRows();var T=revealTargets();for(var i=0;i<T.length;i++)ensureRow(T[i][0],T[i][1]);}
+    if(MODE==='bi'){sweepRows();var T=revealTargets();for(var i=0;i<T.length;i++)ensureRow(T[i][0],T[i][1]);markZones();maybeHint();}
     var ctx=ctxNow(),subj=ctx&&ctx.subject;
+    if(MODE==='bi'&&subj&&cfg.gloss&&cfg.gloss[subj]&&!GLP[subj])loadGloss(subj); // lazy: on entering a subject
     if(!subj){curMx=null;return;}
     if(!VOC[subj]){if(cfg.vocab[subj]&&!VOCP[subj])loadVocab(subj).then(function(v){if(v){DONE=new WeakSet();schedScan();}});curMx=null;return;}
     var mx=matcher(subj,ctx.topic);
@@ -329,9 +330,9 @@
   }
 
   /* ---------- bubble ---------- */
-  var BUB=null,BUBterm=null,swallowUntil=0;
+  var BUB=null,BUBterm=null,swallowUntil=0,FLASH=null;
   function entryOf(span){return TERMENT.get(span)||null;}
-  function closeBubble(){if(BUB){BUB.remove();BUB=null;}if(BUBterm){BUBterm.classList.remove('lh-act');BUBterm=null;}}
+  function closeBubble(){if(FLASH){FLASH.remove();FLASH=null;}if(BUB){BUB.remove();BUB=null;}if(BUBterm){BUBterm.classList.remove('lh-act');BUBterm=null;}}
   function openBubble(span){
     var e=entryOf(span);if(!e)return;
     if(BUBterm===span){closeBubble();return;}
@@ -351,12 +352,120 @@
     }
     b.innerHTML='<button type="button" class="lh-x" data-lh-act="bclose" aria-label="'+L('סגירה','Close')+'">✕</button>'+h;
     D.body.appendChild(b);BUB=b;BUBterm=span;span.classList.add('lh-act');
-    var r=span.getBoundingClientRect(),vw=DE.clientWidth||W.innerWidth,vh=W.innerHeight,bw=b.offsetWidth,bh=b.offsetHeight;
+    place(b,span.getBoundingClientRect());
+  }
+  function place(b,r){
+    var vw=DE.clientWidth||W.innerWidth,vh=W.innerHeight,bw=b.offsetWidth,bh=b.offsetHeight;
     var left=Math.max(8,Math.min(vw-8-bw,r.left+r.width/2-bw/2)),top=r.bottom+8;
     if(top+bh>vh-8)top=r.top-8-bh;
     if(top<8)top=Math.max(8,Math.min(vh-8-bh,r.bottom+8));
     b.style.left=Math.round(left)+'px';b.style.top=Math.round(top)+'px';
   }
+
+  /* ---------- tap any Hebrew word (bi mode): word glosses ---------- */
+  var GL={},GLP={};
+  function loadGloss(subj){
+    if(!subj||!cfg.gloss||!cfg.gloss[subj])return Promise.resolve(null);
+    if(GLP[subj])return GLP[subj];
+    GLP[subj]=getJSON(cfg.gloss[subj]).then(function(j){GL[subj]=(j&&j.words)||{};return GL[subj];}).catch(function(){GLP[subj]=null;return null;});
+    return GLP[subj];
+  }
+  function zoneSel(){var R=cfg.roots;return [R.q,R.fb,R.learn,R.learnTitle].filter(Boolean).join(',');}
+  var WCH=/[\u05D0-\u05EA\u0591-\u05C7\u05F3\u05F4"'`]/; // letters, nikud, geresh/gershayim, quotes
+  function normWord(w){return w.replace(NIKG,'').replace(/^[\u05F3\u05F4"'`\u05BE-]+|[\u05F3\u05F4"'`\u05BE-]+$/g,'');}
+  function caretAt(x,y){
+    if(D.caretPositionFromPoint){var p=D.caretPositionFromPoint(x,y);return p&&{node:p.offsetNode,off:p.offset};}
+    if(D.caretRangeFromPoint){var r=D.caretRangeFromPoint(x,y);return r&&{node:r.startContainer,off:r.startOffset};}
+    return null;
+  }
+  function inRect(r,x,y){return x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2;}
+  /* the Hebrew word under (x,y) as {word, range} or null */
+  function wordAt(x,y){
+    var c=caretAt(x,y);if(!c||!c.node||c.node.nodeType!==3)return null;
+    var v=c.node.nodeValue,a=c.off,b=c.off;
+    while(a>0&&WCH.test(v[a-1]))a--;
+    while(b<v.length&&WCH.test(v[b]))b++;
+    var w=v.slice(a,b);if(!HEBL.test(w))return null;
+    var rg=D.createRange();rg.setStart(c.node,a);rg.setEnd(c.node,b);
+    var rs=rg.getClientRects(),hit=false;for(var i=0;i<rs.length;i++)if(inRect(rs[i],x,y))hit=true;
+    return hit?{word:w,range:rg}:null;
+  }
+  function glossOf(w,subj){
+    var g=GL[subj]||{},n=normWord(w),forms=[n,n.replace(/\u05F4/g,'"'),n.replace(/"/g,'\u05F4')];
+    for(var i=0;i<forms.length;i++)if(g[forms[i]])return {he:n,en:g[forms[i]]};
+    // vocab term (single word) or gloss without 1 / 2 prefix letters
+    var cands=[n];if(PREFIX.indexOf(n[0])>=0&&n.length>2){cands.push(n.slice(1));if(PREFIX.indexOf(n[1])>=0&&n.length>3)cands.push(n.slice(2));}
+    for(var k=0;k<cands.length;k++){
+      if(curMx&&curMx.map[cands[k]]!=null)return {he:n,entry:curMx.list[curMx.map[cands[k]]]};
+      if(k&&g[cands[k]])return {he:n,en:g[cands[k]],base:cands[k]};
+    }
+    return null;
+  }
+  function flash(rect){
+    if(FLASH)FLASH.remove();
+    var f=el('div','lh-wflash lh-ui');f.style.left=Math.round(rect.left-2)+'px';f.style.top=Math.round(rect.top-1)+'px';
+    f.style.width=Math.round(rect.width+4)+'px';f.style.height=Math.round(rect.height+2)+'px';D.body.appendChild(f);FLASH=f;
+  }
+  function wordBubble(res,rect){
+    var b=el('div','lh-bubble lh-wbub lh-ui');b.setAttribute('translate','no');b.setAttribute('role','dialog');b.setAttribute('dir','rtl');
+    b.setAttribute('aria-label','English word');
+    if(res.entry){var e=res.entry;
+      b.innerHTML='<button type="button" class="lh-x" data-lh-act="bclose" aria-label="סגירה">✕</button><div class="lh-bh"><span class="lh-ben" dir="ltr" lang="en">'+esc(e.en)+'</span></div>'
+        +'<div class="lh-bsub"><b lang="he">'+esc(e.he)+'</b>'+(e.tr?' · <bdi dir="ltr" lang="en" class="lh-btr">'+esc(e.tr)+'</bdi>':'')+'</div>'
+        +(e.def?'<div class="lh-bdef" dir="ltr" lang="en">'+esc(e.def)+'</div>':'')+(e.ex_en?'<div class="lh-bex" dir="ltr" lang="en">'+esc(e.ex_en)+'</div>':'');
+    }else if(res.en){
+      b.innerHTML='<span class="lh-whe2" lang="he">'+esc(res.he)+'</span>'+(res.base?'<span class="lh-wbase" lang="he">('+esc(res.base)+')</span>':'')+'<span class="lh-wsep">=</span><bdi class="lh-wen2" dir="ltr" lang="en">'+esc(res.en)+'</bdi>';
+    }else{
+      b.innerHTML='<span class="lh-whe2" lang="he">'+esc(res.he)+'</span> <bdi class="lh-wmiss" dir="ltr" lang="en">'+esc(res.msg)+'</bdi>';
+    }
+    D.body.appendChild(b);BUB=b;place(b,rect);
+  }
+  function rowFor(zone){
+    var R=cfg.roots,a=zone;
+    if(R.learnTitle&&zone.matches(R.learnTitle)&&R.learn)a=D.querySelector(R.learn)||zone;
+    var row=ROWS.get(a);return row&&row.isConnected&&!row.hidden?row:null;
+  }
+  /* returns true when the tap was handled */
+  function wordTap(e){
+    if(MODE!=='bi'||!cfg.roots)return false;
+    var t=e.target,zs=zoneSel();if(!zs||!t.closest)return false;
+    var zone=t.closest(zs);if(!zone||t.closest('.lh-ui,button,a,input,select,textarea,label,.opt'))return false;
+    var sel=W.getSelection&&W.getSelection();if(sel&&!sel.isCollapsed&&String(sel).trim())return false; // user is selecting text
+    var w=wordAt(e.clientX,e.clientY);if(!w)return false;
+    stop(e);closeBubble();hideHint(true);
+    var rect=w.range.getBoundingClientRect(),ctx=ctxNow(),subj=ctx&&ctx.subject;
+    flash(rect);
+    var go=function(){
+      if(!FLASH)return; // closed meanwhile
+      var res=glossOf(w.word,subj);
+      if(res){wordBubble(res,rect);return;}
+      var row=rowFor(zone);
+      if(row){if(row.lastChild.hidden)toggleRow(row.firstChild);setTimeout(function(){if(FLASH){FLASH.remove();FLASH=null;}},900);
+        try{row.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(x){}}
+      else wordBubble({he:normWord(w.word),msg:'Tap 🇬🇧 for the whole sentence'},rect);
+    };
+    if(subj&&cfg.gloss&&cfg.gloss[subj]&&!GL[subj])loadGloss(subj).then(go);else go();
+    return true;
+  }
+  function markZones(){
+    var zs=zoneSel();if(!zs)return;var l=D.querySelectorAll(zs);
+    for(var i=0;i<l.length;i++)if(!l[i].classList.contains('lh-wz'))l[i].classList.add('lh-wz');
+  }
+  /* hint: first 3 times per device, under the first question shown */
+  var HINT=null,hintDone=false;
+  function maybeHint(){
+    if(hintDone||MODE!=='bi')return;
+    var qs=cfg.roots.q?D.querySelectorAll(cfg.roots.q):[],q=null;
+    for(var i=0;i<qs.length;i++)if(isShown(qs[i])&&HEBL.test(qs[i].textContent)){q=qs[i];break;}
+    if(!q)return;
+    hintDone=true;var n=0;try{n=+localStorage.getItem('lh-taphint')||0;}catch(e){}
+    if(n>=3)return;
+    try{localStorage.setItem('lh-taphint',String(n+1));}catch(e){}
+    HINT=el('div','lh-hint lh-ui','👆 נגעו בכל מילה — English');HINT.setAttribute('translate','no');HINT.setAttribute('role','status');
+    var after=ROWS.get(q);(after&&after.previousElementSibling===q?after:q).insertAdjacentElement('afterend',HINT);
+    setTimeout(function(){hideHint();},7000);
+  }
+  function hideHint(){if(HINT){HINT.remove();HINT=null;}}
 
   /* ---------- language switch ---------- */
   var MODES=[['he','עב','עברית'],['bi','עב+EN','עברית עם אנגלית'],['en','EN','English']];
@@ -494,6 +603,7 @@
     swallowUntil=0;
     var term=t.closest('.lh-term');
     if(term&&!t.closest('.lh-ui')){stop(e);openBubble(term);return;}
+    if(wordTap(e))return;
     var ui=t.closest('.lh-ui');if(!ui)return;
     var a=t.closest('[data-lh-act]');
     if(a&&ui.contains(a)){
@@ -517,7 +627,8 @@
     var t=e.target;
     if(BUB&&t&&t.closest&&!BUB.contains(t)){
       if(t.closest('.lh-term'))return; // click will switch/close
-      closeBubble();swallowUntil=Date.now()+700;
+      var zs=MODE==='bi'&&cfg.roots&&zoneSel(),inZone=zs&&t.closest(zs)&&!t.closest('button,a,.opt');
+      closeBubble();if(!inZone)swallowUntil=Date.now()+700; // a tap on another word opens it at once
     }
     var lw=D.querySelector('.lh-lang.lh-open');
     if(lw&&!(t&&t.closest&&lw.contains(t))){lw.classList.remove('lh-open');var cb=lw.querySelector('.lh-lang-cur');if(cb)cb.setAttribute('aria-expanded','false');}
@@ -550,6 +661,7 @@
     if(o.key&&o.key!==cfg.key){cfg.key=o.key;MODE=readMode(cfg.key);LH.mode=MODE;setHtmlClass();}
     if(o.hub)cfg.hub=o.hub;
     if(o.vocab)cfg.vocab=o.vocab;
+    if(o.gloss)cfg.gloss=o.gloss;
     if(o.data)cfg.data=o.data;
     if(o.topicOf)cfg.topicOf=o.topicOf;
     if(o.mount!==undefined)cfg.mount=o.mount;

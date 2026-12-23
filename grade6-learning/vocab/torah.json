@@ -1,0 +1,785 @@
+{
+ "subject": "torah",
+ "topics": {
+  "tor-devarim": [
+   {
+    "he": "פרשה",
+    "tr": "parashah",
+    "en": "parashah",
+    "def": "A weekly Torah portion read in the synagogue.",
+    "ex_he": "בפרשה משה סוקר לפי הסדר: השופטים, המרגלים והגזרה, שנות המדבר, ואז ניצחונות סיחון ועוג.",
+    "ex_en": "In the parashah Moses reviews things in order: the judges, the spies and the decree, the desert years, and then the victories over Sihon and Og."
+   },
+   {
+    "he": "פסוק",
+    "tr": "pasuk",
+    "en": "verse",
+    "def": "One sentence-unit of the Torah text.",
+    "ex_he": "העונש והנחמה באותו פסוק: הדור שסירב ימות במדבר, והילדים שעליהם אמרו ״לבז יהיה״ הם שירשו.",
+    "ex_en": "The punishment and the comfort are in the same verse: the generation that refused would die in the desert, and the children about whom they said \"they will be taken captive\" would inherit."
+   },
+   {
+    "he": "רש״י",
+    "tr": "Rashi",
+    "en": "Rashi",
+    "def": "The great commentator whose explanations are printed next to the Chumash.",
+    "ex_he": "לפי רש״י, משה הזכיר את המקומות בלבד כדי שלא לבייש את ישראל בפירוט החטאים, והתוכחה נקלטה.",
+    "ex_en": "According to Rashi, Moses mentioned only the places so as not to embarrass Israel by listing their sins, and the rebuke was understood."
+   },
+   {
+    "he": "משה",
+    "tr": "Moshe",
+    "en": "Moses",
+    "def": "The leader who took Israel out of Egypt and gives the speeches of Deuteronomy.",
+    "ex_he": "הוראת היסוד של מערכת המשפט: שוויון קולות לפני הדין, אומץ מול בעלי כוח, ומדרג של ערעור עד משה עצמו.",
+    "ex_en": "The basic rule of the justice system: everyone gets an equal hearing in court, courage in front of the powerful, and a ladder of appeal all the way up to Moses himself."
+   },
+   {
+    "he": "שופטים",
+    "tr": "shoftim",
+    "en": "judges",
+    "def": "People appointed to decide cases fairly between people.",
+    "ex_he": "מחורב יצאו לדרך, מונו השופטים, נשלחו המרגלים מקדש, ואחרי שנות הנדודים באו ניצחונות עבר הירדן.",
+    "ex_en": "They set out from Horeb, the judges were appointed, the spies were sent from Kadesh, and after the years of wandering came the victories east of the Jordan."
+   },
+   {
+    "he": "מרגלים",
+    "tr": "meraglim",
+    "en": "spies",
+    "def": "The twelve men sent to scout the Land, whose report made the people afraid.",
+    "ex_he": "עשרה מרגלים הוציאו דיבת הארץ, ורק יהושע בן נון וכלב בן יפונה אמרו: ״טובה הארץ מאוד מאוד״.",
+    "ex_en": "Ten spies spread a bad report about the Land, and only Joshua son of Nun and Caleb son of Jephunneh said: \"טובה הארץ מאוד מאוד\" (The Land is very, very good)."
+   },
+   {
+    "he": "חורב",
+    "tr": "Chorev",
+    "en": "Horeb",
+    "def": "Another name for Mount Sinai, where the Torah was given.",
+    "ex_he": "בחורב ישבו זמן רב, ומשם ציווה ה׳ לצאת וללכת אל ארץ כנען.",
+    "ex_en": "They stayed at Horeb for a long time, and from there HaShem commanded them to set out and go to the land of Canaan."
+   },
+   {
+    "he": "סיחון",
+    "tr": "Sichon",
+    "en": "Sihon",
+    "def": "The Amorite king whom Israel defeated east of the Jordan.",
+    "ex_he": "סיחון לא נתן לישראל לעבור ויצא להילחם ביהצה; ישראל הכה אותו וירש את ארצו מהארנון עד היבוק.",
+    "ex_en": "Sihon did not let Israel pass and came out to fight at Jahaz; Israel struck him and took over his land from the Arnon to the Jabbok."
+   },
+   {
+    "he": "עוג",
+    "tr": "Og",
+    "en": "Og",
+    "def": "The giant king of Bashan whom Israel defeated.",
+    "ex_he": "עוג מלך הבשן יצא לקראת ישראל למלחמה באדרעי, וה׳ נתן אותו ואת כל עמו ביד ישראל.",
+    "ex_en": "Og, king of Bashan, came out to fight Israel at Edrei, and HaShem handed him and all his people over to Israel."
+   },
+   {
+    "he": "עבר הירדן",
+    "tr": "Ever HaYarden",
+    "en": "across the Jordan",
+    "def": "The land on the east side of the Jordan River.",
+    "ex_he": "לא תיראום כי ה׳ אלקיכם הוא הנלחם לכם — חיזוק היורש נעשה בעיניים: מה שראית בעבר הירדן הוא מה שיקרה במערבה.",
+    "ex_en": "\"Do not fear them, for HaShem your God is the one fighting for you\" — the successor is strengthened through his eyes: what you saw across the Jordan is what will happen to the west."
+   },
+   {
+    "he": "ערבות מואב",
+    "tr": "Arvot Moav",
+    "en": "plains of Moab",
+    "def": "The place by the Jordan where Moses spoke to the people.",
+    "ex_he": "הספר אוהב את ״היום״ כמילת־מפתח של התחלות: פחד העמים בפרק ב, הברית בערבות מואב, ו״היום צויתי״ — כל ״היום״ הוא סיום של תקופת המתנה.",
+    "ex_en": "The book loves \"this day\" as a key word for beginnings: the nations' fear in chapter 2, the covenant in the plains of Moab, and \"I command you this day\" — every \"this day\" ends a time of waiting."
+   },
+   {
+    "he": "מדבר",
+    "tr": "midbar",
+    "en": "desert",
+    "def": "The wilderness where Israel wandered for forty years.",
+    "ex_he": "ואתם פנו לכם וסעו המדברה דרך ים סוף — סיבוב של ארבעים שנה מתחיל בסיבוב הגאוגרפי הראשון.",
+    "ex_en": "\"But you, turn around and travel into the desert by way of the Sea of Reeds\" — a forty-year detour begins with the first turn on the map."
+   },
+   {
+    "he": "תוכחה",
+    "tr": "tochachah",
+    "en": "rebuke",
+    "def": "Words of rebuke meant to help people change for the better.",
+    "ex_he": "ספר דברים הוא נאום ההכנה של משה: זיכרון העבר, תוכחה, וציווי לשמור את התורה בארץ.",
+    "ex_en": "Deuteronomy is Moses' preparation speech: remembering the past, rebuke, and a command to keep the Torah in the Land."
+   },
+   {
+    "he": "משפט",
+    "tr": "mishpat",
+    "en": "justice",
+    "def": "Judging fairly by the law.",
+    "ex_he": "ארבעים שנה בשלוש חתימות: משפט, ירושה, ירושת מנהיגות — וכל אחת מהן היא ההקדמה של הבאה אחריה.",
+    "ex_en": "Forty years in three seals: justice, inheritance, and passing on leadership — and each one introduces the next."
+   },
+   {
+    "he": "שבט",
+    "tr": "shevet",
+    "en": "tribe",
+    "def": "One of the twelve family groups of Israel.",
+    "ex_he": "חלוקת חצי הר בין שני שבטים היא חלק מדיוק המפה: גם רכס אחד יכול להתחלק בין שני נוחלים על פי פסוק אחד.",
+    "ex_en": "Dividing half a mountain between two tribes is part of the map's precision: even one ridge can be split between two heirs according to one verse."
+   },
+   {
+    "he": "אמורי",
+    "tr": "Emori",
+    "en": "Amorite",
+    "def": "A nation living in and around the Land of Canaan.",
+    "ex_he": "העם העפיל לעלות בניגוד לדבר ה׳, והאמורי הכה אותם — כי ה׳ לא היה בקרבם.",
+    "ex_en": "The people went up against HaShem's word, and the Amorites struck them, because HaShem was not with them."
+   },
+   {
+    "he": "עשו",
+    "tr": "Esav",
+    "en": "Esau",
+    "def": "Jacob's brother, whose descendants lived in Seir.",
+    "ex_he": "לא חסרת דבר — שלוש מלים מסכמות ארבעים שנה, והן נאמרות דווקא בבקשת מעבר מנומסת מבני עשו.",
+    "ex_en": "\"You have not lacked anything\" — a few words sum up forty years, and they are said exactly in a polite request to pass through Esau's land."
+   }
+  ],
+  "tor-vaeth": [
+   {
+    "he": "ואתחנן",
+    "tr": "Va'etchanan",
+    "en": "Va'etchanan",
+    "def": "\"And I pleaded\": Moses' prayer to enter the Land.",
+    "ex_he": "מילת סיום אחת בשלושה קצות של הספר: תחילתו, אמצע נאומו, ופתיחת ואתחנן — וכך נמדדת כל תקופה בספר עד תום.",
+    "ex_en": "One ending word at three points of the book: its start, the middle of his speech, and the opening of Va'etchanan — and this is how every period in the book is measured until it ends."
+   },
+   {
+    "he": "תפילה",
+    "tr": "tefillah",
+    "en": "prayer",
+    "def": "Speaking to HaShem, asking or thanking.",
+    "ex_he": "ואתחנן אל ה׳ בעת ההיא לאמר — התחנן בלי תנאים ובקול של מבקש חסד: התפילה פותחת במילה אחת שהיא שם הפרשה כולה",
+    "ex_en": "\"ואתחנן אל ה׳ בעת ההיא לאמר\" (I pleaded with HaShem at that time, saying) — he pleaded with no conditions, in the voice of someone asking for kindness: the prayer opens with one word that is the name of the whole parashah"
+   },
+   {
+    "he": "עשרת הדברות",
+    "tr": "Aseret HaDibrot",
+    "en": "Ten Commandments",
+    "def": "The ten statements HaShem spoke at Mount Sinai.",
+    "ex_he": "הפנים־בפנים של פרק ה מתווך בעמידתו של משה בין ה׳ לעם — מתח שילווה את כל עשרת הדברות המסופרים כאן.",
+    "ex_en": "The \"face to face\" of chapter 5 is passed through Moses standing between HaShem and the people — a tension that goes along with all of the Ten Commandments told here."
+   },
+   {
+    "he": "שמע ישראל",
+    "tr": "Shema Yisrael",
+    "en": "Shema",
+    "def": "The verse declaring that HaShem is One.",
+    "ex_he": "פרשת שמע פותחת ב״שמע ישראל ה׳ אלקינו ה׳ אחד״ ובה מצוות אהבת ה׳, תפילין ומזוזה.",
+    "ex_en": "The Shema passage opens with \"שמע ישראל ה׳ אלקינו ה׳ אחד\" (Hear, O Israel: HaShem is our God, HaShem is One), and it contains the mitzvot of loving HaShem, tefillin, and mezuzah."
+   },
+   {
+    "he": "תפילין",
+    "tr": "tefillin",
+    "en": "tefillin",
+    "def": "Leather boxes with Torah verses worn on the arm and head.",
+    "ex_he": "הטוטפות הם התפילין של ראש, ו״וקשרתם לאות על ידך״ — התפילין של יד.",
+    "ex_en": "The totafot are the head tefillin, and \"וקשרתם לאות על ידך\" (Tie them as a sign on your arm) — the arm tefillin."
+   },
+   {
+    "he": "מזוזה",
+    "tr": "mezuzah",
+    "en": "mezuzah",
+    "def": "A scroll with the Shema fixed on the doorpost.",
+    "ex_he": "״וכתבתם על מזוזות ביתך ובשעריך״ — ומכאן מצות מזוזה.",
+    "ex_en": "\"וכתבתם על מזוזות ביתך ובשעריך\" (Write them on the doorposts of your house and on your gates) — and from here comes the mitzvah of mezuzah."
+   },
+   {
+    "he": "מצווה",
+    "tr": "mitzvah",
+    "en": "mitzvah",
+    "def": "A commandment from the Torah.",
+    "ex_he": "למען ינוח עבדך ואמתך כמוך — השבת של דברים היא מצווה חברתית של שחרור מעבדות, ולכן המנוחה מתוארת בה דרך העבד דווקא.",
+    "ex_en": "\"So that your servant and your maid may rest like you\" — the Shabbat of Deuteronomy is a social mitzvah of freedom from slavery, which is why the rest is described exactly through the servant."
+   },
+   {
+    "he": "ערי מקלט",
+    "tr": "arei miklat",
+    "en": "cities of refuge",
+    "def": "Cities where a person who killed by accident could flee and be safe.",
+    "ex_he": "פרק ד בנוי כמשולש: חוק וזיכרון בראשיתו, מחיר ההשחתה ואפשרות השיבה באמצעו, ויישום ראשון (ערי מקלט) בסופו.",
+    "ex_en": "Chapter 4 is built like a triangle: law and memory at its start, the price of corruption and the chance to return in its middle, and a first action (cities of refuge) at its end."
+   },
+   {
+    "he": "פסגה",
+    "tr": "Pisgah",
+    "en": "Pisgah",
+    "def": "The mountain top from which Moses saw the Land.",
+    "ex_he": "רב לך — די לך בראייה: התשובה מסרבת לבקשה ומעניקה במקומה מבט מארבע רוחות השמים מראש הפסגה.",
+    "ex_en": "\"רב לך\" (Enough for you) — seeing is enough for you: the answer refuses the request and gives instead a view in all four directions from the top of Pisgah."
+   },
+   {
+    "he": "שבת",
+    "tr": "Shabbat",
+    "en": "Shabbat",
+    "def": "The seventh day, a day of rest.",
+    "ex_he": "דברים הוא הספר של ״יד חזקה וזרוע נטויה\": הוא חותם את הגאולה, מנמק את השבת ומחנך את הבן — ביטוי אחד לשלוש מטרות.",
+    "ex_en": "Deuteronomy is the book of \"a strong hand and an outstretched arm\": it seals the redemption, gives the reason for Shabbat, and educates the son — one phrase for three purposes."
+   },
+   {
+    "he": "עבודה זרה",
+    "tr": "avodah zarah",
+    "en": "idol worship",
+    "def": "Worshiping idols or other gods instead of HaShem.",
+    "ex_he": "קפדנות הפעלים מלמדת שהמאבק בעבודה זרה בארץ הוא מעשי ומפורט, לא הצהרתי בלבד — והוא התנאי הראשון לכניסה נקייה לארץ.",
+    "ex_en": "The careful verbs teach that the fight against idol worship in the Land is practical and detailed, not only a declaration — and it is the first condition for a clean entry into the Land."
+   },
+   {
+    "he": "חוקים",
+    "tr": "chukim",
+    "en": "laws",
+    "def": "Rules of the Torah; often ones whose reason is not explained.",
+    "ex_he": "שתי התמונות פותחות וסוגרות את יחידת החוקים: אש אוכלה בפרק ד היא האש שממנה דיבר — והקנאה היא החוק הנובע מאותה אש.",
+    "ex_en": "The two pictures open and close the unit of laws: the consuming fire in chapter 4 is the fire from which He spoke — and jealousy is the law that comes from that same fire."
+   },
+   {
+    "he": "ברית",
+    "tr": "brit",
+    "en": "covenant",
+    "def": "A lasting agreement between HaShem and Israel.",
+    "ex_he": "וכתיבת הברית על אבן היא הבסיס לחזרה עליה כאן: בפרק ה ישוב משה ויקרא אותם שוב לפני הדור החדש.",
+    "ex_en": "Writing the covenant on stone is the basis for repeating it here: in chapter 5 Moses will read them again before the new generation."
+   },
+   {
+    "he": "לוחות",
+    "tr": "luchot",
+    "en": "tablets",
+    "def": "The stone tablets on which the Ten Commandments were written.",
+    "ex_he": "הסדר בתוך התיאור הוא פדגוגי: צו הזיכרון קודם לסיפור, והכתיבה על הלוחות חותמת אותו: הכתוב מלמד איך לספר, לא רק מה לספר.",
+    "ex_en": "The order inside the description is a teaching order: the command to remember comes before the story, and the writing on the tablets seals it: the text teaches how to tell, not only what to tell."
+   },
+   {
+    "he": "כבד את אביך",
+    "tr": "kabed et avicha",
+    "en": "Honor your father",
+    "def": "The mitzvah to respect and care for your parents.",
+    "ex_he": "כבד את אביך ואת אמך כאשר צוך ה׳ אלקיך, למען יאריכון ימיך ולמען ייטב לך על האדמה — שתי התוספות הופכות את הדיבר לראשון שמדבר בשפת הספר כולו.",
+    "ex_en": "\"Honor your father and your mother as HaShem your God commanded you, so that your days will be long and so that it will be good for you on the land\" — the two additions make this Commandment the first to speak in the language of the whole book."
+   }
+  ],
+  "tor-ekev": [
+   {
+    "he": "עקב",
+    "tr": "Ekev",
+    "en": "Ekev",
+    "def": "\"Because\": the parashah that promises reward for listening.",
+    "ex_he": "עקב פותחת בשבח הארץ ובזכרון המדבר, עוברת לחטא העגל וללוחות השניים, וחותמת בפרשת והיה אם שמוע.",
+    "ex_en": "Ekev opens with praise of the Land and memories of the desert, moves on to the sin of the calf and the second Tablets, and ends with the passage \"Vehaya im shamoa.\""
+   },
+   {
+    "he": "ברכת המזון",
+    "tr": "Birkat Hamazon",
+    "en": "Birkat Hamazon",
+    "def": "The blessing said after eating a meal with bread.",
+    "ex_he": "מברכת המזון נלמדת מהפסוק: לברך את ה׳ אחרי האכילה והשביעה, על הארץ הטובה.",
+    "ex_en": "Birkat Hamazon is learned from the verse: bless HaShem after eating and being full, for the good Land."
+   },
+   {
+    "he": "שבעת המינים",
+    "tr": "shivat haminim",
+    "en": "seven species",
+    "def": "The seven special crops the Land of Israel is praised for.",
+    "ex_he": "הארץ מתוארת כארץ נחלי מים ומעיינות, ובה שבעת המינים המפורסמים.",
+    "ex_en": "The Land is described as a land of streams of water and springs, with the famous seven species."
+   },
+   {
+    "he": "ראה",
+    "tr": "Re'eh",
+    "en": "Re'eh",
+    "def": "\"See\": the parashah that sets blessing and curse before the people.",
+    "ex_he": "ראה מרכזת את העבודה: ״כי אם אל המקום אשר יבחר ה׳... שם תביאו את כל אשר אנכי מצווה אתכם״.",
+    "ex_en": "Re'eh brings the worship to one center: \"כי אם אל המקום אשר יבחר ה׳... שם תביאו את כל אשר אנכי מצווה אתכם\" (but only to the place HaShem will choose... there bring everything I command you)."
+   },
+   {
+    "he": "הר גריזים",
+    "tr": "Har Gerizim",
+    "en": "Mount Gerizim",
+    "def": "The mountain where the blessing was announced.",
+    "ex_he": "״את הברכה על הר גריזים ואת הקללה על הר עיבל״ — מוצבים זה מול זה ליד שכם.",
+    "ex_en": "\"את הברכה על הר גריזים ואת הקללה על הר עיבל\" (the blessing on Mount Gerizim and the curse on Mount Ebal) — standing opposite each other near Shechem."
+   },
+   {
+    "he": "הר עיבל",
+    "tr": "Har Eival",
+    "en": "Mount Ebal",
+    "def": "The mountain where the curse was announced.",
+    "ex_he": "מה תפקידם של הר גריזים והר עיבל בתוכנית הכניסה לארץ?",
+    "ex_en": "What is the role of Mount Gerizim and Mount Ebal in the plan for entering the Land?"
+   },
+   {
+    "he": "ברכה",
+    "tr": "bracha",
+    "en": "blessing",
+    "def": "Good that HaShem gives, or words thanking Him.",
+    "ex_he": "הסדר מדויק: מטר בעתו, עשב לבהמה, ואכלת ושבעת לאדם — שרשרת ברכה מן השמים אל השדה אל הבית.",
+    "ex_en": "The order is exact: rain in its season, grass for the animals, and \"you will eat and be full\" for people — a chain of blessing from the sky to the field to the home."
+   },
+   {
+    "he": "קללה",
+    "tr": "klalah",
+    "en": "curse",
+    "def": "The bad result promised for not keeping the mitzvot.",
+    "ex_he": "מה מדויק בפסוק הפותח של פרשת ראה — ״ראה אנוכי נותן לפניכם היום ברכה וקללה\"?",
+    "ex_en": "What is precise in the opening verse of Parashat Re'eh — \"ראה אנוכי נותן לפניכם היום ברכה וקללה\" (See, I am setting before you today a blessing and a curse)?"
+   },
+   {
+    "he": "מן",
+    "tr": "man",
+    "en": "manna",
+    "def": "The food from heaven Israel ate in the desert.",
+    "ex_he": "המן מוכיח מדי יום: פרנסת האדם תלויה במוצא פי ה׳, לא במלאכתו בלבד — שיעור שילמד אחר כך את כל דיני הברכות.",
+    "ex_en": "The manna proves every day: a person's living depends on what comes from HaShem's mouth, not only on his work — a lesson that later teaches all the laws of brachot."
+   },
+   {
+    "he": "עגל",
+    "tr": "egel",
+    "en": "calf",
+    "def": "The golden calf the people made and worshiped.",
+    "ex_he": "בפרק ט׳ משה מספר כיצד ירד מההר, ראה את העגל ושבר את הלוחות לעיניהם.",
+    "ex_en": "In chapter 9 Moses tells how he came down from the mountain, saw the calf, and broke the Tablets before their eyes."
+   },
+   {
+    "he": "גשם",
+    "tr": "geshem",
+    "en": "rain",
+    "def": "Water from the sky that the Land of Israel depends on.",
+    "ex_he": "הארץ היא ״ארץ הרים ובקעות, למטר השמים תשתה מים״ — תלויה בגשם ובהשגחת ה׳.",
+    "ex_en": "The Land is \"ארץ הרים ובקעות, למטר השמים תשתה מים\" (a land of hills and valleys that drinks water from the rain of the sky) — it depends on rain and on HaShem's care."
+   },
+   {
+    "he": "מעשר",
+    "tr": "ma'aser",
+    "en": "tithe",
+    "def": "A tenth of the crops set aside as the Torah commands.",
+    "ex_he": "לא תבשל גדי בחלב אמו חותם את יד, כא: מיד לפני ״עשר תעשר״ — והמעבר מן הבשר האסור אל המעשר המותר הוא מעבר של פרק שלם.",
+    "ex_en": "\"Do not cook a kid in its mother's milk\" closes 14:21: right before \"you shall surely tithe\" — and the move from forbidden meat to permitted tithe is the move of a whole chapter."
+   },
+   {
+    "he": "כשרות",
+    "tr": "kashrut",
+    "en": "kashrut",
+    "def": "The laws about which foods are allowed to eat.",
+    "ex_he": "מהם ארבעת היוצאים מן הכלל בסימני הכשרות, ומה חסר בכל אחד?",
+    "ex_en": "What are the four exceptions in the signs of kashrut, and what is missing in each?"
+   },
+   {
+    "he": "צדקה",
+    "tr": "tzedakah",
+    "en": "tzedakah",
+    "def": "Giving to the poor and helping those in need.",
+    "ex_he": "והעבט תעביטנו די מחסורו — שתי מילות המדידה הללו הן מן היסודות של כל הלכות צדקה הבאות בתלמוד ובפוסקים.",
+    "ex_en": "\"Lend him enough for whatever he is missing\" — these measuring words are among the foundations of all the laws of tzedakah that come later in the Talmud and the halachic authorities."
+   },
+   {
+    "he": "שמיטה",
+    "tr": "shmitah",
+    "en": "shmitah",
+    "def": "The seventh year, when debts are released and fields rest.",
+    "ex_he": "גם העבד הוא ״אחיך העברי״ וגם המלווה נקרא ״רעך ואחיך\" בשמיטה: שפת האחווה היא השפה המשפטית של כל פרק טו.",
+    "ex_en": "The servant too is \"your Hebrew brother,\" and the borrower is called \"your neighbor and your brother\" in the shmitah law: the language of brotherhood is the legal language of all of chapter 15."
+   },
+   {
+    "he": "נביא",
+    "tr": "navi",
+    "en": "prophet",
+    "def": "A person HaShem sends to speak His word.",
+    "ex_he": "סדר הפרק מדורג בקרבה: נביא זר, אח בסתר, ועיר שלמה — והחומרה הולכת וגדלה ככל שהפיתוי קרוב ומקיף יותר.",
+    "ex_en": "The chapter is ordered by closeness: a stranger prophet, a brother in secret, and a whole city — and the seriousness grows as the temptation gets closer and wider."
+   }
+  ],
+  "tor-shoftim": [
+   {
+    "he": "שופטים",
+    "tr": "Shoftim",
+    "en": "Shoftim",
+    "def": "\"Judges\": the parashah about courts, kings, and war.",
+    "ex_he": "גדי בחלב אמו מופיע בשופטים־ראה; בכי תצא: לא תחסום שור בדישו — בלי טעם מפורש, לצד דיני הייבום",
+    "ex_en": "\"A kid in its mother's milk\" appears in Shoftim/Re'eh; in Ki Teitzei: \"Do not muzzle an ox while it is threshing\" — with no stated reason, next to the laws of yibbum (levirate marriage)"
+   },
+   {
+    "he": "כי תצא",
+    "tr": "Ki Teitzei",
+    "en": "Ki Teitzei",
+    "def": "The parashah full of mitzvot between people.",
+    "ex_he": "הפרשות מסודרות מהכלל אל הפרט: המלחמה (כ), תוצאותיה בבית (כא), ומשם לשאר חיי היומיום של כי תצא (כב–כה).",
+    "ex_en": "The parashot are arranged from the general to the specific: war (20), its results at home (21), and from there the rest of everyday life in Ki Teitzei (22–25)."
+   },
+   {
+    "he": "מלך",
+    "tr": "melech",
+    "en": "king",
+    "def": "The ruler of the people, who must keep a Torah scroll with him.",
+    "ex_he": "וכתב לו את משנה התורה הזאת על ספר מלפני הכהנים הלוים — מקור אחד מוסמך לכל, מהמלך ועד אחרון העם.",
+    "ex_en": "\"He shall write for himself a copy of this Torah in a book, from the one before the Kohanim, the Levi'im\" — one official source for everyone, from the king to the least of the people."
+   },
+   {
+    "he": "צדק צדק תרדוף",
+    "tr": "tzedek tzedek tirdof",
+    "en": "Justice, justice you shall pursue",
+    "def": "The command to chase after fairness.",
+    "ex_he": "השוחד ״יעוור עיני חכמים ויסלף דברי צדיקים״, ולכן: ״צדק צדק תרדוף״.",
+    "ex_en": "A bribe \"יעוור עיני חכמים ויסלף דברי צדיקים\" (blinds the eyes of the wise and twists the words of the righteous), and so: \"צדק צדק תרדוף\" (Justice, justice you shall pursue)."
+   },
+   {
+    "he": "שוחד",
+    "tr": "shochad",
+    "en": "bribe",
+    "def": "A gift given to make a judge favor one side.",
+    "ex_he": "כי השחד יעור עיני חכמים ויסלף דברי צדיקם — השוחד מזיק גם כשהשופט חכם וצדיק.",
+    "ex_en": "\"For a bribe blinds the eyes of the wise and twists the words of the righteous\" — a bribe does harm even when the judge is wise and righteous."
+   },
+   {
+    "he": "עדים",
+    "tr": "edim",
+    "en": "witnesses",
+    "def": "People who saw something and tell the court.",
+    "ex_he": "יד העדים בראשונה היא מחסום לעדות שקר: מי שמעיד יודע שידו תהיה הראשונה — ובערת הרע מקרבך.",
+    "ex_en": "\"The hand of the witnesses first\" is a barrier against false testimony: whoever testifies knows his hand will be first — \"and you shall remove the evil from among you.\""
+   },
+   {
+    "he": "השבת אבדה",
+    "tr": "hashavat aveidah",
+    "en": "returning lost",
+    "def": "The mitzvah of returning a lost item to its owner.",
+    "ex_he": "סדרו את מצוות כי תצא כב־כה כסדרן: (א) השבת אבדה (ב) שלוח הקן ומעקה (ג) שעטנז וציצית (ד) משפטים ואישות, מחנה קדוש, נשך ונד רים.",
+    "ex_en": "Put the mitzvot of Ki Teitzei 22–25 in their order: (a) returning lost things; (b) sending away the mother bird and the guardrail; (c) sha'atnez (mixing wool and linen) and tzitzit; (d) laws of marriage, a holy camp, interest, and vows."
+   },
+   {
+    "he": "מעקה",
+    "tr": "ma'akeh",
+    "en": "guardrail",
+    "def": "A fence on a roof so no one falls.",
+    "ex_he": "המעקה הוא מצות בטיחות: האחריות על שלום האנשים בבית מוטלת על בעל הבית.",
+    "ex_en": "The guardrail is a safety mitzvah: the responsibility for the safety of people in the house rests on the owner of the house."
+   },
+   {
+    "he": "שלוח הקן",
+    "tr": "shiluach haken",
+    "en": "sending away the mother bird",
+    "def": "The mitzvah to send away the mother bird before taking the eggs.",
+    "ex_he": "מה משותף למצוות מעקה, השבת אבדה ושלוח הקן?",
+    "ex_en": "What do the mitzvot of a guardrail, returning lost things, and sending away the mother bird have in common?"
+   },
+   {
+    "he": "מלחמה",
+    "tr": "milchamah",
+    "en": "war",
+    "def": "Fighting against enemies; the Torah gives rules for it.",
+    "ex_he": "כי תקרב למלחמה — ונגש הכהן ודבר אל העם: שמע ישראל, אתם קרבים היום למלחמה על אויביכם.",
+    "ex_en": "\"When you go near to battle — the Kohen shall come forward and speak to the people: Hear, Israel, today you are going into battle against your enemies.\""
+   },
+   {
+    "he": "כהנים",
+    "tr": "kohanim",
+    "en": "Kohanim",
+    "def": "The priests, descendants of Aaron.",
+    "ex_he": "וזה יהיה משפט הכהנים מאת העם, מאת זובחי הזבח אם שור אם שה — ונתן לכהן הזרע והלחיים והקיבה.",
+    "ex_en": "\"This shall be the Kohanim's due from the people, from those who slaughter an animal, whether an ox or a sheep — they shall give the Kohen the foreleg, the cheeks, and the stomach.\""
+   },
+   {
+    "he": "לויים",
+    "tr": "levi'im",
+    "en": "Levi'im",
+    "def": "The tribe of Levi, who served in the Mishkan and taught Torah.",
+    "ex_he": "ספר התורה אשר לפני הכהנים הלויים",
+    "ex_en": "The Torah scroll that is before the Kohanim, the Levi'im"
+   },
+   {
+    "he": "עמלק",
+    "tr": "Amalek",
+    "en": "Amalek",
+    "def": "The nation that attacked Israel on the way out of Egypt.",
+    "ex_he": "עמלק תקף את הנחשלים והעייפים בדרך בצאתם ממצרים, ולכן נצטוו לזכור ולמחות את זכרו.",
+    "ex_en": "Amalek attacked the weak and tired stragglers on the way as they left Egypt, so they were commanded to remember and to wipe out its memory."
+   },
+   {
+    "he": "גר",
+    "tr": "ger",
+    "en": "stranger",
+    "def": "A person from another people who lives among Israel.",
+    "ex_he": "לא תעשק שכיר עני ואביון מאחיך או מגרך אשר בארצך בשעריך; ביומו תתן שכרו... כי עני הוא ואליו הוא נשא את נפשו.",
+    "ex_en": "\"Do not cheat a poor and needy worker, whether one of your brothers or a stranger in your Land in your towns; pay him his wages on the same day... for he is poor and his life depends on it.\""
+   },
+   {
+    "he": "יתום",
+    "tr": "yatom",
+    "en": "orphan",
+    "def": "A child whose parent has died.",
+    "ex_he": "עומר שכוח בשדה — לקוצר אסור לשוב לקחתו, והוא לגר, ליתום ולאלמנה; וכן עוללות הכרם ופארות הזית",
+    "ex_en": "A forgotten bundle in the field — the harvester may not go back to take it, and it is for the stranger, the orphan, and the widow; and so too the leftover grapes of the vineyard and the leftover olives on the branches"
+   },
+   {
+    "he": "אלמנה",
+    "tr": "almanah",
+    "en": "widow",
+    "def": "A woman whose husband has died.",
+    "ex_he": "לא תטה משפט גר יתום ולא תחבל בגד אלמנה — וזכרת כי עבד היית במצרים ויפדך ה׳ אלקיך משם, על כן אנכי מצוך לעשות את הדבר הזה.",
+    "ex_en": "\"Do not twist the judgment of a stranger or an orphan, and do not take a widow's garment as a pledge — remember that you were a slave in Egypt and HaShem your God redeemed you from there; that is why I command you to do this.\""
+   }
+  ],
+  "tor-tavo": [
+   {
+    "he": "כי תבוא",
+    "tr": "Ki Tavo",
+    "en": "Ki Tavo",
+    "def": "\"When you come\": the parashah of bikkurim and the blessings and curses.",
+    "ex_he": "דפוס חוזר בספר: כי תבוא פותחת בברכה קצרה וממשיכה בתוכחה ארוכה — הפירוט משמש כבולם, לא כנבואת זדון.",
+    "ex_en": "A repeating pattern in the book: Ki Tavo opens with a short blessing and continues with a long tochachah — the detail works as a brake, not as a prophecy of doom."
+   },
+   {
+    "he": "נצבים",
+    "tr": "Nitzavim",
+    "en": "Nitzavim",
+    "def": "\"Standing\": the parashah of the covenant and teshuvah.",
+    "ex_he": "נצבים היא פרשת הבחירה: אחריות האדם על דרכו, עם המלצת התורה — ״ובחרת בחיים״.",
+    "ex_en": "Nitzavim is the parashah of choice: a person is responsible for his path, with the Torah's advice — \"Choose life.\""
+   },
+   {
+    "he": "ביכורים",
+    "tr": "bikkurim",
+    "en": "bikkurim",
+    "def": "The first fruits brought to the Temple.",
+    "ex_he": "מקרא ביכורים הוא סיכום תמציתי של יציאת מצרים וההבאה לארץ — ואחריו שמחה ונתינה ללוי ולגר.",
+    "ex_en": "The bikkurim declaration is a short summary of the Exodus and the bringing to the Land — and after it come joy and giving to the Levi and the stranger."
+   },
+   {
+    "he": "ארמי אובד אבי",
+    "tr": "Arami oved avi",
+    "en": "My father was a wandering Aramean",
+    "def": "The opening of the declaration said when bringing bikkurim.",
+    "ex_he": "המביא אומר את כל הדרך: ארמי אובד אבי... ויוציאנו ה׳ ממצרים ביד חזקה... ויביאנו אל המקום הזה — היבול הוא רק הפרק האחרון בסיפור.",
+    "ex_en": "The one bringing tells the whole way: \"My father was a wandering Aramean... HaShem took us out of Egypt with a strong hand... and He brought us to this place\" — the crops are only the last chapter of the story."
+   },
+   {
+    "he": "וידוי מעשר",
+    "tr": "viduy ma'aser",
+    "en": "tithe declaration",
+    "def": "The statement that all tithes were given properly.",
+    "ex_he": "השוו בין מקרא ביכורים לבין וידוי מעשר: מהו ההבדל העיקרי בכיוון הסיפור שמספר המביא בכל אחד מהם?",
+    "ex_en": "Compare the bikkurim declaration with the tithe declaration: what is the main difference in the direction of the story the one bringing tells in each?"
+   },
+   {
+    "he": "תשובה",
+    "tr": "teshuvah",
+    "en": "teshuvah",
+    "def": "Returning to HaShem and fixing your ways.",
+    "ex_he": "הפרשות עוברות ממצוות ההודאה והמעשרות, דרך חידוש הברית בטקס ובתוכחה, ועד לתשובה ולבחירה.",
+    "ex_en": "The parashot move from the mitzvot of thanks and tithes, through renewing the covenant in the ceremony and the tochachah, to teshuvah and choosing."
+   },
+   {
+    "he": "ובחרת בחיים",
+    "tr": "uvacharta bachayim",
+    "en": "choose life",
+    "def": "Moses' call to choose the good path.",
+    "ex_he": "העידתי בכם היום את השמים ואת הארץ, החיים והמות נתתי לפניך הברכה והקללה — ובחרת בחיים, למען תחיה אתה וזרעך.",
+    "ex_en": "\"I call heaven and earth as witnesses against you today; I have set before you life and death, the blessing and the curse — choose life, so that you and your children will live.\""
+   },
+   {
+    "he": "ברית",
+    "tr": "brit",
+    "en": "covenant",
+    "def": "The agreement between HaShem and Israel.",
+    "ex_he": "בחירת הקצה המרוחק ביותר (קצה השמים) כמקרה המבחן מלמדת שההבטחה מוחלטת: מרחק אינו ביטול ברית.",
+    "ex_en": "Choosing the farthest end (the end of the sky) as the test case teaches that the promise is complete: distance does not cancel the covenant."
+   },
+   {
+    "he": "ברכות",
+    "tr": "brachot",
+    "en": "blessings",
+    "def": "The good promised to those who keep the mitzvot.",
+    "ex_he": "הברכות מקיפות את כל חיי האדם והעם — בפרנסה, במשפחה, בצבא ובמעמד בין העמים.",
+    "ex_en": "The blessings cover all of the life of the person and the people — in their living, family, army, and standing among the nations."
+   },
+   {
+    "he": "קללות",
+    "tr": "klalot",
+    "en": "curses",
+    "def": "The troubles warned of for those who abandon HaShem.",
+    "ex_he": "לעברך בברית ה׳ אלקיך ובאלתו אשר ה׳ אלקיך כרת עמך היום — האלה היא צד השבועה של הברית, והיא המתפרטת בברכות ובקללות.",
+    "ex_en": "\"To enter the covenant of HaShem your God and His oath, which HaShem your God is making with you today\" — the oath is the sworn side of the covenant, and it is spelled out in the blessings and the curses."
+   },
+   {
+    "he": "טנא",
+    "tr": "tene",
+    "en": "basket",
+    "def": "The basket in which bikkurim were brought.",
+    "ex_he": "ברוך פרי בטנך ופרי אדמתך... ברוך טנאך ומשארתך — הברכה מגיעה עד לסל ולבצק שבבית.",
+    "ex_en": "\"Blessed are your children and the fruit of your ground... blessed is your basket and your kneading bowl\" — the blessing reaches all the way to the basket and the dough in the house."
+   },
+   {
+    "he": "עיבל",
+    "tr": "Eival",
+    "en": "Ebal",
+    "def": "The mountain where the stones with the Torah were set up.",
+    "ex_he": "ששה על הר גריזים לברכה וששה על הר עיבל לקללה — חצי מול חצי, והלויים באמצע מכריזים.",
+    "ex_en": "Six on Mount Gerizim for the blessing and six on Mount Ebal for the curse — half against half, with the Levi'im in the middle calling out."
+   },
+   {
+    "he": "סגולה",
+    "tr": "segulah",
+    "en": "treasured",
+    "def": "Special and precious, as HaShem calls Israel.",
+    "ex_he": "להיות לו לעם סגלה כאשר דבר לך ולשמר כל מצותיו... ולהיתך עם קדש לה׳ אלקיך כאשר דבר — הסגולה ניתנת, הקדושה נעשית.",
+    "ex_en": "\"To be His treasured people as He told you, and to keep all His mitzvot... and for you to be a holy people to HaShem your God, as He said\" — being treasured is given, holiness is made."
+   },
+   {
+    "he": "אבנים",
+    "tr": "avanim",
+    "en": "stones",
+    "def": "Large stones on which the Torah was written.",
+    "ex_he": "אבנים שלמות תבנה את מזבח ה׳ אלקיך והעלית עליו עולות לה׳ אלקיך — הברזל, כלי המלחמה, מרוחק מהמזבח.",
+    "ex_en": "\"Build the altar of HaShem your God of whole stones, and offer burnt offerings on it to HaShem your God\" — iron, the tool of war, is kept away from the altar."
+   },
+   {
+    "he": "לב",
+    "tr": "lev",
+    "en": "heart",
+    "def": "The inner self; teshuvah begins in the heart.",
+    "ex_he": "כל ארור שייך למעגל חיים: הורים לבית, גבול לשדה, עיוור לדרך, משפט לבית הדין — ופסל בסתר ללב האדם.",
+    "ex_en": "Every curse belongs to a circle of life: parents to the home, boundary to the field, the blind person to the road, justice to the court — and the idol in secret to a person's heart."
+   }
+  ],
+  "tor-end": [
+   {
+    "he": "וילך",
+    "tr": "Vayelech",
+    "en": "Vayelech",
+    "def": "\"And he went\": Moses' last day and the passing of leadership to Joshua.",
+    "ex_he": "וילך מכינה (הנהגה, שירה, הקהל), האזינו היא השירה, וזאת הברכה חותמת בברכות ובמות משה.",
+    "ex_en": "Vayelech prepares (leadership, the song, Hakhel), Ha'azinu is the song, and Vezot Haberachah closes with the blessings and Moses' death."
+   },
+   {
+    "he": "האזינו",
+    "tr": "Ha'azinu",
+    "en": "Ha'azinu",
+    "def": "\"Listen\": the song Moses taught as a witness.",
+    "ex_he": "כל ארבעת הביטויים משירת האזינו, ובסדר ההתפתחות שלה: שובע ומרד ← הסגרה ותבוסה ← נקם ושילום ← כפרת האדמה ושירת הגוים.",
+    "ex_en": "All four phrases are from the song of Ha'azinu, in the order of its development: being full and rebelling → being handed over and defeated → vengeance and payment → forgiveness of the land and the nations' song."
+   },
+   {
+    "he": "וזאת הברכה",
+    "tr": "Vezot Haberachah",
+    "en": "Vezot Haberachah",
+    "def": "Moses' blessing of the tribes before his death.",
+    "ex_he": "בברכת וזאת הברכה מופיעים אחד עשר שבטים בשמם, ושם שמעון אינו נזכר במפורש.",
+    "ex_en": "In Vezot Haberachah, eleven tribes appear by name, and the name of Simeon is not mentioned clearly."
+   },
+   {
+    "he": "הקהל",
+    "tr": "Hakhel",
+    "en": "Hakhel",
+    "def": "Gathering the whole people every seven years to hear the Torah.",
+    "ex_he": "הקהל נועד ״למען ישמעו ולמען ילמדו ויראו את ה׳״ — כל העם, כולל הילדים.",
+    "ex_en": "Hakhel was meant \"so that they will hear and so that they will learn and fear HaShem\" — the whole people, including the children."
+   },
+   {
+    "he": "שירה",
+    "tr": "shirah",
+    "en": "song",
+    "def": "A poem in the Torah, like Ha'azinu.",
+    "ex_he": "הטיעון בנוי מהווה לעתיד: אם בחיי המנהיג מרדתם, ודאי שאחרי מותו — ולכן צריך עד וספר ושירה.",
+    "ex_en": "The argument is built from present to future: if you rebelled during the leader's life, surely after his death — so a witness, a book, and a song are needed."
+   },
+   {
+    "he": "יהושע",
+    "tr": "Yehoshua",
+    "en": "Joshua",
+    "def": "Moses' student who led Israel into the Land.",
+    "ex_he": "סיום התורה אינו טרגדיה אלא שיא: משה נפרד כגדול הנביאים, ויהושע, מלא רוח חכמה, ממשיך אחריו.",
+    "ex_en": "The end of the Torah is not a tragedy but a peak: Moses parts as the greatest of the prophets, and Joshua, full of the spirit of wisdom, continues after him."
+   },
+   {
+    "he": "חזק ואמץ",
+    "tr": "chazak ve'ematz",
+    "en": "Be strong and brave",
+    "def": "Moses' words of encouragement to Joshua.",
+    "ex_he": "משה קרא ליהושע ואמר לו לעיני כל ישראל: חזק ואמץ, כי אתה תבוא עם העם אל הארץ.",
+    "ex_en": "Moses called Joshua and said to him before the eyes of all Israel: \"Be strong and brave, for you will come with the people into the Land.\""
+   },
+   {
+    "he": "הר נבו",
+    "tr": "Har Nevo",
+    "en": "Mount Nebo",
+    "def": "The mountain where Moses saw the Land and died.",
+    "ex_he": "ויעל משה מערבת מואב אל הר נבו, ראש הפסגה אשר על פני ירחו — מהמקום שבו נאם את כל הספר.",
+    "ex_en": "\"Moses went up from the plains of Moab to Mount Nebo, the top of Pisgah, which faces Jericho\" — from the place where he gave the whole book as a speech."
+   },
+   {
+    "he": "עד",
+    "tr": "ed",
+    "en": "witness",
+    "def": "Someone or something that testifies about what was said.",
+    "ex_he": "לכן נצטוותה השירה להיות עד: כשתבואנה הרעות, תענה השירה לפניו כעד כי לא תישכח מפי זרעו.",
+    "ex_en": "That is why the song was commanded to be a witness: when the evils come, the song will answer before them as a witness, for it will not be forgotten from the mouths of their children."
+   },
+   {
+    "he": "ספר התורה",
+    "tr": "Sefer Torah",
+    "en": "Torah scroll",
+    "def": "The handwritten scroll of the five books of the Torah.",
+    "ex_he": "״לקוח את ספר התורה הזה ושמתם אותו מצד ארון ברית ה׳ אלקיכם, והיה שם בך לעד״.",
+    "ex_en": "\"Take this Torah scroll and put it beside the Ark of the covenant of HaShem your God, and it will be there as a witness against you.\""
+   },
+   {
+    "he": "ארון",
+    "tr": "aron",
+    "en": "Ark",
+    "def": "The holy chest that held the Tablets.",
+    "ex_he": "השירה לעד בבני ישראל, והספר — והיה שם בך לעד: שני עדים קבועים, אחד בפה ואחד בארון.",
+    "ex_en": "The song is a witness among the children of Israel, and the book — \"it will be there as a witness against you\": two lasting witnesses, one in the mouth and one in the Ark."
+   },
+   {
+    "he": "שבט",
+    "tr": "shevet",
+    "en": "tribe",
+    "def": "One of the twelve family groups of Israel.",
+    "ex_he": "ברזל ונחשת מנעליך, וכימיך דבאך — נעילה חזקה וכוח הנשמר לאורך החיים: סיום הולם לברכת שבט הצפון.",
+    "ex_en": "\"Your locks will be iron and copper, and your strength will last as long as your days\" — a strong lock and strength kept throughout life: a fitting end to the blessing of the northern tribe."
+   },
+   {
+    "he": "נשר",
+    "tr": "nesher",
+    "en": "eagle",
+    "def": "The bird the song compares HaShem's care to.",
+    "ex_he": "יערת כמטר לקחי, תזל כטל אמרתי, כשעירם עלי דשא וכרביבים עלי עשב — פתיחה במשלי מים מרעננים, והנשר יבוא בפסוק י״א.",
+    "ex_en": "\"May my teaching drop like rain, my words flow like dew, like showers on the grass and like raindrops on the plants\" — an opening with pictures of refreshing water, and the eagle comes in verse 11."
+   },
+   {
+    "he": "צור",
+    "tr": "tzur",
+    "en": "Rock",
+    "def": "A name for HaShem in the song: strong and steady.",
+    "ex_he": "צור ילדך תשי ותשכח אל מחללך — השירה משחקת בשורש שכח: ההזנחה היא פרי השובע, והיא שורש הנפילה.",
+    "ex_en": "\"You neglected the Rock who gave birth to you, and forgot the God who brought you into being\" — the song plays with the idea of forgetting: neglect is the fruit of being full, and it is the root of the fall."
+   },
+   {
+    "he": "טל",
+    "tr": "tal",
+    "en": "dew",
+    "def": "Gentle drops on plants; the Torah is compared to it.",
+    "ex_he": "יערת כמטר לקחי, תזל כטל אמרתי — כשעירם עלי דשא וכרביבים עלי עשב: דברי התורה מתאימים לכל כלי, כגשם לכל צמח.",
+    "ex_en": "\"May my teaching drop like rain, my words flow like dew — like showers on the grass and like raindrops on the plants\": the words of the Torah fit every vessel, like rain for every plant."
+   },
+   {
+    "he": "נביא",
+    "tr": "navi",
+    "en": "prophet",
+    "def": "A person HaShem sends; no prophet arose like Moses.",
+    "ex_he": "התורה נחתמת בהצהרה שאין נביא כמשה — בידיעה פנים אל פנים ובכל המורא הגדול שעשה לעיני כל ישראל.",
+    "ex_en": "The Torah ends with the statement that there is no prophet like Moses — in knowing face to face and in all the great awe he did before the eyes of all Israel."
+   },
+   {
+    "he": "סוכות",
+    "tr": "Sukkot",
+    "en": "Sukkot",
+    "def": "The festival when Hakhel took place.",
+    "ex_he": "להקהיל את כל העם — אנשים, נשים וטף וגר — במוצאי שנת השמיטה בחג הסוכות, ולקרוא את התורה באוזניהם",
+    "ex_en": "To gather the whole people — men, women, children, and the stranger — at the end of the shmitah year, on the festival of Sukkot, and to read the Torah to them"
+   }
+  ]
+ }
+}
