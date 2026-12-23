@@ -21,7 +21,9 @@ const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // בלי O/0/I/1/L שמתבלב�
 
 // ---- מצב מקומי ----
 const raw = {set: Storage.prototype.setItem, remove: Storage.prototype.removeItem};
-function own(k) { return typeof k === 'string' && !k.startsWith('cloud.') && !k.startsWith('firebase'); }
+/* הגדרות של המכשיר עצמו (למשל שפת התצוגה) לא עולות לענן: אחרת מכשיר אחד מחליף שפה לכל המשפחה, והמשיכה מהענן מחזירה את השפה הישנה וטוענת את הדף מחדש */
+const DEVICE_ONLY = new Set(['g6lang']);
+function own(k) { return typeof k === 'string' && !k.startsWith('cloud.') && !k.startsWith('firebase') && !DEVICE_ONLY.has(k); }
 function meta() { try { return JSON.parse(LS.getItem(K_META) || '{}') || {}; } catch (e) { return {}; } }
 function saveMeta(m) { try { raw.set.call(LS, K_META, JSON.stringify(m)); } catch (e) {} }
 function code() { try { return LS.getItem(K_CODE) || ''; } catch (e) { return ''; } }
