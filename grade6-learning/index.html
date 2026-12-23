@@ -5154,7 +5154,7 @@ try{(function(){
   add(); new MutationObserver(add).observe(g,{childList:true});
 })()}catch(e){}
 </script>
-<script type="module" src="../shared/cloud.js"></script>
+<script type="module" src="../shared/cloud.js?v=bfbcd68c"></script>
 <script id="hub-data-loader">
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
@@ -5172,7 +5172,7 @@ try{(function(){
   document.addEventListener('click',function(e){
     if(ready) return;
     var el=e.target&&e.target.closest&&e.target.closest('button,[onclick],select,.h-scard,.h-tcard');
-    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody')) return;
+    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
   },true);

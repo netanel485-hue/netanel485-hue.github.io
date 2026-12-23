@@ -36,7 +36,7 @@ LOADER = r'''<script id="hub-data-loader">
   document.addEventListener('click',function(e){
     if(ready) return;
     var el=e.target&&e.target.closest&&e.target.closest('button,[onclick],select,.h-scard,.h-tcard');
-    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody')) return;
+    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
   },true);
