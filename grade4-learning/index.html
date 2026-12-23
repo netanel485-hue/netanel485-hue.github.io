@@ -720,15 +720,16 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 </style>
 <style id="hub-g4test-css">
 /* HUB-G4TEST — קישורים להכנה למבחן בחשבון ולמחולל הדפים (20/12/2026). להסרה: למחוק את הבלוק הזה, את a#hubMathTest ואת a#hubMathSheets. */
-#hubMathTest,#hubMathSheets{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
+#hubMathPath,#hubMathTest,#hubMathSheets{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
   background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:2px solid #9FD9C7;box-shadow:0 5px 0 #0E7C66;transition:transform .08s ease,box-shadow .08s ease}
 #hubMathSheets{min-height:64px;margin-top:12px;border-style:dashed;box-shadow:none}
+#hubMathPath{border:3px solid #0E7C66}
 #hubMathTest:active{transform:translateY(4px);box-shadow:0 1px 0 #0E7C66}
-#hubMathTest:focus-visible,#hubMathSheets:focus-visible{outline:3px solid #0E7C66;outline-offset:2px}
-#hubMathTest .hx-em,#hubMathSheets .hx-em{font-size:30px;line-height:1}
-#hubMathTest b,#hubMathSheets b{display:block;font-size:18px;font-weight:800}
-#hubMathTest small,#hubMathSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubMathTest .hx-ar,#hubMathSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#0E7C66}
+#hubMathPath:focus-visible,#hubMathTest:focus-visible,#hubMathSheets:focus-visible{outline:3px solid #0E7C66;outline-offset:2px}
+#hubMathPath .hx-em,#hubMathTest .hx-em,#hubMathSheets .hx-em{font-size:30px;line-height:1}
+#hubMathPath b,#hubMathTest b,#hubMathSheets b{display:block;font-size:18px;font-weight:800}
+#hubMathPath small,#hubMathTest small,#hubMathSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
+#hubMathPath .hx-ar,#hubMathTest .hx-ar,#hubMathSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#0E7C66}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
 <script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
@@ -751,6 +752,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   </div>
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
+<a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🗺️</span><span><b>מסלול החשבון — מתקדמים תחנה אחרי תחנה</b><small>14 תחנות · תרגול שמתאים את עצמו · כלים לגרור וללחוץ</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubMathTest" href="../grade4-math-test/"><span class="hx-em" aria-hidden="true">🔢</span><span><b>מבחן בחשבון וגאומטריה — הכנה למבחן</b><small>מספרים עד מיליון · שטח והיקף · שיעורים, אימון ומבחן</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubMathSheets" href="../grade4-math-test/sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בחשבון — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../grade4-mivdak/"><span class="hx-em" aria-hidden="true">📝</span><span><b>חזרה למבדק</b><small>מבדק תחילת שנה · 250 שאלות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
