@@ -1,0 +1,2271 @@
+{
+ "subject": "math",
+ "topics": {
+  "divfrac": [
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "3/4 הוא שבר: 3 חלקים מתוך 4.",
+    "ex_en": "3/4 is a fraction: 3 parts out of 4."
+   },
+   {
+    "he": "מונה",
+    "tr": "mone",
+    "en": "numerator",
+    "def": "The top number of a fraction; how many parts we take.",
+    "ex_he": "ב־3/4 המונה הוא 3.",
+    "ex_en": "In 3/4 the numerator is 3."
+   },
+   {
+    "he": "מכנה",
+    "tr": "mechane",
+    "en": "denominator",
+    "def": "The bottom number of a fraction; how many equal parts the whole has.",
+    "ex_he": "ב־3/4 המכנה הוא 4.",
+    "ex_en": "In 3/4 the denominator is 4."
+   },
+   {
+    "he": "חילוק",
+    "tr": "chiluk",
+    "en": "division",
+    "def": "Splitting an amount into equal groups.",
+    "ex_he": "12 ÷ 3 = 4",
+    "ex_en": "12 ÷ 3 = 4"
+   },
+   {
+    "he": "מנת חילוק",
+    "tr": "menat chiluk",
+    "en": "quotient",
+    "def": "The answer to a division problem.",
+    "ex_he": "ב־12 ÷ 3 = 4 מנת החילוק היא 4.",
+    "ex_en": "In 12 ÷ 3 = 4 the quotient is 4."
+   },
+   {
+    "he": "מחולק",
+    "tr": "mechulak",
+    "en": "dividend",
+    "def": "The number that is being divided.",
+    "ex_he": "ב־12 ÷ 3 המחולק הוא 12.",
+    "ex_en": "In 12 ÷ 3 the dividend is 12."
+   },
+   {
+    "he": "מחלק",
+    "tr": "mechalek",
+    "en": "divisor",
+    "def": "The number you divide by.",
+    "ex_he": "ב־12 ÷ 3 המחלק הוא 3.",
+    "ex_en": "In 12 ÷ 3 the divisor is 3."
+   },
+   {
+    "he": "מספר מעורב",
+    "tr": "mispar me'urav",
+    "en": "mixed number",
+    "def": "A whole number and a fraction together.",
+    "ex_he": "7 ÷ 2 = 3 ו־1/2",
+    "ex_en": "7 ÷ 2 = 3 1/2"
+   },
+   {
+    "he": "שווה בשווה",
+    "tr": "shave beshave",
+    "en": "equally",
+    "def": "So that every part gets exactly the same amount.",
+    "ex_he": "6 פיצות שווה בשווה בין 3 ילדים: 6 ÷ 3 = 2",
+    "ex_en": "6 pizzas shared equally by 3 kids: 6 ÷ 3 = 2"
+   },
+   {
+    "he": "תרגיל",
+    "tr": "targil",
+    "en": "problem",
+    "def": "A math question you work out.",
+    "ex_he": "התרגיל 3 ÷ 4 = 3/4",
+    "ex_en": "The problem 3 ÷ 4 = 3/4"
+   },
+   {
+    "he": "תוצאה",
+    "tr": "totza'a",
+    "en": "result",
+    "def": "The answer you get after you calculate.",
+    "ex_he": "התוצאה של 8 ÷ 2 היא 4.",
+    "ex_en": "The result of 8 ÷ 2 is 4."
+   },
+   {
+    "he": "כמות",
+    "tr": "kamut",
+    "en": "amount",
+    "def": "How much there is of something.",
+    "ex_he": "כמות המיץ: 3 ÷ 4 = 3/4 ליטר בכל בקבוק.",
+    "ex_en": "The amount of juice: 3 ÷ 4 = 3/4 liter in each bottle."
+   }
+  ],
+  "muldiv": [
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "2/5 הוא שבר.",
+    "ex_en": "2/5 is a fraction."
+   },
+   {
+    "he": "מספר שלם",
+    "tr": "mispar shalem",
+    "en": "whole number",
+    "def": "A number with no fraction part, like 0, 1, 2, 3.",
+    "ex_he": "2/5 × 3 = 6/5: השבר כפול מספר שלם.",
+    "ex_en": "2/5 × 3 = 6/5: the fraction times a whole number."
+   },
+   {
+    "he": "מונה",
+    "tr": "mone",
+    "en": "numerator",
+    "def": "The top number of a fraction.",
+    "ex_he": "2/5 × 3 = 6/5 — כופלים רק את המונה.",
+    "ex_en": "2/5 × 3 = 6/5 — multiply only the numerator."
+   },
+   {
+    "he": "מכנה",
+    "tr": "mechane",
+    "en": "denominator",
+    "def": "The bottom number of a fraction.",
+    "ex_he": "3/4 ÷ 2 = 3/8 — כופלים את המכנה.",
+    "ex_en": "3/4 ÷ 2 = 3/8 — multiply the denominator."
+   },
+   {
+    "he": "כפל",
+    "tr": "kefel",
+    "en": "multiplication",
+    "def": "Adding the same amount again and again, written ×.",
+    "ex_he": "2/5 × 3 = 2/5 + 2/5 + 2/5 = 6/5",
+    "ex_en": "2/5 × 3 = 2/5 + 2/5 + 2/5 = 6/5"
+   },
+   {
+    "he": "חילוק",
+    "tr": "chiluk",
+    "en": "division",
+    "def": "Splitting an amount into equal groups, written ÷.",
+    "ex_he": "3/4 ÷ 2 = 3/8",
+    "ex_en": "3/4 ÷ 2 = 3/8"
+   },
+   {
+    "he": "מספר מעורב",
+    "tr": "mispar me'urav",
+    "en": "mixed number",
+    "def": "A whole number and a fraction together.",
+    "ex_he": "6/5 = 1 ו־1/5",
+    "ex_en": "6/5 = 1 1/5"
+   },
+   {
+    "he": "שבר מדומה",
+    "tr": "shever medume",
+    "en": "improper fraction",
+    "def": "A fraction whose numerator is bigger than or equal to its denominator.",
+    "ex_he": "1 ו־1/2 = 3/2",
+    "ex_en": "1 1/2 = 3/2"
+   },
+   {
+    "he": "תוצאה",
+    "tr": "totza'a",
+    "en": "result",
+    "def": "The answer you get after you calculate.",
+    "ex_he": "התוצאה של 1/3 × 6 היא 2.",
+    "ex_en": "The result of 1/3 × 6 is 2."
+   },
+   {
+    "he": "חלקים שווים",
+    "tr": "chalakim shavim",
+    "en": "equal parts",
+    "def": "Pieces that are all exactly the same size.",
+    "ex_he": "3/4 מטר ל־3 חלקים שווים: 3/4 ÷ 3 = 1/4",
+    "ex_en": "3/4 meter cut into 3 equal parts: 3/4 ÷ 3 = 1/4"
+   },
+   {
+    "he": "שווה בשווה",
+    "tr": "shave beshave",
+    "en": "equally",
+    "def": "So that every part gets exactly the same amount.",
+    "ex_he": "1/2 עוגה שווה בשווה בין 2 ילדים: 1/2 ÷ 2 = 1/4",
+    "ex_en": "1/2 of a cake shared equally by 2 kids: 1/2 ÷ 2 = 1/4"
+   },
+   {
+    "he": "אורך",
+    "tr": "orech",
+    "en": "length",
+    "def": "How long something is.",
+    "ex_he": "אורך 3 קרשים של 1/2 מטר: 1/2 × 3 = 3/2",
+    "ex_en": "The length of 3 boards of 1/2 meter: 1/2 × 3 = 3/2"
+   },
+   {
+    "he": "שלב",
+    "tr": "shalav",
+    "en": "step",
+    "def": "One part of solving a problem; you do the steps in order.",
+    "ex_he": "שלב ראשון: 1/2 × 4 = 2. שלב שני: 2 ÷ 4 = 1/2",
+    "ex_en": "Step 1: 1/2 × 4 = 2. Step 2: 2 ÷ 4 = 1/2"
+   },
+   {
+    "he": "טעות נפוצה",
+    "tr": "ta'ut nefotza",
+    "en": "common mistake",
+    "def": "A mistake many kids make, so watch out for it.",
+    "ex_he": "2/5 × 3 = 6/5, לא 6/15.",
+    "ex_en": "2/5 × 3 = 6/5, not 6/15."
+   }
+  ],
+  "partof": [
+   {
+    "he": "חלק",
+    "tr": "chelek",
+    "en": "part",
+    "def": "A piece of a whole or of an amount.",
+    "ex_he": "3/4 מתוך 28 = 21",
+    "ex_en": "3/4 of 28 = 21"
+   },
+   {
+    "he": "כמות",
+    "tr": "kamut",
+    "en": "amount",
+    "def": "How much there is of something.",
+    "ex_he": "1/2 מהכמות 10 = 5",
+    "ex_en": "1/2 of the amount 10 = 5"
+   },
+   {
+    "he": "שלם",
+    "tr": "shalem",
+    "en": "whole",
+    "def": "All of it, the full amount.",
+    "ex_he": "אם 1/3 הוא 5, השלם הוא 5 × 3 = 15",
+    "ex_en": "If 1/3 is 5, the whole is 5 × 3 = 15"
+   },
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "3/4 הוא שבר.",
+    "ex_en": "3/4 is a fraction."
+   },
+   {
+    "he": "שבר מצומצם",
+    "tr": "shever metzumtzam",
+    "en": "simplified fraction",
+    "def": "A fraction that cannot be made smaller by dividing top and bottom by the same number.",
+    "ex_he": "6/8 = 3/4",
+    "ex_en": "6/8 = 3/4"
+   },
+   {
+    "he": "מצמצמים",
+    "tr": "metzamtzemim",
+    "en": "simplify",
+    "def": "Divide the numerator and the denominator by the same number.",
+    "ex_he": "מצמצמים ב־2: 6/8 = 3/4",
+    "ex_en": "Simplify by 2: 6/8 = 3/4"
+   },
+   {
+    "he": "מתוך",
+    "tr": "mitoch",
+    "en": "out of / of",
+    "def": "Tells you the whole amount we take a part from.",
+    "ex_he": "5 מתוך 20 הם 1/4.",
+    "ex_en": "5 out of 20 is 1/4."
+   },
+   {
+    "he": "חלקים שווים",
+    "tr": "chalakim shavim",
+    "en": "equal parts",
+    "def": "Pieces that are all exactly the same size.",
+    "ex_he": "פס ב־4 חלקים שווים: כל חלק הוא 1/4.",
+    "ex_en": "A bar in 4 equal parts: each part is 1/4."
+   },
+   {
+    "he": "פס",
+    "tr": "pas",
+    "en": "bar",
+    "def": "A strip drawing split into equal parts to show a fraction.",
+    "ex_he": "פס של 5 חלקים, 2 צבועים: 2/5",
+    "ex_en": "A bar of 5 parts, 2 shaded: 2/5"
+   },
+   {
+    "he": "מחלקים",
+    "tr": "mechalkim",
+    "en": "divide",
+    "def": "Split into equal groups.",
+    "ex_he": "מחלקים את 28 ב־4: 28 ÷ 4 = 7",
+    "ex_en": "Divide 28 by 4: 28 ÷ 4 = 7"
+   },
+   {
+    "he": "כופלים",
+    "tr": "kofelim",
+    "en": "multiply",
+    "def": "Take a number a number of times.",
+    "ex_he": "כופלים ב־3: 7 × 3 = 21",
+    "ex_en": "Multiply by 3: 7 × 3 = 21"
+   },
+   {
+    "he": "מציאת השלם",
+    "tr": "metzi'at hashalem",
+    "en": "finding the whole",
+    "def": "Using a known part to work out the full amount.",
+    "ex_he": "2/3 הם 10, לכן 1/3 הוא 10 ÷ 2 = 5, והשלם הוא 5 × 3 = 15",
+    "ex_en": "2/3 is 10, so 1/3 is 10 ÷ 2 = 5, and the whole is 5 × 3 = 15"
+   },
+   {
+    "he": "בדיקת הגיון",
+    "tr": "bdikat higayon",
+    "en": "sense check",
+    "def": "Asking yourself if the answer makes sense.",
+    "ex_he": "3/4 מתוך 28 = 21, ו־21 קטן מ־28 — הגיוני.",
+    "ex_en": "3/4 of 28 = 21, and 21 is less than 28 — it makes sense."
+   }
+  ],
+  "percent": [
+   {
+    "he": "אחוז",
+    "tr": "achuz",
+    "en": "percent",
+    "def": "Parts out of 100, written %.",
+    "ex_he": "25% = 25/100 = 1/4",
+    "ex_en": "25% = 25/100 = 1/4"
+   },
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "50% = 1/2",
+    "ex_en": "50% = 1/2"
+   },
+   {
+    "he": "חלק",
+    "tr": "chelek",
+    "en": "part",
+    "def": "A piece of a whole or of an amount.",
+    "ex_he": "10% מתוך 50 = 5",
+    "ex_en": "10% of 50 = 5"
+   },
+   {
+    "he": "כמות",
+    "tr": "kamut",
+    "en": "amount",
+    "def": "How much there is of something.",
+    "ex_he": "20% מהכמות 40 = 8",
+    "ex_en": "20% of the amount 40 = 8"
+   },
+   {
+    "he": "שלם",
+    "tr": "shalem",
+    "en": "whole",
+    "def": "All of it, 100%.",
+    "ex_he": "אם 50% הם 6, השלם הוא 12.",
+    "ex_en": "If 50% is 6, the whole is 12."
+   },
+   {
+    "he": "מתוך",
+    "tr": "mitoch",
+    "en": "of / out of",
+    "def": "Tells you the whole amount we take a part from.",
+    "ex_he": "25% מתוך 80 = 20",
+    "ex_en": "25% of 80 = 20"
+   },
+   {
+    "he": "רבע",
+    "tr": "reva",
+    "en": "quarter",
+    "def": "One of 4 equal parts; 1/4 or 25%.",
+    "ex_he": "רבע מתוך 80 = 80 ÷ 4 = 20",
+    "ex_en": "A quarter of 80 = 80 ÷ 4 = 20"
+   },
+   {
+    "he": "הנחה",
+    "tr": "hanacha",
+    "en": "discount",
+    "def": "An amount taken off the price.",
+    "ex_he": "הנחה של 10% על 50 שקלים = 5 שקלים.",
+    "ex_en": "A 10% discount on 50 shekels = 5 shekels."
+   },
+   {
+    "he": "מחיר",
+    "tr": "mechir",
+    "en": "price",
+    "def": "How much something costs.",
+    "ex_he": "מחיר החולצה 40 שקלים.",
+    "ex_en": "The shirt's price is 40 shekels."
+   },
+   {
+    "he": "מחלקים",
+    "tr": "mechalkim",
+    "en": "divide",
+    "def": "Split into equal groups.",
+    "ex_he": "מחלקים ב־4: 80 ÷ 4 = 20",
+    "ex_en": "Divide by 4: 80 ÷ 4 = 20"
+   },
+   {
+    "he": "כופלים",
+    "tr": "kofelim",
+    "en": "multiply",
+    "def": "Take a number a number of times.",
+    "ex_he": "3/4 מתוך 40: 40 ÷ 4 = 10, כופלים: 10 × 3 = 30",
+    "ex_en": "3/4 of 40: 40 ÷ 4 = 10, multiply: 10 × 3 = 30"
+   }
+  ],
+  "decimal": [
+   {
+    "he": "מבנה עשרוני",
+    "tr": "mivne esroni",
+    "en": "decimal place value",
+    "def": "How the place of each digit shows its value in a decimal.",
+    "ex_he": "ב־3.47: 3 אחדות, 4 עשיריות, 7 מאיות.",
+    "ex_en": "In 3.47: 3 ones, 4 tenths, 7 hundredths."
+   },
+   {
+    "he": "ספרה",
+    "tr": "sifra",
+    "en": "digit",
+    "def": "One of the symbols 0–9 used to write numbers.",
+    "ex_he": "ב־3.47 יש 3 ספרות.",
+    "ex_en": "3.47 has 3 digits."
+   },
+   {
+    "he": "מקום",
+    "tr": "makom",
+    "en": "place",
+    "def": "The position of a digit in a number.",
+    "ex_he": "ב־3.47 הספרה 4 במקום העשיריות.",
+    "ex_en": "In 3.47 the digit 4 is in the tenths place."
+   },
+   {
+    "he": "אחדות",
+    "tr": "achadot",
+    "en": "ones",
+    "def": "The place just left of the decimal point.",
+    "ex_he": "ב־3.47 ספרת האחדות היא 3.",
+    "ex_en": "In 3.47 the ones digit is 3."
+   },
+   {
+    "he": "עשיריות",
+    "tr": "asiriyot",
+    "en": "tenths",
+    "def": "The first place after the decimal point; 0.1 is one tenth.",
+    "ex_he": "0.4 הם 4 עשיריות.",
+    "ex_en": "0.4 is 4 tenths."
+   },
+   {
+    "he": "מאיות",
+    "tr": "me'ayot",
+    "en": "hundredths",
+    "def": "The second place after the decimal point; 0.01 is one hundredth.",
+    "ex_he": "0.07 = 7 מאיות",
+    "ex_en": "0.07 = 7 hundredths"
+   },
+   {
+    "he": "השוואה",
+    "tr": "hashva'a",
+    "en": "comparing",
+    "def": "Finding which number is greater or less.",
+    "ex_he": "3.74 > 3.47",
+    "ex_en": "3.74 > 3.47"
+   },
+   {
+    "he": "גדול ביותר",
+    "tr": "gadol beyoter",
+    "en": "greatest",
+    "def": "The biggest number in the group.",
+    "ex_he": "מבין 2.5, 2.05, 2.15 הגדול ביותר הוא 2.5.",
+    "ex_en": "Of 2.5, 2.05, 2.15 the greatest is 2.5."
+   },
+   {
+    "he": "משמאל לימין",
+    "tr": "mismol leyamin",
+    "en": "left to right",
+    "def": "The order to compare digits: start from the left.",
+    "ex_he": "3.47 ו־3.74: 3=3, ואז 4 < 7, לכן 3.47 < 3.74",
+    "ex_en": "3.47 and 3.74: 3=3, then 4 < 7, so 3.47 < 3.74"
+   },
+   {
+    "he": "סדרה",
+    "tr": "sidra",
+    "en": "sequence",
+    "def": "Numbers in a row that follow a rule.",
+    "ex_he": "0.2, 0.4, 0.6, 0.8 — כל איבר גדול ב־0.2: 0.6 + 0.2 = 0.8",
+    "ex_en": "0.2, 0.4, 0.6, 0.8 — each term is 0.2 more: 0.6 + 0.2 = 0.8"
+   },
+   {
+    "he": "איבר",
+    "tr": "eiver",
+    "en": "term",
+    "def": "One number in a sequence.",
+    "ex_he": "בסדרה 0.2, 0.4, 0.6 האיבר השני הוא 0.4.",
+    "ex_en": "In the sequence 0.2, 0.4, 0.6 the second term is 0.4."
+   },
+   {
+    "he": "אפס",
+    "tr": "efes",
+    "en": "zero",
+    "def": "The digit 0; a zero at the end of a decimal does not change it.",
+    "ex_he": "3.5 = 3.50",
+    "ex_en": "3.5 = 3.50"
+   }
+  ],
+  "natdiv": [
+   {
+    "he": "חילוק",
+    "tr": "chiluk",
+    "en": "division",
+    "def": "Splitting an amount into equal groups.",
+    "ex_he": "84 ÷ 7 = 12",
+    "ex_en": "84 ÷ 7 = 12"
+   },
+   {
+    "he": "שארית",
+    "tr": "she'erit",
+    "en": "remainder",
+    "def": "What is left over when a number does not divide exactly.",
+    "ex_he": "17 ÷ 5 נותן 3 עם שארית 2, כי 5 × 3 + 2 = 17.",
+    "ex_en": "17 ÷ 5 gives 3 with a remainder of 2, because 5 × 3 + 2 = 17."
+   },
+   {
+    "he": "מספרים טבעיים",
+    "tr": "misparim tiv'iyim",
+    "en": "whole numbers",
+    "def": "The counting numbers 1, 2, 3, … (no fractions).",
+    "ex_he": "84 ו־7 הם מספרים טבעיים.",
+    "ex_en": "84 and 7 are whole numbers."
+   },
+   {
+    "he": "כפל",
+    "tr": "kefel",
+    "en": "multiplication",
+    "def": "Repeated adding; we use it to check division.",
+    "ex_he": "84 ÷ 7 = 12 כי 7 × 12 = 84",
+    "ex_en": "84 ÷ 7 = 12 because 7 × 12 = 84"
+   },
+   {
+    "he": "בעיות מילוליות",
+    "tr": "be'ayot miluliyot",
+    "en": "word problems",
+    "def": "Math questions told as a short story.",
+    "ex_he": "30 תלמידים בקבוצות של 5: 30 ÷ 5 = 6 קבוצות.",
+    "ex_en": "30 students in groups of 5: 30 ÷ 5 = 6 groups."
+   },
+   {
+    "he": "קבוצות",
+    "tr": "kvutzot",
+    "en": "groups",
+    "def": "Sets with the same number of things in each.",
+    "ex_he": "20 ÷ 4 = 5 קבוצות",
+    "ex_en": "20 ÷ 4 = 5 groups"
+   },
+   {
+    "he": "נכנס",
+    "tr": "nichnas",
+    "en": "goes into",
+    "def": "How many times one number fits in another.",
+    "ex_he": "7 נכנס ב־91 בדיוק 13 פעמים: 7 × 13 = 91",
+    "ex_en": "7 goes into 91 exactly 13 times: 7 × 13 = 91"
+   },
+   {
+    "he": "פעמים",
+    "tr": "pe'amim",
+    "en": "times",
+    "def": "How many times something happens or fits.",
+    "ex_he": "20 ÷ 5 = 4: המספר 5 נכנס ב־20 ארבע פעמים.",
+    "ex_en": "20 ÷ 5 = 4: the number 5 goes into 20 four times."
+   },
+   {
+    "he": "בדיוק",
+    "tr": "bediyuk",
+    "en": "exactly",
+    "def": "With nothing left over.",
+    "ex_he": "20 ÷ 4 = 5 בדיוק, בלי שארית.",
+    "ex_en": "20 ÷ 4 = 5 exactly, with no remainder."
+   },
+   {
+    "he": "תוצאה",
+    "tr": "totza'a",
+    "en": "result",
+    "def": "The answer you get after you calculate.",
+    "ex_he": "התוצאה של 45 ÷ 9 היא 5.",
+    "ex_en": "The result of 45 ÷ 9 is 5."
+   },
+   {
+    "he": "מלאים",
+    "tr": "mele'im",
+    "en": "full",
+    "def": "Holding the whole amount, none missing.",
+    "ex_he": "50 בקבוקים בארגזים של 12: 4 ארגזים מלאים (12 × 4 = 48).",
+    "ex_en": "50 bottles in boxes of 12: 4 full boxes (12 × 4 = 48)."
+   }
+  ],
+  "addsub": [
+   {
+    "he": "חיבור",
+    "tr": "chibur",
+    "en": "addition",
+    "def": "Putting amounts together, written +.",
+    "ex_he": "3.45 + 2.7 = 6.15",
+    "ex_en": "3.45 + 2.7 = 6.15"
+   },
+   {
+    "he": "חיסור",
+    "tr": "chisur",
+    "en": "subtraction",
+    "def": "Taking an amount away, written −.",
+    "ex_he": "5.2 - 1.75 = 3.45",
+    "ex_en": "5.2 - 1.75 = 3.45"
+   },
+   {
+    "he": "מספרים טבעיים",
+    "tr": "misparim tiv'iyim",
+    "en": "whole numbers",
+    "def": "The counting numbers 1, 2, 3, … (no fractions).",
+    "ex_he": "250 + 130 = 380",
+    "ex_en": "250 + 130 = 380"
+   },
+   {
+    "he": "עשרוניים",
+    "tr": "esroniyim",
+    "en": "decimals",
+    "def": "Numbers with a decimal point, like 2.5.",
+    "ex_he": "2.5 + 1.25 = 3.75",
+    "ex_en": "2.5 + 1.25 = 3.75"
+   },
+   {
+    "he": "עשיריות",
+    "tr": "asiriyot",
+    "en": "tenths",
+    "def": "The first place after the decimal point.",
+    "ex_he": "0.3 + 0.4 = 0.7 (3 עשיריות + 4 עשיריות)",
+    "ex_en": "0.3 + 0.4 = 0.7 (3 tenths + 4 tenths)"
+   },
+   {
+    "he": "מאיות",
+    "tr": "me'ayot",
+    "en": "hundredths",
+    "def": "The second place after the decimal point.",
+    "ex_he": "0.05 + 0.03 = 0.08",
+    "ex_en": "0.05 + 0.03 = 0.08"
+   },
+   {
+    "he": "נקודה",
+    "tr": "nekuda",
+    "en": "decimal point",
+    "def": "The dot that separates the whole part from the decimal part.",
+    "ex_he": "ב־3.45 הנקודה העשרונית אחרי ה־3.",
+    "ex_en": "In 3.45 the decimal point comes after the 3."
+   },
+   {
+    "he": "מיישרים",
+    "tr": "meyashrim",
+    "en": "line up",
+    "def": "Write numbers so the decimal points are one under the other.",
+    "ex_he": "3.45 + 2.70 = 6.15",
+    "ex_en": "3.45 + 2.70 = 6.15"
+   },
+   {
+    "he": "מחברים",
+    "tr": "mechabrim",
+    "en": "add",
+    "def": "Put amounts together.",
+    "ex_he": "מחברים: 12 + 8 = 20",
+    "ex_en": "Add: 12 + 8 = 20"
+   },
+   {
+    "he": "מחסרים",
+    "tr": "mechasrim",
+    "en": "subtract",
+    "def": "Take an amount away.",
+    "ex_he": "מחסרים: 20 - 8 = 12",
+    "ex_en": "Subtract: 20 - 8 = 12"
+   },
+   {
+    "he": "נשאר",
+    "tr": "nish'ar",
+    "en": "is left",
+    "def": "What remains after taking some away.",
+    "ex_he": "5 מטר, חתכו 1.5 מטר: נשאר 5 - 1.5 = 3.5",
+    "ex_en": "5 meters, cut 1.5 meters: 5 - 1.5 = 3.5 is left"
+   },
+   {
+    "he": "בסך הכל",
+    "tr": "besach hakol",
+    "en": "in all",
+    "def": "Everything added together.",
+    "ex_he": "12 + 8 = 20 שקלים בסך הכל",
+    "ex_en": "12 + 8 = 20 shekels in all"
+   },
+   {
+    "he": "טעות נפוצה",
+    "tr": "ta'ut nefotza",
+    "en": "common mistake",
+    "def": "A mistake many kids make, so watch out for it.",
+    "ex_he": "3.45 + 2.7 = 6.15, לא 3.72.",
+    "ex_en": "3.45 + 2.7 = 6.15, not 3.72."
+   }
+  ],
+  "s18ratio": [
+   {
+    "he": "יחס",
+    "tr": "yachas",
+    "en": "ratio",
+    "def": "A comparison of two amounts, written with a colon.",
+    "ex_he": "3 אדומים ו־5 כחולים: היחס 3:5.",
+    "ex_en": "3 red and 5 blue: the ratio is 3:5."
+   },
+   {
+    "he": "צמצום יחס",
+    "tr": "tzimtzum yachas",
+    "en": "simplifying a ratio",
+    "def": "Dividing both numbers of a ratio by the same number.",
+    "ex_he": "6:10 = 3:5 (מחלקים ב־2)",
+    "ex_en": "6:10 = 3:5 (divide by 2)"
+   },
+   {
+    "he": "נקודתיים",
+    "tr": "nekudatayim",
+    "en": "colon",
+    "def": "The sign : used to write a ratio.",
+    "ex_he": "היחס 2:3",
+    "ex_en": "The ratio 2:3"
+   },
+   {
+    "he": "כמויות",
+    "tr": "kamuyot",
+    "en": "amounts",
+    "def": "How much there is of each thing.",
+    "ex_he": "2 כוסות מים ו־3 כוסות מיץ: 2:3",
+    "ex_en": "2 cups of water and 3 cups of juice: 2:3"
+   },
+   {
+    "he": "חלק",
+    "tr": "chelek",
+    "en": "part",
+    "def": "One share of a ratio.",
+    "ex_he": "ביחס 2:3 יש 2 + 3 = 5 חלקים.",
+    "ex_en": "In the ratio 2:3 there are 2 + 3 = 5 parts."
+   },
+   {
+    "he": "שלם",
+    "tr": "shalem",
+    "en": "whole",
+    "def": "All the parts together.",
+    "ex_he": "ביחס 2:3 השלם הוא 5 חלקים, והראשון הוא 2/5.",
+    "ex_en": "In the ratio 2:3 the whole is 5 parts, and the first is 2/5."
+   },
+   {
+    "he": "מתוך",
+    "tr": "mitoch",
+    "en": "out of",
+    "def": "Tells you the whole amount we take a part from.",
+    "ex_he": "2 מתוך 5 = 2/5",
+    "ex_en": "2 out of 5 = 2/5"
+   },
+   {
+    "he": "סדר",
+    "tr": "seder",
+    "en": "order",
+    "def": "Which amount comes first; in a ratio the order matters.",
+    "ex_he": "בנים:בנות 3:4 זה לא 4:3.",
+    "ex_en": "Boys:girls 3:4 is not 4:3."
+   },
+   {
+    "he": "בסך הכול",
+    "tr": "besach hakol",
+    "en": "in all",
+    "def": "Everything added together.",
+    "ex_he": "ביחס 2:3 יש 5 חלקים בסך הכול.",
+    "ex_en": "In the ratio 2:3 there are 5 parts in all."
+   },
+   {
+    "he": "מחלקים",
+    "tr": "mechalkim",
+    "en": "divide",
+    "def": "Split into equal groups.",
+    "ex_he": "מחלקים את 8:12 ב־4: 8:12 = 2:3",
+    "ex_en": "Divide 8:12 by 4: 8:12 = 2:3"
+   },
+   {
+    "he": "מצומצם",
+    "tr": "metzumtzam",
+    "en": "simplified",
+    "def": "Already in its simplest form; it cannot be divided further.",
+    "ex_he": "היחס 4:6 מצומצם ל־2:3.",
+    "ex_en": "The ratio 4:6 simplified is 2:3."
+   }
+  ],
+  "s18scale": [
+   {
+    "he": "קנה מידה",
+    "tr": "kne mida",
+    "en": "scale",
+    "def": "How many times smaller the map or model is than real life.",
+    "ex_he": "1:1000 — 1 ס״מ במפה = 1,000 ס״מ במציאות.",
+    "ex_en": "1:1000 — 1 cm on the map = 1,000 cm in real life."
+   },
+   {
+    "he": "מפה",
+    "tr": "mapa",
+    "en": "map",
+    "def": "A small drawing of a real place.",
+    "ex_he": "במפה 3 ס״מ, קנה מידה 1:1000: 3 × 1,000 = 3,000 ס״מ",
+    "ex_en": "On the map 3 cm, scale 1:1000: 3 × 1,000 = 3,000 cm"
+   },
+   {
+    "he": "מרחק",
+    "tr": "merchak",
+    "en": "distance",
+    "def": "How far apart two places are.",
+    "ex_he": "המרחק במפה: 5 ס״מ.",
+    "ex_en": "The distance on the map: 5 cm."
+   },
+   {
+    "he": "מרחק אמיתי",
+    "tr": "merchak amiti",
+    "en": "real distance",
+    "def": "The distance in the real world.",
+    "ex_he": "5 ס״מ במפה בקנה מידה 1:100 — מרחק אמיתי: 5 × 100 = 500 ס״מ (5 מטר).",
+    "ex_en": "5 cm on a 1:100 map — real distance: 5 × 100 = 500 cm (5 meters)."
+   },
+   {
+    "he": "מציאות",
+    "tr": "metzi'ut",
+    "en": "real life",
+    "def": "The real world, not the map or model.",
+    "ex_he": "1 ס״מ במפה = 100 ס״מ במציאות.",
+    "ex_en": "1 cm on the map = 100 cm in real life."
+   },
+   {
+    "he": "דגם",
+    "tr": "degem",
+    "en": "model",
+    "def": "A small copy of a real object.",
+    "ex_he": "דגם בקנה מידה 1:50: 2 ס״מ בדגם = 100 ס״מ.",
+    "ex_en": "A model at scale 1:50: 2 cm on the model = 100 cm."
+   },
+   {
+    "he": "שרטוט",
+    "tr": "sirtut",
+    "en": "drawing",
+    "def": "An exact drawing made to scale.",
+    "ex_he": "בשרטוט 1:100: 10 ס״מ = 1,000 ס״מ = 10 מטר.",
+    "ex_en": "On a 1:100 drawing: 10 cm = 1,000 cm = 10 meters."
+   },
+   {
+    "he": "תוכנית",
+    "tr": "tochnit",
+    "en": "plan",
+    "def": "A drawing of a place seen from above.",
+    "ex_he": "בתוכנית 1:200: 4 ס״מ = 800 ס״מ.",
+    "ex_en": "On a 1:200 plan: 4 cm = 800 cm."
+   },
+   {
+    "he": "מייצג",
+    "tr": "meyatzeg",
+    "en": "stands for",
+    "def": "Shows a bigger real amount.",
+    "ex_he": "1 ס״מ מייצג 10 מטר.",
+    "ex_en": "1 cm stands for 10 meters."
+   },
+   {
+    "he": "יחידות",
+    "tr": "yechidot",
+    "en": "units",
+    "def": "What we measure in: cm, m, km.",
+    "ex_he": "100 ס״מ = 1 מטר",
+    "ex_en": "100 cm = 1 meter"
+   },
+   {
+    "he": "סנטימטר",
+    "tr": "sentimeter",
+    "en": "centimeter",
+    "def": "A small unit of length (cm); 100 cm = 1 m.",
+    "ex_he": "250 ס״מ = 2.5 מטר",
+    "ex_en": "250 cm = 2.5 meters"
+   },
+   {
+    "he": "מטר",
+    "tr": "meter",
+    "en": "meter",
+    "def": "A unit of length (m); 1 m = 100 cm.",
+    "ex_he": "3 מטר = 300 ס״מ",
+    "ex_en": "3 meters = 300 cm"
+   },
+   {
+    "he": "קילומטר",
+    "tr": "kilometer",
+    "en": "kilometer",
+    "def": "A long unit of length (km); 1 km = 1,000 m = 100,000 cm.",
+    "ex_he": "100,000 ס״מ = 1 קילומטר",
+    "ex_en": "100,000 cm = 1 kilometer"
+   },
+   {
+    "he": "גובה",
+    "tr": "gova",
+    "en": "height",
+    "def": "How tall something is.",
+    "ex_he": "גובה 30 מטר בדגם 1:100: 3,000 ÷ 100 = 30 ס״מ.",
+    "ex_en": "A height of 30 meters on a 1:100 model: 3,000 ÷ 100 = 30 cm."
+   },
+   {
+    "he": "אורך",
+    "tr": "orech",
+    "en": "length",
+    "def": "How long something is.",
+    "ex_he": "אורך 100 מטר ב־1:1000: 10,000 ÷ 1,000 = 10 ס״מ.",
+    "ex_en": "A length of 100 meters at 1:1000: 10,000 ÷ 1,000 = 10 cm."
+   }
+  ],
+  "s18int": [
+   {
+    "he": "מספרים מכוונים",
+    "tr": "misparim mechuvanim",
+    "en": "integers",
+    "def": "Positive numbers, negative numbers and zero.",
+    "ex_he": "-3, 0, 5 הם מספרים מכוונים.",
+    "ex_en": "-3, 0, 5 are integers."
+   },
+   {
+    "he": "מספר שלילי",
+    "tr": "mispar shlili",
+    "en": "negative number",
+    "def": "A number less than zero, written with a minus sign.",
+    "ex_he": "-4 < 0",
+    "ex_en": "-4 < 0"
+   },
+   {
+    "he": "מספר נגדי",
+    "tr": "mispar negdi",
+    "en": "opposite number",
+    "def": "The number at the same distance from zero on the other side.",
+    "ex_he": "הנגדי של 5 הוא -5.",
+    "ex_en": "The opposite of 5 is -5."
+   },
+   {
+    "he": "חיובי",
+    "tr": "chiyuvi",
+    "en": "positive",
+    "def": "Greater than zero.",
+    "ex_he": "7 > 0, לכן 7 חיובי.",
+    "ex_en": "7 > 0, so 7 is positive."
+   },
+   {
+    "he": "אפס",
+    "tr": "efes",
+    "en": "zero",
+    "def": "The number 0, between the negative and positive numbers.",
+    "ex_he": "-2 + 2 = 0",
+    "ex_en": "-2 + 2 = 0"
+   },
+   {
+    "he": "מתחת לאפס",
+    "tr": "mitachat la'efes",
+    "en": "below zero",
+    "def": "Less than zero, like a cold temperature.",
+    "ex_he": "-5 מעלות = 5 מעלות מתחת לאפס.",
+    "ex_en": "-5 degrees = 5 degrees below zero."
+   },
+   {
+    "he": "ישר המספרים",
+    "tr": "yashar hamisparim",
+    "en": "number line",
+    "def": "A line with numbers in order; farther right means greater.",
+    "ex_he": "על ישר המספרים -2 מימין ל־-7, לכן -2 > -7.",
+    "ex_en": "On the number line -2 is to the right of -7, so -2 > -7."
+   },
+   {
+    "he": "טמפרטורה",
+    "tr": "temperatura",
+    "en": "temperature",
+    "def": "How hot or cold it is, in degrees.",
+    "ex_he": "טמפרטורה 3 מעלות, ירדה ב־5: 3 - 5 = -2",
+    "ex_en": "Temperature 3 degrees, dropped by 5: 3 - 5 = -2"
+   },
+   {
+    "he": "מעלות",
+    "tr": "ma'alot",
+    "en": "degrees",
+    "def": "The unit for temperature (°).",
+    "ex_he": "-1 + 4 = 3 מעלות",
+    "ex_en": "-1 + 4 = 3 degrees"
+   },
+   {
+    "he": "עלייה",
+    "tr": "aliya",
+    "en": "rise",
+    "def": "Going up; a rise means adding.",
+    "ex_he": "-2, עלייה של 6: -2 + 6 = 4",
+    "ex_en": "-2, a rise of 6: -2 + 6 = 4"
+   },
+   {
+    "he": "ירידה",
+    "tr": "yerida",
+    "en": "drop",
+    "def": "Going down; a drop means subtracting.",
+    "ex_he": "4, ירידה של 6: 4 - 6 = -2",
+    "ex_en": "4, a drop of 6: 4 - 6 = -2"
+   },
+   {
+    "he": "מרחק",
+    "tr": "merchak",
+    "en": "distance",
+    "def": "How far a number is from zero; always positive.",
+    "ex_he": "המרחק של -6 מאפס הוא 6.",
+    "ex_en": "The distance of -6 from zero is 6."
+   },
+   {
+    "he": "ימינה",
+    "tr": "yemina",
+    "en": "to the right",
+    "def": "Moving right on the number line means bigger.",
+    "ex_he": "מ־-3 זזים 5 ימינה: -3 + 5 = 2",
+    "ex_en": "From -3 move 5 to the right: -3 + 5 = 2"
+   },
+   {
+    "he": "שמאלה",
+    "tr": "smola",
+    "en": "to the left",
+    "def": "Moving left on the number line means smaller.",
+    "ex_he": "מ־2 זזים 5 שמאלה: 2 - 5 = -3",
+    "ex_en": "From 2 move 5 to the left: 2 - 5 = -3"
+   },
+   {
+    "he": "קומה",
+    "tr": "koma",
+    "en": "floor",
+    "def": "A level of a building; floors below the entrance are negative.",
+    "ex_he": "קומה -2 היא 2 קומות מתחת לכניסה.",
+    "ex_en": "Floor -2 is 2 floors below the entrance."
+   }
+  ],
+  "s18pow": [
+   {
+    "he": "חזקה",
+    "tr": "chezka",
+    "en": "power",
+    "def": "A number multiplied by itself a few times.",
+    "ex_he": "4² = 4 × 4 = 16",
+    "ex_en": "4² = 4 × 4 = 16"
+   },
+   {
+    "he": "בחזקת",
+    "tr": "bechezkat",
+    "en": "to the power of",
+    "def": "Tells how many times to multiply the number by itself.",
+    "ex_he": "2 בחזקת 3: 2 × 2 × 2 = 8",
+    "ex_en": "2 to the power of 3: 2 × 2 × 2 = 8"
+   },
+   {
+    "he": "ריבוע",
+    "tr": "ribua",
+    "en": "square",
+    "def": "A shape with 4 equal sides; also a number times itself.",
+    "ex_he": "5² = 5 × 5 = 25",
+    "ex_en": "5² = 5 × 5 = 25"
+   },
+   {
+    "he": "קובייה",
+    "tr": "kubiya",
+    "en": "cube",
+    "def": "A box with 6 equal square faces; also a number to the power of 3.",
+    "ex_he": "3³ = 3 × 3 × 3 = 27",
+    "ex_en": "3³ = 3 × 3 × 3 = 27"
+   },
+   {
+    "he": "שורש ריבועי",
+    "tr": "shoresh ribu'i",
+    "en": "square root",
+    "def": "The number that, times itself, gives the number you have.",
+    "ex_he": "השורש הריבועי של 49 הוא 7, כי 7 × 7 = 49.",
+    "ex_en": "The square root of 49 is 7, because 7 × 7 = 49."
+   },
+   {
+    "he": "צלע",
+    "tr": "tzela",
+    "en": "side",
+    "def": "One edge of a shape.",
+    "ex_he": "ריבוע עם צלע 6 ס״מ: שטח 6 × 6 = 36 סמ״ר",
+    "ex_en": "A square with a 6 cm side: area 6 × 6 = 36 cm²"
+   },
+   {
+    "he": "שטח",
+    "tr": "shetach",
+    "en": "area",
+    "def": "How much flat space a shape covers.",
+    "ex_he": "שטח ריבוע עם צלע 4: 4 × 4 = 16",
+    "ex_en": "Area of a square with side 4: 4 × 4 = 16"
+   },
+   {
+    "he": "נפח",
+    "tr": "nefach",
+    "en": "volume",
+    "def": "How much space a solid takes up.",
+    "ex_he": "נפח קובייה עם צלע 2: 2 × 2 × 2 = 8 סמ״ק",
+    "ex_en": "Volume of a cube with side 2: 2 × 2 × 2 = 8 cm³"
+   },
+   {
+    "he": "ביטוי",
+    "tr": "bitui",
+    "en": "expression",
+    "def": "Numbers and operations written together, like 2³ + 1.",
+    "ex_he": "2³ + 1 = 8 + 1 = 9",
+    "ex_en": "2³ + 1 = 8 + 1 = 9"
+   },
+   {
+    "he": "ערך",
+    "tr": "erech",
+    "en": "value",
+    "def": "What an expression equals.",
+    "ex_he": "הערך של 3² הוא 9.",
+    "ex_en": "The value of 3² is 9."
+   },
+   {
+    "he": "בעצמו",
+    "tr": "be'atzmo",
+    "en": "by itself",
+    "def": "Multiplying a number by the same number.",
+    "ex_he": "6 כפול עצמו: 6 × 6 = 36",
+    "ex_en": "6 times itself: 6 × 6 = 36"
+   },
+   {
+    "he": "סמ״ר",
+    "tr": "sentimeter meruba",
+    "en": "square centimeters (cm²)",
+    "def": "The unit for area in centimeters.",
+    "ex_he": "3 × 3 = 9 סמ״ר",
+    "ex_en": "3 × 3 = 9 cm²"
+   },
+   {
+    "he": "סמ״ק",
+    "tr": "samak",
+    "en": "cubic centimeters (cm³)",
+    "def": "The unit for volume in centimeters.",
+    "ex_he": "3 × 3 × 3 = 27 סמ״ק",
+    "ex_en": "3 × 3 × 3 = 27 cm³"
+   },
+   {
+    "he": "מ״ר",
+    "tr": "meter meruba",
+    "en": "square meters (m²)",
+    "def": "The unit for area in meters.",
+    "ex_he": "גינה 5 × 5 = 25 מ״ר",
+    "ex_en": "A garden 5 × 5 = 25 m²"
+   }
+  ],
+  "s18avg": [
+   {
+    "he": "ממוצע",
+    "tr": "memutza",
+    "en": "average",
+    "def": "Add all the values, then divide by how many there are.",
+    "ex_he": "(70 + 80 + 90) ÷ 3 = 80",
+    "ex_en": "(70 + 80 + 90) ÷ 3 = 80"
+   },
+   {
+    "he": "ממוצע משוקלל",
+    "tr": "memutza meshuklal",
+    "en": "weighted average",
+    "def": "An average where bigger groups count more.",
+    "ex_he": "(2 × 90 + 1 × 60) ÷ 3 = 80",
+    "ex_en": "(2 × 90 + 1 × 60) ÷ 3 = 80"
+   },
+   {
+    "he": "ערך",
+    "tr": "erech",
+    "en": "value",
+    "def": "One number in the list.",
+    "ex_he": "בערכים 4, 6, 8 יש 3 ערכים.",
+    "ex_en": "The values 4, 6, 8 are 3 values."
+   },
+   {
+    "he": "ערך חסר",
+    "tr": "erech chaser",
+    "en": "missing value",
+    "def": "A number in the list that you need to find.",
+    "ex_he": "ממוצע 5 של 3 מספרים: 5 × 3 = 15, ו־15 - 4 - 6 = 5",
+    "ex_en": "Average 5 of 3 numbers: 5 × 3 = 15, and 15 - 4 - 6 = 5"
+   },
+   {
+    "he": "סכום",
+    "tr": "schum",
+    "en": "sum",
+    "def": "The answer when you add numbers.",
+    "ex_he": "הסכום של 4, 6, 8: 4 + 6 + 8 = 18",
+    "ex_en": "The sum of 4, 6, 8: 4 + 6 + 8 = 18"
+   },
+   {
+    "he": "ציון",
+    "tr": "tziyun",
+    "en": "score",
+    "def": "The grade you get on a test.",
+    "ex_he": "ציונים 80 ו־90: (80 + 90) ÷ 2 = 85",
+    "ex_en": "Scores 80 and 90: (80 + 90) ÷ 2 = 85"
+   },
+   {
+    "he": "מבחן",
+    "tr": "mivchan",
+    "en": "test",
+    "def": "A set of questions to check what you learned.",
+    "ex_he": "ב־4 מבחנים ממוצע 80: סכום 4 × 80 = 320",
+    "ex_en": "4 tests with an average of 80: sum 4 × 80 = 320"
+   },
+   {
+    "he": "מחברים",
+    "tr": "mechabrim",
+    "en": "add",
+    "def": "Put amounts together.",
+    "ex_he": "מחברים: 4 + 6 + 8 = 18",
+    "ex_en": "Add: 4 + 6 + 8 = 18"
+   },
+   {
+    "he": "מחלקים",
+    "tr": "mechalkim",
+    "en": "divide",
+    "def": "Split into equal groups.",
+    "ex_he": "מחלקים במספר הערכים: 18 ÷ 3 = 6",
+    "ex_en": "Divide by the number of values: 18 ÷ 3 = 6"
+   },
+   {
+    "he": "מחסרים",
+    "tr": "mechasrim",
+    "en": "subtract",
+    "def": "Take an amount away.",
+    "ex_he": "מחסרים את הידועים: 20 - 7 - 8 = 5",
+    "ex_en": "Subtract the known ones: 20 - 7 - 8 = 5"
+   },
+   {
+    "he": "קבוצה",
+    "tr": "kvutza",
+    "en": "group",
+    "def": "A set of people or things counted together.",
+    "ex_he": "קבוצה של 2 עם ממוצע 90 וקבוצה של 1 עם 60: (180 + 60) ÷ 3 = 80",
+    "ex_en": "A group of 2 with average 90 and a group of 1 with 60: (180 + 60) ÷ 3 = 80"
+   },
+   {
+    "he": "אמצע",
+    "tr": "emtza",
+    "en": "middle",
+    "def": "Exactly halfway between two numbers.",
+    "ex_he": "האמצע בין 60 ל־90 הוא 75.",
+    "ex_en": "The middle between 60 and 90 is 75."
+   },
+   {
+    "he": "גובה",
+    "tr": "gova",
+    "en": "height",
+    "def": "How tall someone or something is.",
+    "ex_he": "גבהים 140 ו־150 ס״מ: (140 + 150) ÷ 2 = 145",
+    "ex_en": "Heights 140 and 150 cm: (140 + 150) ÷ 2 = 145"
+   }
+  ],
+  "s18prob": [
+   {
+    "he": "הסתברות",
+    "tr": "histabrut",
+    "en": "probability",
+    "def": "How likely something is, written as a fraction.",
+    "ex_he": "2 אדומים מתוך 6 כדורים: 2/6 = 1/3",
+    "ex_en": "2 red out of 6 balls: 2/6 = 1/3"
+   },
+   {
+    "he": "ודאי",
+    "tr": "vaday",
+    "en": "certain",
+    "def": "It will always happen.",
+    "ex_he": "קובייה רגילה — לקבל מספר בין 1 ל־6: הסתברות 6/6 = 1",
+    "ex_en": "A regular die — rolling a number from 1 to 6: probability 6/6 = 1"
+   },
+   {
+    "he": "אפשרי",
+    "tr": "efshari",
+    "en": "possible",
+    "def": "It can happen, but it does not have to.",
+    "ex_he": "לקבל 4 בקובייה: 1/6",
+    "ex_en": "Rolling a 4 on a die: 1/6"
+   },
+   {
+    "he": "בלתי אפשרי",
+    "tr": "bilti efshari",
+    "en": "impossible",
+    "def": "It can never happen.",
+    "ex_he": "לקבל 9 בקובייה: 0/6 = 0",
+    "ex_en": "Rolling a 9 on a die: 0/6 = 0"
+   },
+   {
+    "he": "אירוע",
+    "tr": "eru'a",
+    "en": "event",
+    "def": "Something that may or may not happen.",
+    "ex_he": "האירוע \"לקבל מספר זוגי\": 3/6 = 1/2",
+    "ex_en": "The event \"rolling an even number\": 3/6 = 1/2"
+   },
+   {
+    "he": "תוצאות",
+    "tr": "totza'ot",
+    "en": "outcomes",
+    "def": "All the results that can happen.",
+    "ex_he": "בקובייה 6 תוצאות: 1, 2, 3, 4, 5, 6.",
+    "ex_en": "A die has 6 outcomes: 1, 2, 3, 4, 5, 6."
+   },
+   {
+    "he": "סיכוי",
+    "tr": "sikui",
+    "en": "chance",
+    "def": "How likely something is.",
+    "ex_he": "סיכוי של 2 מתוך 6 = 1/3",
+    "ex_en": "A chance of 2 out of 6 = 1/3"
+   },
+   {
+    "he": "קובייה",
+    "tr": "kubiya",
+    "en": "die (number cube)",
+    "def": "A cube with the numbers 1 to 6 for games.",
+    "ex_he": "מספר גדול מ־4: 5 או 6, כלומר 2/6 = 1/3",
+    "ex_en": "A number greater than 4: 5 or 6, so 2/6 = 1/3"
+   },
+   {
+    "he": "מטבע",
+    "tr": "matbe'a",
+    "en": "coin",
+    "def": "A coin has 2 sides.",
+    "ex_he": "הסתברות לצד אחד: 1/2",
+    "ex_en": "Probability of one side: 1/2"
+   },
+   {
+    "he": "מספר זוגי",
+    "tr": "mispar zugi",
+    "en": "even number",
+    "def": "A number you can split into 2 equal whole parts: 2, 4, 6…",
+    "ex_he": "בקובייה 3 זוגיים: 3/6 = 1/2",
+    "ex_en": "A die has 3 even numbers: 3/6 = 1/2"
+   },
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "Probability is written as a fraction.",
+    "ex_he": "3 מתוך 4 = 3/4",
+    "ex_en": "3 out of 4 = 3/4"
+   },
+   {
+    "he": "צמצום",
+    "tr": "tzimtzum",
+    "en": "simplifying",
+    "def": "Dividing top and bottom by the same number.",
+    "ex_he": "2/6 = 1/3",
+    "ex_en": "2/6 = 1/3"
+   },
+   {
+    "he": "ניסיון",
+    "tr": "nisayon",
+    "en": "try (trial)",
+    "def": "One time doing the experiment, like one roll.",
+    "ex_he": "ודאי — קורה בכל ניסיון: 6/6 = 1",
+    "ex_en": "Certain — it happens on every try: 6/6 = 1"
+   },
+   {
+    "he": "גלגל מזל",
+    "tr": "galgal mazal",
+    "en": "spinner",
+    "def": "A wheel split into parts that you spin.",
+    "ex_he": "גלגל של 8 חלקים, 2 כחולים: 2/8 = 1/4",
+    "ex_en": "A spinner with 8 parts, 2 blue: 2/8 = 1/4"
+   },
+   {
+    "he": "אפשרויות",
+    "tr": "efsharuyot",
+    "en": "possibilities",
+    "def": "The different ways something can turn out.",
+    "ex_he": "מספרים גדולים מ־3 בקובייה: 3 אפשרויות מתוך 6 = 1/2",
+    "ex_en": "Numbers greater than 3 on a die: 3 possibilities out of 6 = 1/2"
+   },
+   {
+    "he": "מתוך",
+    "tr": "mitoch",
+    "en": "out of",
+    "def": "Tells you the number of all the outcomes.",
+    "ex_he": "1 מתוך 4 = 1/4",
+    "ex_en": "1 out of 4 = 1/4"
+   }
+  ],
+  "s18mix": [
+   {
+    "he": "בעיה רב־שלבית",
+    "tr": "be'aya rav-shlavit",
+    "en": "multi-step problem",
+    "def": "A problem you solve in a few steps, one after another.",
+    "ex_he": "שלב 1: 30 + 20 = 50. שלב 2: 100 - 50 = 50",
+    "ex_en": "Step 1: 30 + 20 = 50. Step 2: 100 - 50 = 50"
+   },
+   {
+    "he": "שלב",
+    "tr": "shalav",
+    "en": "step",
+    "def": "One part of solving a problem.",
+    "ex_he": "שלב 1: 3 × 60 = 180",
+    "ex_en": "Step 1: 3 × 60 = 180"
+   },
+   {
+    "he": "עודף",
+    "tr": "odef",
+    "en": "change (money back)",
+    "def": "The money you get back when you pay too much.",
+    "ex_he": "שילמה 100 על 70: עודף 100 - 70 = 30",
+    "ex_en": "Paid 100 for 70: change 100 - 70 = 30"
+   },
+   {
+    "he": "הנחה",
+    "tr": "hanacha",
+    "en": "discount",
+    "def": "An amount taken off the price.",
+    "ex_he": "הנחה של 10% על 80: 80 ÷ 10 = 8",
+    "ex_en": "A 10% discount on 80: 80 ÷ 10 = 8"
+   },
+   {
+    "he": "מחיר",
+    "tr": "mechir",
+    "en": "price",
+    "def": "How much something costs.",
+    "ex_he": "מחיר אחרי הנחה: 80 - 8 = 72",
+    "ex_en": "Price after the discount: 80 - 8 = 72"
+   },
+   {
+    "he": "סכום",
+    "tr": "schum",
+    "en": "sum",
+    "def": "The answer when you add numbers.",
+    "ex_he": "סכום הקנייה: 45 + 25 = 70",
+    "ex_en": "The total of the purchase: 45 + 25 = 70"
+   },
+   {
+    "he": "שטר",
+    "tr": "shtar",
+    "en": "bill (paper money)",
+    "def": "Paper money, like a 100-shekel bill.",
+    "ex_he": "שטר של 100: 100 - 72 = 28 עודף",
+    "ex_en": "A 100 bill: 100 - 72 = 28 change"
+   },
+   {
+    "he": "מהירות",
+    "tr": "mehirut",
+    "en": "speed",
+    "def": "How far you go in one hour.",
+    "ex_he": "80 קמ״ש במשך 2 שעות: 80 × 2 = 160 ק״מ",
+    "ex_en": "80 km/h for 2 hours: 80 × 2 = 160 km"
+   },
+   {
+    "he": "קמ״ש",
+    "tr": "kamash",
+    "en": "km/h (kilometers per hour)",
+    "def": "Kilometers driven in one hour.",
+    "ex_he": "60 קמ״ש × 3 שעות = 180 ק״מ",
+    "ex_en": "60 km/h × 3 hours = 180 km"
+   },
+   {
+    "he": "ק״מ",
+    "tr": "kilometer",
+    "en": "km (kilometer)",
+    "def": "A long unit of distance; 1 km = 1,000 m.",
+    "ex_he": "300 - 180 = 120 ק״מ",
+    "ex_en": "300 - 180 = 120 km"
+   },
+   {
+    "he": "מרחק",
+    "tr": "merchak",
+    "en": "distance",
+    "def": "How far it is from one place to another.",
+    "ex_he": "מרחק 300 ק״מ, נסעו 180: נשארו 300 - 180 = 120",
+    "ex_en": "A distance of 300 km, drove 180: 300 - 180 = 120 left"
+   },
+   {
+    "he": "חיסכון",
+    "tr": "chisachon",
+    "en": "savings",
+    "def": "Money you do not have to pay.",
+    "ex_he": "הנחה של 20% על 50: חיסכון 50 ÷ 5 = 10",
+    "ex_en": "A 20% discount on 50: savings 50 ÷ 5 = 10"
+   },
+   {
+    "he": "שעות",
+    "tr": "sha'ot",
+    "en": "hours",
+    "def": "A unit of time; 1 hour = 60 minutes.",
+    "ex_he": "2 שעות × 50 קמ״ש = 100 ק״מ",
+    "ex_en": "2 hours × 50 km/h = 100 km"
+   },
+   {
+    "he": "אחוזים",
+    "tr": "achuzim",
+    "en": "percents",
+    "def": "Parts out of 100, written %.",
+    "ex_he": "25% מתוך 40 = 10",
+    "ex_en": "25% of 40 = 10"
+   },
+   {
+    "he": "שברים",
+    "tr": "shvarim",
+    "en": "fractions",
+    "def": "Numbers that show equal parts of a whole.",
+    "ex_he": "1/4 מתוך 40 = 10",
+    "ex_en": "1/4 of 40 = 10"
+   },
+   {
+    "he": "עשרוניים",
+    "tr": "esroniyim",
+    "en": "decimals",
+    "def": "Numbers with a decimal point, like 2.5.",
+    "ex_he": "2.5 + 1.5 = 4",
+    "ex_en": "2.5 + 1.5 = 4"
+   }
+  ],
+  "s17numline": [
+   {
+    "he": "ישר המספרים",
+    "tr": "yashar hamisparim",
+    "en": "number line",
+    "def": "A line with numbers in order; farther right means greater.",
+    "ex_he": "על ישר המספרים 2.4 מימין ל־2.1.",
+    "ex_en": "On the number line 2.4 is to the right of 2.1."
+   },
+   {
+    "he": "עשרוניים",
+    "tr": "esroniyim",
+    "en": "decimals",
+    "def": "Numbers with a decimal point, like 2.5.",
+    "ex_he": "2.5 ו־2.75 הם עשרוניים.",
+    "ex_en": "2.5 and 2.75 are decimals."
+   },
+   {
+    "he": "בין",
+    "tr": "bein",
+    "en": "between",
+    "def": "Greater than one number and less than the other.",
+    "ex_he": "2.35 בין 2.3 ל־2.4",
+    "ex_en": "2.35 is between 2.3 and 2.4"
+   },
+   {
+    "he": "קרוב ביותר",
+    "tr": "karov beyoter",
+    "en": "closest",
+    "def": "The one with the smallest distance.",
+    "ex_he": "מבין 2.5 ו־2.9, הקרוב ביותר ל־3 הוא 2.9, כי 3 - 2.9 = 0.1",
+    "ex_en": "Of 2.5 and 2.9, the closest to 3 is 2.9, because 3 - 2.9 = 0.1"
+   },
+   {
+    "he": "מרחק",
+    "tr": "merchak",
+    "en": "distance",
+    "def": "How far apart two numbers are.",
+    "ex_he": "המרחק בין 1.2 ל־1.5: 1.5 - 1.2 = 0.3",
+    "ex_en": "The distance between 1.2 and 1.5: 1.5 - 1.2 = 0.3"
+   },
+   {
+    "he": "סדר",
+    "tr": "seder",
+    "en": "order",
+    "def": "Putting numbers one after another by size.",
+    "ex_he": "הסדר: 1.05, 1.5, 1.55",
+    "ex_en": "In order: 1.05, 1.5, 1.55"
+   },
+   {
+    "he": "מהקטן לגדול",
+    "tr": "mehakatan lagadol",
+    "en": "least to greatest",
+    "def": "Starting with the smallest number.",
+    "ex_he": "מהקטן לגדול: 0.3, 0.33, 0.4",
+    "ex_en": "Least to greatest: 0.3, 0.33, 0.4"
+   },
+   {
+    "he": "קטע",
+    "tr": "keta",
+    "en": "segment",
+    "def": "A part of the line between two points.",
+    "ex_he": "בקטע בין 1 ל־2 נמצא 1.5.",
+    "ex_en": "1.5 is in the segment between 1 and 2."
+   },
+   {
+    "he": "קצה",
+    "tr": "katze",
+    "en": "endpoint",
+    "def": "The start or end of a segment.",
+    "ex_he": "בקטע 1–2 הקצוות הם 1 ו־2.",
+    "ex_en": "In the segment 1–2 the endpoints are 1 and 2."
+   },
+   {
+    "he": "מדידה",
+    "tr": "medida",
+    "en": "measurement",
+    "def": "A number you get when you measure.",
+    "ex_he": "מדידה של 2.45 מטר",
+    "ex_en": "A measurement of 2.45 meters"
+   },
+   {
+    "he": "ספרה",
+    "tr": "sifra",
+    "en": "digit",
+    "def": "One of the symbols 0–9.",
+    "ex_he": "משווים ספרה אחר ספרה: 2.47 < 2.5",
+    "ex_en": "Compare digit by digit: 2.47 < 2.5"
+   },
+   {
+    "he": "גדול",
+    "tr": "gadol",
+    "en": "greater",
+    "def": "More than another number.",
+    "ex_he": "2.5 > 2.47",
+    "ex_en": "2.5 > 2.47"
+   },
+   {
+    "he": "קטן",
+    "tr": "katan",
+    "en": "less",
+    "def": "Smaller than another number.",
+    "ex_he": "1.09 < 1.1",
+    "ex_en": "1.09 < 1.1"
+   },
+   {
+    "he": "מעלות",
+    "tr": "ma'alot",
+    "en": "degrees",
+    "def": "The unit for temperature (°).",
+    "ex_he": "בין 12.5 ל־13.5 מעלות: 13 מעלות.",
+    "ex_en": "Between 12.5 and 13.5 degrees: 13 degrees."
+   }
+  ],
+  "s17decops": [
+   {
+    "he": "עשרוניים",
+    "tr": "esroniyim",
+    "en": "decimals",
+    "def": "Numbers with a decimal point, like 2.5.",
+    "ex_he": "1.25 + 0.5 = 1.75",
+    "ex_en": "1.25 + 0.5 = 1.75"
+   },
+   {
+    "he": "אלפיות",
+    "tr": "alfiyot",
+    "en": "thousandths",
+    "def": "The third place after the decimal point; 0.001 is one thousandth.",
+    "ex_he": "0.005 הם 5 אלפיות.",
+    "ex_en": "0.005 is 5 thousandths."
+   },
+   {
+    "he": "חיבור",
+    "tr": "chibur",
+    "en": "addition",
+    "def": "Putting amounts together, written +.",
+    "ex_he": "2.345 + 1.2 = 3.545",
+    "ex_en": "2.345 + 1.2 = 3.545"
+   },
+   {
+    "he": "חיסור",
+    "tr": "chisur",
+    "en": "subtraction",
+    "def": "Taking an amount away, written −.",
+    "ex_he": "5 - 1.375 = 3.625",
+    "ex_en": "5 - 1.375 = 3.625"
+   },
+   {
+    "he": "נקודה",
+    "tr": "nekuda",
+    "en": "decimal point",
+    "def": "The dot between the whole part and the decimal part.",
+    "ex_he": "ב־3.205 הנקודה אחרי ה־3.",
+    "ex_en": "In 3.205 the decimal point comes after the 3."
+   },
+   {
+    "he": "יישור",
+    "tr": "yishur",
+    "en": "lining up",
+    "def": "Writing the decimal points one under the other.",
+    "ex_he": "3.5 + 1.125 = 3.500 + 1.125 = 4.625",
+    "ex_en": "3.5 + 1.125 = 3.500 + 1.125 = 4.625"
+   },
+   {
+    "he": "חלק חסר",
+    "tr": "chelek chaser",
+    "en": "missing part",
+    "def": "The part you need to find to reach the total.",
+    "ex_he": "2.5 + ___ = 4, ולכן 4 - 2.5 = 1.5",
+    "ex_en": "2.5 + ___ = 4, so 4 - 2.5 = 1.5"
+   },
+   {
+    "he": "סכום",
+    "tr": "schum",
+    "en": "sum",
+    "def": "The answer when you add numbers.",
+    "ex_he": "הסכום של 1.2 ו־0.35: 1.2 + 0.35 = 1.55",
+    "ex_en": "The sum of 1.2 and 0.35: 1.2 + 0.35 = 1.55"
+   },
+   {
+    "he": "ספרה",
+    "tr": "sifra",
+    "en": "digit",
+    "def": "One of the symbols 0–9.",
+    "ex_he": "ב־2.345 הספרה השלישית אחרי הנקודה היא 5.",
+    "ex_en": "In 2.345 the third digit after the point is 5."
+   },
+   {
+    "he": "מקום",
+    "tr": "makom",
+    "en": "place",
+    "def": "The position of a digit in a number.",
+    "ex_he": "מחברים באותו מקום: 0.125 + 0.002 = 0.127",
+    "ex_en": "Add in the same place: 0.125 + 0.002 = 0.127"
+   },
+   {
+    "he": "אפסים",
+    "tr": "afasim",
+    "en": "zeros",
+    "def": "Zeros added at the end of a decimal do not change it.",
+    "ex_he": "3.5 = 3.500",
+    "ex_en": "3.5 = 3.500"
+   },
+   {
+    "he": "מחברים",
+    "tr": "mechabrim",
+    "en": "add",
+    "def": "Put amounts together.",
+    "ex_he": "מחברים: 0.75 + 0.25 = 1",
+    "ex_en": "Add: 0.75 + 0.25 = 1"
+   },
+   {
+    "he": "מחסרים",
+    "tr": "mechasrim",
+    "en": "subtract",
+    "def": "Take an amount away.",
+    "ex_he": "מחסרים: 2 - 0.25 = 1.75",
+    "ex_en": "Subtract: 2 - 0.25 = 1.75"
+   }
+  ],
+  "s17decmul": [
+   {
+    "he": "כפל",
+    "tr": "kefel",
+    "en": "multiplication",
+    "def": "Repeated adding, written ×.",
+    "ex_he": "1.2 × 3 = 3.6",
+    "ex_en": "1.2 × 3 = 3.6"
+   },
+   {
+    "he": "עשרוני",
+    "tr": "esroni",
+    "en": "decimal",
+    "def": "A number with a decimal point.",
+    "ex_he": "0.5 × 4 = 2",
+    "ex_en": "0.5 × 4 = 2"
+   },
+   {
+    "he": "עשירית",
+    "tr": "asirit",
+    "en": "tenth",
+    "def": "One of 10 equal parts; 0.1.",
+    "ex_he": "0.1 × 0.1 = 0.01 (עשירית × עשירית = מאית)",
+    "ex_en": "0.1 × 0.1 = 0.01 (a tenth × a tenth = a hundredth)"
+   },
+   {
+    "he": "מאית",
+    "tr": "me'it",
+    "en": "hundredth",
+    "def": "One of 100 equal parts; 0.01.",
+    "ex_he": "0.01 × 100 = 1",
+    "ex_en": "0.01 × 100 = 1"
+   },
+   {
+    "he": "נקודה",
+    "tr": "nekuda",
+    "en": "decimal point",
+    "def": "The dot between the whole part and the decimal part.",
+    "ex_he": "0.3 × 0.2 = 0.06 — שתי ספרות אחרי הנקודה.",
+    "ex_en": "0.3 × 0.2 = 0.06 — two digits after the point."
+   },
+   {
+    "he": "ספרות",
+    "tr": "sifrot",
+    "en": "digits",
+    "def": "The symbols 0–9 that make up a number.",
+    "ex_he": "1.25 × 2 = 2.5",
+    "ex_en": "1.25 × 2 = 2.5"
+   },
+   {
+    "he": "מספרים שלמים",
+    "tr": "misparim shlemim",
+    "en": "whole numbers",
+    "def": "Numbers with no decimal part.",
+    "ex_he": "12 × 3 = 36, לכן 1.2 × 3 = 3.6",
+    "ex_en": "12 × 3 = 36, so 1.2 × 3 = 3.6"
+   },
+   {
+    "he": "מלבן",
+    "tr": "malben",
+    "en": "rectangle",
+    "def": "A shape with 4 right angles.",
+    "ex_he": "מלבן 2.5 × 4 = 10 מ״ר",
+    "ex_en": "A rectangle 2.5 × 4 = 10 m²"
+   },
+   {
+    "he": "שטח",
+    "tr": "shetach",
+    "en": "area",
+    "def": "How much flat space a shape covers.",
+    "ex_he": "שטח מלבן 1.5 על 2: 1.5 × 2 = 3",
+    "ex_en": "Area of a 1.5 by 2 rectangle: 1.5 × 2 = 3"
+   },
+   {
+    "he": "מ״ר",
+    "tr": "meter meruba",
+    "en": "square meters (m²)",
+    "def": "The unit for area in meters.",
+    "ex_he": "2 × 3 = 6 מ״ר",
+    "ex_en": "2 × 3 = 6 m²"
+   },
+   {
+    "he": "מזיזים",
+    "tr": "mezizim",
+    "en": "move",
+    "def": "Shift the decimal point to a new place.",
+    "ex_he": "3.45 × 100 = 345",
+    "ex_en": "3.45 × 100 = 345"
+   },
+   {
+    "he": "ימינה",
+    "tr": "yemina",
+    "en": "to the right",
+    "def": "Multiplying by 10 moves the point to the right.",
+    "ex_he": "0.7 × 10 = 7",
+    "ex_en": "0.7 × 10 = 7"
+   },
+   {
+    "he": "מקומות",
+    "tr": "mekomot",
+    "en": "places",
+    "def": "How many digits the point moves.",
+    "ex_he": "× 1000 — 3 מקומות: 0.025 × 1000 = 25",
+    "ex_en": "× 1000 — 3 places: 0.025 × 1000 = 25"
+   },
+   {
+    "he": "גרם",
+    "tr": "gram",
+    "en": "gram",
+    "def": "A small unit of weight; 1,000 grams = 1 kg.",
+    "ex_he": "1.5 ק״ג = 1.5 × 1000 = 1500 גרם",
+    "ex_en": "1.5 kg = 1.5 × 1000 = 1500 grams"
+   },
+   {
+    "he": "מילימטרים",
+    "tr": "milimetrim",
+    "en": "millimeters",
+    "def": "A tiny unit of length; 10 mm = 1 cm.",
+    "ex_he": "4.5 ס״מ = 4.5 × 10 = 45 מילימטרים",
+    "ex_en": "4.5 cm = 4.5 × 10 = 45 millimeters"
+   },
+   {
+    "he": "סנטימטרים",
+    "tr": "sentimetrim",
+    "en": "centimeters",
+    "def": "A small unit of length; 100 cm = 1 m.",
+    "ex_he": "2.3 מטר = 2.3 × 100 = 230 סנטימטרים",
+    "ex_en": "2.3 meters = 2.3 × 100 = 230 centimeters"
+   }
+  ],
+  "s17decdiv": [
+   {
+    "he": "חילוק",
+    "tr": "chiluk",
+    "en": "division",
+    "def": "Splitting an amount into equal groups, written ÷.",
+    "ex_he": "4.8 ÷ 2 = 2.4",
+    "ex_en": "4.8 ÷ 2 = 2.4"
+   },
+   {
+    "he": "עשרוני",
+    "tr": "esroni",
+    "en": "decimal",
+    "def": "A number with a decimal point.",
+    "ex_he": "7 ÷ 2 = 3.5",
+    "ex_en": "7 ÷ 2 = 3.5"
+   },
+   {
+    "he": "שלם",
+    "tr": "shalem",
+    "en": "whole number",
+    "def": "A number with no decimal part.",
+    "ex_he": "9 ÷ 4 = 2.25",
+    "ex_en": "9 ÷ 4 = 2.25"
+   },
+   {
+    "he": "נקודה",
+    "tr": "nekuda",
+    "en": "decimal point",
+    "def": "The dot between the whole part and the decimal part.",
+    "ex_he": "6.3 ÷ 3 = 2.1",
+    "ex_en": "6.3 ÷ 3 = 2.1"
+   },
+   {
+    "he": "מזיזים",
+    "tr": "mezizim",
+    "en": "move",
+    "def": "Shift the decimal point to a new place.",
+    "ex_he": "45 ÷ 100 = 0.45",
+    "ex_en": "45 ÷ 100 = 0.45"
+   },
+   {
+    "he": "שמאלה",
+    "tr": "smola",
+    "en": "to the left",
+    "def": "Dividing by 10 moves the point to the left.",
+    "ex_he": "7.5 ÷ 10 = 0.75",
+    "ex_en": "7.5 ÷ 10 = 0.75"
+   },
+   {
+    "he": "מקומות",
+    "tr": "mekomot",
+    "en": "places",
+    "def": "How many digits the point moves.",
+    "ex_he": "÷ 1000 — 3 מקומות: 250 ÷ 1000 = 0.25",
+    "ex_en": "÷ 1000 — 3 places: 250 ÷ 1000 = 0.25"
+   },
+   {
+    "he": "בדיקה",
+    "tr": "bdika",
+    "en": "check",
+    "def": "Making sure the answer is right, here with multiplication.",
+    "ex_he": "7 ÷ 2 = 3.5, בדיקה: 3.5 × 2 = 7",
+    "ex_en": "7 ÷ 2 = 3.5, check: 3.5 × 2 = 7"
+   },
+   {
+    "he": "כפל",
+    "tr": "kefel",
+    "en": "multiplication",
+    "def": "The opposite operation of division, used to check.",
+    "ex_he": "2.4 × 2 = 4.8",
+    "ex_en": "2.4 × 2 = 4.8"
+   },
+   {
+    "he": "ליטר",
+    "tr": "liter",
+    "en": "liter",
+    "def": "A unit for liquids.",
+    "ex_he": "1.5 ליטר ב־3 בקבוקים: 1.5 ÷ 3 = 0.5 ליטר בכל בקבוק.",
+    "ex_en": "1.5 liters in 3 bottles: 1.5 ÷ 3 = 0.5 liter in each bottle."
+   },
+   {
+    "he": "גרם",
+    "tr": "gram",
+    "en": "gram",
+    "def": "A small unit of weight; 1,000 grams = 1 kg.",
+    "ex_he": "750 גרם = 750 ÷ 1000 = 0.75 ק״ג",
+    "ex_en": "750 grams = 750 ÷ 1000 = 0.75 kg"
+   },
+   {
+    "he": "מ״מ",
+    "tr": "milimeter",
+    "en": "mm (millimeters)",
+    "def": "A tiny unit of length; 10 mm = 1 cm.",
+    "ex_he": "25 מ״מ = 25 ÷ 10 = 2.5 ס״מ",
+    "ex_en": "25 mm = 25 ÷ 10 = 2.5 cm"
+   },
+   {
+    "he": "ס״מ",
+    "tr": "sentimeter",
+    "en": "cm (centimeters)",
+    "def": "A small unit of length; 100 cm = 1 m.",
+    "ex_he": "350 ס״מ = 350 ÷ 100 = 3.5 מטר",
+    "ex_en": "350 cm = 350 ÷ 100 = 3.5 meters"
+   },
+   {
+    "he": "חלקים שווים",
+    "tr": "chalakim shavim",
+    "en": "equal parts",
+    "def": "Pieces that are all exactly the same size.",
+    "ex_he": "3 מטר ל־4 חלקים שווים: 3 ÷ 4 = 0.75",
+    "ex_en": "3 meters cut into 4 equal parts: 3 ÷ 4 = 0.75"
+   },
+   {
+    "he": "תוצאה עשרונית",
+    "tr": "totza'a esronit",
+    "en": "decimal answer",
+    "def": "An answer that has a decimal point.",
+    "ex_he": "5 ÷ 4 = 1.25",
+    "ex_en": "5 ÷ 4 = 1.25"
+   }
+  ],
+  "s17fracmul": [
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "2/3 × 3/5 = 6/15",
+    "ex_en": "2/3 × 3/5 = 6/15"
+   },
+   {
+    "he": "כפל",
+    "tr": "kefel",
+    "en": "multiplication",
+    "def": "Here: taking a part of a part.",
+    "ex_he": "1/2 × 1/3 = 1/6",
+    "ex_en": "1/2 × 1/3 = 1/6"
+   },
+   {
+    "he": "מונה",
+    "tr": "mone",
+    "en": "numerator",
+    "def": "The top number; multiply numerator by numerator.",
+    "ex_he": "2/3 × 3/5: 2 × 3 = 6",
+    "ex_en": "2/3 × 3/5: 2 × 3 = 6"
+   },
+   {
+    "he": "מכנה",
+    "tr": "mechane",
+    "en": "denominator",
+    "def": "The bottom number; multiply denominator by denominator.",
+    "ex_he": "2/3 × 3/5: 3 × 5 = 15",
+    "ex_en": "2/3 × 3/5: 3 × 5 = 15"
+   },
+   {
+    "he": "מספר מעורב",
+    "tr": "mispar me'urav",
+    "en": "mixed number",
+    "def": "A whole number and a fraction together.",
+    "ex_he": "1 ו־1/2 × 1/3 = 3/2 × 1/3 = 1/2",
+    "ex_en": "1 1/2 × 1/3 = 3/2 × 1/3 = 1/2"
+   },
+   {
+    "he": "שבר מדומה",
+    "tr": "shever medume",
+    "en": "improper fraction",
+    "def": "A fraction whose numerator is bigger than or equal to its denominator.",
+    "ex_he": "2 ו־1/4 = 9/4",
+    "ex_en": "2 1/4 = 9/4"
+   },
+   {
+    "he": "לצמצם",
+    "tr": "letzamtzem",
+    "en": "simplify",
+    "def": "Divide the numerator and the denominator by the same number.",
+    "ex_he": "6/15 = 2/5",
+    "ex_en": "6/15 = 2/5"
+   },
+   {
+    "he": "תוצאה",
+    "tr": "totza'a",
+    "en": "result",
+    "def": "The answer you get after you calculate.",
+    "ex_he": "התוצאה של 3/4 × 2/3 היא 1/2.",
+    "ex_en": "The result of 3/4 × 2/3 is 1/2."
+   },
+   {
+    "he": "טעות נפוצה",
+    "tr": "ta'ut nefotza",
+    "en": "common mistake",
+    "def": "A mistake many kids make, so watch out for it.",
+    "ex_he": "1/2 × 1/3 = 1/6, לא 2/5.",
+    "ex_en": "1/2 × 1/3 = 1/6, not 2/5."
+   },
+   {
+    "he": "חלק",
+    "tr": "chelek",
+    "en": "part",
+    "def": "A piece of a whole or of an amount.",
+    "ex_he": "1/2 מהבנים, 1/2 מהכיתה: 1/2 × 1/2 = 1/4",
+    "ex_en": "1/2 of the boys, 1/2 of the class: 1/2 × 1/2 = 1/4"
+   },
+   {
+    "he": "כופלים",
+    "tr": "kofelim",
+    "en": "multiply",
+    "def": "Take a number a number of times.",
+    "ex_he": "כופלים: 3/4 × 4/5 = 12/20 = 3/5",
+    "ex_en": "Multiply: 3/4 × 4/5 = 12/20 = 3/5"
+   }
+  ],
+  "s17fracdiv": [
+   {
+    "he": "שבר",
+    "tr": "shever",
+    "en": "fraction",
+    "def": "A number that shows equal parts of a whole.",
+    "ex_he": "2/3 ÷ 4/5 = 5/6",
+    "ex_en": "2/3 ÷ 4/5 = 5/6"
+   },
+   {
+    "he": "חילוק",
+    "tr": "chiluk",
+    "en": "division",
+    "def": "Here: how many times one fraction fits into another.",
+    "ex_he": "1 ÷ 1/4 = 4",
+    "ex_en": "1 ÷ 1/4 = 4"
+   },
+   {
+    "he": "הופכי",
+    "tr": "hofchi",
+    "en": "reciprocal",
+    "def": "A fraction flipped upside down.",
+    "ex_he": "ההופכי של 4/5 הוא 5/4.",
+    "ex_en": "The reciprocal of 4/5 is 5/4."
+   },
+   {
+    "he": "הופכים",
+    "tr": "hofchim",
+    "en": "flip",
+    "def": "Swap the numerator and the denominator.",
+    "ex_he": "הופכים את 2/3 ומקבלים 3/2.",
+    "ex_en": "Flip 2/3 to get 3/2."
+   },
+   {
+    "he": "כופלים",
+    "tr": "kofelim",
+    "en": "multiply",
+    "def": "Take a number a number of times.",
+    "ex_he": "2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6",
+    "ex_en": "2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6"
+   },
+   {
+    "he": "מחלק",
+    "tr": "mechalek",
+    "en": "divisor",
+    "def": "The number you divide by; this is the fraction you flip.",
+    "ex_he": "ב־2/3 ÷ 4/5 המחלק הוא 4/5.",
+    "ex_en": "In 2/3 ÷ 4/5 the divisor is 4/5."
+   },
+   {
+    "he": "שלם",
+    "tr": "shalem",
+    "en": "whole number",
+    "def": "A number with no fraction part.",
+    "ex_he": "3 ÷ 1/2 = 3 × 2 = 6",
+    "ex_en": "3 ÷ 1/2 = 3 × 2 = 6"
+   },
+   {
+    "he": "חתיכות",
+    "tr": "chatichot",
+    "en": "pieces",
+    "def": "The parts you get after cutting.",
+    "ex_he": "2 מטר לחתיכות של 1/4: 2 ÷ 1/4 = 8 חתיכות",
+    "ex_en": "2 meters in pieces of 1/4: 2 ÷ 1/4 = 8 pieces"
+   },
+   {
+    "he": "טעות נפוצה",
+    "tr": "ta'ut nefotza",
+    "en": "common mistake",
+    "def": "A mistake many kids make, so watch out for it.",
+    "ex_he": "1/2 ÷ 1/4 = 1/2 × 4/1 = 2, לא 1/8.",
+    "ex_en": "1/2 ÷ 1/4 = 1/2 × 4/1 = 2, not 1/8."
+   },
+   {
+    "he": "ליטר",
+    "tr": "liter",
+    "en": "liter",
+    "def": "A unit for liquids.",
+    "ex_he": "3/4 ליטר במנות של 1/4 ליטר: 3/4 ÷ 1/4 = 3 מנות",
+    "ex_en": "3/4 liter in servings of 1/4 liter: 3/4 ÷ 1/4 = 3 servings"
+   }
+  ],
+  "s17pctadv": [
+   {
+    "he": "אחוז",
+    "tr": "achuz",
+    "en": "percent",
+    "def": "Parts out of 100, written %.",
+    "ex_he": "20% מתוך 50 = 10",
+    "ex_en": "20% of 50 = 10"
+   },
+   {
+    "he": "שינוי",
+    "tr": "shinui",
+    "en": "change",
+    "def": "How much a number went up or down.",
+    "ex_he": "מ־40 ל־50: שינוי של 50 - 40 = 10",
+    "ex_en": "From 40 to 50: a change of 50 - 40 = 10"
+   },
+   {
+    "he": "סכום השינוי",
+    "tr": "schum hashinui",
+    "en": "amount of change",
+    "def": "The number of shekels the price went up or down.",
+    "ex_he": "10% מתוך 60 = 6",
+    "ex_en": "10% of 60 = 6"
+   },
+   {
+    "he": "מחיר מקורי",
+    "tr": "mechir mekori",
+    "en": "original price",
+    "def": "The price before the change.",
+    "ex_he": "אחרי הנחה של 25% המחיר 60, כלומר 60 הם 75% מהמחיר המקורי: 60 ÷ 75 × 100 = 80",
+    "ex_en": "After a 25% discount the price is 60, so 60 is 75% of the original price: 60 ÷ 75 × 100 = 80"
+   },
+   {
+    "he": "חדש",
+    "tr": "chadash",
+    "en": "new",
+    "def": "The amount after the change.",
+    "ex_he": "המחיר החדש: 50 + 10 = 60",
+    "ex_en": "The new price: 50 + 10 = 60"
+   },
+   {
+    "he": "הנחה",
+    "tr": "hanacha",
+    "en": "discount",
+    "def": "An amount taken off the price.",
+    "ex_he": "הנחה של 25% על 40: 40 - 10 = 30",
+    "ex_en": "A 25% discount on 40: 40 - 10 = 30"
+   },
+   {
+    "he": "התייקרות",
+    "tr": "hitykrut",
+    "en": "price increase",
+    "def": "When a price goes up.",
+    "ex_he": "התייקרות של 10% על 50: 50 + 5 = 55",
+    "ex_en": "A 10% price increase on 50: 50 + 5 = 55"
+   },
+   {
+    "he": "מוסיפים",
+    "tr": "mosifim",
+    "en": "add on",
+    "def": "Put the change on top of the price.",
+    "ex_he": "מוסיפים: 200 + 20 = 220",
+    "ex_en": "Add on: 200 + 20 = 220"
+   },
+   {
+    "he": "מחסרים",
+    "tr": "mechasrim",
+    "en": "subtract",
+    "def": "Take the change away from the price.",
+    "ex_he": "מחסרים: 200 - 20 = 180",
+    "ex_en": "Subtract: 200 - 20 = 180"
+   },
+   {
+    "he": "עלה",
+    "tr": "ala",
+    "en": "went up",
+    "def": "Got bigger.",
+    "ex_he": "המחיר עלה מ־40 ל־50: 10 ÷ 40 × 100 = 25%",
+    "ex_en": "The price went up from 40 to 50: 10 ÷ 40 × 100 = 25%"
+   },
+   {
+    "he": "ירד",
+    "tr": "yarad",
+    "en": "went down",
+    "def": "Got smaller.",
+    "ex_he": "המחיר ירד מ־50 ל־40: 10 ÷ 50 × 100 = 20%",
+    "ex_en": "The price went down from 50 to 40: 10 ÷ 50 × 100 = 20%"
+   },
+   {
+    "he": "בדיקה",
+    "tr": "bdika",
+    "en": "check",
+    "def": "Making sure the answer is right.",
+    "ex_he": "בדיקה: 20% מתוך 100 = 20, ו־100 - 20 = 80",
+    "ex_en": "Check: 20% of 100 = 20, and 100 - 20 = 80"
+   },
+   {
+    "he": "מחיר",
+    "tr": "mechir",
+    "en": "price",
+    "def": "How much something costs.",
+    "ex_he": "מחיר 120, הנחה 10%: 120 - 12 = 108",
+    "ex_en": "Price 120, 10% discount: 120 - 12 = 108"
+   }
+  ]
+ }
+}

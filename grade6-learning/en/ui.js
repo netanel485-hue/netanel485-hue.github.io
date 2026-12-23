@@ -11,25 +11,6 @@
   function addCss(id,txt){var s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;s.textContent=txt;}(document.head||de).appendChild(s);}
   function onReady(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
 
-  /* ---------- the switch ---------- */
-  addCss('g6lang-css',
-    '#g6LangBtn{min-width:44px;height:44px;padding:0 10px;margin:0 2px;flex:none;border-radius:999px;border:2px solid var(--line,#D8E4D4);'
-    +'background:var(--card-focus,#fff);color:var(--ink,#1E4634);font:800 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.3px;'
-    +'cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}'
-    +'#g6LangBtn.g6-fixed{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));inset-inline-end:8px;z-index:45;box-shadow:0 2px 8px rgba(30,70,50,.14)}'
-    +'#g6LangBtn:focus-visible{outline:3px solid var(--accent,#F59E0B);outline-offset:2px}'
-    +'@media print{#g6LangBtn{display:none!important}}');
-  function addSwitch(){
-    if(document.getElementById('g6LangBtn')||!document.body)return;
-    var b=document.createElement('button');
-    b.id='g6LangBtn';b.type='button';b.setAttribute('translate','no');
-    b.textContent=EN?'עב':'EN';b.setAttribute('lang',EN?'he':'en');
-    b.setAttribute('aria-label',EN?'עברית':'English');
-    b.onclick=function(){try{if(EN)localStorage.removeItem(LS);else localStorage.setItem(LS,'en');}catch(e){}location.reload();};
-    var nav=document.querySelector('#hubTopbar .h-top-nav');
-    if(nav)nav.insertBefore(b,nav.firstChild);else{b.className='g6-fixed';document.body.appendChild(b);}
-  }
-  onReady(addSwitch);
   if(!EN)return;
 
   /* ---------- English mode ---------- */

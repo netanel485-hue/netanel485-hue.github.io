@@ -1,0 +1,983 @@
+{
+ "subject": "science",
+ "topics": {
+  "sci-earth": [
+   {
+    "he": "כדור הארץ",
+    "tr": "kadur ha-aretz",
+    "en": "Earth",
+    "def": "The planet we live on; it spins and moves around the Sun.",
+    "ex_he": "הסדר מהשמש: חמה, נוגה, כדור הארץ, מאדים.",
+    "ex_en": "The order from the sun: Mercury, Venus, Earth, Mars."
+   },
+   {
+    "he": "ירח",
+    "tr": "yare'ach",
+    "en": "moon",
+    "def": "Earth's natural satellite; it shines by reflecting sunlight.",
+    "ex_he": "מחזור הירח הוא כ־29.5 ימים, כלומר כחודש.",
+    "ex_en": "The moon's cycle is about 29.5 days, which is about a month."
+   },
+   {
+    "he": "שמש",
+    "tr": "shemesh",
+    "en": "sun",
+    "def": "The star at the center of our solar system that gives us light and heat.",
+    "ex_he": "בערב השמש במערב, ולכן הצל נופל למזרח.",
+    "ex_en": "In the evening the sun is in the west, so the shadow falls to the east."
+   },
+   {
+    "he": "ציר",
+    "tr": "tzir",
+    "en": "axis",
+    "def": "An imaginary line through the North and South Poles that Earth spins around.",
+    "ex_he": "בגלל נטיית הציר, העונות בשני חצאי הכדור הפוכות זו לזו.",
+    "ex_en": "Because of the tilted axis, the seasons in the two hemispheres are opposite."
+   },
+   {
+    "he": "סיבוב",
+    "tr": "sivuv",
+    "en": "spin",
+    "def": "Earth turning around its own axis, once every 24 hours.",
+    "ex_he": "כיוון הסיבוב קובע את כיוון התנועה הנראית של השמש בשמיים.",
+    "ex_en": "The direction of the spin decides which way the sun seems to move across the sky."
+   },
+   {
+    "he": "הקפה",
+    "tr": "hakafa",
+    "en": "orbit",
+    "def": "The path of one body traveling around another, like Earth around the Sun.",
+    "ex_he": "משך העונות תלוי במשך ההקפה סביב השמש.",
+    "ex_en": "How long the seasons last depends on how long the orbit around the sun takes."
+   },
+   {
+    "he": "כוכב לכת",
+    "tr": "kochav lechet",
+    "en": "planet",
+    "def": "A large body that orbits the Sun and does not make its own light.",
+    "ex_he": "הירח אינו כוכב לכת אלא לוויין המקיף את כדור הארץ.",
+    "ex_en": "The moon is not a planet. It is a satellite that orbits Earth."
+   },
+   {
+    "he": "לוויין",
+    "tr": "lavyan",
+    "en": "satellite",
+    "def": "An object that orbits a planet, like the Moon around Earth.",
+    "ex_he": "כל השאר שוגרו בידי אדם; הירח הוא לוויין טבעי של כדור הארץ.",
+    "ex_en": "All the others were launched by people; the moon is a natural satellite of Earth."
+   },
+   {
+    "he": "מופעי הירח",
+    "tr": "mofa'ei ha-yare'ach",
+    "en": "moon's phases",
+    "def": "The changing shapes of the lit part of the Moon that we see during a month.",
+    "ex_he": "מופעי הירח הם חלקים מעיגול — סהר, חצי וגיבנת; אין מופע מרובע.",
+    "ex_en": "The moon's phases are parts of a circle: crescent, half, and gibbous. There is no square phase."
+   },
+   {
+    "he": "מולד",
+    "tr": "molad",
+    "en": "new moon",
+    "def": "The phase when the Moon is between Earth and the Sun and we can't see it.",
+    "ex_he": "ממלא למולד עוברת מחצית מחזור הירח — כשבועיים.",
+    "ex_en": "From full moon to new moon is half of the moon's cycle, about two weeks."
+   },
+   {
+    "he": "ירח מלא",
+    "tr": "yare'ach male",
+    "en": "full moon",
+    "def": "The phase when we see the whole lit half of the Moon as a round disk.",
+    "ex_he": "הגיבנת נמצאת בין רבע ראשון לירח מלא: רוב הירח מואר.",
+    "ex_en": "The gibbous moon comes between the first quarter and the full moon: most of the moon is lit."
+   },
+   {
+    "he": "רבע ראשון",
+    "tr": "reva rishon",
+    "en": "first quarter",
+    "def": "The phase about a week after the new moon, when half of the Moon's face looks lit.",
+    "ex_he": "מרבע ראשון הירח הולך ומתמלא, וכעבור כשבוע הוא מלא.",
+    "ex_en": "After the first quarter the moon keeps filling in, and about a week later it is full."
+   },
+   {
+    "he": "סהר",
+    "tr": "sahar",
+    "en": "crescent",
+    "def": "A thin, curved sliver of the Moon that looks like a banana.",
+    "ex_he": "הירח מתמלא בהדרגה: מולד, סהר, רבע ראשון, גיבנת ומלא.",
+    "ex_en": "The moon fills in little by little: new, crescent, first quarter, gibbous, and full."
+   },
+   {
+    "he": "גיבנת",
+    "tr": "givenet",
+    "en": "gibbous",
+    "def": "A phase when more than half of the Moon's face is lit, but not all of it.",
+    "ex_he": "הגיבנת הגדלה היא השלב האחרון לפני הירח המלא.",
+    "ex_en": "The waxing gibbous is the last stage before the full moon."
+   },
+   {
+    "he": "ליקוי חמה",
+    "tr": "likui chama",
+    "en": "solar eclipse",
+    "def": "When the Moon passes between the Sun and Earth and blocks the Sun.",
+    "ex_he": "בליקוי חמה הירח עובר בין השמש לכדור הארץ ומסתיר את השמש.",
+    "ex_en": "In a solar eclipse, the moon passes between the sun and Earth and hides the sun."
+   },
+   {
+    "he": "ליקוי ירח",
+    "tr": "likui yare'ach",
+    "en": "lunar eclipse",
+    "def": "When Earth's shadow falls on the Moon.",
+    "ex_he": "בליקוי ירח כדור הארץ נמצא בין השמש לירח, וצלו מכהה את הירח.",
+    "ex_en": "In a lunar eclipse, Earth is between the sun and the moon, and Earth's shadow darkens the moon."
+   },
+   {
+    "he": "עונות",
+    "tr": "onot",
+    "en": "seasons",
+    "def": "The four parts of the year: summer, fall, winter and spring.",
+    "ex_he": "נטיית ציר כדור הארץ גורמת לעונות השנה.",
+    "ex_en": "The tilt of Earth's axis causes the seasons."
+   },
+   {
+    "he": "נטיית ציר",
+    "tr": "netiyat tzir",
+    "en": "tilt",
+    "def": "Earth's axis leans to one side; this lean causes the seasons.",
+    "ex_he": "בלי נטיית ציר, כל אזור מקבל אותה קרינה לאורך כל השנה.",
+    "ex_en": "With no tilt, each area would get the same amount of sunlight all year long."
+   },
+   {
+    "he": "קו המשווה",
+    "tr": "kav ha-mashve",
+    "en": "equator",
+    "def": "An imaginary line around the middle of Earth, halfway between the poles.",
+    "ex_he": "בקו המשווה היקף הסיבוב גדול יותר באותו זמן, ולכן המהירות גדולה יותר.",
+    "ex_en": "At the equator, the circle traveled in the same time is bigger, so the speed is greater."
+   },
+   {
+    "he": "קוטב",
+    "tr": "kotev",
+    "en": "pole",
+    "def": "One of the two ends of Earth's axis: the North Pole or the South Pole.",
+    "ex_he": "בקיץ הצפוני, סביב הקוטב הצפוני נשאר מואר גם כשהארץ מסתובבת — בגלל הנטייה.",
+    "ex_en": "In the northern summer, the area around the North Pole stays lit even as Earth spins, because of the tilt."
+   },
+   {
+    "he": "אטמוספרה",
+    "tr": "atmosfera",
+    "en": "atmosphere",
+    "def": "The layer of air that surrounds Earth.",
+    "ex_he": "מזג אוויר דורש אטמוספרה; לירח כמעט אין כזו.",
+    "ex_en": "Weather needs an atmosphere, and the moon has almost none."
+   },
+   {
+    "he": "שביט",
+    "tr": "shavit",
+    "en": "comet",
+    "def": "A ball of ice and dust that orbits the Sun and can grow a glowing tail.",
+    "ex_he": "קרינת השמש דוחפת את חומר השביט, ולכן הזנב פונה הרחק מהשמש.",
+    "ex_en": "The sun's radiation pushes the comet's material, so the tail points away from the sun."
+   },
+   {
+    "he": "כוכב הצפון",
+    "tr": "kochav ha-tzafon",
+    "en": "North Star",
+    "def": "A star that Earth's axis points to almost exactly, so it shows us where north is.",
+    "ex_he": "כוכב הצפון כמעט אינו משנה את מקומו, ולכן אפשר למצוא לפיו את הצפון.",
+    "ex_en": "The North Star hardly changes its place, so you can use it to find north."
+   },
+   {
+    "he": "נוגה",
+    "tr": "Noga",
+    "en": "Venus",
+    "def": "The second planet from the Sun and the brightest one in our night sky.",
+    "ex_he": "הסדר: חמה, נוגה, כדור הארץ, ואחריו מאדים — הרביעי.",
+    "ex_en": "The order: Mercury, Venus, Earth, and then Mars, the fourth."
+   },
+   {
+    "he": "מאדים",
+    "tr": "Ma'adim",
+    "en": "Mars",
+    "def": "The fourth planet from the Sun, known as the red planet.",
+    "ex_he": "פני מאדים אדמדמים בגלל אבק וסלעים עשירים בברזל מחומצן.",
+    "ex_en": "Mars's surface is reddish because of dust and rocks rich in rusted iron."
+   }
+  ],
+  "sci-energy": [
+   {
+    "he": "אנרגיה",
+    "tr": "energya",
+    "en": "energy",
+    "def": "The ability to make things happen: to move, heat, light up or make sound.",
+    "ex_he": "הצליל הוא אנרגיה העוברת באוויר בגלים.",
+    "ex_en": "The sound is energy that travels through the air in waves."
+   },
+   {
+    "he": "אנרגיית תנועה",
+    "tr": "energiyat tnu'a",
+    "en": "motion energy",
+    "def": "The energy something has because it is moving.",
+    "ex_he": "מנוע מסובב ציר — אנרגיית תנועה.",
+    "ex_en": "A motor turns a shaft: motion energy."
+   },
+   {
+    "he": "אנרגיית גובה",
+    "tr": "energiyat gova",
+    "en": "gravitational potential energy",
+    "def": "Energy stored in something because it is up high; it is released when it falls.",
+    "ex_he": "גוף מוגבה אוגר אנרגיית גובה שיכולה להפוך לתנועה בנפילה.",
+    "ex_en": "A raised object stores gravitational potential energy, which can turn into motion when it falls."
+   },
+   {
+    "he": "אנרגיה כימית",
+    "tr": "energya chimit",
+    "en": "chemical energy",
+    "def": "Energy stored in substances like food, fuel and batteries.",
+    "ex_he": "הטעינה מחזירה לסוללה אנרגיה כימית לשימוש נוסף.",
+    "ex_en": "Charging puts chemical energy back into the battery so it can be used again."
+   },
+   {
+    "he": "אנרגיית חום",
+    "tr": "energiyat chom",
+    "en": "heat energy",
+    "def": "The energy that makes things warm.",
+    "ex_he": "תנור חשמלי הופך אנרגיה חשמלית לאנרגיית חום.",
+    "ex_en": "An electric heater changes electrical energy into heat energy."
+   },
+   {
+    "he": "אנרגיית אור",
+    "tr": "energiyat or",
+    "en": "light energy",
+    "def": "Energy we can see as light, from the Sun or a lamp.",
+    "ex_he": "קרינת השמש היא אנרגיית אור המגיעה אל כדור הארץ.",
+    "ex_en": "The sun's rays are light energy that reaches Earth."
+   },
+   {
+    "he": "אנרגיית קול",
+    "tr": "energiyat kol",
+    "en": "sound energy",
+    "def": "Energy carried by vibrations that we hear as sound.",
+    "ex_he": "רמקול הופך אנרגיה חשמלית לאנרגיית קול.",
+    "ex_en": "A speaker changes electrical energy into sound energy."
+   },
+   {
+    "he": "אנרגיה חשמלית",
+    "tr": "energya chashmalit",
+    "en": "electrical energy",
+    "def": "Energy carried by an electric current through wires.",
+    "ex_he": "הגנרטור הוא ההפך מהמנוע: הוא הופך תנועה לאנרגיה חשמלית.",
+    "ex_en": "A generator is the opposite of a motor: it changes motion into electrical energy."
+   },
+   {
+    "he": "שרשרת המרות האנרגיה",
+    "tr": "sharsheret hamarot ha-energya",
+    "en": "energy chain",
+    "def": "The steps in which energy changes from one form to another.",
+    "ex_he": "בטורבינת רוח, שרשרת המרות האנרגיה עוברת מתנועת הרוח אל חשמל.",
+    "ex_en": "In a wind turbine, the energy chain goes from the motion of the wind to electricity."
+   },
+   {
+    "he": "מעגל חשמלי",
+    "tr": "ma'agal chashmali",
+    "en": "electric circuit",
+    "def": "A closed loop that electric current flows around.",
+    "ex_he": "במעגל חשמלי פשוט, הסוללה מניעה את הזרם.",
+    "ex_en": "In a simple electric circuit, the battery drives the current."
+   },
+   {
+    "he": "סוללה",
+    "tr": "solela",
+    "en": "battery",
+    "def": "A source of electricity that stores chemical energy.",
+    "ex_he": "הסוללה היא מקור האנרגיה המניע את הזרם במעגל.",
+    "ex_en": "The battery is the energy source that drives the current in the circuit."
+   },
+   {
+    "he": "נורה",
+    "tr": "nura",
+    "en": "bulb",
+    "def": "A device that turns electrical energy into light.",
+    "ex_he": "הנורה דלקה רק כשהחומר שבמעגל הוליך את הזרם.",
+    "ex_en": "The bulb lit up only when the material in the circuit carried the current."
+   },
+   {
+    "he": "זרם",
+    "tr": "zerem",
+    "en": "current",
+    "def": "The flow of electricity through a circuit.",
+    "ex_he": "כבל עבה נושא זרם גדול בלי להתחמם מדי.",
+    "ex_en": "A thick cable carries a large current without getting too hot."
+   },
+   {
+    "he": "מוליך",
+    "tr": "molich",
+    "en": "conductor",
+    "def": "A material that lets electricity pass through it, like copper.",
+    "ex_he": "נחושת היא מוליך טוב, ולכן חוטי חשמל עשויים ממנה.",
+    "ex_en": "Copper is a good conductor, so electric wires are made of it."
+   },
+   {
+    "he": "מבודד",
+    "tr": "mevudad",
+    "en": "insulator",
+    "def": "A material that does not let electricity pass, like plastic or rubber.",
+    "ex_he": "המתכת מוליכה חשמל, והעץ מבודד.",
+    "ex_en": "The metal conducts electricity, and the wood is an insulator."
+   },
+   {
+    "he": "מפסק",
+    "tr": "mafsek",
+    "en": "switch",
+    "def": "A part that opens or closes a circuit to turn something off or on.",
+    "ex_he": "בטור, פתיחת מפסק אחד מנתקת את כל המעגל.",
+    "ex_en": "In series, opening one switch breaks the whole circuit."
+   },
+   {
+    "he": "בטור",
+    "tr": "be-tur",
+    "en": "in series",
+    "def": "Connected one after another in a single loop, so the current has only one path.",
+    "ex_he": "נורה שרופה בטור היא נתק, ובמעגל פתוח אין זרם.",
+    "ex_en": "A burned-out bulb in series is a break, and in an open circuit there is no current."
+   },
+   {
+    "he": "במקביל",
+    "tr": "be-makbil",
+    "en": "in parallel",
+    "def": "Connected on separate branches, so each part has its own path for the current.",
+    "ex_he": "במקביל יש שני מסלולים, ודי בסגירת אחד מהם כדי להשלים מעגל.",
+    "ex_en": "In parallel there are two paths, and closing one of them is enough to complete a circuit."
+   },
+   {
+    "he": "אלקטרומגנט",
+    "tr": "elektromagnet",
+    "en": "electromagnet",
+    "def": "A magnet made by passing electric current through a coil of wire.",
+    "ex_he": "זרם גדול יותר יוצר אלקטרומגנט חזק יותר.",
+    "ex_en": "A larger current makes a stronger electromagnet."
+   },
+   {
+    "he": "טורבינה",
+    "tr": "turbina",
+    "en": "turbine",
+    "def": "A wheel with blades that is spun by wind, water or steam to make electricity.",
+    "ex_he": "הקיטור מסובב את הטורבינה, והיא מסובבת את הגנרטור.",
+    "ex_en": "The steam turns the turbine, and the turbine turns the generator."
+   },
+   {
+    "he": "דינמו",
+    "tr": "dinamo",
+    "en": "dynamo",
+    "def": "A small generator that turns motion into electricity, like on a bicycle.",
+    "ex_he": "הדינמו מייצר חשמל רק כשהגלגל מסתובב.",
+    "ex_en": "The dynamo makes electricity only while the wheel is turning."
+   },
+   {
+    "he": "תחנת כוח",
+    "tr": "tachanat ko'ach",
+    "en": "power station",
+    "def": "A place where large amounts of electricity are produced.",
+    "ex_he": "בתחנת כוח, הקיטור החם מסובב את הטורבינה.",
+    "ex_en": "In a power station, the hot steam turns the turbine."
+   },
+   {
+    "he": "חשמל סטטי",
+    "tr": "chashmal stati",
+    "en": "static electricity",
+    "def": "Electric charge that builds up on a surface, like when you rub a balloon on your hair.",
+    "ex_he": "השפשוף טוען את הבלון בחשמל סטטי המושך גופים קלים.",
+    "ex_en": "Rubbing charges the balloon with static electricity, which attracts light objects."
+   },
+   {
+    "he": "פחת",
+    "tr": "pachat",
+    "en": "ground-fault breaker",
+    "def": "A safety switch that cuts the power at once when current leaks, to prevent shocks.",
+    "ex_he": "הפחת מנתק את החשמל בבית כשיש דליפת זרם.",
+    "ex_en": "The ground-fault breaker cuts off the power in the house when current leaks."
+   }
+  ],
+  "sci-matter": [
+   {
+    "he": "חלקיקים",
+    "tr": "chelkikim",
+    "en": "particles",
+    "def": "The tiny pieces that all matter is made of.",
+    "ex_he": "בגז החלקיקים רחוקים זה מזה ונעים בחופשיות.",
+    "ex_en": "In a gas, the particles are far apart and move freely."
+   },
+   {
+    "he": "מצבי צבירה",
+    "tr": "matzvei tzvira",
+    "en": "states of matter",
+    "def": "The three forms matter can take: solid, liquid and gas.",
+    "ex_he": "יש שלושה מצבי צבירה: מוצק, נוזל וגז.",
+    "ex_en": "There are three states of matter: solid, liquid and gas."
+   },
+   {
+    "he": "מוצק",
+    "tr": "mutzak",
+    "en": "solid",
+    "def": "A state of matter with its own shape and volume, like ice.",
+    "ex_he": "מוצק שומר על צורתו ואינו מקבל את צורת הכלי.",
+    "ex_en": "A solid keeps its shape and doesn't take the shape of the container."
+   },
+   {
+    "he": "נוזל",
+    "tr": "nozel",
+    "en": "liquid",
+    "def": "A state of matter that flows and takes the shape of its container, like water.",
+    "ex_he": "נוזל זורם ומתאים את צורתו לצורת הכלי.",
+    "ex_en": "A liquid flows and fits its shape to the shape of the container."
+   },
+   {
+    "he": "גז",
+    "tr": "gaz",
+    "en": "gas",
+    "def": "A state of matter that spreads out to fill any container, like air.",
+    "ex_he": "גז מתפשט וממלא את כל הכלי.",
+    "ex_en": "A gas spreads out and fills the whole container."
+   },
+   {
+    "he": "אידוי",
+    "tr": "idui",
+    "en": "evaporation",
+    "def": "When a liquid slowly turns into a gas from its surface.",
+    "ex_he": "השמש מזרזת אידוי, אבל אידוי קורה גם בצל.",
+    "ex_en": "The sun speeds up evaporation, but evaporation happens in the shade too."
+   },
+   {
+    "he": "רתיחה",
+    "tr": "reticha",
+    "en": "boiling",
+    "def": "When a liquid is heated so much that it turns into gas all through it, with bubbles.",
+    "ex_he": "אידוי קורה מהפנים בלבד, ורתיחה קורה בכל הנוזל בבת אחת.",
+    "ex_en": "Evaporation happens only at the surface, and boiling happens in the whole liquid at once."
+   },
+   {
+    "he": "נקודת הרתיחה",
+    "tr": "nekudat ha-reticha",
+    "en": "boiling point",
+    "def": "The temperature at which a liquid boils; for pure water at sea level it is 100°C.",
+    "ex_he": "נקודת הרתיחה של מים נקיים בגובה פני הים היא 100 מעלות צלזיוס.",
+    "ex_en": "The boiling point of pure water at sea level is 100 degrees Celsius."
+   },
+   {
+    "he": "עיבוי",
+    "tr": "ibui",
+    "en": "condensation",
+    "def": "When a gas cools and turns back into a liquid, like drops on a cold glass.",
+    "ex_he": "טל על הדשא בבוקר קר הוא דוגמה לעיבוי.",
+    "ex_en": "Dew on the grass on a cold morning is an example of condensation."
+   },
+   {
+    "he": "נפח",
+    "tr": "nefach",
+    "en": "volume",
+    "def": "How much space something takes up.",
+    "ex_he": "באותו נפח, החומר הצפוף יותר הוא גם הכבד יותר.",
+    "ex_en": "With the same volume, the denser material is also the heavier one."
+   },
+   {
+    "he": "מסה",
+    "tr": "masa",
+    "en": "mass",
+    "def": "How much matter something contains, measured in grams.",
+    "ex_he": "גרם וקילוגרם הן יחידות מסה.",
+    "ex_en": "Grams and kilograms are units of mass."
+   },
+   {
+    "he": "צפיפות",
+    "tr": "tzfifut",
+    "en": "density",
+    "def": "How much mass is packed into a certain volume; it decides if something floats or sinks.",
+    "ex_he": "גוף שצפיפותו קטנה מצפיפות האוויר עולה בו למעלה.",
+    "ex_en": "Something with a lower density than air rises in it."
+   },
+   {
+    "he": "שינוי פיזי",
+    "tr": "shinui fizi",
+    "en": "physical change",
+    "def": "A change in shape or state where no new substance is made.",
+    "ex_he": "ההמסה אינה יוצרת חומר חדש, ולכן זהו שינוי פיזי הפיך.",
+    "ex_en": "Melting doesn't make a new substance, so it is a reversible physical change."
+   },
+   {
+    "he": "שינוי כימי",
+    "tr": "shinui chimi",
+    "en": "chemical change",
+    "def": "A change that makes a new substance, like burning or rusting.",
+    "ex_he": "בישול משנה את מבנה החלבון לצמיתות, וזהו שינוי כימי.",
+    "ex_en": "Cooking changes the structure of the protein for good, and that is a chemical change."
+   },
+   {
+    "he": "תערובת",
+    "tr": "ta'arovet",
+    "en": "mixture",
+    "def": "Two or more substances mixed together without making a new substance.",
+    "ex_he": "חול ומלח יחד הם תערובת, ואפשר להפריד ביניהם.",
+    "ex_en": "Sand and salt together are a mixture, and they can be separated."
+   },
+   {
+    "he": "תמיסה",
+    "tr": "tmisa",
+    "en": "solution",
+    "def": "A mixture in which one substance dissolves completely in another, like salt in water.",
+    "ex_he": "תמיסה רוויה היא תמיסה שכבר אינה יכולה להמיס עוד מהחומר.",
+    "ex_en": "A saturated solution is a solution that can't dissolve any more of the substance."
+   },
+   {
+    "he": "סינון",
+    "tr": "sinun",
+    "en": "filtering",
+    "def": "Separating solid bits from a liquid by passing it through a filter.",
+    "ex_he": "סינון מפריד בין חול למים.",
+    "ex_en": "Filtering separates sand from water."
+   },
+   {
+    "he": "מסננת",
+    "tr": "mesanenet",
+    "en": "strainer",
+    "def": "A tool with small holes that lets liquid through but holds back solid pieces.",
+    "ex_he": "מסננת מפרידה מוצק מנוזל לפי גודל, ולא שני נוזלים שאינם מתערבבים.",
+    "ex_en": "A strainer separates a solid from a liquid by size, not two liquids that don't mix."
+   },
+   {
+    "he": "טמפרטורה",
+    "tr": "temperatura",
+    "en": "temperature",
+    "def": "How hot or cold something is.",
+    "ex_he": "טמפרטורה גבוהה מזרזת המסה, כמו בחישה.",
+    "ex_en": "A high temperature speeds up dissolving, just like stirring."
+   },
+   {
+    "he": "מעלות",
+    "tr": "ma'alot",
+    "en": "degrees",
+    "def": "The units we use to measure temperature.",
+    "ex_he": "מדחום מראה את הטמפרטורה במעלות צלזיוס.",
+    "ex_en": "A thermometer shows the temperature in degrees Celsius."
+   },
+   {
+    "he": "מתפשט",
+    "tr": "mitpashet",
+    "en": "expands",
+    "def": "Gets bigger and takes up more space, usually when it is heated.",
+    "ex_he": "גז שמתפשט ועובר מנפח קטן לגדול סופג חום ומתקרר.",
+    "ex_en": "A gas that expands, going from a small volume to a big one, takes in heat and cools down."
+   },
+   {
+    "he": "אדי מים",
+    "tr": "edei mayim",
+    "en": "water vapor",
+    "def": "Water in the form of a gas; it is invisible.",
+    "ex_he": "אדי מים הם מים במצב גזי, אף שלרוב אינם נראים.",
+    "ex_en": "Water vapor is water in the gas state, even though you usually can't see it."
+   },
+   {
+    "he": "מגנט",
+    "tr": "magnet",
+    "en": "magnet",
+    "def": "An object that pulls iron toward it; it can separate iron from a mixture.",
+    "ex_he": "המגנט מושך את הברזל בלבד ומפריד אותו מהחול.",
+    "ex_en": "The magnet attracts only the iron and separates it from the sand."
+   }
+  ],
+  "sci-body": [
+   {
+    "he": "שלד",
+    "tr": "sheled",
+    "en": "skeleton",
+    "def": "All the bones of the body together; it holds the body up and protects it.",
+    "ex_he": "שלד התינוק גמיש ורב־עצמות, ועם הגדילה עצמות מתאחות ומתקשות.",
+    "ex_en": "A baby's skeleton is flexible and has many bones, and as it grows, bones join together and harden."
+   },
+   {
+    "he": "עצם",
+    "tr": "etzem",
+    "en": "bone",
+    "def": "A hard part of the skeleton.",
+    "ex_he": "עצם הירך היא העצם הארוכה והחזקה ביותר בגוף.",
+    "ex_en": "The thighbone is the longest and strongest bone in the body."
+   },
+   {
+    "he": "מפרק",
+    "tr": "mifrak",
+    "en": "joint",
+    "def": "A place where two bones meet and can move, like the knee.",
+    "ex_he": "בכתף יש מפרק כדורי המאפשר לזרוע לנוע כמעט לכל כיוון.",
+    "ex_en": "The shoulder has a ball-and-socket joint that lets the arm move in almost any direction."
+   },
+   {
+    "he": "שריר",
+    "tr": "shrir",
+    "en": "muscle",
+    "def": "A body part that contracts to make the body move.",
+    "ex_he": "התעמלות מחזקת את שריר הלב, את שרירי הגוף וגם את העצמות.",
+    "ex_en": "Exercise strengthens the heart muscle, the body's muscles, and the bones too."
+   },
+   {
+    "he": "עמוד השדרה",
+    "tr": "amud ha-shidra",
+    "en": "spine",
+    "def": "The column of bones down the middle of your back that protects the spinal cord.",
+    "ex_he": "עמוד השדרה מגין על חוט השדרה העובר בתוכו וגם תומך בעמידה זקופה.",
+    "ex_en": "The spine protects the spinal cord that runs inside it, and it also supports standing up straight."
+   },
+   {
+    "he": "צלעות",
+    "tr": "tzla'ot",
+    "en": "ribs",
+    "def": "Curved bones around the chest that protect the heart and lungs.",
+    "ex_he": "לרוב בני האדם יש 12 זוגות צלעות היוצרים את כלוב הצלעות.",
+    "ex_en": "Most people have 12 pairs of ribs, which form the rib cage."
+   },
+   {
+    "he": "גולגולת",
+    "tr": "gulgolet",
+    "en": "skull",
+    "def": "The bones of the head that protect the brain.",
+    "ex_he": "הגולגולת היא מעטפת עצם קשה המגינה על המוח הרך.",
+    "ex_en": "The skull is a hard shell of bone that protects the soft brain."
+   },
+   {
+    "he": "ריאות",
+    "tr": "re'ot",
+    "en": "lungs",
+    "def": "Two organs in the chest where oxygen enters the blood when we breathe.",
+    "ex_he": "בחזה יש שתי ריאות, אחת בכל צד של הלב.",
+    "ex_en": "There are two lungs in the chest, one on each side of the heart."
+   },
+   {
+    "he": "חמצן",
+    "tr": "chamtzan",
+    "en": "oxygen",
+    "def": "A gas in the air that every cell in the body needs.",
+    "ex_he": "תאי הדם האדומים נושאים חמצן מהריאות אל כל תאי הגוף.",
+    "ex_en": "Red blood cells carry oxygen from the lungs to all the cells of the body."
+   },
+   {
+    "he": "פחמן דו־חמצני",
+    "tr": "pachman du-chamtzani",
+    "en": "carbon dioxide",
+    "def": "A waste gas that the body breathes out.",
+    "ex_he": "הגוף צורך חמצן ופולט פחמן דו־חמצני, ולכן בנשיפה יש יותר ממנו.",
+    "ex_en": "The body uses oxygen and gives off carbon dioxide, so there is more of it when you breathe out."
+   },
+   {
+    "he": "קנה הנשימה",
+    "tr": "kne ha-neshima",
+    "en": "windpipe",
+    "def": "The tube that carries air from the throat to the lungs.",
+    "ex_he": "האוויר נכנס מהאף או מהפה, עובר בקנה הנשימה ומגיע לריאות.",
+    "ex_en": "Air comes in through the nose or mouth, passes through the windpipe, and reaches the lungs."
+   },
+   {
+    "he": "סרעפת",
+    "tr": "sar'efet",
+    "en": "diaphragm",
+    "def": "A sheet of muscle under the lungs that helps us breathe in and out.",
+    "ex_he": "הסרעפת היא שריר הנשימה העיקרי; כשהיא מתכווצת אנו שואפים אוויר.",
+    "ex_en": "The diaphragm is the main breathing muscle; when it contracts, we breathe in air."
+   },
+   {
+    "he": "לב",
+    "tr": "lev",
+    "en": "heart",
+    "def": "A muscle that pumps blood around the whole body.",
+    "ex_he": "הלב הוא בערך בגודל האגרוף של בעליו.",
+    "ex_en": "The heart is about the size of its owner's fist."
+   },
+   {
+    "he": "דם",
+    "tr": "dam",
+    "en": "blood",
+    "def": "The liquid that carries oxygen and food to the cells and takes waste away.",
+    "ex_he": "הלב הוא משאבה המזרימה דם לכל תאי הגוף.",
+    "ex_en": "The heart is a pump that sends blood to all the cells of the body."
+   },
+   {
+    "he": "עורקים",
+    "tr": "orkim",
+    "en": "arteries",
+    "def": "Blood vessels that carry blood away from the heart.",
+    "ex_he": "העורקים מוציאים דם מהלב ומפזרים אותו לכל חלקי הגוף.",
+    "ex_en": "Arteries carry blood out of the heart and spread it to all parts of the body."
+   },
+   {
+    "he": "ורידים",
+    "tr": "veridim",
+    "en": "veins",
+    "def": "Blood vessels that carry blood back to the heart.",
+    "ex_he": "כיוון הזרימה הוא ההבדל: עורקים מהלב אל הגוף, ורידים מהגוף אל הלב.",
+    "ex_en": "The direction of flow is the difference: arteries go from the heart to the body, and veins from the body to the heart."
+   },
+   {
+    "he": "נימים",
+    "tr": "nimim",
+    "en": "capillaries",
+    "def": "The tiniest blood vessels, where oxygen and food pass into the cells.",
+    "ex_he": "הדם יוצא מהלב בעורקים, עובר בנימים, וחוזר אל הלב בוורידים.",
+    "ex_en": "Blood leaves the heart in the arteries, passes through the capillaries, and returns to the heart in the veins."
+   },
+   {
+    "he": "דופק",
+    "tr": "dofek",
+    "en": "pulse",
+    "def": "The beat you can feel in your wrist each time the heart pumps.",
+    "ex_he": "כל פעימת לב שולחת גל לחץ בעורקים, ואותו אנו חשים כדופק.",
+    "ex_en": "Every heartbeat sends a pressure wave through the arteries, and that is what we feel as the pulse."
+   },
+   {
+    "he": "מערכת העיכול",
+    "tr": "ma'arechet ha-ikul",
+    "en": "digestive system",
+    "def": "The organs that break food down so the body can use it.",
+    "ex_he": "הקיבה והמעי שייכים למערכת העיכול.",
+    "ex_en": "The stomach and the intestine belong to the digestive system."
+   },
+   {
+    "he": "קיבה",
+    "tr": "keva",
+    "en": "stomach",
+    "def": "A bag-like organ where food is mixed with digestive juices.",
+    "ex_he": "הקיבה לשה את המזון והופכת אותו לעיסה נוזלית למחצה.",
+    "ex_en": "The stomach kneads the food and turns it into a half-liquid mush."
+   },
+   {
+    "he": "ושט",
+    "tr": "veshet",
+    "en": "esophagus",
+    "def": "The tube that carries food from the mouth to the stomach.",
+    "ex_he": "פה, ושט, קיבה, מעי דק, מעי גס — זה מסלול המזון בגוף.",
+    "ex_en": "Mouth, esophagus, stomach, small intestine, large intestine: this is the path of food in the body."
+   },
+   {
+    "he": "מעי",
+    "tr": "me'i",
+    "en": "intestine",
+    "def": "A long tube where digested food passes into the blood.",
+    "ex_he": "המזון עובר מהפה דרך הוושט לקיבה, ומשם למעי הדק ולמעי הגס.",
+    "ex_en": "Food goes from the mouth through the esophagus to the stomach, and from there to the small intestine and the large intestine."
+   },
+   {
+    "he": "מוח",
+    "tr": "mo'ach",
+    "en": "brain",
+    "def": "The organ in the head that controls the body and lets us think.",
+    "ex_he": "חוט השדרה הוא \"הכביש הראשי\" של המסרים בין המוח לגוף.",
+    "ex_en": "The spinal cord is the \"main highway\" for messages between the brain and the body."
+   },
+   {
+    "he": "כליות",
+    "tr": "klayot",
+    "en": "kidneys",
+    "def": "Two organs that clean the blood and make urine.",
+    "ex_he": "הכליות מסננות מהדם פסולת ומים עודפים ויוצרות מהם שתן.",
+    "ex_en": "The kidneys filter waste and extra water out of the blood and make urine from them."
+   },
+   {
+    "he": "חיסון",
+    "tr": "chisun",
+    "en": "vaccine",
+    "def": "A shot that trains the body to fight a disease before you catch it.",
+    "ex_he": "החיסון מציג לגוף מזיק מוחלש או חלק ממנו, ומערכת החיסון לומדת לזהותו.",
+    "ex_en": "A vaccine shows the body a weakened germ or part of one, and the immune system learns to recognize it."
+   }
+  ],
+  "sci-eco": [
+   {
+    "he": "שרשרת מזון",
+    "tr": "sharsheret mazon",
+    "en": "food chain",
+    "def": "A line showing who eats whom, starting with plants.",
+    "ex_he": "כמעט כל שרשרת מזון מתחילה בצמחים.",
+    "ex_en": "Almost every food chain starts with plants."
+   },
+   {
+    "he": "מארג מזון",
+    "tr": "ma'arag mazon",
+    "en": "food web",
+    "def": "Many food chains in one place linked together.",
+    "ex_he": "גינה מקומית היא בית גידול קטן התומך במארג מזון שלם.",
+    "ex_en": "A garden of local plants is a small habitat that supports a whole food web."
+   },
+   {
+    "he": "יצרנים",
+    "tr": "yatzranim",
+    "en": "producers",
+    "def": "Living things, mostly plants, that make their own food from sunlight.",
+    "ex_he": "בלי יצרנים אין מזון ואין חמצן חדש — כל המערכת קורסת.",
+    "ex_en": "Without producers there is no food and no new oxygen: the whole system collapses."
+   },
+   {
+    "he": "צרכנים",
+    "tr": "tzarchanim",
+    "en": "consumers",
+    "def": "Living things that get energy by eating other living things.",
+    "ex_he": "רק העשב מייצר מזון בפוטוסינתזה; הארנב והשועל הם צרכנים.",
+    "ex_en": "Only the grass makes food by photosynthesis; the rabbit and the fox are consumers."
+   },
+   {
+    "he": "מפרקים",
+    "tr": "mefarkim",
+    "en": "decomposers",
+    "def": "Living things like fungi and bacteria that break down dead plants and animals.",
+    "ex_he": "חומר אורגני מתפרק מהר יחסית בעזרת המפרקים.",
+    "ex_en": "Organic material breaks down fairly quickly with the help of decomposers."
+   },
+   {
+    "he": "טורפים",
+    "tr": "torfim",
+    "en": "predators",
+    "def": "Animals that hunt and eat other animals.",
+    "ex_he": "ההסוואה מסתירה את היצור מטורפים או מטרף.",
+    "ex_en": "Camouflage hides the creature from predators or from prey."
+   },
+   {
+    "he": "טרף",
+    "tr": "teref",
+    "en": "prey",
+    "def": "An animal that is hunted and eaten by another animal.",
+    "ex_he": "הינשופים טורפים עכברים; בלי טורף, אוכלוסיית הטרף גדלה.",
+    "ex_en": "Owls hunt mice; without the predator, the prey population grows."
+   },
+   {
+    "he": "בית גידול",
+    "tr": "beit gidul",
+    "en": "habitat",
+    "def": "The natural home of a living thing, where it finds food, water and shelter.",
+    "ex_he": "גינה מקומית היא בית גידול קטן.",
+    "ex_en": "A garden of local plants is a small habitat."
+   },
+   {
+    "he": "מינים",
+    "tr": "minim",
+    "en": "species",
+    "def": "Groups of living things of the same kind that can have young together.",
+    "ex_he": "הטבע בנוי על תזמונים מדויקים בין מינים התלויים זה בזה.",
+    "ex_en": "Nature is built on exact timing between species that depend on each other."
+   },
+   {
+    "he": "מין פולש",
+    "tr": "min polesh",
+    "en": "invasive species",
+    "def": "A species brought from somewhere else that spreads and harms local species.",
+    "ex_he": "מין פולש שהובא מאזור אחר מתפשט ופוגע במינים המקומיים.",
+    "ex_en": "An invasive species brought from another area spreads and harms the local species."
+   },
+   {
+    "he": "פוטוסינתזה",
+    "tr": "fotosinteza",
+    "en": "photosynthesis",
+    "def": "How plants use sunlight, water and carbon dioxide to make their own food.",
+    "ex_he": "בפוטוסינתזה הצמח מייצר מזון בעזרת אור השמש.",
+    "ex_en": "In photosynthesis, the plant makes food using sunlight."
+   },
+   {
+    "he": "מחזור המים",
+    "tr": "machzor ha-mayim",
+    "en": "water cycle",
+    "def": "The endless journey of water: evaporation, clouds, rain and back again.",
+    "ex_he": "שלבי מחזור המים הם אידוי, עיבוי ומשקעים.",
+    "ex_en": "The stages of the water cycle are evaporation, condensation and precipitation."
+   },
+   {
+    "he": "אידוי",
+    "tr": "idui",
+    "en": "evaporation",
+    "def": "When water turns into vapor and rises into the air.",
+    "ex_he": "כשפחות מים נכנסים לים המלח, האידוי החזק גובר ומפלסו יורד.",
+    "ex_en": "When less water flows into the Dead Sea, the strong evaporation wins and its level drops."
+   },
+   {
+    "he": "עיבוי",
+    "tr": "ibui",
+    "en": "condensation",
+    "def": "When water vapor cools and becomes tiny drops that form clouds.",
+    "ex_he": "העיבוי יוצר עננים, ומהם יורדים המשקעים וחוזרים לקרקע.",
+    "ex_en": "Condensation makes clouds, and precipitation falls from them and returns to the ground."
+   },
+   {
+    "he": "משקעים",
+    "tr": "mishka'im",
+    "en": "precipitation",
+    "def": "Water falling from clouds as rain, snow or hail.",
+    "ex_he": "המים מתאדים, מתעבים לעננים, יורדים כמשקעים ונאספים — והמחזור חוזר.",
+    "ex_en": "Water evaporates, condenses into clouds, falls as precipitation, and is collected, and then the cycle repeats."
+   },
+   {
+    "he": "מי תהום",
+    "tr": "mei tehom",
+    "en": "groundwater",
+    "def": "Water stored underground in the soil and rocks.",
+    "ex_he": "גשם שמחלחל לאדמה הופך למי תהום.",
+    "ex_en": "Rain that soaks into the ground becomes groundwater."
+   },
+   {
+    "he": "זיהום",
+    "tr": "zihum",
+    "en": "pollution",
+    "def": "Harmful things that get into the air, water or soil.",
+    "ex_he": "זהו זיהום אור: האור המלאכותי משנה את שעון החיים של החיות.",
+    "ex_en": "This is light pollution: artificial light changes the animals' daily rhythm."
+   },
+   {
+    "he": "פסולת",
+    "tr": "psolet",
+    "en": "waste",
+    "def": "Things we throw away.",
+    "ex_he": "הפסולת הטובה ביותר היא זו שלא נוצרה כלל.",
+    "ex_en": "The best waste is waste that was never made."
+   },
+   {
+    "he": "מיחזור",
+    "tr": "michzur",
+    "en": "recycling",
+    "def": "Turning used materials into new products.",
+    "ex_he": "לפח הכתום משליכים אריזות, והן ממוינות למיחזור.",
+    "ex_en": "Packaging goes into the orange bin, and it is sorted for recycling."
+   },
+   {
+    "he": "שימוש חוזר",
+    "tr": "shimush chozer",
+    "en": "reuse",
+    "def": "Using something again instead of throwing it away.",
+    "ex_he": "בקבוק רב־פעמי הוא דוגמה לשימוש חוזר.",
+    "ex_en": "A reusable bottle is an example of reuse."
+   },
+   {
+    "he": "חד־פעמי",
+    "tr": "chad-pa'ami",
+    "en": "single-use",
+    "def": "Made to be used once and then thrown away.",
+    "ex_he": "כל מילוי מחדש של בקבוק רב־פעמי חוסך בקבוק חד־פעמי אחד.",
+    "ex_en": "Every refill of a reusable bottle saves one single-use bottle."
+   },
+   {
+    "he": "קומפוסט",
+    "tr": "kompost",
+    "en": "compost",
+    "def": "Rich soil made from food scraps and leaves that rot.",
+    "ex_he": "הפח החום מיועד לפסולת אורגנית, ההופכת לקומפוסט.",
+    "ex_en": "The brown bin is for organic waste, which becomes compost."
+   },
+   {
+    "he": "נדידה",
+    "tr": "nedida",
+    "en": "migration",
+    "def": "A long seasonal journey animals make, like birds flying south for winter.",
+    "ex_he": "תחנות העצירה הן תחנות הדלק והמנוחה של הנדידה.",
+    "ex_en": "Stopovers are the migration's gas stations and rest stops."
+   },
+   {
+    "he": "שמורת טבע",
+    "tr": "shmurat teva",
+    "en": "nature reserve",
+    "def": "An area protected by law to keep its plants and animals safe.",
+    "ex_he": "שמורת טבע נועדה להגן על הצמחים והחיות שבה.",
+    "ex_en": "A nature reserve is meant to protect its plants and animals."
+   }
+  ]
+ }
+}
