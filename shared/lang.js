@@ -40,7 +40,7 @@
   }
 
   /* ---------- pairs (Hebrew → English) for the 🇬🇧 reveal ---------- */
-  var MAXP=30000,RAW=new Map(),IDX=new Map(),PEND=[],PI=0;
+  var MAXP=60000,RAW=new Map(),IDX=new Map(),PEND=[],PI=0;
   var TAG=/<\/?[a-zA-Z][^<>]*>/g;
   function decode(s){return s.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(+n);}).replace(/&amp;/g,'&');}
   function clean(s){return String(s).replace(/[\u200E\u200F\u2066-\u2069\u00AD]/g,'').replace(/\s+/g,' ').trim();}
@@ -72,14 +72,19 @@
     if(Array.isArray(a)){if(!Array.isArray(b))return;for(var i=0;i<a.length&&i<b.length;i++)pairWalk(a[i],b[i]);return;}
     for(var k in a)if(Object.prototype.hasOwnProperty.call(a,k)&&Object.prototype.hasOwnProperty.call(b,k))pairWalk(a[k],b[k]);
   }
-  var dataP=null;
+  var DATAP={};
   function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function loadOne(id){
+    if(DATAP[id])return DATAP[id];
+    var m=cfg.data&&cfg.data[id];if(!m||!m.he||!m.en)return Promise.resolve();
+    DATAP[id]=Promise.all([getJSON(m.he),getJSON(m.en)]).then(function(x){pairWalk(x[0],x[1]);}).catch(function(){DATAP[id]=null;});
+    return DATAP[id];
+  }
+  /* only the subject the child is in: all subjects together are too many pairs (and megabytes) for a phone */
   function loadData(){
-    if(dataP)return dataP;
-    var ids=Object.keys(cfg.data||{});
-    dataP=Promise.all(ids.map(function(id){var m=cfg.data[id];if(!m||!m.he||!m.en)return null;
-      return Promise.all([getJSON(m.he),getJSON(m.en)]).then(function(x){pairWalk(x[0],x[1]);}).catch(function(){});}));
-    return dataP;
+    var c=ctxNow();if(!c)return Promise.resolve();
+    if(c.subject)return loadOne(c.subject);
+    return loadAllVocab().then(function(){var d=ctxNow();return d&&d.subject?loadOne(d.subject):null;});
   }
 
   /* ---------- translating an element ---------- */
@@ -115,6 +120,7 @@
           h=h.split(nv).join('\u0001'+reps.length+'\u0002');reps.push(!r.html?esc(raw):(v===0&&!dom)?raw:fmt(raw,anchor));used++;}}
     }
     if(!used)return null;
+    if(dom){var rest=(h.replace(TAG,'').match(/[\u05D0-\u05EA]/g)||[]).length,all=(t.match(/[\u05D0-\u05EA]/g)||[]).length;if(rest>all*0.3)return null;} // mostly still Hebrew: no half-translated sentence
     return h.replace(/\u0001(\d+)\u0002/g,function(_,n){return reps[+n];});
   }
   /* raw English of a pair; English built by nested tr() calls can hold Hebrew pieces (inner tr() returned Hebrew): translate those */
@@ -296,6 +302,7 @@
     scanSched=false;
     if(MODE==='bi'){sweepRows();var T=revealTargets();for(var i=0;i<T.length;i++)ensureRow(T[i][0],T[i][1]);markZones();maybeHint();}
     var ctx=ctxNow(),subj=ctx&&ctx.subject;
+    if(MODE==='bi'&&subj&&cfg.data&&cfg.data[subj]&&!DATAP[subj])loadOne(subj); // lazy: on entering a subject
     if(MODE==='bi'&&subj&&cfg.gloss&&cfg.gloss[subj]&&!GLP[subj])loadGloss(subj); // lazy: on entering a subject
     if(!subj){curMx=null;return;}
     if(!VOC[subj]){if(cfg.vocab[subj]&&!VOCP[subj])loadVocab(subj).then(function(v){if(v){DONE=new WeakSet();schedScan();}});curMx=null;return;}
@@ -673,7 +680,6 @@
       if(MODE==='he')return;
       observe();schedScan();
       loadAllVocab().then(function(){RX={};curMx=null;DONE=new WeakSet();schedScan();});
-      if(MODE==='bi'){var go=function(){setTimeout(loadData,1200);};if(D.readyState==='complete')go();else W.addEventListener('load',go);}
     });
     return LH;
   };
