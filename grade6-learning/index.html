@@ -4643,7 +4643,7 @@ function nextTrainQ(){
   const box=document.getElementById('tQ'),L=LEVELS[S.level];
   box.innerHTML=tr(`<div class="card"><div class="qnum">${L.e} רמה ${S.level+1}: ${L.n} · שאלה ${lvlCount[S.level]} ברמה</div>`,`<div class="card"><div class="qnum">${L.e} Level ${S.level+1}: ${L.n} · Question ${lvlCount[S.level]} in this level</div>`)+
     `<div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}`+
-    `<div class="opts">${q.options.map(o=>`<button type="button" class="opt">${mathHtml(o)}</button>`).join('')}</div>`+
+    `<div class="opts">${q.options.map(o=>`<button type="button" class="opt"><span class="optx">${mathHtml(o)}</span></button>`).join('')}</div>`+
     `<div class="explain" id="tExp"></div></div>`;
   const btns=box.querySelectorAll('.opt');
   btns.forEach(b=>b.addEventListener('click',()=>onTrainAnswer(b)));
@@ -4783,9 +4783,9 @@ function newTest(){
   questions.forEach((q,i)=>{
     const card=document.createElement('div'); card.className='card';
     card.innerHTML=tr(`<div class="qnum">שאלה ${i+1} מתוך ${questions.length}</div><div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}
-      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}">${mathHtml(o)}</div>`).join('')}</div>
+      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}"><span class="optx">${mathHtml(o)}</span></div>`).join('')}</div>
       <div class="explain" id="exp${i}"></div>`,`<div class="qnum">Question ${i+1} of ${questions.length}</div><div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}
-      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}">${mathHtml(o)}</div>`).join('')}</div>
+      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}"><span class="optx">${mathHtml(o)}</span></div>`).join('')}</div>
       <div class="explain" id="exp${i}"></div>`);
     box.appendChild(card);
   });
