@@ -371,7 +371,7 @@
     return GLP[subj];
   }
   function zoneSel(){var R=cfg.roots;return [R.q,R.fb,R.learn,R.learnTitle].filter(Boolean).join(',');}
-  var WCH=/[\u05D0-\u05EA\u0591-\u05C7\u05F3\u05F4"'`]/; // letters, nikud, geresh/gershayim, quotes
+  var WCH=/[\u05D0-\u05EA\u0591-\u05BD\u05BF-\u05C7\u05F3\u05F4"'`]/; // letters (not the maqaf), nikud, geresh/gershayim, quotes
   function normWord(w){return w.replace(NIKG,'').replace(/^[\u05F3\u05F4"'`\u05BE-]+|[\u05F3\u05F4"'`\u05BE-]+$/g,'');}
   function caretAt(x,y){
     if(D.caretPositionFromPoint){var p=D.caretPositionFromPoint(x,y);return p&&{node:p.offsetNode,off:p.offset};}
