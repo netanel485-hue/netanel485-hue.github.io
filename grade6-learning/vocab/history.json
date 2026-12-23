@@ -1,0 +1,797 @@
+{
+ "subject": "history",
+ "topics": {
+  "hist-hasmon": [
+   {
+    "he": "חשמונאים",
+    "tr": "Chashmona'im",
+    "en": "Hasmoneans",
+    "def": "The priestly family that led the revolt against the Greeks and later ruled Judea.",
+    "ex_he": "החשמונאים היו כהנים, ולכן גם כיהנו אחר כך ככהנים גדולים.",
+    "ex_en": "The Hasmoneans were priests (kohanim), which is why they later also served as High Priests."
+   },
+   {
+    "he": "מתתיהו",
+    "tr": "Matityahu",
+    "en": "Mattathias",
+    "def": "The priest from Modi'in who started the Hasmonean revolt.",
+    "ex_he": "מתתיהו היה כהן, ומשפחתו הייתה משפחת כהנים.",
+    "ex_en": "Mattathias was a priest (kohen), and his family was a family of priests."
+   },
+   {
+    "he": "יהודה המכבי",
+    "tr": "Yehuda ha-Makabi",
+    "en": "Judah Maccabee",
+    "def": "Mattathias's son, the brave commander who led the revolt and freed the Temple.",
+    "ex_he": "מתתיהו הכהן ובניו, ובראשם יהודה המכבי, עמדו בראש המרד.",
+    "ex_en": "Mattathias the priest and his sons, led by Judah Maccabee, headed the revolt."
+   },
+   {
+    "he": "מכבים",
+    "tr": "Makabim",
+    "en": "Maccabees",
+    "def": "A name for Judah and his fighters in the revolt.",
+    "ex_he": "הגזרות על הדת היו לב המרד; המכבים נלחמו על זכותם לחיות כיהודים.",
+    "ex_en": "The decrees against the religion were the heart of the revolt; the Maccabees fought for their right to live as Jews."
+   },
+   {
+    "he": "יונתן",
+    "tr": "Yonatan",
+    "en": "Jonathan",
+    "def": "Judah's brother, who led the Jews after him and became high priest.",
+    "ex_he": "יונתן מונה לכהן גדול, ושילב הנהגה מדינית ודתית.",
+    "ex_en": "Jonathan was appointed High Priest and combined political and religious leadership."
+   },
+   {
+    "he": "שמעון",
+    "tr": "Shimon",
+    "en": "Simon",
+    "def": "Judah's brother, who won independence and founded the Hasmonean kingdom.",
+    "ex_he": "זהו סדר הדורות משמעון מייסד השושלת ועד שלומציון.",
+    "ex_en": "This is the order of generations, from Simon, the dynasty's founder, to Salome Alexandra."
+   },
+   {
+    "he": "אנטיוכוס",
+    "tr": "Antiyochus",
+    "en": "Antiochus",
+    "def": "The Seleucid king whose harsh decrees against Judaism led to the revolt.",
+    "ex_he": "אנטיוכוס השלישי הסלווקי כבש את יהודה מידי התלמיים.",
+    "ex_en": "The Seleucid king Antiochus III conquered Judea from the Ptolemies."
+   },
+   {
+    "he": "סלווקים",
+    "tr": "Selevkim",
+    "en": "Seleucids",
+    "def": "A Greek kingdom based in Syria that ruled Judea before the revolt.",
+    "ex_he": "הסלווקים ירשו את חלקה המזרחי של אימפריית אלכסנדר.",
+    "ex_en": "The Seleucids inherited the eastern part of Alexander's empire."
+   },
+   {
+    "he": "תלמיים",
+    "tr": "Talmiyim",
+    "en": "Ptolemies",
+    "def": "A Greek kingdom based in Egypt that ruled Judea before the Seleucids.",
+    "ex_he": "יהודה עברה תחילה לשלטון התלמיים שבמצרים.",
+    "ex_en": "Judea first came under the rule of the Ptolemies of Egypt."
+   },
+   {
+    "he": "התייוונות",
+    "tr": "hityavnut",
+    "en": "Hellenization",
+    "def": "Taking on Greek language, customs and beliefs.",
+    "ex_he": "ההתייוונות קרעה את העם בין נאמני המסורת לבין מאמצי התרבות הזרה.",
+    "ex_en": "Hellenization split the people between those loyal to tradition and those who adopted the foreign culture."
+   },
+   {
+    "he": "גזרות",
+    "tr": "gzerot",
+    "en": "decrees",
+    "def": "Harsh orders from a ruler, like forbidding the Jews to keep the Torah.",
+    "ex_he": "אנטיוכוס גזר גזרות נגד שמירת התורה.",
+    "ex_en": "Antiochus issued decrees against keeping the Torah."
+   },
+   {
+    "he": "חנוכה",
+    "tr": "Chanuka",
+    "en": "Hanukkah",
+    "def": "The holiday that marks the rededication of the Temple after the revolt.",
+    "ex_he": "הסביבון הוא ממשחקי חנוכה המסורתיים.",
+    "ex_en": "The dreidel is one of the traditional Hanukkah games."
+   },
+   {
+    "he": "פך השמן",
+    "tr": "pach ha-shemen",
+    "en": "jar of oil",
+    "def": "The small jar of pure oil that, by tradition, lit the menorah for eight days.",
+    "ex_he": "סופגניות ולביבות מטוגנות בשמן ולכן נקשרו לנס פך השמן.",
+    "ex_en": "Sufganiyot and latkes are fried in oil, so they became linked to the miracle of the jar of oil."
+   },
+   {
+    "he": "מקדש",
+    "tr": "mikdash",
+    "en": "Temple",
+    "def": "The holy Temple in Jerusalem (Beit HaMikdash), the center of Jewish worship.",
+    "ex_he": "הניצחון בבית צור פתח את הדרך לירושלים ולטיהור המקדש.",
+    "ex_en": "The victory at Beth Zur opened the way to Jerusalem and to purifying the Temple."
+   },
+   {
+    "he": "ממלכה",
+    "tr": "mamlacha",
+    "en": "kingdom",
+    "def": "A country ruled by a king or queen.",
+    "ex_he": "נמל יפו חיבר את הממלכה למסחר הימי ולעולם שמסביב.",
+    "ex_en": "The port of Jaffa connected the kingdom to sea trade and to the wider world."
+   },
+   {
+    "he": "אלכסנדר ינאי",
+    "tr": "Alexander Yannai",
+    "en": "Alexander Jannaeus",
+    "def": "A Hasmonean king who greatly enlarged the kingdom by many wars.",
+    "ex_he": "אלכסנדר ינאי הביא את הממלכה לשיא היקפה.",
+    "ex_en": "Alexander Jannaeus brought the kingdom to its largest size."
+   },
+   {
+    "he": "שלומציון",
+    "tr": "Shlomtziyon",
+    "en": "Salome Alexandra",
+    "def": "The Hasmonean queen whose rule was remembered as a time of peace.",
+    "ex_he": "בימי שלומציון שרר שלום יחסי והפרושים התחזקו.",
+    "ex_en": "In the days of Salome Alexandra there was relative peace, and the Pharisees grew stronger."
+   },
+   {
+    "he": "הורקנוס",
+    "tr": "Hurkanos",
+    "en": "Hyrcanus",
+    "def": "The name of Hasmonean rulers; Hyrcanus II fought his brother for the throne.",
+    "ex_he": "כיבושי הורקנוס מראים מדינה חזקה ומתרחבת.",
+    "ex_en": "Hyrcanus's conquests show a strong, growing state."
+   },
+   {
+    "he": "פומפיוס",
+    "tr": "Pompeyus",
+    "en": "Pompey",
+    "def": "The Roman general who captured Jerusalem in 63 BCE.",
+    "ex_he": "פומפיוס הוזמן להתערב במלחמת האחים החשמונאים — ונשאר כשולט.",
+    "ex_en": "Pompey was invited to step into the war between the Hasmonean brothers — and stayed on as ruler."
+   },
+   {
+    "he": "הורדוס",
+    "tr": "Hordos",
+    "en": "Herod",
+    "def": "The king appointed by Rome who replaced the Hasmoneans.",
+    "ex_he": "רומא מינתה את הורדוס למלך יהודה.",
+    "ex_en": "Rome made Herod king of Judea."
+   },
+   {
+    "he": "פרושים",
+    "tr": "Prushim",
+    "en": "Pharisees",
+    "def": "A group of sages who taught the Oral Torah and were close to the people.",
+    "ex_he": "כוחם של הפרושים בא מהעם ומהמלכה שנתנה להם מקום.",
+    "ex_en": "The Pharisees' strength came from the people and from the queen, who gave them a place."
+   },
+   {
+    "he": "צדוקים",
+    "tr": "Tzdukim",
+    "en": "Sadducees",
+    "def": "A group of wealthy priests who accepted only the written Torah.",
+    "ex_he": "ינאי, שנטה לצדוקים, נלחם בפרושים במלחמת אזרחים קשה.",
+    "ex_en": "Jannaeus, who leaned toward the Sadducees, fought a bitter civil war against the Pharisees."
+   },
+   {
+    "he": "כהן גדול",
+    "tr": "kohen gadol",
+    "en": "high priest",
+    "def": "The head priest who served in the Temple.",
+    "ex_he": "שמעון היה גם כהן גדול וגם מנהיג העם.",
+    "ex_en": "Simon was both high priest and leader of the people."
+   },
+   {
+    "he": "חקרא",
+    "tr": "Chakra",
+    "en": "Akra",
+    "def": "The Greek fortress in Jerusalem that Simon finally captured.",
+    "ex_he": "כל עוד ישבה חקרא זרה בעיר, העצמאות לא הייתה שלמה.",
+    "ex_en": "As long as a foreign fortress (the Akra) stood in the city, independence was not complete."
+   },
+   {
+    "he": "מודיעין",
+    "tr": "Modi'in",
+    "en": "Modi'in",
+    "def": "The village where Mattathias and his sons lived and the revolt began.",
+    "ex_he": "במודיעין קרא מתתיהו למרד, וממנה יצאו בניו ללחימה בהרי יהודה.",
+    "ex_en": "In Modi'in, Mattathias called for revolt, and from there his sons went out to fight in the hills of Judea."
+   }
+  ],
+  "hist-rome": [
+   {
+    "he": "רומא",
+    "tr": "Roma",
+    "en": "Rome",
+    "def": "The capital of the Roman Empire, which ruled Judea.",
+    "ex_he": "הנציבים נשלחו מרומא לשלוט ביהודה.",
+    "ex_en": "The governors were sent from Rome to rule Judea."
+   },
+   {
+    "he": "רומאים",
+    "tr": "Roma'im",
+    "en": "Romans",
+    "def": "The people and army of the Roman Empire.",
+    "ex_he": "יוספוס נשלח לגליל לארגן את ההגנה, ושם נשבה בידי הרומאים.",
+    "ex_en": "Josephus was sent to the Galilee to organize its defense, and there he was captured by the Romans."
+   },
+   {
+    "he": "מרד",
+    "tr": "mered",
+    "en": "revolt",
+    "def": "An uprising of a people against its rulers.",
+    "ex_he": "הקנאים והסיקריים דחפו למרד וסירבו לכל פשרה עם רומא.",
+    "ex_en": "The Zealots and the Sicarii pushed for revolt and refused any compromise with Rome."
+   },
+   {
+    "he": "המרד הגדול",
+    "tr": "ha-mered ha-gadol",
+    "en": "Great Revolt",
+    "def": "The Jewish revolt against Rome that began in 66 CE.",
+    "ex_he": "המרד הגדול פרץ בשנת 66 לספירה.",
+    "ex_en": "The Great Revolt broke out in 66 CE."
+   },
+   {
+    "he": "נציב",
+    "tr": "natziv",
+    "en": "governor",
+    "def": "An official sent by Rome to rule Judea.",
+    "ex_he": "פלורוס היה הנציב הרומי שמעשיו הציתו את המרד, ולא מנהיג מורדים.",
+    "ex_en": "Florus was the Roman governor whose actions set off the revolt, not a rebel leader."
+   },
+   {
+    "he": "פלורוס",
+    "tr": "Florus",
+    "en": "Florus",
+    "def": "The cruel Roman governor whose actions sparked the Great Revolt.",
+    "ex_he": "פלורוס נחשב לנציב אכזר ומושחת, ולקיחת כספי המקדש עוררה זעם עצום.",
+    "ex_en": "Florus is considered a cruel, corrupt governor, and taking the Temple's money caused enormous anger."
+   },
+   {
+    "he": "יוספוס",
+    "tr": "Yosefus",
+    "en": "Josephus",
+    "def": "A Jewish commander who went over to Rome and wrote the history of the revolt.",
+    "ex_he": "בספר מלחמת היהודים תיאר יוספוס את המרד מהרקע ועד החורבן ומצדה.",
+    "ex_en": "In \"The Jewish War,\" Josephus described the revolt from its background to the destruction and Masada."
+   },
+   {
+    "he": "אספסיאנוס",
+    "tr": "Aspasyanus",
+    "en": "Vespasian",
+    "def": "The Roman general sent to crush the revolt; later emperor.",
+    "ex_he": "אספסיאנוס כבש תחילה את הגליל וההר, ורק אז עלה על ירושלים.",
+    "ex_en": "Vespasian first conquered the Galilee and the hill country, and only then moved on Jerusalem."
+   },
+   {
+    "he": "טיטוס",
+    "tr": "Titus",
+    "en": "Titus",
+    "def": "Vespasian's son, who besieged Jerusalem and destroyed the Temple in 70 CE.",
+    "ex_he": "תהלוכת השלל מתוארת בגאון על קשת טיטוס ברומא.",
+    "ex_en": "The parade of treasures is proudly shown on the Arch of Titus in Rome."
+   },
+   {
+    "he": "קיסר",
+    "tr": "keisar",
+    "en": "emperor",
+    "def": "The supreme ruler of the Roman Empire.",
+    "ex_he": "במקום להשתחוות לקיסר כאל, הקריבו היהודים קרבן למען שלומו.",
+    "ex_en": "Instead of bowing to the emperor as a god, the Jews offered a sacrifice for his welfare."
+   },
+   {
+    "he": "מצור",
+    "tr": "matzor",
+    "en": "siege",
+    "def": "Surrounding a city so no one and nothing can get in or out.",
+    "ex_he": "טיטוס הטיל מצור על ירושלים.",
+    "ex_en": "Titus put Jerusalem under siege."
+   },
+   {
+    "he": "חורבן",
+    "tr": "churban",
+    "en": "destruction",
+    "def": "The destruction of Jerusalem and the Second Temple in 70 CE.",
+    "ex_he": "עם החורבן פסקה עבודת המקדש, שהייתה מרכז חיי העם.",
+    "ex_en": "With the destruction, the Temple service — the center of the people's life — came to an end."
+   },
+   {
+    "he": "מקדש",
+    "tr": "mikdash",
+    "en": "Temple",
+    "def": "The holy Temple in Jerusalem, destroyed by the Romans.",
+    "ex_he": "הקשת היא עדות אבן רומית לחורבן ירושלים ולהגלית כלי המקדש.",
+    "ex_en": "The arch is Roman evidence in stone of Jerusalem's destruction and of the Temple vessels being carried off."
+   },
+   {
+    "he": "תשעה באב",
+    "tr": "Tish'a be-Av",
+    "en": "Tisha B'Av",
+    "def": "The fast day that mourns the destruction of the Temples.",
+    "ex_he": "בתשעה באב חרבו, לפי המסורת, שני בתי המקדש.",
+    "ex_en": "According to tradition, both Temples were destroyed on Tisha B'Av (the 9th of Av)."
+   },
+   {
+    "he": "קשת טיטוס",
+    "tr": "keshet Titus",
+    "en": "Arch of Titus",
+    "def": "A victory arch in Rome showing Roman soldiers carrying the Temple menorah.",
+    "ex_he": "תהלוכת השלל מתוארת בגאון על קשת טיטוס ברומא.",
+    "ex_en": "The parade of treasures is proudly shown on the Arch of Titus in Rome."
+   },
+   {
+    "he": "יודפת",
+    "tr": "Yodfat",
+    "en": "Yodfat",
+    "def": "A fortified town in the Galilee that fell to the Romans after a siege.",
+    "ex_he": "יוספוס סיפר שנשבה ביודפת, וגלגולי חייו הביאו אותו לחצר הקיסר ברומא.",
+    "ex_en": "Josephus told how he was captured at Yodfat, and the twists of his life brought him to the emperor's court in Rome."
+   },
+   {
+    "he": "גמלא",
+    "tr": "Gamla",
+    "en": "Gamla",
+    "def": "A town on a steep hill in the Golan that fought the Romans.",
+    "ex_he": "גמלא שכנה על גבעה תלולה שצורתה כדבשת גמל, ומכאן שמה.",
+    "ex_en": "Gamla sat on a steep hill shaped like a camel's hump (\"gamal\" in Hebrew), which is where its name comes from."
+   },
+   {
+    "he": "גליל",
+    "tr": "Galil",
+    "en": "Galilee",
+    "def": "The northern region of the Land of Israel, where the war began.",
+    "ex_he": "שני הקרבות מלמדים על עוצמת ההתנגדות בגליל ובגולן ועל מחירה.",
+    "ex_en": "Both battles teach about the strength of the resistance in the Galilee and the Golan, and its price."
+   },
+   {
+    "he": "מצדה",
+    "tr": "Metzada",
+    "en": "Masada",
+    "def": "A desert fortress, the last stronghold of the rebels.",
+    "ex_he": "מצדה החזיקה מעמד עד שנת 73 (או 74) לספירה.",
+    "ex_en": "Masada held out until 73 (or 74) CE."
+   },
+   {
+    "he": "אלעזר בן יאיר",
+    "tr": "Elazar ben Ya'ir",
+    "en": "Eleazar ben Yair",
+    "def": "The leader of the rebels at Masada.",
+    "ex_he": "אלעזר בן יאיר הנהיג את הסיקריים במצדה עד נפילתה.",
+    "ex_en": "Eleazar ben Yair led the Sicarii at Masada until it fell."
+   },
+   {
+    "he": "יוחנן מגוש חלב",
+    "tr": "Yochanan mi-Gush Chalav",
+    "en": "John of Gischala",
+    "def": "A rebel leader who fought in the Galilee and then in Jerusalem.",
+    "ex_he": "יוחנן מגוש חלב הוביל פלג מורדים והתחרה במנהיגים אחרים בתוך העיר.",
+    "ex_en": "John of Gischala led a faction of rebels and competed with other leaders inside the city."
+   },
+   {
+    "he": "שמעון בר גיורא",
+    "tr": "Shimon bar Giora",
+    "en": "Simon bar Giora",
+    "def": "A rebel leader in besieged Jerusalem.",
+    "ex_he": "שמעון בר גיורא היה ממנהיגי המורדים בירושלים.",
+    "ex_en": "Simon bar Giora was one of the rebel leaders in Jerusalem."
+   },
+   {
+    "he": "קנאים",
+    "tr": "Kana'im",
+    "en": "Zealots",
+    "def": "Rebels who wanted to fight Rome at any cost.",
+    "ex_he": "יהודה הגלילי קרא לא להיכנע למס הרומי, ורעיונותיו השפיעו על הקנאים.",
+    "ex_en": "Judas the Galilean called on people not to give in to the Roman tax, and his ideas influenced the Zealots."
+   },
+   {
+    "he": "סיקריים",
+    "tr": "Sikarikim",
+    "en": "Sicarii",
+    "def": "Extreme rebels, named for the short dagger they carried.",
+    "ex_he": "מצדה סיפקה לסיקריים הגנה טבעית ומלאי מזון שאפשרו עמידה ממושכת.",
+    "ex_en": "Masada gave the Sicarii natural protection and food supplies that allowed them to hold out for a long time."
+   },
+   {
+    "he": "איסיים",
+    "tr": "Isi'im",
+    "en": "Essenes",
+    "def": "A Jewish group that lived apart in strict purity.",
+    "ex_he": "האיסיים התרחקו מירושלים ומהמקדש מתוך ביקורת חריפה על הכהונה.",
+    "ex_en": "The Essenes kept away from Jerusalem and the Temple because of their sharp criticism of the priesthood."
+   }
+  ],
+  "hist-yavne": [
+   {
+    "he": "יבנה",
+    "tr": "Yavne",
+    "en": "Yavneh",
+    "def": "A town where the sages rebuilt Jewish life after the Temple was destroyed.",
+    "ex_he": "אחרי החורבן הפכה יבנה למרכז החכמים.",
+    "ex_en": "After the destruction, Yavneh became the center of the sages."
+   },
+   {
+    "he": "רבי יוחנן בן זכאי",
+    "tr": "Rabban Yochanan ben Zakkai",
+    "en": "Rabban Yochanan ben Zakkai",
+    "def": "The great sage who left besieged Jerusalem and founded the center in Yavneh.",
+    "ex_he": "רבן גמליאל הנהיג את יבנה לאחר רבי יוחנן בן זכאי.",
+    "ex_en": "Rabban Gamliel led Yavneh after Rabban Yochanan ben Zakkai."
+   },
+   {
+    "he": "רבן גמליאל",
+    "tr": "Rabban Gamliel",
+    "en": "Rabban Gamliel",
+    "def": "The Nasi who led the sages in Yavneh after Rabban Yochanan ben Zakkai.",
+    "ex_he": "בראש המשלחת לרומא עמד רבן גמליאל ולצידו חכמים נוספים.",
+    "ex_en": "Rabban Gamliel headed the mission to Rome, with other sages beside him."
+   },
+   {
+    "he": "רבי יהושע",
+    "tr": "Rabbi Yehoshua",
+    "en": "Rabbi Yehoshua",
+    "def": "A leading sage of Yavneh who sometimes argued with Rabban Gamliel.",
+    "ex_he": "רבי יהושע נענה להכרעת בית הדין, אף שחשב אחרת.",
+    "ex_en": "Rabbi Yehoshua accepted the beit din's decision, even though he thought differently."
+   },
+   {
+    "he": "רבי אלעזר בן עזריה",
+    "tr": "Rabbi Elazar ben Azarya",
+    "en": "Rabbi Elazar ben Azariah",
+    "def": "A young sage chosen to lead the sages in Yavneh.",
+    "ex_he": "לפי המסורת מונה רבי אלעזר בן עזריה והוא בן שמונה־עשרה.",
+    "ex_en": "According to tradition, Rabbi Elazar ben Azariah was appointed when he was eighteen."
+   },
+   {
+    "he": "רבי עקיבא",
+    "tr": "Rabbi Akiva",
+    "en": "Rabbi Akiva",
+    "def": "A great sage and teacher of the generation after Yavneh's founding.",
+    "ex_he": "רבי עקיבא החל ללמוד בגיל ארבעים והגיע לגדולה.",
+    "ex_en": "Rabbi Akiva started learning at age forty and reached greatness."
+   },
+   {
+    "he": "רבי צדוק",
+    "tr": "Rabbi Tzadok",
+    "en": "Rabbi Tzadok",
+    "def": "A sage who fasted for years to prevent the destruction of Jerusalem.",
+    "ex_he": "ארבעים שנות צום החלישו את גופו של רבי צדוק.",
+    "ex_en": "Forty years of fasting weakened Rabbi Tzadok's body."
+   },
+   {
+    "he": "בית מדרש",
+    "tr": "beit midrash",
+    "en": "beit midrash",
+    "def": "A house of Torah study.",
+    "ex_he": "כרם ביבנה היה בית מדרש, לא ארמון מלוכה.",
+    "ex_en": "The Vineyard in Yavneh was a beit midrash, not a royal palace."
+   },
+   {
+    "he": "כרם ביבנה",
+    "tr": "kerem be-Yavne",
+    "en": "vineyard in Yavneh",
+    "def": "The name for the gathering of sages in Yavneh, who sat in rows like vines.",
+    "ex_he": "בית המדרש ביבנה נקרא במסורת \"כרם ביבנה\".",
+    "ex_en": "In tradition, the beit midrash in Yavneh was called \"the Vineyard in Yavneh.\""
+   },
+   {
+    "he": "סנהדרין",
+    "tr": "Sanhedrin",
+    "en": "Sanhedrin",
+    "def": "The supreme court of sages that decided Jewish law.",
+    "ex_he": "מרכזי התורה בגליל המשיכו את פעילות הסנהדרין מאות שנים.",
+    "ex_en": "The Torah centers in the Galilee carried on the work of the Sanhedrin for hundreds of years."
+   },
+   {
+    "he": "תקנות",
+    "tr": "takanot",
+    "en": "rulings",
+    "def": "New rules the sages made so Jews could live by the Torah without the Temple.",
+    "ex_he": "התקנות קבעו כיצד מקיימים חיים יהודיים מלאים כשהמקדש חרב.",
+    "ex_en": "The rulings set out how to live a full Jewish life when the Temple is destroyed."
+   },
+   {
+    "he": "קידוש החודש",
+    "tr": "kiddush ha-chodesh",
+    "en": "setting the new month",
+    "def": "Declaring the start of a new month after witnesses saw the new moon.",
+    "ex_he": "ביבנה קיבלו עדים כל היום, כדי שקידוש החודש לא יתפספס.",
+    "ex_en": "In Yavneh, witnesses were accepted all day, so setting the new month would not be missed."
+   },
+   {
+    "he": "לוח",
+    "tr": "lu'ach",
+    "en": "calendar",
+    "def": "The system of months and years that sets the dates of the holidays.",
+    "ex_he": "המרכז ביבנה הודיע לכל הקהילות על הלוח שנקבע.",
+    "ex_en": "The center in Yavneh informed all the communities about the calendar that had been set."
+   },
+   {
+    "he": "עדים",
+    "tr": "edim",
+    "en": "witnesses",
+    "def": "People who tell the court what they saw, like the new moon.",
+    "ex_he": "קידוש החודש נעשה על פי עדים שראו את מולד הירח.",
+    "ex_en": "The new month was set based on witnesses who saw the new moon."
+   },
+   {
+    "he": "שליחים",
+    "tr": "shlichim",
+    "en": "messengers",
+    "def": "People sent to tell distant communities when the month began.",
+    "ex_he": "השליחים נשאו את דבר המרכז ביבנה אל הקהילות המרוחקות.",
+    "ex_en": "The messengers carried the word of the center in Yavneh to faraway communities."
+   },
+   {
+    "he": "חכמים",
+    "tr": "chachamim",
+    "en": "sages",
+    "def": "Wise Torah scholars who led and taught the people.",
+    "ex_he": "מרכז יבנה היה בית המדרש והנהגת החכמים.",
+    "ex_en": "The center of Yavneh was the beit midrash and the leadership of the sages."
+   },
+   {
+    "he": "תפילת שמונה עשרה",
+    "tr": "tfilat Shmone Esre",
+    "en": "Shemoneh Esrei",
+    "def": "The central Jewish prayer, also called the Amidah, arranged in Yavneh.",
+    "ex_he": "ביבנה סידר שמעון הפקולי את תפילת שמונה־עשרה.",
+    "ex_en": "In Yavneh, Shimon HaPakuli arranged the Shemoneh Esrei prayer."
+   },
+   {
+    "he": "בית הלל",
+    "tr": "Beit Hillel",
+    "en": "Beit Hillel",
+    "def": "The school of Hillel's students, whose rulings were usually accepted.",
+    "ex_he": "לפי המסורת הכריזה בת קול שהלכה כבית הלל.",
+    "ex_en": "According to tradition, a heavenly voice announced that the halacha follows Beit Hillel."
+   },
+   {
+    "he": "בית שמאי",
+    "tr": "Beit Shammai",
+    "en": "Beit Shammai",
+    "def": "The school of Shammai's students, who often ruled more strictly.",
+    "ex_he": "בית הלל לימדו גם את דברי בית שמאי.",
+    "ex_en": "Beit Hillel also taught the words of Beit Shammai."
+   },
+   {
+    "he": "סמכות",
+    "tr": "samchut",
+    "en": "authority",
+    "def": "The right to make decisions that others follow.",
+    "ex_he": "לסנהדרין ביבנה הייתה סמכות לקבוע את הלוח.",
+    "ex_en": "The Sanhedrin in Yavneh had the authority to set the calendar."
+   },
+   {
+    "he": "הלכה",
+    "tr": "halacha",
+    "en": "halacha",
+    "def": "Jewish law: the rules for how to live by the Torah.",
+    "ex_he": "לפי המסורת, הלכה כבית הלל.",
+    "ex_en": "According to tradition, the halacha follows Beit Hillel."
+   },
+   {
+    "he": "חורבן",
+    "tr": "churban",
+    "en": "destruction",
+    "def": "The destruction of Jerusalem and the Temple in 70 CE.",
+    "ex_he": "עם החורבן פסקה עבודת המקדש.",
+    "ex_en": "With the destruction, the Temple service stopped."
+   },
+   {
+    "he": "מקדש",
+    "tr": "mikdash",
+    "en": "Temple",
+    "def": "The holy Temple in Jerusalem, which was destroyed before Yavneh became the center.",
+    "ex_he": "מקדש שלמה קדם ליבנה במאות שנים רבות.",
+    "ex_en": "Solomon's Temple came many hundreds of years before Yavneh."
+   },
+   {
+    "he": "מסורת",
+    "tr": "masoret",
+    "en": "tradition",
+    "def": "Stories and teachings passed down from generation to generation.",
+    "ex_he": "לפי המסורת, רבי יוחנן בן זכאי יצא מירושלים בארון.",
+    "ex_en": "According to tradition, Rabban Yochanan ben Zakkai left Jerusalem in a coffin."
+   }
+  ],
+  "hist-barkoch": [
+   {
+    "he": "מרד בר כוכבא",
+    "tr": "mered Bar Kochva",
+    "en": "Bar Kokhba Revolt",
+    "def": "The last great Jewish revolt against Rome, 132–135 CE.",
+    "ex_he": "מרד בר כוכבא פרץ בשנת 132 לספירה.",
+    "ex_en": "The Bar Kokhba Revolt broke out in 132 CE."
+   },
+   {
+    "he": "בר כוכבא",
+    "tr": "Bar Kochva",
+    "en": "Bar Kokhba",
+    "def": "The nickname, meaning \"son of a star,\" of the leader of the revolt.",
+    "ex_he": "המנהל של בר כוכבא הגיע גם ליישובי מדבר יהודה ועין גדי.",
+    "ex_en": "Bar Kokhba's administration also reached the towns of the Judean Desert and Ein Gedi."
+   },
+   {
+    "he": "שמעון בר כוסבא",
+    "tr": "Shimon bar Kosva",
+    "en": "Shimon bar Kosiba",
+    "def": "Bar Kokhba's real name, as he signed his letters.",
+    "ex_he": "במכתביו הוא חותם \"שמעון בר כוסבא, נשיא ישראל\".",
+    "ex_en": "In his letters he signs \"Shimon bar Kosiba, Nasi of Israel.\""
+   },
+   {
+    "he": "נשיא ישראל",
+    "tr": "nesi Yisra'el",
+    "en": "Nasi of Israel",
+    "def": "The title Bar Kokhba used for himself as leader of the Jews.",
+    "ex_he": "במכתביו הוא חותם \"שמעון בר כוסבא, נשיא ישראל\".",
+    "ex_en": "In his letters he signs \"Shimon bar Kosiba, Nasi of Israel.\""
+   },
+   {
+    "he": "אדריאנוס",
+    "tr": "Adriyanus",
+    "en": "Hadrian",
+    "def": "The Roman emperor who ruled during the Bar Kokhba revolt.",
+    "ex_he": "גזרותיו של אדריאנוס ותוכניותיו לירושלים היו מהגורמים הישירים למרד.",
+    "ex_en": "Hadrian's decrees and his plans for Jerusalem were among the direct causes of the revolt."
+   },
+   {
+    "he": "רבי עקיבא",
+    "tr": "Rabbi Akiva",
+    "en": "Rabbi Akiva",
+    "def": "The great sage who supported Bar Kokhba and was later killed by the Romans.",
+    "ex_he": "רבי עקיבא תמך במרד בר כוכבא.",
+    "ex_en": "Rabbi Akiva supported the Bar Kokhba Revolt."
+   },
+   {
+    "he": "ביתר",
+    "tr": "Beitar",
+    "en": "Betar",
+    "def": "The fortress where Bar Kokhba made his last stand.",
+    "ex_he": "חז\"ל קשרו את נפילת ביתר לתשעה באב, יום החורבנות.",
+    "ex_en": "The Sages linked the fall of Betar to Tisha B'Av, the day of the destructions."
+   },
+   {
+    "he": "איליה קפיטולינה",
+    "tr": "Aelia Kapitolina",
+    "en": "Aelia Capitolina",
+    "def": "The Roman city Hadrian built on the ruins of Jerusalem.",
+    "ex_he": "איליה קפיטולינה נקראה גם על שם יופיטר הקפיטוליני, ומקדשו נבנה בעיר.",
+    "ex_en": "Aelia Capitolina was also named after Capitoline Jupiter, and his temple was built in the city."
+   },
+   {
+    "he": "יוליוס סוורוס",
+    "tr": "Yulius Severus",
+    "en": "Julius Severus",
+    "def": "The Roman general sent to crush the revolt.",
+    "ex_he": "רומא הביאה את יוליוס סוורוס מבריטניה כדי לדכא את המרד.",
+    "ex_en": "Rome brought Julius Severus from Britain to crush the revolt."
+   },
+   {
+    "he": "דיון קסיוס",
+    "tr": "Dion Kasyus",
+    "en": "Cassius Dio",
+    "def": "A Roman historian who wrote about the revolt.",
+    "ex_he": "דיון קסיוס הוא מקור רומי חשוב לתולדות המרד.",
+    "ex_en": "Cassius Dio is an important Roman source for the history of the revolt."
+   },
+   {
+    "he": "מטבעות",
+    "tr": "matbe'ot",
+    "en": "coins",
+    "def": "Money the rebels made, stamped with Jewish symbols and slogans.",
+    "ex_he": "מטבעות הם ההצהרה הרשמית של שלטון על עצמו ועל חזונו.",
+    "ex_en": "Coins are a government's official statement about itself and its vision."
+   },
+   {
+    "he": "מכתבים",
+    "tr": "michtavim",
+    "en": "letters",
+    "def": "Messages Bar Kokhba sent to his commanders, found in caves.",
+    "ex_he": "המכתבים מציירים שלטון מאורגן שדאג למזון, לסדר ולמשמעת.",
+    "ex_en": "The letters paint a picture of an organized government that took care of food, order and discipline."
+   },
+   {
+    "he": "מערת האגרות",
+    "tr": "me'arat ha-igrot",
+    "en": "Cave of Letters",
+    "def": "A cave in Nahal Hever where Bar Kokhba's letters were found.",
+    "ex_he": "מערת האגרות שבנחל חבר היא אחת ממערות המפלט במדבר יהודה.",
+    "ex_en": "The Cave of Letters in Nahal Hever is one of the refuge caves in the Judean Desert."
+   },
+   {
+    "he": "נחל חבר",
+    "tr": "Nachal Chever",
+    "en": "Nahal Hever",
+    "def": "A canyon in the Judean Desert with caves where rebels hid.",
+    "ex_he": "יגאל ידין עמד בראש משלחות החפירה והמחקר במערות נחל חבר.",
+    "ex_en": "Yigael Yadin led the excavation and research expeditions in the caves of Nahal Hever."
+   },
+   {
+    "he": "מדבר יהודה",
+    "tr": "midbar Yehuda",
+    "en": "Judean Desert",
+    "def": "The dry desert east of Jerusalem, down to the Dead Sea.",
+    "ex_he": "האקלים היבש במדבר יהודה שימר נייר ועור במשך כ־1,800 שנה.",
+    "ex_en": "The dry climate of the Judean Desert preserved papyrus and leather for about 1,800 years."
+   },
+   {
+    "he": "בבתא",
+    "tr": "Bavta",
+    "en": "Babatha",
+    "def": "A Jewish woman whose documents were found in the Cave of Letters.",
+    "ex_he": "ארכיון בבתא הוא אוצר של תעודות פרטיות מתקופת המרד.",
+    "ex_en": "Babatha's archive is a treasure of private documents from the time of the revolt."
+   },
+   {
+    "he": "גזרות השמד",
+    "tr": "gzerot ha-shmad",
+    "en": "persecution decrees",
+    "def": "Laws Hadrian passed after the revolt that banned keeping the Torah.",
+    "ex_he": "אחרי גזרות השמד בנו החכמים מחדש את לימוד התורה.",
+    "ex_en": "After the persecution decrees, the sages rebuilt Torah study."
+   },
+   {
+    "he": "תשעה באב",
+    "tr": "Tish'a be-Av",
+    "en": "Tisha B'Av",
+    "def": "The fast day on which, by tradition, Betar fell.",
+    "ex_he": "האבל בתשעה באב שמר את הקשר החי של העם עם ירושלים החרבה.",
+    "ex_en": "The mourning on Tisha B'Av kept the people's living bond with ruined Jerusalem."
+   },
+   {
+    "he": "אושא",
+    "tr": "Usha",
+    "en": "Usha",
+    "def": "A town in the Galilee where the sages gathered to rebuild after the revolt.",
+    "ex_he": "אחרי המרד התכנסו החכמים באושא שבגליל.",
+    "ex_en": "After the revolt, the sages gathered at Usha in the Galilee."
+   },
+   {
+    "he": "שיקום",
+    "tr": "shikum",
+    "en": "rebuilding",
+    "def": "Restoring Jewish life and learning after the destruction.",
+    "ex_he": "תקנות אושא היו תקנות של שיקום פנימי, לא של מלחמה חדשה.",
+    "ex_en": "The rulings of Usha were rulings of rebuilding from within, not of a new war."
+   },
+   {
+    "he": "רבי שמעון בר יוחאי",
+    "tr": "Rabbi Shimon bar Yochai",
+    "en": "Rabbi Shimon bar Yochai",
+    "def": "A student of Rabbi Akiva who, by tradition, hid in a cave from the Romans.",
+    "ex_he": "קברו של רבי שמעון בר יוחאי נמצא במירון.",
+    "ex_en": "The tomb of Rabbi Shimon bar Yochai is in Meron."
+   },
+   {
+    "he": "ל\"ג בעומר",
+    "tr": "Lag ba-Omer",
+    "en": "Lag BaOmer",
+    "def": "A holiday linked to Rabbi Shimon bar Yochai, celebrated with bonfires.",
+    "ex_he": "מדורות ל\"ג בעומר, ובייחוד במירון, הן ממנהגי החג הבולטים.",
+    "ex_en": "Lag BaOmer bonfires, especially in Meron, are among the holiday's best-known customs."
+   },
+   {
+    "he": "רבי יהודה הנשיא",
+    "tr": "Rabbi Yehuda ha-Nasi",
+    "en": "Rabbi Yehuda HaNasi",
+    "def": "The leader who edited and completed the Mishnah around 200 CE.",
+    "ex_he": "רבי יהודה הנשיא ערך וחתם את המשנה.",
+    "ex_en": "Rabbi Yehuda HaNasi edited and completed the Mishnah."
+   },
+   {
+    "he": "משנה",
+    "tr": "Mishna",
+    "en": "Mishnah",
+    "def": "The first written collection of the Oral Torah.",
+    "ex_he": "בגליל פעלו הסנהדרין והחכמים בדורות הבאים, ושם נערכה המשנה.",
+    "ex_en": "The Sanhedrin and the sages worked in the Galilee in the following generations, and the Mishnah was edited there."
+   }
+  ]
+ }
+}

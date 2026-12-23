@@ -36,7 +36,7 @@ LOADER = r'''<script id="hub-data-loader">
   document.addEventListener('click',function(e){
     if(ready) return;
     var el=e.target&&e.target.closest&&e.target.closest('button,[onclick],select,.h-scard,.h-tcard');
-    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn')) return;
+    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn,.lh-ui')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
   },true);
@@ -107,14 +107,35 @@ def split(hub):
     js_files = '{' + ','.join('%s:{file:%s,%sget:function(){try{return %s}catch(e){return null}}}' % (n, json.dumps(f), ('en:%s,' % json.dumps(en_files[n])) if n in en_files else '', n) for n, f in files.items()) + '}'
     loader = LOADER.replace('__FILES__', js_files)
     s = s.replace('</body>', loader + '</body>', 1)
+    # language layer (shared/lang.js): version the shared files and init with this hub's vocab + data
+    extra = []
+    for sh in ('lang.js', 'lang.css'):
+        shp = os.path.join(ROOT, 'shared', sh)
+        if os.path.exists(shp) and ('../shared/' + sh) in s:
+            v = hashlib.sha1(open(shp, 'rb').read()).hexdigest()[:8]
+            s = re.sub(r'\.\./shared/' + re.escape(sh) + r'(\?v=[0-9a-f]+)?"', '../shared/%s?v=%s"' % (sh, v), s)
+            extra.append("'../shared/%s?v=%s'" % (sh, v))
+    s = re.sub(r'<script id="hub-lang-init">.*?</script>\n', '', s, flags=re.S)
+    vdir = os.path.join(ROOT, hub, 'vocab')
+    if '../shared/lang.js' in s:
+        vocab = {}
+        if os.path.isdir(vdir):
+            for fn in sorted(os.listdir(vdir)):
+                if fn.endswith('.json'):
+                    vocab[fn[:-5]] = 'vocab/%s?v=%s' % (fn, hashlib.sha1(open(os.path.join(vdir, fn), 'rb').read()).hexdigest()[:8])
+        data = {n[5:].lower(): {'he': 'data/' + files[n], 'en': 'data/' + en_files[n]} for n in en_files if n.startswith('DATA_')}
+        extra += ["'%s'" % v for v in vocab.values()]
+        init = ('<script id="hub-lang-init">if(window.LH){LH.init(%s);'
+                "[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>\n") % json.dumps({'vocab': vocab, 'data': data}, separators=(',', ':'))
+        s = s.replace('</body>', init + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     # service worker: precache the data files, new cache name
     swp = os.path.join(ROOT, hub, 'sw.js')
     w = open(swp, encoding='utf-8').read()
-    pre = ["'./'", "'index.html'", "'manifest.webmanifest'", "'icon.svg'"] + ["'data/%s'" % f for f in list(files.values()) + list(en_files.values())]
+    pre = ["'./'", "'index.html'", "'manifest.webmanifest'", "'icon.svg'"] + ["'data/%s'" % f for f in list(files.values()) + list(en_files.values())] + extra
     w = re.sub(r"c\.addAll\(\[[^\]]*\]", "c.addAll([" + ','.join(pre) + "]", w, count=1)
     prefix = re.search(r"const C='([a-z0-9]+-)", w).group(1)
-    allh = hashlib.sha1((s + ''.join(files.values()) + ''.join(en_files.values())).encode()).hexdigest()[:8]
+    allh = hashlib.sha1((s + ''.join(files.values()) + ''.join(en_files.values()) + ''.join(extra)).encode()).hexdigest()[:8]
     w = re.sub(r"const C='[a-z0-9]+-[0-9a-f]+'", "const C='%s%s'" % (prefix, allh), w, count=1)
     open(swp, 'w', encoding='utf-8').write(w)
     return len(s.encode()), files
