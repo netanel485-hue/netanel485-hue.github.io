@@ -147,7 +147,7 @@
     function step(i) {
       if (my !== W.seqToken || i >= list.length) return;
       var k = list[i], next = function () { step(i + 1); };
-      if (/^(num|msc|shp|min)\|/.test(k)) W.speak(k, i ? 150 : 0, next); else W.navSay(k, next, 9000);
+      if (/^(num|msc|shp|min)\|/.test(k) || (W.AUDIO && W.AUDIO[k])) W.speak(k, i ? 150 : 0, next); else W.navSay(k, next, 9000);
     }
     setTimeout(function () { step(0); }, delay || 0);
   }
@@ -332,7 +332,7 @@
     var box = h('div', 'hm hma-' + q.act), note = h('div', 'hm-note'), end = false; note.setAttribute('role', 'status');
     var c = {
       tip: function (t) { note.className = 'hm-note'; note.textContent = t; },
-      bad: function (t) { if (end) return; note.className = 'hm-note bad'; note.textContent = t; onBad(t); },
+      bad: function (t, more) { if (end) return; note.className = 'hm-note bad'; note.textContent = t; onBad(t, more); },
       ok: function (t) { if (end) return; end = true; box.classList.add('hm-done'); box.inert = true; note.className = 'hm-note good'; note.textContent = '✓ ' + (t || tr('נכון!', 'Correct!')); onOk(); },
       pick: function (opts, ans) {
         if (box.querySelector('.opts')) return;
@@ -358,22 +358,23 @@
       if (W.Play) Play.answer(true, W.firstTry);
       hush(); W.praise();
       setTimeout(function () { if (W.round === my && W.round[W.roundIdx] === q && body.offsetParent) W.nextQ(); }, 1700);
-    }, function (t) { W.firstTry = false; hush(); W.navSay(t, null, 9000); });
+    }, function (t, more) { W.firstTry = false; sayAll([t].concat(more || [])); });
     sayAll(q.say, 300);
   }
-  function learn(host, math) {
+  function learn(host, math, quiet) {
     var i = 0;
     function next() {
-      var q = make(math, i++); host.innerHTML = '';
+      var q = typeof math === 'function' ? math(i++) : make(math, i++); host.innerHTML = '';
       var top = h('div', 'hm-ltext'), sp = btn('🔊', tr('השמעת ההוראה', 'Hear the instruction'), function () { sayAll(q.say); }, 'hm-spk');
       top.appendChild(h('span', '', q.text)); top.appendChild(sp); host.appendChild(top);
       mount(host, q, function () {
         hush(); W.praise();
         var b = h('button', 'hm-more', tr('🔄 עוד אחת', '🔄 One more')); b.onclick = next; host.appendChild(b);
-      }, function (t) { hush(); W.navSay(t, null, 9000); });
-      sayAll(q.say, i === 1 ? 500 : 150);
+      }, function (t, more) { sayAll([t].concat(more || [])); });
+      if (i > 1 || !quiet) sayAll(q.say, i === 1 ? 500 : 150);
     }
     next();
   }
-  W.HM = { mix: mix, quiz: quiz, learn: learn, make: make, say: sayAll, POOL: POOL };
+  W.HM = { mix: mix, quiz: quiz, learn: learn, make: make, say: sayAll, POOL: POOL,
+    /* for hands-he.js */ UI: UI, h: h, btn: btn, tr: tr, check: checkBtn, play: sayAll, shake: function (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } };
 })(window);
