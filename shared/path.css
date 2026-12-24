@@ -7,7 +7,7 @@
   -webkit-tap-highlight-color:transparent}
 .pa-root *,.pa-root *::before,.pa-root *::after{box-sizing:border-box}
 .pa{position:relative;padding-bottom:12px}
-.pa .m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.pa .m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 .pa h2,.pa h3{margin:0}
 .pa button{font:inherit;color:inherit}
 

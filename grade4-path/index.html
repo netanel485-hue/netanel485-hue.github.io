@@ -175,18 +175,30 @@ body { margin: 0; background: var(--bg, #FAF6EB); color: var(--ink, #1E4634); fo
 .path-top a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--card, #EAF3EA); color: inherit; text-decoration: none; font-size: 20px; }
 .path-top h1 { font-size: 20px; margin: 0; font-weight: 900; }
 </style>
-<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
-<link id="mw-css" rel="stylesheet" href="../shared/mathwidgets.css?v=2acb82b7">
-<link id="path-css" rel="stylesheet" href="../shared/path.css?v=85c32c76">
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=2a9bf8ea">
+<link id="mw-css" rel="stylesheet" href="../shared/mathwidgets.css?v=3ad34178">
+<link id="path-css" rel="stylesheet" href="../shared/path.css?v=0fd5cf87">
+<link rel="stylesheet" href="../shared/lang.css?v=aec3c59d">
+<script src="../shared/lang.js?v=ef3225fb" data-key="g4lang"></script>
+<script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+<script src="../shared/play-en.js?v=603a2d9c"></script>
+<style id="lang-en-css">/* language switch + English left to right (24/12/2026) */
+.path-top{flex-wrap:wrap}#langBox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-inline-start:auto}
+[dir=ltr] .pa,[dir=ltr] .mw-pv-lab{direction:ltr}
+[dir=ltr] .pa-node-n{-webkit-line-clamp:3}
+</style>
 </head>
 <body>
-<div class="path-top"><a href="../grade4-learning/" aria-label="חזרה למרכז הלמידה">🏠</a></div>
+<div class="path-top"><a href="../grade4-learning/" aria-label="חזרה למרכז הלמידה">🏠</a><div id="langBox"></div></div>
 <div id="app"></div>
-<script src="../grade4-math-test/gen.js?v=b66a11b9"></script>
-<script src="../shared/mathwidgets.js?v=2acb82b7"></script>
-<script src="../shared/path.js?v=85c32c76"></script>
-<script src="course.js?v=7c8dc1f5"></script>
-<script id="play-js" src="../shared/play.js?v=90b46a96" defer></script>
+<script src="../shared/tr.js?v=293b4dbe"></script>
+<script>if(window.TR&&TR.en){document.title="Math path, grade 4";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");}</script>
+<script src="../grade4-math-test/gen.js?v=8c0489b5"></script>
+<script src="../shared/mathwidgets.js?v=d34a68ea"></script>
+<script src="../shared/path.js?v=b7344d72"></script>
+<script src="course.js?v=27b19771"></script>
+<script id="play-js" src="../shared/play.js?v=2417dced" defer></script>
 <script>PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path4V1" });</script>
+<script id="lang-init" src="lang-init.js?v=245d8e1d"></script>
 </body>
 </html>

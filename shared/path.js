@@ -7,6 +7,8 @@
    ההתקדמות נשמרת במכשיר בלבד (localStorage). כל המחלקות מתחילות ב-pa-. */
 (function () {
   'use strict';
+  var TR_ = window.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };
+  var tr = TR_.tr, eO = TR_.e, _cap = TR_.cap;
 
   /* ================= pure rules (no DOM) ================= */
   var SESSION_N = 8, CHAL_N = 6, CHAL_PASS = 5, STAR2_N = 8, REVIEW_CAP = 40, REVIEW_PER_SESSION = 2, MW_SHARE = 0.3;
@@ -165,11 +167,12 @@
 
   /* ================= UI ================= */
   var RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DAYS_HE = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+  var DAYS_HE = TR_.L(['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'], ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']);
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function starsHTML(stars, cls) {
-    return '<span class="pa-stars ' + (cls || '') + '" aria-label="' + stars.filter(Boolean).length + ' כוכבים מתוך 3">' +
-      stars.map(function (b) { return '<i class="' + (b ? 'on' : '') + '">' + (b ? '★' : '☆') + '</i>'; }).join('') + '</span>';
+    return tr('<span class="pa-stars ' + (cls || '') + '" aria-label="' + stars.filter(Boolean).length + ' כוכבים מתוך 3">' +
+      stars.map(function (b) { return '<i class="' + (b ? 'on' : '') + '">' + (b ? '★' : '☆') + '</i>'; }).join('') + '</span>','<span class="pa-stars ' + (cls || '') + '" aria-label="' + stars.filter(Boolean).length + ' stars out of 3">' +
+      stars.map(function (b) { return '<i class="' + (b ? 'on' : '') + '">' + (b ? '★' : '☆') + '</i>'; }).join('') + '</span>');
   }
   function plainLen(html) { return String(html).replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/gi, 'x').trim().length; }
   function sparks() { try { return window.Play && Play._t && Play._t.state ? Play._t.state().stars : null; } catch (e) { return null; } }
@@ -185,10 +188,11 @@
     function st(i) { return stOf(S, course.stations[i].id); }
     function stationById(sid) { for (var i = 0; i < course.stations.length; i++) if (course.stations[i].id === sid) return course.stations[i]; return null; }
 
-    root.classList.add('pa-root'); root.setAttribute('dir', 'rtl');
+    root.classList.add('pa-root'); root.setAttribute('dir', TR_.en ? 'ltr' : 'rtl');
     root.addEventListener('click', onClick);
 
     function paint(html, top) {
+      var sc = course.stations[view.i]; root.setAttribute('data-sid', sc ? sc.id : '');
       root.innerHTML = '<div class="pa">' + html + '</div>' + (sheet || '');
       if (top !== false) {
         var r = root.getBoundingClientRect();
@@ -199,7 +203,7 @@
     function bar(left, title, right) {
       return '<div class="pa-bar">' + left + '<div class="pa-bar-t">' + title + '</div>' + (right || '<span class="pa-bar-sp"></span>') + '</div>';
     }
-    function backBtn(act, label) { return '<button type="button" class="pa-icon" data-act="' + act + '" aria-label="' + label + '">→</button>'; }
+    function backBtn(act, label) { return '<button type="button" class="pa-icon" data-act="' + act + '" aria-label="' + label + '">' + (TR_.en ? '←' : '→') + '</button>'; }
 
     /* ---------- map ---------- */
     function showMap() {
@@ -212,7 +216,7 @@
         if (i === cur) cls += ' is-cur';
         pts.push([x, y + 36]);
         nodes += '<button type="button" class="' + cls + '" style="top:' + y + 'px;left:' + x + '%" data-act="node" data-i="' + i + '"' +
-          ' aria-label="' + esc(s.name) + (un ? '' : ' (נעולה)') + '">' +
+          ' aria-label="' + esc(s.name) + (un ? '' : tr(' (נעולה)',' (locked)')) + '">' +
           '<span class="pa-node-c"><span class="pa-node-e">' + s.emoji + '</span>' + (un ? '' : '<span class="pa-lock">🔒</span>') + '</span>' +
           '<span class="pa-node-n">' + esc(s.name) + '</span>' + starsHTML(ss.stars, 'sm') + '</button>';
       });
@@ -224,22 +228,31 @@
       });
       var cs = course.stations[cur], done = course.stations.filter(function (s, i) { return st(i).stars[1]; }).length;
       paint(
-        '<div class="pa-top"><div class="pa-top-t"><b>' + esc(course.title || 'המסלול') + '</b><span>' + done + ' מתוך ' + n + ' תחנות</span></div>' +
+        tr('<div class="pa-top"><div class="pa-top-t"><b>' + esc(course.title || 'המסלול') + '</b><span>' + done + ' מתוך ' + n + ' תחנות</span></div>' +
         '<button type="button" class="pa-parent-btn" data-act="parent">👪 להורים</button></div>' +
         '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>התחנה שלכם</small><b>' + esc(cs.name) + '</b></div>' +
         '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>ממשיכים</button></div>' +
         '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + d + '"/></svg>' + nodes + '</div>', false);
+        '<path d="' + d + '"/></svg>' + nodes + '</div>','<div class="pa-top"><div class="pa-top-t"><b>' + esc(eO(course.title) || 'The path') + '</b><span>' + done + ' of ' + n + ' stations</span></div>' +
+        '<button type="button" class="pa-parent-btn" data-act="parent">👪 For parents</button></div>' +
+        '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>Your station</small><b>' + esc(eO(cs.name)) + '</b></div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>Continue</button></div>' +
+        '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="' + d + '"/></svg>' + nodes + '</div>'), false);
       var c = root.querySelector('.pa-node.is-cur');
       if (c && cur > 2) c.scrollIntoView({ block: 'center', behavior: 'auto' });
     }
     function lockedSheet(i) {
       var s = course.stations[i], prev = course.stations[i - 1];
-      sheet = '<div class="pa-sheet-bg" data-act="close-sheet"><div class="pa-sheet" role="dialog" aria-label="תחנה נעולה">' +
+      sheet = tr('<div class="pa-sheet-bg" data-act="close-sheet"><div class="pa-sheet" role="dialog" aria-label="תחנה נעולה">' +
         '<div class="pa-sheet-e">' + s.emoji + '🔒</div><h3>' + esc(s.name) + '</h3>' +
         '<p>תיפתח אחרי ⭐⭐ ב' + esc(prev.name) + '.</p>' +
         '<button type="button" class="pa-btn pa-primary" data-act="testout" data-i="' + i + '" data-focus>🏆 כבר יודעים? אתגר</button>' +
-        '<button type="button" class="pa-btn pa-ghost" data-act="close-sheet">חזרה למפה</button></div></div>';
+        '<button type="button" class="pa-btn pa-ghost" data-act="close-sheet">חזרה למפה</button></div></div>','<div class="pa-sheet-bg" data-act="close-sheet"><div class="pa-sheet" role="dialog" aria-label="Locked station">' +
+        '<div class="pa-sheet-e">' + s.emoji + '🔒</div><h3>' + esc(eO(s.name)) + '</h3>' +
+        '<p>Opens after ⭐⭐ in ' + esc(eO(prev.name)) + '.</p>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="testout" data-i="' + i + '" data-focus>🏆 Already know it? Take the challenge</button>' +
+        '<button type="button" class="pa-btn pa-ghost" data-act="close-sheet">Back to the map</button></div></div>');
       var bg = root.querySelector('.pa-sheet-bg'); if (bg) bg.remove();
       root.insertAdjacentHTML('beforeend', sheet);
       var f = root.querySelector('.pa-sheet [data-focus]'); if (f) f.focus();
@@ -257,17 +270,18 @@
           '<span class="pa-step-s">' + (done ? '<i class="on">★</i>' : '<i>☆</i>') + '</span></button>';
       }
       var meter = ss.stars[1]
-        ? '<p class="pa-meter-t">רמה ' + ss.L + ' מתוך 3</p>'
-        : '<div class="pa-meter"><div class="pa-meter-bar"><i style="width:' + Math.round(Math.min(ss.ok2, STAR2_N) / STAR2_N * 100) + '%"></i></div>' +
-          '<p class="pa-meter-t">רמה ' + ss.L + ' מתוך 3 · ' + (ss.L < 2 ? '3 נכונות ברצף ← רמה 2' : Math.min(ss.ok2, STAR2_N) + '/' + STAR2_N + ' לכוכב השני') + '</p></div>';
-      paint(bar(backBtn('map', 'חזרה למפה'), s.emoji + ' ' + esc(s.name)) +
+        ? tr('<p class="pa-meter-t">רמה ' + ss.L + ' מתוך 3</p>','<p class="pa-meter-t">Level ' + ss.L + ' of 3</p>')
+        : tr('<div class="pa-meter"><div class="pa-meter-bar"><i style="width:' + Math.round(Math.min(ss.ok2, STAR2_N) / STAR2_N * 100) + '%"></i></div>' +
+          '<p class="pa-meter-t">רמה ' + ss.L + ' מתוך 3 · ' + (ss.L < 2 ? '3 נכונות ברצף ← רמה 2' : Math.min(ss.ok2, STAR2_N) + '/' + STAR2_N + ' לכוכב השני') + '</p></div>','<div class="pa-meter"><div class="pa-meter-bar"><i style="width:' + Math.round(Math.min(ss.ok2, STAR2_N) / STAR2_N * 100) + '%"></i></div>' +
+          '<p class="pa-meter-t">Level ' + ss.L + ' of 3 · ' + (ss.L < 2 ? '3 correct in a row → level 2' : Math.min(ss.ok2, STAR2_N) + '/' + STAR2_N + ' to the second star') + '</p></div>');
+      paint(bar(backBtn('map', tr('חזרה למפה','Back to the map')), s.emoji + ' ' + esc(s.name)) +
         (note ? '<div class="pa-note" role="status">' + note + '</div>' : '') +
         '<div class="pa-hero"><div class="pa-hero-e">' + s.emoji + '</div><h2>' + esc(s.name) + '</h2>' +
         (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + starsHTML(ss.stars, 'lg') + '</div>' +
         '<div class="pa-steps">' +
-        step('learn', '📖', 'לומדים', (s.learn || []).length + ' כרטיסים קצרים', ss.stars[0]) +
-        step('practice', '💪', 'מתרגלים', SESSION_N + ' שאלות', ss.stars[1]) +
-        step('challenge', '🏆', 'אתגר', CHAL_N + ' שאלות קשות', ss.stars[2]) +
+        step('learn', '📖', tr('לומדים','Learn'), tr((s.learn || []).length + ' כרטיסים קצרים',(s.learn || []).length + ' short cards'), ss.stars[0]) +
+        step('practice', '💪', tr('מתרגלים','Practice'), tr(SESSION_N + ' שאלות',SESSION_N + ' questions'), ss.stars[1]) +
+        step('challenge', '🏆', tr('אתגר','Challenge'), tr(CHAL_N + ' שאלות קשות',CHAL_N + ' hard questions'), ss.stars[2]) +
         '</div>' + meter);
     }
 
@@ -278,13 +292,17 @@
       view = { screen: 'learn', i: i, k: k };
       var c = cards[k], dots = '';
       for (var j = 0; j <= cards.length; j++) dots += '<i class="' + (j < k ? 'done' : j === k ? 'cur' : '') + '"></i>';
-      paint(bar(quitBtn(), '📖 לומדים', '<div class="pa-dots" aria-label="כרטיס ' + (k + 1) + ' מתוך ' + cards.length + '">' + dots + '</div>') +
+      paint(tr(bar(quitBtn(), '📖 לומדים', '<div class="pa-dots" aria-label="כרטיס ' + (k + 1) + ' מתוך ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 רעיון ' + (k + 1) + ' מתוך ' + cards.length + '</div>' +
         '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>הבנתי ←</button>' +
-        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : '') + '</div>');
+        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : '') + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
+        '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 Idea ' + (k + 1) + ' of ' + cards.length + '</div>' +
+        '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' +
+        '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>Got it →</button>' +
+        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : '') + '</div>'));
     }
-    function quitBtn() { return '<button type="button" class="pa-icon" data-act="quit" aria-label="יציאה לתחנה">✕</button>'; }
+    function quitBtn() { return tr('<button type="button" class="pa-icon" data-act="quit" aria-label="יציאה לתחנה">✕</button>','<button type="button" class="pa-icon" data-act="quit" aria-label="Exit to the station">✕</button>'); }
     function startTry(i) {
       view = { screen: 'q', mode: 'learn', i: i, items: [{ kind: 'gen', L: 1 }], pos: 0, res: [], used: {} };
       showItem();
@@ -319,7 +337,13 @@
       var station = course.stations[view.i];
       if (slot.kind === 'review') {
         var r = S.review.find(function (x) { return x.id === slot.id; });
-        if (r) return { q: r.q, sid: r.sid, L: r.L, review: r.id, mw: r.q.kind === 'mw' };
+        if (r) {
+          var rq = r.q, rs = stationById(r.sid);
+          if (TR_.stale(rq) && rs) {   /* saved in another language: a fresh question of the same kind */
+            try { rq = (r.q.kind === 'mw' && r.q.type !== 'keypad' && window.MW ? MW.make(r.q.type, r.L) : rs.gen(r.L)) || r.q; } catch (e) { rq = r.q; }
+          }
+          return { q: rq, sid: r.sid, L: r.L, review: r.id, mw: rq.kind === 'mw' };
+        }
       }
       var L = slot.L || st(view.i).L;
       if (slot.kind === 'mw' && window.MW) {
@@ -337,10 +361,10 @@
       if (it.q.text) v.used[it.q.text] = 1;
       var total = v.items.length, dots = '';
       for (var j = 0; j < total; j++) dots += '<i class="' + (j < v.res.length ? (v.res[j] ? 'ok' : 'bad') : j === v.pos ? 'cur' : '') + '"></i>';
-      var tag = v.mode === 'learn' ? '🎯 ננסה אחת קלה' : it.review ? '🔁 חזרה' + (it.sid !== course.stations[v.i].id && stationById(it.sid) ? ' · ' + stationById(it.sid).emoji + ' ' + esc(stationById(it.sid).name) : '')
+      var tag = v.mode === 'learn' ? tr('🎯 ננסה אחת קלה','🎯 Let\'s try an easy one') : it.review ? tr('🔁 חזרה' + (it.sid !== course.stations[v.i].id && stationById(it.sid) ? ' · ' + stationById(it.sid).emoji + ' ' + esc(stationById(it.sid).name) : ''),'🔁 Review' + (it.sid !== course.stations[v.i].id && stationById(it.sid) ? ' · ' + stationById(it.sid).emoji + ' ' + esc(eO(stationById(it.sid).name)) : ''))
         : '';
-      var title = v.mode === 'learn' ? '📖 לומדים' : v.mode === 'practice' ? '💪 מתרגלים' : '🏆 אתגר';
-      var lvl = v.mode === 'practice' ? '<span class="pa-lvl" aria-label="רמה ' + it.L + '">' + ['', '●○○', '●●○', '●●●'][it.L] + '</span>' : '';
+      var title = v.mode === 'learn' ? tr('📖 לומדים','📖 Learn') : v.mode === 'practice' ? tr('💪 מתרגלים','💪 Practice') : tr('🏆 אתגר','🏆 Challenge');
+      var lvl = v.mode === 'practice' ? tr('<span class="pa-lvl" aria-label="רמה ' + it.L + '">' + ['', '●○○', '●●○', '●●●'][it.L] + '</span>','<span class="pa-lvl" aria-label="Level ' + it.L + '">' + ['', '●○○', '●●○', '●●●'][it.L] + '</span>') : '';
       var body;
       if (it.mw) body = '<div class="pa-mw"></div>';
       else {
@@ -350,7 +374,7 @@
             return '<button type="button" class="pa-opt" data-act="opt" data-k="' + k + '"><span class="pa-opt-i" aria-hidden="true"></span><span class="pa-opt-t">' + o + '</span></button>';
           }).join('') + '</div>';
       }
-      paint(bar(quitBtn(), title + lvl, total > 1 ? '<div class="pa-dots" aria-label="שאלה ' + (v.pos + 1) + ' מתוך ' + total + '">' + dots + '</div>' : '<span class="pa-bar-sp"></span>') +
+      paint(bar(quitBtn(), title + lvl, total > 1 ? tr('<div class="pa-dots" aria-label="שאלה ' + (v.pos + 1) + ' מתוך ' + total + '">' + dots + '</div>','<div class="pa-dots" aria-label="Question ' + (v.pos + 1) + ' of ' + total + '">' + dots + '</div>') : '<span class="pa-bar-sp"></span>') +
         (tag ? '<div class="pa-tag">' + tag + '</div>' : '') + body + '<div class="pa-fb" aria-live="polite"></div>');
       if (it.mw) {
         var host = root.querySelector('.pa-mw');
@@ -386,14 +410,16 @@
     }
     function hintFb(why) {
       var q = view.cur.q;
-      fb('<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ עוד לא — נסו שוב</b>' + (why ? '<div class="pa-why">' + why + '</div>' : '') +
-        '<div class="pa-hint">💡 ' + (q.hint || 'קראו שוב את השאלה לאט, ובדקו כל מספר.') + '</div></div>');
+      fb(tr('<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ עוד לא — נסו שוב</b>' + (why ? '<div class="pa-why">' + why + '</div>' : '') +
+        '<div class="pa-hint">💡 ' + (q.hint || 'קראו שוב את השאלה לאט, ובדקו כל מספר.') + '</div></div>','<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ Not yet. Try again</b>' + (why ? '<div class="pa-why">' + eO(why) + '</div>' : '') +
+        '<div class="pa-hint">💡 ' + (eO(q.hint) || 'Read the question again slowly, and check every number.') + '</div></div>'));
     }
     function right() {
       var v = view; v.over = true; lockOpts();
       var first = v.tries === 0;
-      fb('<div class="pa-fb-box pa-fb-ok"><b class="pa-fb-h">✓ נכון!</b>' + (v.cur.q.why ? '<div class="pa-why">' + v.cur.q.why + '</div>' : '') + '</div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="next">ממשיכים ←</button>');
+      fb(tr('<div class="pa-fb-box pa-fb-ok"><b class="pa-fb-h">✓ נכון!</b>' + (v.cur.q.why ? '<div class="pa-why">' + v.cur.q.why + '</div>' : '') + '</div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="next">ממשיכים ←</button>','<div class="pa-fb-box pa-fb-ok"><b class="pa-fb-h">✓ Correct!</b>' + (v.cur.q.why ? '<div class="pa-why">' + v.cur.q.why + '</div>' : '') + '</div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="next">Continue →</button>'));
       done(true, first);
     }
     function finalWrong() {
@@ -401,10 +427,13 @@
       var steps = Array.isArray(q.steps) && q.steps.length
         ? '<ol class="pa-steps-l">' + q.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>'
         : (q.why ? '<div class="pa-why">' + q.why + '</div>' : '');
-      fb('<div class="pa-fb-box pa-fb-bad">' + (v.cur.mw ? '<b class="pa-fb-h">✗ התשובה הנכונה מסומנת למעלה</b>'
+      fb(tr('<div class="pa-fb-box pa-fb-bad">' + (v.cur.mw ? '<b class="pa-fb-h">✗ התשובה הנכונה מסומנת למעלה</b>'
         : '<b class="pa-fb-h">✗ התשובה הנכונה: <span class="pa-ans">' + q.ans + '</span></b>') +
         '<div class="pa-fb-sub">ככה פותרים:</div>' + steps + '</div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="next">הבנתי, ממשיכים ←</button>');
+        '<button type="button" class="pa-btn pa-primary" data-act="next">הבנתי, ממשיכים ←</button>','<div class="pa-fb-box pa-fb-bad">' + (v.cur.mw ? '<b class="pa-fb-h">✗ The correct answer is marked above</b>'
+        : '<b class="pa-fb-h">✗ The correct answer: <span class="pa-ans">' + q.ans + '</span></b>') +
+        '<div class="pa-fb-sub">How to solve it:</div>' + steps + '</div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="next">Got it, continue →</button>'));
       done(false, false);
     }
     function done(ok, first) {
@@ -430,41 +459,44 @@
         var ss = st(i), first = !ss.stars[0];
         ss.stars = starsAfter(ss, 'learn'); save();
         if (window.Play) try { Play.lesson(); } catch (e) { }
-        return endScreen('📖', first ? 'קיבלתם כוכב ראשון!' : 'סיימתם ללמוד!', '', [true, ss.stars[1], ss.stars[2]], first ? 0 : -1,
-          '<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>💪 למתרגלים</button>' +
-          '<button type="button" class="pa-btn pa-ghost" data-act="station">לתחנה</button>');
+        return endScreen('📖', first ? tr('קיבלתם כוכב ראשון!','You got your first star!') : tr('סיימתם ללמוד!','You finished learning!'), '', [true, ss.stars[1], ss.stars[2]], first ? 0 : -1,
+          tr('<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>💪 למתרגלים</button>' +
+          '<button type="button" class="pa-btn pa-ghost" data-act="station">לתחנה</button>','<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>💪 Go to practice</button>' +
+          '<button type="button" class="pa-btn pa-ghost" data-act="station">To the station</button>'));
       }
       var n = v.res.length, good = v.res.filter(Boolean).length, pct = n ? Math.round(good / n * 100) : 0;
       if (v.mode === 'practice') {
         if (window.Play) try { Play.result(pct); } catch (e) { }
         var s2 = st(i), extra = '';
         var unl = v.star2 && i + 1 < course.stations.length ? course.stations[i + 1] : null;
-        if (v.lvChange > 0) extra += '<li>⬆️ עליתם לרמה ' + s2.L + '</li>';
-        if (v.star2) extra += '<li>⭐ כוכב שני!</li>';
-        if (unl) extra += '<li>🔓 נפתחה תחנה: ' + unl.emoji + ' ' + esc(unl.name) + '</li>';
+        if (v.lvChange > 0) extra += tr('<li>⬆️ עליתם לרמה ' + s2.L + '</li>','<li>⬆️ You moved up to level ' + s2.L + '</li>');
+        if (v.star2) extra += tr('<li>⭐ כוכב שני!</li>','<li>⭐ Second star!</li>');
+        if (unl) extra += tr('<li>🔓 נפתחה תחנה: ' + unl.emoji + ' ' + esc(unl.name) + '</li>','<li>🔓 New station open: ' + unl.emoji + ' ' + esc(eO(unl.name)) + '</li>');
         extra += sparkLine(v);
-        return endScreen(good >= 6 ? '🎉' : '💪', 'סיימתם סיבוב!', good + '/' + n + ' נכונות', s2.stars, v.star2 ? 1 : -1,
-          '<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 עוד סיבוב</button>' +
-          '<button type="button" class="pa-btn pa-ghost" data-act="' + (unl ? 'map' : 'station') + '">' + (unl ? 'למפה' : 'לתחנה') + '</button>', extra);
+        return endScreen(good >= 6 ? '🎉' : '💪', tr('סיימתם סיבוב!','Round finished!'), tr(good + '/' + n + ' נכונות',good + '/' + n + ' correct'), s2.stars, v.star2 ? 1 : -1,
+          tr('<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 עוד סיבוב</button>' +
+          '<button type="button" class="pa-btn pa-ghost" data-act="' + (unl ? 'map' : 'station') + '">' + (unl ? 'למפה' : 'לתחנה') + '</button>','<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 Another round</button>' +
+          '<button type="button" class="pa-btn pa-ghost" data-act="' + (unl ? 'map' : 'station') + '">' + (unl ? 'To the map' : 'To the station') + '</button>'), extra);
       }
       /* challenge / test-out */
       var testout = v.mode === 'testout', had = st(i).stars.slice();
       var r = applyChallenge(S, course, i, v.res, testout); save();
       if (window.Play) try { Play.result(pct); } catch (e) { }
       var s3 = st(i), ex = '';
-      if (r.unlockedNext >= 0) ex += '<li>🔓 נפתחה תחנה: ' + course.stations[r.unlockedNext].emoji + ' ' + esc(course.stations[r.unlockedNext].name) + '</li>';
+      if (r.unlockedNext >= 0) ex += tr('<li>🔓 נפתחה תחנה: ' + course.stations[r.unlockedNext].emoji + ' ' + esc(course.stations[r.unlockedNext].name) + '</li>','<li>🔓 New station open: ' + course.stations[r.unlockedNext].emoji + ' ' + esc(eO(course.stations[r.unlockedNext].name)) + '</li>');
       ex += sparkLine(v);
       if (r.passed) {
-        return endScreen('🏆', testout ? 'עברתם! כל הכוכבים שלכם' : 'עברתם את האתגר!', good + '/' + n + ' בניסיון ראשון', s3.stars, had[2] ? -1 : 2,
-          '<button type="button" class="pa-btn pa-primary" data-act="map" data-focus>למפה ←</button>', ex);
+        return endScreen('🏆', testout ? tr('עברתם! כל הכוכבים שלכם','You passed! All the stars are yours') : tr('עברתם את האתגר!','You passed the challenge!'), tr(good + '/' + n + ' בניסיון ראשון',good + '/' + n + ' on the first try'), s3.stars, had[2] ? -1 : 2,
+          tr('<button type="button" class="pa-btn pa-primary" data-act="map" data-focus>למפה ←</button>','<button type="button" class="pa-btn pa-primary" data-act="map" data-focus>To the map →</button>'), ex);
       }
-      return endScreen('💪', 'כמעט!', good + '/' + n + ' בניסיון ראשון · צריך ' + CHAL_PASS, s3.stars, -1,
-        '<button type="button" class="pa-btn pa-primary" data-act="' + (testout ? 'testout-again' : 'challenge') + '" data-focus>🔁 עוד ניסיון</button>' +
-        '<button type="button" class="pa-btn pa-ghost" data-act="' + (testout ? 'map' : 'station') + '">' + (testout ? 'למפה' : 'לתחנה') + '</button>', ex);
+      return endScreen('💪', tr('כמעט!','Almost!'), tr(good + '/' + n + ' בניסיון ראשון · צריך ' + CHAL_PASS,good + '/' + n + ' on the first try · you need ' + CHAL_PASS), s3.stars, -1,
+        tr('<button type="button" class="pa-btn pa-primary" data-act="' + (testout ? 'testout-again' : 'challenge') + '" data-focus>🔁 עוד ניסיון</button>' +
+        '<button type="button" class="pa-btn pa-ghost" data-act="' + (testout ? 'map' : 'station') + '">' + (testout ? 'למפה' : 'לתחנה') + '</button>','<button type="button" class="pa-btn pa-primary" data-act="' + (testout ? 'testout-again' : 'challenge') + '" data-focus>🔁 Try again</button>' +
+        '<button type="button" class="pa-btn pa-ghost" data-act="' + (testout ? 'map' : 'station') + '">' + (testout ? 'To the map' : 'To the station') + '</button>'), ex);
     }
     function sparkLine(v) {
       var now = sparks();
-      return v.sp0 != null && now != null && now > v.sp0 ? '<li>✨ ' + (now - v.sp0) + ' ניצוצות</li>' : '';
+      return v.sp0 != null && now != null && now > v.sp0 ? tr('<li>✨ ' + (now - v.sp0) + ' ניצוצות</li>','<li>✨ ' + (now - v.sp0) + ' sparks</li>') : '';
     }
     function endScreen(icon, title, score, stars, newIdx, buttons, extra) {
       var i = view.i; view = { screen: 'end', i: i, mode: view.mode };
@@ -497,7 +529,7 @@
       });
       var weak = rows.filter(function (r) { return r.acc !== null && r.x.seen >= 3; }).sort(function (a, b) { return a.acc - b.acc; }).slice(0, 3);
       var due = dueReview(S, today, true).length;
-      paint(bar(backBtn('map', 'חזרה למפה'), '👪 להורים') +
+      paint(tr(bar(backBtn('map', 'חזרה למפה'), '👪 להורים') +
         '<div class="pa-par">' +
         '<div class="pa-kpis"><div><b>' + tn + '</b><span>שאלות ב־7 ימים</span></div>' +
         '<div><b>' + (tn ? Math.round(tok / tn * 100) + '%' : '—') + '</b><span>נכון בניסיון ראשון</span></div>' +
@@ -513,7 +545,23 @@
             (r.acc === null ? '—' : '<span class="m">' + r.acc + '%</span> <small>(' + r.x.seen + ')</small>') + '</td><td>' + r.x.L + '</td></tr>';
         }).join('') + '</tbody></table>' +
         '<p class="pa-small">דיוק = נכון בניסיון ראשון. ⭐ לומדים · ⭐⭐ ' + STAR2_N + ' נכונות ברמה 2+ · ⭐⭐⭐ אתגר ' + CHAL_PASS + '/' + CHAL_N + '. ההתקדמות נשמרת במכשיר הזה בלבד.</p>' +
-        '</div>');
+        '</div>',bar(backBtn('map', 'Back to the map'), '👪 For parents') +
+        '<div class="pa-par">' +
+        '<div class="pa-kpis"><div><b>' + tn + '</b><span>questions in 7 days</span></div>' +
+        '<div><b>' + (tn ? Math.round(tok / tn * 100) + '%' : '—') + '</b><span>correct on the first try</span></div>' +
+        '<div><b>' + S.review.length + '</b><span>waiting for review (' + due + ' for today)</span></div></div>' +
+        '<h3>The last 7 days</h3><div class="pa-week" aria-label="questions per day, dark part = correct on the first try">' + bars + '</div>' +
+        '<p class="pa-small">Height = questions per day · dark = correct on the first try</p>' +
+        '<h3>Worth practicing</h3>' + (weak.length ? '<ol class="pa-weak">' + weak.map(function (r) {
+          return '<li>' + r.s.emoji + ' ' + esc(eO(r.s.name)) + ' <b>' + r.acc + '%</b></li>';
+        }).join('') + '</ol>' : '<p class="pa-small">Not enough answers yet.</p>') +
+        '<h3>All the stations</h3><table class="pa-tbl"><thead><tr><th>Station</th><th>Stars</th><th>Accuracy</th><th>Level</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td>' + r.s.emoji + ' ' + esc(eO(r.s.name)) + '</td><td>' + starsHTML(r.x.stars, 'sm') + '</td><td>' +
+            (r.acc === null ? '—' : '<span class="m">' + r.acc + '%</span> <small>(' + r.x.seen + ')</small>') + '</td><td>' + r.x.L + '</td></tr>';
+        }).join('') + '</tbody></table>' +
+        '<p class="pa-small">Accuracy = correct on the first try. ⭐ Learn · ⭐⭐ ' + STAR2_N + ' correct at level 2+ · ⭐⭐⭐ challenge ' + CHAL_PASS + '/' + CHAL_N + '. Progress is saved on this device only.</p>' +
+        '</div>'));
     }
 
     /* ---------- events ---------- */

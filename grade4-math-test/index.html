@@ -481,8 +481,12 @@ body{--c:#7C3AED}
 .lgrid.tapg i{cursor:pointer}
 @media (max-width:420px){.pvt th{font-size:10.5px;min-width:38px;padding:3px 1px}.pvt td{font-size:20px;height:34px}.lbig{font-size:32px}.vcol{font-size:20px}}
 </style>
-<link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
-<script id="play-js" src="../shared/play.js?v=90b46a96" defer></script>
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=2a9bf8ea">
+<script id="play-js" src="../shared/play.js?v=2417dced" defer></script>
+<link rel="stylesheet" href="../shared/lang.css?v=aec3c59d">
+<script src="../shared/lang.js?v=ef3225fb" data-key="g4lang"></script>
+<script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+<script src="../shared/play-en.js?v=603a2d9c"></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -516,10 +520,22 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
 @media (prefers-reduced-motion:reduce){html body .opt{animation:none!important}}
 @media print{html body{background:#fff!important}}
 </style>
+<style id="lang-en-css">/* English: left to right (24/12/2026). להסרה: למחוק את הבלוק. */
+#langBox{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+[dir=ltr] .intro-list,[dir=ltr] .breakdown{text-align:left}
+[dir=ltr] .learncard{border-right:0;border-left:6px solid #6a4fd0}
+[dir=ltr] .minicheck{border-right:0;border-left:6px solid #ffb400}
+[dir=ltr] .stepsbox ol{padding-right:0;padding-left:22px}
+[dir=ltr] #frSheets .hx-ar{margin-right:0;margin-left:auto;transform:scaleX(-1)}
+[dir=ltr] .lbig.small{direction:ltr}
+[dir=ltr] .ls-say .mas{margin-left:0;margin-right:6px}
+@media print{html[dir=ltr] #printArea{direction:ltr}}
+</style>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#0E7C66"><span class="kh-pal" aria-hidden="true">📐</span><div class="kh-t"><div class="kh-title">מבחן בחשבון וגאומטריה</div><div class="kh-sub">כיתה ד׳ · מספרים עד מיליון · שטח והיקף</div></div><a class="kh-home" href="../grade4-learning/" aria-label="חזרה למרכז של כיתה ד׳">🏠</a></div>
 <div class="wrap">
+  <div id="langBox"></div>
   <header>
     <h1>🔢 חזרה למבחן: מספרים עד מיליון, שטח והיקף — כיתה ד׳</h1>
     <p>המבחן הקרוב · מספרים עד מיליון · גאומטריה: שטח והיקף · שאלות סגורות, בעיות מילוליות ושאלות פתוחות</p>
@@ -578,13 +594,13 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
     <details class="homefold"><summary>🎓 מבחן מסכם — כמו המבחן האמיתי!</summary>
     <div style="margin:12px 0 6px">
       <button class="bigbtn" onclick="startMock()">🎓 מבחן מדומה — כמו המבחן האמיתי!</button>
-      <p class="center" style="color:#5a6b7d;font-size:14.5px;margin:8px 0 0">14 שאלות מכל ארבעת החלקים — גם סגורות וגם פתוחות — עם ציון ופירוט לפי חלקים</p>
+      <p class="center" style="color:#5a6b7d;font-size:14.5px;margin:8px 0 0">14 שאלות מכל החלקים — גם סגורות וגם פתוחות — עם ציון ופירוט לפי חלקים</p>
     </div>
     </details>
     <details class="parents">
       <summary>👨‍👩‍👦 להורים — איך עובדת הערכה?</summary>
       <div>
-        הערכה הזאת בנויה להכנה למבחן הקרוב בחשבון ובגאומטריה של כיתה ד׳ (מספרים עד מיליון: קריאה וכתיבה, ערך המקום, השוואה, עיגול, חיבור וחיסור, כפל וחילוק ב־10/100/1,000 — ושטח והיקף של מלבן, ריבוע, משבצות וצורות מורכבות, כולל בעיות מילוליות ושאלות פתוחות עם הקלדת תשובה). בכל אחד מ־14 הנושאים יש מאגר של <b>150 שאלות קבועות</b> —
+        הערכה הזאת בנויה להכנה למבחן הקרוב בחשבון ובגאומטריה של כיתה ד׳ (מספרים עד מיליון: קריאה וכתיבה, ערך המקום, השוואה, עיגול, חיבור וחיסור, כפל וחילוק ב־10/100/1,000 — ושטח והיקף של מלבן, ריבוע, משבצות וצורות מורכבות, כולל בעיות מילוליות ושאלות פתוחות עם הקלדת תשובה). בכל אחד מ־14 הנושאים יש מאגר של <b>450 שאלות קבועות</b> —
         האימונים והמבחנים שואבים מהמאגר <b>בלי חזרות</b> עד שהוא מתרוקן, בדיוק כמו בהאב המשפחתי.
         <b>מסלול "מוכן למבחן בשבוע"</b> הוא הדרך המומלצת: אבחון פתיחה, ואז שיעור מובנה אחד ביום (~20–25 דקות) הבנוי על פי מדעי הלמידה —
         חזרה מרווחת (Leitner), למידה מעורבבת בין נושאים, ודוגמאות שצעדיהן נמוגים בהדרגה.
@@ -721,7 +737,9 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
     <div><button class="btn btn-new" style="margin-top:14px" onclick="hideCeleb()">ממשיכים! 🚀</button></div>
   </div>
 </div>
-<script src="gen.js?v=b66a11b9"></script>
+<script src="../shared/tr.js?v=293b4dbe"></script>
+<script src="en.js?v=4b4a906b"></script>
+<script src="gen.js?v=8c0489b5"></script>
 <script>
 "use strict";
 /* ================================================================
@@ -756,10 +774,10 @@ function ttsStripNikud(s){
 function ttsClean(raw){
   let s = stripTags(raw);
   s = ttsStripNikud(s);
-  s = s.replace(/____/g, " כמה ");
-  s = s.replace(/×/g, " כפול ").replace(/÷/g, " לחלק ל ").replace(/−/g, " מינוס ");
-  s = s.replace(/=/g, " שווה ").replace(/\+/g, " ועוד ");
-  s = s.replace(/%/g, " אחוז ");
+  s = s.replace(/____/g, tr(" כמה ",` how much `));
+  s = s.replace(/×/g, tr(" כפול ",` times `)).replace(/÷/g, tr(" לחלק ל ",` divided by `)).replace(/−/g, tr(" מינוס ",` minus `));
+  s = s.replace(/=/g, tr(" שווה ",` equals `)).replace(/\+/g, tr(" ועוד ",` plus `));
+  s = s.replace(/%/g, tr(" אחוז ",` percent `));
   s = s.replace(/·/g, ", ").replace(/[—–]/g, ". ");
   s = s.replace(/(\d),(\d)/g, "$1$2");
   s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{FE0F}\u{200D}\u{05B3}\u{05B4}]/gu, " ");
@@ -794,7 +812,7 @@ function ttsChunks(text){
   return out;
 }
 function ttsUrl(text){
-  return "https://translate.google.com/translate_tts?ie=UTF-8&tl=he&client=tw-ob&q=" + encodeURIComponent(text);
+  return "https://translate.google.com/translate_tts?ie=UTF-8&tl="+(TR_.en?"en":"he")+"&client=tw-ob&q=" + encodeURIComponent(text);
 }
 function ttsStopAudio(){
   if(ttsAudio){ try{ ttsAudio.pause(); }catch(e){} ttsAudio = null; }
@@ -836,11 +854,12 @@ async function ttsPlayChunk(text, seq){
   } catch(e){ /* CORS/network — fall through to direct <audio> src */ }
   return await ttsPlayUrl(ttsUrl(text), seq);
 }
+const TTS_L = TR_.en? /^en/i : /^he/i;
 function ttsDeviceVoice(){
   try {
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-    return vs.find(v=>/^he/i.test(v.lang||"") && /female|נקבה|google|microsoft/i.test(v.name||""))
-        || vs.find(v=>/^he/i.test(v.lang||"")) || null;
+    return vs.find(v=>TTS_L.test(v.lang||"") && /female|נקבה|google|microsoft/i.test(v.name||""))
+        || vs.find(v=>TTS_L.test(v.lang||"")) || null;
   } catch(e){ return null; }
 }
 function ttsSpeakDevice(text, seq){
@@ -851,7 +870,7 @@ function ttsSpeakDevice(text, seq){
     const watchdog = setTimeout(()=>finish(false), 30000);
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "he-IL"; u.rate = 0.9;
+      u.lang = TR_.en? "en-US" : "he-IL"; u.rate = 0.9;
       const v = ttsDeviceVoice(); if(v) u.voice = v;
       u.onend = ()=>{ clearTimeout(watchdog); finish(true); };
       u.onerror = ()=>{ clearTimeout(watchdog); finish(false); };
@@ -918,35 +937,35 @@ function ttsToggle(){
 }
 function ttsUpdateToggleBtn(){
   const b = $("ttsToggle"); if(!b) return;
-  b.textContent = ttsOn ? "🔊 הקראה אוטומטית פועלת" : "🔈 הקראה אוטומטית כבויה";
+  b.textContent = ttsOn ? tr("🔊 הקראה אוטומטית פועלת",`🔊 Auto read-aloud is on`) : tr("🔈 הקראה אוטומטית כבויה",`🔈 Auto read-aloud is off`);
   b.classList.toggle("off", !ttsOn);
 }
 /* speaker button (icon) + replay button (text) — both read the given text */
 function ttsBtnFor(getText, label){
   const b = document.createElement("button");
   b.type = "button"; b.className = "ttsbtn"; b.innerHTML = "🔊";
-  b.title = label || "השמעה";
-  b.setAttribute("aria-label", label || "השמעה");
+  b.title = label || tr("השמעה",`Read aloud`);
+  b.setAttribute("aria-label", label || tr("השמעה",`Read aloud`));
   b.onclick = (ev)=>{ ev.stopPropagation(); const t = getText(); if(t) speakText(t); };
   if(ttsDead){ b.classList.add("tts-dead"); b.disabled = true; }
   return b;
 }
 function ttsReplayBtn(getText){
   const b = document.createElement("button");
-  b.type = "button"; b.className = "tts-replay"; b.textContent = "🔊 שמע שוב";
+  b.type = "button"; b.className = "tts-replay"; b.textContent = tr("🔊 שמע שוב",`🔊 Hear again`);
   b.onclick = (ev)=>{ ev.stopPropagation(); const t = getText(); if(t) speakText(t); };
   if(ttsDead){ b.classList.add("tts-dead"); b.disabled = true; }
   return b;
 }
-const TTS_ORD = ["ראשונה","שנייה","שלישית","רביעית"];
+const TTS_ORD = [tr("ראשונה",`one`),tr("שנייה",`two`),tr("שלישית",`three`),tr("רביעית",`four`)];
 function qSpeakText(q){
-  if(q.open) return stripTags(q.text) + ". זו שאלה פתוחה — כותבים את התשובה במשבצות.";
-  const opts = (q.opts||[]).map((o,i)=>`אפשרות ${TTS_ORD[i]||("מספר "+(i+1))}: ${stripTags(o)}`).join(". ");
-  return stripTags(q.text) + (opts ? ". התשובות הן: " + opts + "." : "");
+  if(q.open) return tr(stripTags(q.text) + ". זו שאלה פתוחה — כותבים את התשובה במשבצות.",`${stripTags(q.text)}. This is an open question. Write the answer in the box.`);
+  const opts = (q.opts||[]).map((o,i)=>tr(`אפשרות ${TTS_ORD[i]||("מספר "+(i+1))}: ${stripTags(o)}`,`Option ${TTS_ORD[i]||("number "+(i+1))}: ${stripTags(o)}`)).join(". ");
+  return stripTags(q.text) + (opts ? tr(". התשובות הן: " + opts + ".",`. The answers are: ${opts}.`) : "");
 }
 function qFeedbackText(q, ok){
   const steps = stepsOf(q);
-  return (ok ? "נכון! כל הכבוד! " : "לא בדיוק. ") + steps.join(". ") + (q.why ? ". " + stripTags(q.why) : "");
+  return (ok ? tr("נכון! כל הכבוד! ",`Correct! Well done! `) : tr("לא בדיוק. ",`Not quite. `)) + steps.join(". ") + (q.why ? ". " + stripTags(q.why) : "");
 }
 
 const BANKS={};
@@ -1012,13 +1031,13 @@ function readinessPct(){ return Math.round(100*greenCount()/TOPICS.length); }
 function updateMeters(){
   const cov = coverageCount();
   $("coverFill").style.width = (100*cov/TOTAL_BANK)+"%";
-  $("coverLbl").textContent = `ענית נכון על ${fmtN(cov)} מתוך ${fmtN(TOTAL_BANK)} שאלות המאגר`;
+  $("coverLbl").textContent = tr(`ענית נכון על ${fmtN(cov)} מתוך ${fmtN(TOTAL_BANK)} שאלות המאגר`,`You answered ${fmtN(cov)} of ${fmtN(TOTAL_BANK)} bank questions correctly`);
   if(store.plan){
     $("readyFill").style.width = readinessPct()+"%";
-    $("readyLbl").textContent = `${greenCount()} מתוך ${TOPICS.length} נושאים במצב "שולט" 🟢 · יום ${planDayNumber()} מתוך ${store.plan.totalDays} במסלול`;
+    $("readyLbl").textContent = tr(`${greenCount()} מתוך ${TOPICS.length} נושאים במצב "שולט" 🟢 · יום ${planDayNumber()} מתוך ${store.plan.totalDays} במסלול`,`${greenCount()} of ${TOPICS.length} topics are 🟢 "mastered" · day ${planDayNumber()} of ${store.plan.totalDays} in the plan`);
   } else {
     $("readyFill").style.width = "0%";
-    $("readyLbl").textContent = "עוד לא התחיל האבחון — התחילו את מסלול השבוע כדי למדוד מוכנות";
+    $("readyLbl").textContent = tr("עוד לא התחיל האבחון — התחילו את מסלול השבוע כדי למדוד מוכנות",`The starting check hasn't been done yet. Start the weekly plan to measure how ready you are`);
   }
 }
 function topicStatusIcon(tid){
@@ -1036,16 +1055,16 @@ function mountQuestion(host, q, opts, onResult){
   card.innerHTML=`${opts.tag? `<div class="qnum">${opts.tag}</div>`:""}<div class="qtext">${q.text}</div>${q.viz||""}`;
   if(opts.preSteps && opts.preSteps.length){
     const fs=document.createElement("div"); fs.className="fadeSteps";
-    fs.innerHTML=`<b>✏️ דוגמה מודרכת — הצעדים הראשונים נתונים, ואת האחרון משלימים לבד:</b><ol>${opts.preSteps.map(s=>`<li>${s}</li>`).join("")}<li>…? — ענו כאן על השאלה</li></ol>`;
+    fs.innerHTML=tr(`<b>✏️ דוגמה מודרכת — הצעדים הראשונים נתונים, ואת האחרון משלימים לבד:</b><ol>${opts.preSteps.map(s=>`<li>${s}</li>`).join("")}<li>…? — ענו כאן על השאלה</li></ol>`,`<b>✏️ Guided example: the first steps are given, and you complete the last one yourself:</b><ol>${opts.preSteps.map(s=>`<li>${eO(s)}</li>`).join("")}<li>…? Answer the question here</li></ol>`);
     card.appendChild(fs);
   }
   const optsDiv=document.createElement("div"); optsDiv.className="opts"; card.appendChild(optsDiv);
   const tools=document.createElement("div"); tools.className="qtools";
-  tools.appendChild(ttsBtnFor(()=>qSpeakText(q), "השמעת השאלה והתשובות"));
+  tools.appendChild(ttsBtnFor(()=>qSpeakText(q), tr("השמעת השאלה והתשובות",`Read the question and the answers aloud`)));
   tools.appendChild(ttsReplayBtn(()=>qSpeakText(q)));
   let hintBox=null;
   if(opts.showHint!==false){
-    const hb=document.createElement("button"); hb.className="hintbtn"; hb.textContent="💡 רמז";
+    const hb=document.createElement("button"); hb.className="hintbtn"; hb.textContent=tr("💡 רמז",`💡 Hint`);
     hintBox=document.createElement("div"); hintBox.className="hintbox"; hintBox.innerHTML="💡 "+(q.hint||"");
     hb.onclick=()=>{ hintBox.style.display = hintBox.style.display==="block"? "none":"block"; };
     tools.appendChild(hb);
@@ -1059,18 +1078,18 @@ function mountQuestion(host, q, opts, onResult){
   let attemptsMade=0, done=false;
   function finish(finalCorrect, firstTry){
     if(done) return; done=true;
-    optsDiv.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b.firstChild.innerHTML===q.ans) b.classList.add("right"); });
-    if(q.open){ optsDiv.querySelectorAll("input,button").forEach(x=>{ x.disabled=true; }); const mm=optsDiv.querySelector(".openmsg"); if(mm) mm.textContent=""; optsDiv.insertAdjacentHTML("beforeend", `<div class="openans ${finalCorrect?"ok":"bad"}">${finalCorrect?"✅":"📌 התשובה הנכונה:"} ${q.ans}</div>`); }
+    optsDiv.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b._op===q.ans) b.classList.add("right"); });
+    if(q.open){ optsDiv.querySelectorAll("input,button").forEach(x=>{ x.disabled=true; }); const mm=optsDiv.querySelector(".openmsg"); if(mm) mm.textContent=""; optsDiv.insertAdjacentHTML("beforeend", `<div class="openans ${finalCorrect?"ok":"bad"}">${finalCorrect?"✅":tr("📌 התשובה הנכונה:",`📌 The correct answer:`)} ${q.ans}</div>`); }
     const steps=stepsOf(q);
-    stepsBox.innerHTML=`<div class="stt">${finalCorrect? '<span class="inl">'+ILLUS.starMini+'</span> ✅ נכון! כך פותרים, צעד־צעד:' : '<span class="inl">'+ILLUS.sproutMini+'</span> 📘 הפתרון המלא, צעד־צעד:'}</div><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+    stepsBox.innerHTML=`<div class="stt">${finalCorrect? tr('<span class="inl">'+ILLUS.starMini+'</span> ✅ נכון! כך פותרים, צעד־צעד:',`<span class="inl">${ILLUS.starMini}</span> ✅ Correct! Here is how to solve it, step by step:`) : tr('<span class="inl">'+ILLUS.sproutMini+'</span> 📘 הפתרון המלא, צעד־צעד:',`<span class="inl">${ILLUS.sproutMini}</span> 📘 The full solution, step by step:`)}</div><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
     stepsBox.style.display="block";
-    ex.innerHTML=`💡 <b>הסבר:</b> ${q.why}`; ex.style.display="block";
+    ex.innerHTML=tr(`💡 <b>הסבר:</b> ${q.why}`,`💡 <b>Explanation:</b> ${eO(q.why)}`); ex.style.display="block";
     speakAuto(qFeedbackText(q, finalCorrect));
     onResult(firstTry, finalCorrect);
     if(window.Play) Play.answer(finalCorrect, firstTry);
   }
   if(q.open){
-    optsDiv.innerHTML=`<div class="openhelp">✍️ שאלה פתוחה — כותבים את התשובה במשבצת, רק בספרות (אפשר עם פסיק של אלפים: 34,500).</div>`+openInputHTML()+`<div class="openmsg" aria-live="polite"></div><button class="btn btn-main openok" type="button">בדיקה ✅</button>`;
+    optsDiv.innerHTML=tr(`<div class="openhelp">✍️ שאלה פתוחה — כותבים את התשובה במשבצת, רק בספרות (אפשר עם פסיק של אלפים: 34,500).</div>`+openInputHTML()+`<div class="openmsg" aria-live="polite"></div><button class="btn btn-main openok" type="button">בדיקה ✅</button>`,`<div class="openhelp">✍️ Open question: write the answer in the box, digits only (a thousands comma is fine: 34,500).</div>${openInputHTML()}<div class="openmsg" aria-live="polite"></div><button class="btn btn-main openok" type="button">Check ✅</button>`);
     const box=optsDiv.querySelector(".openbox"), msg=optsDiv.querySelector(".openmsg"), okb=optsDiv.querySelector(".openok");
     const submit=()=>{
       if(done) return;
@@ -1079,10 +1098,10 @@ function mountQuestion(host, q, opts, onResult){
       else if(j.st==="wrong"){
         attemptsMade++;
         if(attemptsMade===1 && opts.retry!==false){
-          msg.textContent="❌ לא מדויק — נסו שוב!";
-          step1Box.innerHTML=`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! הנה הצעד הראשון של הפתרון: <b>${stepsOf(q)[0]}</b> — ועכשיו נסו שוב!`;
+          msg.textContent=tr("❌ לא מדויק — נסו שוב!",`❌ Not quite. Try again!`);
+          step1Box.innerHTML=tr(`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! הנה הצעד הראשון של הפתרון: <b>${stepsOf(q)[0]}</b> — ועכשיו נסו שוב!`,`<span class="inl">${ILLUS.sproutMini}</span> 💚 No worries! Here is the first step of the solution: <b>${eO(stepsOf(q)[0])}</b> Now try again!`);
           step1Box.style.display="block";
-          speakAuto("לא נורא! הנה הצעד הראשון של הפתרון: " + stripTags(stepsOf(q)[0]) + ". ועכשיו נסו שוב!");
+          speakAuto(tr("לא נורא! הנה הצעד הראשון של הפתרון: " + stripTags(stepsOf(q)[0]) + ". ועכשיו נסו שוב!",`No worries! Here is the first step of the solution: ${stripTags(eO(stepsOf(q)[0]))}. Now try again!`));
         } else finish(false,false);
       } else { msg.textContent=j.msg||""; }
     };
@@ -1091,7 +1110,7 @@ function mountQuestion(host, q, opts, onResult){
     box.addEventListener("input",()=>{ msg.textContent=""; });
   }
   (q.open? [] : q.opts).forEach(op=>{
-    const b=document.createElement("button"); b.className="opt"; b.innerHTML=`<span class="ot">${op}</span>`;
+    const b=document.createElement("button"); b.className="opt"; b._op=op; b.innerHTML=`<span class="ot">${op}</span>`;
     b.onclick=()=>{
       if(done) return;
       if(op===q.ans){ b.classList.add("right"); finish(true, attemptsMade===0); }
@@ -1099,9 +1118,9 @@ function mountQuestion(host, q, opts, onResult){
         attemptsMade++;
         b.disabled=true; b.classList.add("wrong");
         if(attemptsMade===1 && opts.retry!==false){
-          step1Box.innerHTML=`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! הנה הצעד הראשון של הפתרון: <b>${stepsOf(q)[0]}</b> — ועכשיו נסו שוב!`;
+          step1Box.innerHTML=tr(`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! הנה הצעד הראשון של הפתרון: <b>${stepsOf(q)[0]}</b> — ועכשיו נסו שוב!`,`<span class="inl">${ILLUS.sproutMini}</span> 💚 No worries! Here is the first step of the solution: <b>${eO(stepsOf(q)[0])}</b> Now try again!`);
           step1Box.style.display="block";
-          speakAuto("לא נורא! הנה הצעד הראשון של הפתרון: " + stripTags(stepsOf(q)[0]) + ". ועכשיו נסו שוב!");
+          speakAuto(tr("לא נורא! הנה הצעד הראשון של הפתרון: " + stripTags(stepsOf(q)[0]) + ". ועכשיו נסו שוב!",`No worries! Here is the first step of the solution: ${stripTags(eO(stepsOf(q)[0]))}. Now try again!`));
         } else finish(false, false);
       }
     };
@@ -1114,17 +1133,17 @@ function mountQuestion(host, q, opts, onResult){
 /* ================= UI — HOME / MAP ================= */
 let curTopic=null, trainState=null, testQs=[], testSel=[], mockQs=[], mockSel=[];
 const ramzorState = store.ramzor || {};
-function shareApp(){ const data={title:document.title,text:"חזרה למבחן בחשבון — כיתה ד׳",url:location.href};
+function shareApp(){ const data={title:document.title,text:tr("חזרה למבחן בחשבון — כיתה ד׳",`Math test review, grade 4`),url:location.href};
  if(navigator.share){ navigator.share(data).catch(()=>{}); }
- else if(navigator.clipboard){ navigator.clipboard.writeText(location.href).then(()=>alert("הקישור הועתק! 📋")).catch(()=>alert(location.href)); }
+ else if(navigator.clipboard){ navigator.clipboard.writeText(location.href).then(()=>alert(tr("הקישור הועתק! 📋",`Link copied! 📋`))).catch(()=>alert(location.href)); }
  else alert(location.href); }
 function ramzorHtml(p){ const sel=ramzorState[p];
- return `<div class="ramzor" id="rz-${p}"><details class="rzfold"><summary>🚦 רמזור למידה — חלק ${"א׳ב׳ג׳ד׳"[p]}</summary><div class="rt">איך הרגשת בפתרון פרק זה?</div>
+ return tr(`<div class="ramzor" id="rz-${p}"><details class="rzfold"><summary>🚦 רמזור למידה — חלק ${"אבגד"[p]}׳</summary><div class="rt">איך הרגשת בפתרון פרק זה?</div>
  <div class="rrow">
   <button class="rz ${sel===0?"sel-g":""}" onclick="setRamzor(${p},0)">🟢 מבין מצוין<br>ופתרתי בקלות</button>
   <button class="rz ${sel===1?"sel-y":""}" onclick="setRamzor(${p},1)">🟡 הבנתי את הרוב<br>נזקקתי למעט עזרה</button>
   <button class="rz ${sel===2?"sel-r":""}" onclick="setRamzor(${p},2)">🔴 נושא זה דורש<br>ממני תרגול נוסף</button>
- </div></details></div>`; }
+ </div></details></div>`,`<div class="ramzor" id="rz-${p}"><details class="rzfold"><summary>🚦 Learning traffic light: part ${"ABCD"[p]}</summary><div class="rt">How did you feel solving this part?</div>\n <div class="rrow">\n  <button class="rz ${sel===0?"sel-g":""}" onclick="setRamzor(${p},0)">🟢 I understand it very well<br>and solved it easily</button>\n  <button class="rz ${sel===1?"sel-y":""}" onclick="setRamzor(${p},1)">🟡 I understood most of it<br>and needed a little help</button>\n  <button class="rz ${sel===2?"sel-r":""}" onclick="setRamzor(${p},2)">🔴 I need<br>more practice on this</button>\n </div></details></div>`); }
 function setRamzor(p,v){ ramzorState[p]=v; store.ramzor=ramzorState; saveStore();
  document.querySelectorAll(`[id="rz-${p}"]`).forEach(el=>{ el.outerHTML=ramzorHtml(p); }); }
 /* ---------- STAGE 3.6: continue card — resume from EXISTING progress only (no new keys) ---------- */
@@ -1144,15 +1163,15 @@ function renderContinue(){
   if(!t||!s||!b) return;
   if(continueTarget.kind==="plan"){
     const plan=store.plan, day=continueTarget.day, done=(plan.sessionsDone||{})[day];
-    t.textContent="📅 מסלול השבוע — יום "+day+" מתוך "+plan.totalDays;
-    s.textContent= done? "שיעור היום כבר הושלם — אפשר עוד אחד לכיף!" : dayKindLabel(plan,day);
-    b.textContent= done? "🔁 עוד שיעור היום" : "▶️ ממשיכים בשיעור היום";
+    t.textContent=tr("📅 מסלול השבוע — יום "+day+" מתוך "+plan.totalDays,`📅 Weekly plan: day ${day} of ${plan.totalDays}`);
+    s.textContent= done? tr("שיעור היום כבר הושלם — אפשר עוד אחד לכיף!",`Today's lesson is done. You can do one more for fun!`) : dayKindLabel(plan,day);
+    b.textContent= done? tr("🔁 עוד שיעור היום",`🔁 Another lesson today`) : tr("▶️ ממשיכים בשיעור היום",`▶️ Continue today's lesson`);
   } else {
     const topic=TOPIC_BY_ID[continueTarget.tid];
     const done=(store.correct[topic.id]||[]).length, total=BANKS[topic.id].length;
     t.textContent=topic.emoji+" "+topic.name;
-    s.textContent= done===0? "עוד לא התחלנו את הנושא הזה — בואו נתחיל באימון!" : "ענית נכון על "+done+" מתוך "+total+" שאלות — ממשיכים באימון";
-    b.textContent="▶️ ממשיכים באימון";
+    s.textContent= done===0? tr("עוד לא התחלנו את הנושא הזה — בואו נתחיל באימון!",`We haven't started this topic yet. Let's begin with training!`) : tr("ענית נכון על "+done+" מתוך "+total+" שאלות — ממשיכים באימון",`You answered ${done} of ${total} questions correctly. Let's keep training`);
+    b.textContent=tr("▶️ ממשיכים באימון",`▶️ Continue training`);
   }
 }
 function continueGo(){
@@ -1169,9 +1188,9 @@ function renderHome(){
    TOPICS.filter(t=>t.part===p).forEach(t=>{
      const done=(store.correct[t.id]||[]).length;
      const b=document.createElement("button"); b.className="tcard";
-     b.innerHTML=`<div class="till">${ILLUS.topics[t.id]||""}</div><div class="nm">${t.name}${topicStatusIcon(t.id)}</div><div class="ds">${t.desc}</div>`+
+     b.innerHTML=tr(`<div class="till">${ILLUS.topics[t.id]||""}</div><div class="nm">${t.name}${topicStatusIcon(t.id)}</div><div class="ds">${t.desc}</div>`+
        `<div class="ct">🗂️ ${BANKS[t.id].length} שאלות · ✓ ענית נכון על ${done}</div>`+
-       `<div class="pbar"><div style="width:${Math.round(100*done/BANKS[t.id].length)}%"></div></div>`;
+       `<div class="pbar"><div style="width:${Math.round(100*done/BANKS[t.id].length)}%"></div></div>`,`<div class="till">${ILLUS.topics[t.id]||""}</div><div class="nm">${eO(t.name)}${topicStatusIcon(t.id)}</div><div class="ds">${eO(t.desc)}</div><div class="ct">🗂️ ${BANKS[t.id].length} questions · ✓ ${done} correct</div><div class="pbar"><div style="width:${Math.round(100*done/BANKS[t.id].length)}%"></div></div>`);
      b.onclick=()=>openTopic(t.id); grid.appendChild(b);
    });
    sec.appendChild(grid);
@@ -1198,24 +1217,24 @@ function showLearn(){ if(!curTopic)return; setTabs("learn");
  if(window.mountLesson) mountLesson(host,curTopic.id);
  curTopic.learn.forEach((c,i)=>{
    const d=document.createElement("div"); d.className="card learncard";
-   d.innerHTML=`<h3>${i+1}. ${c.t}</h3><div class="lx">${fixMath(c.x)}</div>${c.e? `<div class="ex">💡 <b>דוגמה:</b> ${fixMath(c.e)}</div>`:""}`;
-   const spk=ttsBtnFor(()=>`${c.t}. ${stripTags(fixMath(c.x))}${c.e? ". דוגמה: "+stripTags(fixMath(c.e)) : ""}`, "השמעת כרטיס הלמידה");
+   d.innerHTML=`<h3>${i+1}. ${c.t}</h3><div class="lx">${fixMath(c.x)}</div>${c.e? tr(`<div class="ex">💡 <b>דוגמה:</b> ${fixMath(c.e)}</div>`,`<div class="ex">💡 <b>Example:</b> ${fixMath(eO(c.e))}</div>`):""}`;
+   const spk=ttsBtnFor(()=>`${c.t}. ${stripTags(fixMath(c.x))}${c.e? tr(". דוגמה: "+stripTags(fixMath(c.e)),`. Example: ${stripTags(fixMath(eO(c.e)))}`) : ""}`, tr("השמעת כרטיס הלמידה",`Read the learning card aloud`));
    const spw=document.createElement("div"); spw.className="center"; spw.style.marginTop="10px"; spw.appendChild(spk);
    d.appendChild(spw);
    host.appendChild(d);
  });
-  speakAuto(curTopic.learn.map(c=>`${c.t}. ${stripTags(fixMath(c.x))}${c.e? ". דוגמה: "+stripTags(fixMath(c.e)) : ""}`).join(". "));
+  speakAuto(curTopic.learn.map(c=>`${c.t}. ${stripTags(fixMath(c.x))}${c.e? tr(". דוגמה: "+stripTags(fixMath(c.e)),`. Example: ${stripTags(fixMath(eO(c.e)))}`) : ""}`).join(". "));
  /* interactive mini-check: one quick bank question with instant feedback (skippable) */
  const mc=document.createElement("div"); mc.className="card minicheck";
- mc.innerHTML=`<h3 style="margin:0 0 6px">✋ נסו בעצמכם — בדיקה קצרה אחת</h3><div id="mcHost"></div>
-   <div class="center" style="margin-top:10px"><button class="btn-ghost" onclick="showTrain()">דלגו לאימון ⏭</button></div>`;
+ mc.innerHTML=tr(`<h3 style="margin:0 0 6px">✋ נסו בעצמכם — בדיקה קצרה אחת</h3><div id="mcHost"></div>
+   <div class="center" style="margin-top:10px"><button class="btn-ghost" onclick="showTrain()">דלגו לאימון ⏭</button></div>`,`<h3 style="margin:0 0 6px">✋ Try it yourself: one short check</h3><div id="mcHost"></div>\n   <div class="center" style="margin-top:10px"><button class="btn-ghost" onclick="showTrain()">Skip to training ⏭</button></div>`);
  host.appendChild(mc);
  const d=drawFromBank(curTopic.id, 1);
- mountQuestion($("mcHost"), d.q, {tag:"שאלת בדיקה מהמאגר", autoRead:false}, (firstTry, finalCorrect)=>{
+ mountQuestion($("mcHost"), d.q, {tag:tr("שאלת בדיקה מהמאגר",`Check question from the bank`), autoRead:false}, (firstTry, finalCorrect)=>{
    recordAnswer(d.tid, d.idx, finalCorrect); updateMeters();
  });
  const b=document.createElement("div"); b.className="center";
- b.innerHTML=`<button class="btn btn-new" onclick="showTrain()">הבנתי — לאימון! 🏋️</button>`;
+ b.innerHTML=tr(`<button class="btn btn-new" onclick="showTrain()">הבנתי — לאימון! 🏋️</button>`,`<button class="btn btn-new" onclick="showTrain()">Got it. Let's train! 🏋️</button>`);
  host.appendChild(b);
 }
 
@@ -1230,16 +1249,16 @@ function acceptIntro(){ $("tIntro").style.display="none"; $("tMain").style.displ
 function restartTrain(){ trainState={level:1,stars:0,streak:0,total:0,correct:0,cur:null,curRef:null};
  $("tMastery").style.display="none"; $("tMain").style.display=""; updateTrainStatus(); nextTrainQ(); }
 function updateTrainStatus(){ const st=trainState; if(!st)return;
- $("tLevel").innerHTML=`<b>רמה ${st.level} מתוך 3</b> ${st.level===1?"🌱":st.level===2?"🌿":"🌳"}`;
+ $("tLevel").innerHTML=tr(`<b>רמה ${st.level} מתוך 3</b> ${st.level===1?"🌱":st.level===2?"🌿":"🌳"}`,`<b>Level ${st.level} of 3</b> ${st.level===1?"🌱":st.level===2?"🌿":"🌳"}`);
  $("tStars").innerHTML=""; for(let i=0;i<5;i++){ const sp=document.createElement("span"); sp.className="st"+(i<st.stars?" on":""); sp.textContent="★"; sp.style.fontSize="26px"; $("tStars").appendChild(sp); }
  $("tDots").innerHTML=""; for(let i=0;i<3;i++){ const d=document.createElement("span"); d.className="dot"+(i<st.streak?" on":""); $("tDots").appendChild(d); }
  $("tProgStars").textContent="⭐".repeat(st.stars)+"☆".repeat(5-st.stars);
- $("tTotal").textContent=`ענית על ${st.total} שאלות · ${st.correct} נכונות · מהמאגר של ${BANKS[curTopic.id].length} שאלות`;
+ $("tTotal").textContent=tr(`ענית על ${st.total} שאלות · ${st.correct} נכונות · מהמאגר של ${BANKS[curTopic.id].length} שאלות`,`You answered ${st.total} questions · ${st.correct} correct · from a bank of ${BANKS[curTopic.id].length} questions`);
 }
 function nextTrainQ(){ const st=trainState; if(!st) return;
  const d=drawFromBank(curTopic.id, st.level); st.cur=d.q; st.curRef=d;
  $("tNext").style.display="none";
- mountQuestion($("tQ"), d.q, {tag:`שאלה · רמה ${st.level} · מהמאגר`}, (firstTry, finalCorrect)=>{
+ mountQuestion($("tQ"), d.q, {tag:tr(`שאלה · רמה ${st.level} · מהמאגר`,`Question · level ${st.level} · from the bank`)}, (firstTry, finalCorrect)=>{
    st.total++;
    if(finalCorrect){ st.correct++; st.stars++; st.streak = firstTry? st.streak+1 : 0; }
    else st.streak=0;
@@ -1248,13 +1267,13 @@ function nextTrainQ(){ const st=trainState; if(!st) return;
    if(st.streak>=3 && st.level<3){ st.level++; st.stars=0; st.streak=0; leveled=true; }
    else if(st.stars>=5){ if(st.level<3){ st.level++; st.stars=0; leveled=true; } else { updateTrainStatus(); mastery(); return; } }
    updateTrainStatus();
-   if(leveled) showCeleb("🚀",`עלית לרמה ${st.level}! כל הכבוד!`);
+   if(leveled) showCeleb("🚀",tr(`עלית לרמה ${st.level}! כל הכבוד!`,`You moved up to level ${st.level}! Well done!`));
    $("tNext").style.display="";
  });
 }
 function mastery(){ $("tMain").style.display="none"; const m=$("tMastery"); m.style.display="";
- $("masteryStats").textContent=`ענית על ${trainState.total} שאלות, ${trainState.correct} נכונות!`;
- showCeleb("🏆","סיימת את כל הרמות! מוכנים למבחן!"); }
+ $("masteryStats").textContent=tr(`ענית על ${trainState.total} שאלות, ${trainState.correct} נכונות!`,`You answered ${trainState.total} questions, ${trainState.correct} correct!`);
+ showCeleb("🏆",tr("סיימת את כל הרמות! מוכנים למבחן!",`You finished all the levels! Ready for the test!`)); }
 function showCeleb(em,tx){ $("celebEmoji").textContent=em; $("celebText").textContent=tx; $("celebrate").style.display="flex"; speakAuto(tx); }
 function hideCeleb(){ $("celebrate").style.display="none"; }
 
@@ -1266,22 +1285,22 @@ function renderListQuiz(hostId, items, sel, prefix){
  items.forEach((it,i)=>{
    const q=it.q;
    const card=document.createElement("div"); card.className="card";
-   card.innerHTML=`<div class="qnum">שאלה ${i+1} מתוך ${items.length}${it.tag? " · "+it.tag:""}${q.open? " · ✍️ שאלה פתוחה":""}</div><div class="qtext">${q.text}</div>${q.viz||""}`;
+   card.innerHTML=tr(`<div class="qnum">שאלה ${i+1} מתוך ${items.length}${it.tag? " · "+it.tag:""}${q.open? " · ✍️ שאלה פתוחה":""}</div><div class="qtext">${q.text}</div>${q.viz||""}`,`<div class="qnum">Question ${i+1} of ${items.length}${it.tag? " · "+eO(it.tag):""}${q.open? " · ✍️ Open question":""}</div><div class="qtext">${eO(q.text)}</div>${q.viz||""}`);
    const opts=document.createElement("div"); opts.className="opts";
    if(q.open){
-     opts.innerHTML=`<div class="openhelp">✍️ כותבים את התשובה במשבצת, רק בספרות.</div>`+openInputHTML();
+     opts.innerHTML=tr(`<div class="openhelp">✍️ כותבים את התשובה במשבצת, רק בספרות.</div>`+openInputHTML(),`<div class="openhelp">✍️ Write the answer in the box, digits only.</div>${openInputHTML()}`);
      const box=opts.querySelector(".openbox");
      box.addEventListener("input",()=>{ const v=readOpen(box); sel[i]=(v.w===""&&v.n===""&&v.d==="")? null : v; bump(); });
    } else q.opts.forEach(op=>{
-     const b=document.createElement("button"); b.className="opt"; b.innerHTML=`<span class="ot">${op}</span>`;
+     const b=document.createElement("button"); b.className="opt"; b._op=op; b.innerHTML=`<span class="ot">${op}</span>`;
      b.onclick=()=>{ sel[i]=op; [...opts.children].forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); bump(); };
      opts.appendChild(b);
    });
    card.appendChild(opts);
    const tools=document.createElement("div"); tools.className="qtools";
-   tools.appendChild(ttsBtnFor(()=>qSpeakText(q), "השמעת השאלה והתשובות"));
+   tools.appendChild(ttsBtnFor(()=>qSpeakText(q), tr("השמעת השאלה והתשובות",`Read the question and the answers aloud`)));
    card.appendChild(tools);
-   const ex=document.createElement("div"); ex.className="explain"; ex.id=prefix+"Ex"+i; ex.innerHTML=`💡 <b>הסבר:</b> ${q.why}`;
+   const ex=document.createElement("div"); ex.className="explain"; ex.id=prefix+"Ex"+i; ex.innerHTML=tr(`💡 <b>הסבר:</b> ${q.why}`,`💡 <b>Explanation:</b> ${eO(q.why)}`);
    card.appendChild(ex); host.appendChild(card);
  });
 }
@@ -1292,8 +1311,8 @@ function gradeListQuiz(items, sel, prefix){
    const card=$(prefix==="qz"? "quiz":"mockQuiz").children[i];
    card.querySelectorAll(".opt").forEach(b=>{
      b.disabled=true;
-     if(b.firstChild.innerHTML===q.ans) b.classList.add("right");
-     else if(sel[i]===b.firstChild.innerHTML) b.classList.add("wrong");
+     if(b._op===q.ans) b.classList.add("right");
+     else if(sel[i]===b._op) b.classList.add("wrong");
    });
    if(q.open){ card.querySelectorAll("input").forEach(x=>{ x.disabled=true; }); card.querySelector(".opts").insertAdjacentHTML("beforeend", openStatusHTML(q, sel[i])); }
    const ok = selCorrect(q, sel[i]);
@@ -1307,21 +1326,21 @@ function showTest(){ if(!curTopic)return; setTabs("test");
  const levels=[3,2,3,3,2,3,2,3,3,2];
  testQs = levels.map(lv=> drawFromBank(curTopic.id, lv));
  testSel = Array(testQs.length).fill(null);
- $("counter").textContent=`מבחן ב${curTopic.name} — 10 שאלות מהמאגר`;
+ $("counter").textContent=tr(`מבחן ב${curTopic.name} — 10 שאלות מהמאגר`,`Test: ${eO(curTopic.name)}, 10 questions from the bank`);
  $("pfill").style.width="0%"; $("result").style.display="none"; $("submitBtn").style.display="";
  renderListQuiz("quiz", testQs, testSel, "qz");
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function gradeTest(){
- if(testSel.some(s=>s===null)){ alert("עוד לא ענית על כל השאלות 🙂"); return; }
+ if(testSel.some(s=>s===null)){ alert(tr("עוד לא ענית על כל השאלות 🙂",`You haven't answered all the questions yet 🙂`)); return; }
  const score=gradeListQuiz(testQs, testSel, "qz");
  if(window.Play) Play.result(Math.round(score/testQs.length*100));
  $("submitBtn").style.display="none";
  const box=$("result"); box.style.display="";
  $("scoreNum").textContent=score*10;
- $("scoreMsg").textContent= score===10? "מושלם! 🏆 מוכנים למבחן!" : score>=8? "מצוין! 💪 כמעט מושלם" :
-   score>=6? "יפה! 👏 עוד קצת אימון ותשלוט בזה" : "לא נורא! 💡 חוזרים ללמידה ולאימון — ומנסים שוב";
- speakAuto("הציון שלך: " + (score*10) + ". " + $("scoreMsg").textContent);
+ $("scoreMsg").textContent= score===10? tr("מושלם! 🏆 מוכנים למבחן!",`Perfect! 🏆 Ready for the test!`) : score>=8? tr("מצוין! 💪 כמעט מושלם",`Excellent! 💪 Almost perfect`) :
+   score>=6? tr("יפה! 👏 עוד קצת אימון ותשלוט בזה",`Nice! 👏 A little more training and you'll master it`) : tr("לא נורא! 💡 חוזרים ללמידה ולאימון — ומנסים שוב",`No worries! 💡 Go back to learning and training, and try again`);
+ speakAuto(tr("הציון שלך: " + (score*10) + ". " + $("scoreMsg").textContent,`Your score: ${score*10}. ${$("scoreMsg").textContent}`));
  const ex=document.createElement("div"); ex.innerHTML=ramzorHtml(curTopic.part);
  $("scoreDetail").innerHTML=""; $("scoreDetail").appendChild(ex);
  updateMeters();
@@ -1338,31 +1357,31 @@ function startMock(){
  [[0,6],[1,5],[2,3]].forEach(([p,n])=>{ rot(TOPICS.filter(t=>t.part===p),n,mockRound).forEach((t,i)=> items.push({...drawFromBank(t.id,(i%2)?3:2), part:p, tag:PARTS[p].name})); });
  /* interleave like the real exam: by part order A,B,C,D blocks */
  mockQs=items; mockSel=Array(items.length).fill(null);
- $("mockCounter").textContent=`מבחן מדומה — ${items.length} שאלות מהמאגרים`;
+ $("mockCounter").textContent=tr(`מבחן מדומה — ${items.length} שאלות מהמאגרים`,`Practice test: ${items.length} questions from the banks`);
  $("mockFill").style.width="0%"; $("mockResult").style.display="none"; $("mockSubmit").style.display="";
  renderListQuiz("mockQuiz", mockQs, mockSel, "mk");
  window.scrollTo({top:0});
 }
 function gradeMock(){
- if(mockSel.some(s=>s===null)){ alert("עוד לא ענית על כל השאלות 🙂"); return; }
+ if(mockSel.some(s=>s===null)){ alert(tr("עוד לא ענית על כל השאלות 🙂",`You haven't answered all the questions yet 🙂`)); return; }
  const score=gradeListQuiz(mockQs, mockSel, "mk");
  $("mockSubmit").style.display="none";
  const box=$("mockResult"); box.style.display="";
  const pct=Math.round(score/mockQs.length*100);
  if(window.Play) Play.result(pct);
  $("mockScoreNum").textContent=pct;
- $("mockScoreMsg").textContent= pct>=90? "מדהים! 🏆 מוכן לגמרי למבחן!" : pct>=75? "מצוין! 💪" :
-   pct>=55? "יפה! 👏 עוד תרגול בנושאים החלשים" : "ממשיכים להתאמן! 💡 רואים למטה על מה כדאי לחזור";
- speakAuto("הציון שלך: " + $("mockScoreNum").textContent + ". " + $("mockScoreMsg").textContent);
- let html="<b>פירוט לפי חלקים:</b><br>";
+ $("mockScoreMsg").textContent= pct>=90? tr("מדהים! 🏆 מוכן לגמרי למבחן!",`Amazing! 🏆 Completely ready for the test!`) : pct>=75? tr("מצוין! 💪",`Excellent! 💪`) :
+   pct>=55? tr("יפה! 👏 עוד תרגול בנושאים החלשים",`Nice! 👏 A little more practice on the weak topics`) : tr("ממשיכים להתאמן! 💡 רואים למטה על מה כדאי לחזור",`Keep training! 💡 Look below to see what to review`);
+ speakAuto(tr("הציון שלך: " + $("mockScoreNum").textContent + ". " + $("mockScoreMsg").textContent,`Your score: ${$("mockScoreNum").textContent}. ${$("mockScoreMsg").textContent}`));
+ let html=tr("<b>פירוט לפי חלקים:</b><br>",`<b>Results by part:</b><br>`);
  PARTS.forEach((p,pi)=>{
    const inPart=mockQs.map((it,i)=>[it,i]).filter(([it])=>it.part===pi);
    const good=inPart.filter(([it,i])=> selCorrect(it.q,mockSel[i])).length;
-   html+=`${p.emoji} ${p.name}: ${good} מתוך ${inPart.length} נכונות<br>`;
+   html+=tr(`${p.emoji} ${p.name}: ${good} מתוך ${inPart.length} נכונות<br>`,`${p.emoji} ${eO(p.name)}: ${good} of ${inPart.length} correct<br>`);
  });
  const byT={}; mockQs.forEach((it,i)=>{ const o=byT[it.tid]||(byT[it.tid]={a:0,g:0}); o.a++; if(selCorrect(it.q,mockSel[i])) o.g++; });
  const rows=Object.keys(byT).sort((x,y)=>byT[x].g/byT[x].a-byT[y].g/byT[y].a);
- html+=`<div style="margin-top:12px"><b>פירוט לפי נושאים (החלשים למעלה):</b></div>`+rows.map(id=>{ const o=byT[id], f=o.g/o.a; return `<div>${f>=0.8?"🟢":f>=0.5?"🟡":"🔴"} ${TOPIC_BY_ID[id].emoji} ${TOPIC_BY_ID[id].name}: ${o.g}/${o.a}${f<0.8?` · <a href="#" onclick="openTopic('${id}');showTrain();return false">לתרגול ←</a>`:""}</div>`; }).join("");
+ html+=tr(`<div style="margin-top:12px"><b>פירוט לפי נושאים (החלשים למעלה):</b></div>`+rows.map(id=>{ const o=byT[id], f=o.g/o.a; return `<div>${f>=0.8?"🟢":f>=0.5?"🟡":"🔴"} ${TOPIC_BY_ID[id].emoji} ${TOPIC_BY_ID[id].name}: ${o.g}/${o.a}${f<0.8?` · <a href="#" onclick="openTopic('${id}');showTrain();return false">לתרגול ←</a>`:""}</div>`; }).join(""),`<div style="margin-top:12px"><b>Results by topic (weakest first):</b></div>${rows.map(id=>{ const o=byT[id], f=o.g/o.a; return `<div>${f>=0.8?"🟢":f>=0.5?"🟡":"🔴"} ${TOPIC_BY_ID[id].emoji} ${eO(TOPIC_BY_ID[id].name)}: ${o.g}/${o.a}${f<0.8?` · <a href="#" onclick="openTopic('${id}');showTrain();return false">Practice →</a>`:""}</div>`; }).join("")}`);
  html+=`<div style="margin-top:10px">${ramzorHtml(0)}</div>`;
  $("mockBreakdown").innerHTML=html;
  updateMeters();
@@ -1382,8 +1401,8 @@ function startTour(){
 function renderTourQ(){
   const tid=tour.order[tour.idx]; const t=TOPIC_BY_ID[tid];
   const d=drawFromBank(tid);
-  $("tourCounter").textContent=`סבב ${tour.round} · נושא ${tour.idx+1} מתוך ${tour.order.length}`;
-  $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`;
+  $("tourCounter").textContent=tr(`סבב ${tour.round} · נושא ${tour.idx+1} מתוך ${tour.order.length}`,`Round ${tour.round} · topic ${tour.idx+1} of ${tour.order.length}`);
+  $("tourRoundLbl").textContent=tr(`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`,`🧭 You have covered ${tour.coveredThisRound} of ${TOPICS.length} topics in this round`);
   $("tourFill").style.width=(100*tour.coveredThisRound/tour.order.length)+"%";
   $("tourNext").style.display="none";
   mountQuestion($("tourQ"), d.q, {tag:`${PARTS[t.part].emoji} ${PARTS[t.part].name} · ${t.emoji} ${t.name}`}, (ft,fc)=>{
@@ -1392,7 +1411,7 @@ function renderTourQ(){
     tour.coveredThisRound++;
     recordAnswer(d.tid, d.idx, fc);
     $("tourFill").style.width=(100*tour.coveredThisRound/tour.order.length)+"%";
-    $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`;
+    $("tourRoundLbl").textContent=tr(`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`,`🧭 You have covered ${tour.coveredThisRound} of ${TOPICS.length} topics in this round`);
     $("tourNext").style.display="";
   });
 }
@@ -1402,18 +1421,18 @@ function nextTourQ(){
   renderTourQ(); window.scrollTo({top:0,behavior:"smooth"});
 }
 function endTour(){
-  let html=`<h3 style="margin-top:0">🏁 סיכום הסיור</h3><div class="mini-illus">${ILLUS.mapMini}</div>`;
-  html+=`<p>ענית על ${tour.answered} שאלות, ${tour.correct} נכונות (${tour.answered? Math.round(100*tour.correct/tour.answered):0}%). כך נראית התמונה לפי חלקים:</p>`;
+  let html=tr(`<h3 style="margin-top:0">🏁 סיכום הסיור</h3><div class="mini-illus">${ILLUS.mapMini}</div>`,`<h3 style="margin-top:0">🏁 Tour summary</h3><div class="mini-illus">${ILLUS.mapMini}</div>`);
+  html+=tr(`<p>ענית על ${tour.answered} שאלות, ${tour.correct} נכונות (${tour.answered? Math.round(100*tour.correct/tour.answered):0}%). כך נראית התמונה לפי חלקים:</p>`,`<p>You answered ${tour.answered} questions, ${tour.correct} correct (${tour.answered? Math.round(100*tour.correct/tour.answered):0}%). Here is how it looks by part:</p>`);
   PARTS.forEach((p,pi)=>{
     const ts=TOPICS.filter(t=>t.part===pi);
     const a=ts.reduce((s,t)=>s+tour.stats[t.id].a,0), c=ts.reduce((s,t)=>s+tour.stats[t.id].c,0);
-    html+=`<div style="margin-top:8px">🚦 ${p.emoji} <b>${p.name}</b>: ${c}/${a} נכונות ${a? (c/a>=0.8? "🟢 שולט" : c/a>=0.5? "🟡 בדרך":"🔴 צריך חיזוק"):"—"}</div>`;
+    html+=tr(`<div style="margin-top:8px">🚦 ${p.emoji} <b>${p.name}</b>: ${c}/${a} נכונות ${a? (c/a>=0.8? "🟢 שולט" : c/a>=0.5? "🟡 בדרך":"🔴 צריך חיזוק"):"—"}</div>`,`<div style="margin-top:8px">🚦 ${p.emoji} <b>${eO(p.name)}</b>: ${c}/${a} correct ${a? (c/a>=0.8? "🟢 mastered" : c/a>=0.5? "🟡 on the way":"🔴 needs practice"):"—"}</div>`);
     html+= ts.map(t=>`<div style="font-size:14px;color:#5a6b7d">· ${t.emoji} ${t.name}: ${tour.stats[t.id].c}/${tour.stats[t.id].a}</div>`).join("");
   });
-  html+=`<div class="center" style="margin-top:12px"><button class="btn btn-new" onclick="startTour()">🧭 סיור נוסף</button> <button class="btn-ghost" onclick="showTopics()">← לכל הנושאים</button></div>`;
+  html+=tr(`<div class="center" style="margin-top:12px"><button class="btn btn-new" onclick="startTour()">🧭 סיור נוסף</button> <button class="btn-ghost" onclick="showTopics()">← לכל הנושאים</button></div>`,`<div class="center" style="margin-top:12px"><button class="btn btn-new" onclick="startTour()">🧭 Another tour</button> <button class="btn-ghost" onclick="showTopics()">← All topics</button></div>`);
   const s=$("tourSummary"); s.innerHTML=html; s.style.display="";
- const tourTxt = `סיימת את הסיור! ענית על ${tour.answered} שאלות, ${tour.correct} נכונות.`;
- const tb = ttsBtnFor(()=>stripTags(html), "השמעת הסיכום");
+ const tourTxt = tr(`סיימת את הסיור! ענית על ${tour.answered} שאלות, ${tour.correct} נכונות.`,`You finished the tour! You answered ${tour.answered} questions, ${tour.correct} correct.`);
+ const tb = ttsBtnFor(()=>stripTags(html), tr("השמעת הסיכום",`Read the summary aloud`));
  const tw = document.createElement("div"); tw.className="center"; tw.style.marginTop="10px"; tw.appendChild(tb);
  s.appendChild(tw);
  speakAuto(tourTxt);
@@ -1422,12 +1441,12 @@ function endTour(){
 
 /* ================= PLAN — מוכן למבחן בשבוע ================= */
 const PLAN_TIPS=[
-  "שינה טובה הלילה שווה יותר מעוד שעת תרגול — הזיכרון מתגבש דווקא בשינה.",
-  "תרגול קצר מדי יום מנצח מרתון חד־פעמי: המוח אוהב חזרות מרווחות.",
-  "טעות שמתקנים וחוזרים אליה ביום אחר — נזכרת הכי טוב. טעויות הן חלק מהשיטה.",
-  "ערבוב נושאים (פעם חיבור, פעם חילוק) קשה יותר בזמן התרגול — ומחזיק מעמד טוב יותר במבחן.",
-  "בדקו הבנה בשאלות חדשות מהמאגר, לא בשינון של אותן שאלות שוב ושוב.",
-  "ביום המבחן: שינה מלאה וארוחת בוקר טובה. בלי תרגול כבד בבוקר המבחן."
+  tr("שינה טובה הלילה שווה יותר מעוד שעת תרגול — הזיכרון מתגבש דווקא בשינה.",`A good night's sleep is worth more than another hour of practice. Memory gets stronger while you sleep.`),
+  tr("תרגול קצר מדי יום מנצח מרתון חד־פעמי: המוח אוהב חזרות מרווחות.",`A little practice every day beats one long marathon. The brain likes reviews with breaks in between.`),
+  tr("טעות שמתקנים וחוזרים אליה ביום אחר — נזכרת הכי טוב. טעויות הן חלק מהשיטה.",`A mistake you fix and come back to on another day is remembered best. Mistakes are part of the method.`),
+  tr("ערבוב נושאים (פעם חיבור, פעם חילוק) קשה יותר בזמן התרגול — ומחזיק מעמד טוב יותר במבחן.",`Mixing topics (addition, then division) is harder during practice, but it lasts better on the test.`),
+  tr("בדקו הבנה בשאלות חדשות מהמאגר, לא בשינון של אותן שאלות שוב ושוב.",`Check that you understand with new questions from the bank, not by memorizing the same questions again and again.`),
+  tr("ביום המבחן: שינה מלאה וארוחת בוקר טובה. בלי תרגול כבד בבוקר המבחן.",`On test day: a full night's sleep and a good breakfast. No heavy practice on the morning of the test.`)
 ];
 function isoOfEpochDay(d){ return new Date(d*86400000).toISOString().slice(0,10); }
 function planDayNumber(){
@@ -1473,7 +1492,7 @@ function openPlan(){
 }
 function renderPlanSetup(){
   const def = (Date.parse("2026-11-26T12:00:00")>Date.now())? "2026-11-26" : isoOfEpochDay(epochDay()+6);
-  $("planHost").innerHTML=`
+  $("planHost").innerHTML=tr(`
   <div class="card" id="planSetupCard">
     <h3 style="margin-top:0">📅 איך זה עובד?</h3>
     <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planSetupCard').innerText)" title="השמעת ההסבר" aria-label="השמעת ההסבר">🔊</button></div>
@@ -1487,10 +1506,10 @@ function renderPlanSetup(){
     <div style="margin-top:14px">
       <label style="font-weight:700">מתי המבחן? </label>
       <input type="date" id="examDateInput" class="dateinput" value="${def}">
-      <div style="color:#5a6b7d;font-size:14px;margin-top:4px">ברירת המחדל: יום חמישי 26.11 — מועד המבחן. אם נשארו פחות ימים — התוכנית תתכווץ בלי לדלג על אף נושא.</div>
+      <div style="color:#5a6b7d;font-size:14px;margin-top:4px">בחרו את תאריך המבחן. אם נשארו פחות ימים — התוכנית תתכווץ בלי לדלג על אף נושא.</div>
     </div>
     <div class="center" style="margin-top:16px"><button class="btn btn-main" onclick="beginDiagnostic()">🔍 התחל אבחון פתיחה (${TOPICS.length} שאלות)</button></div>
-  </div>`;
+  </div>`,`\n  <div class="card" id="planSetupCard">\n    <h3 style="margin-top:0">📅 How does it work?</h3>\n    <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planSetupCard').innerText)" title="Read the explanation aloud" aria-label="Read the explanation aloud">🔊</button></div>\n    <div style="line-height:1.75">\n      1️⃣ <b>Starting check</b>: ${TOPICS.length} short questions, one from each topic. This shows exactly what is strong and what needs practice.<br>\n      2️⃣ <b>One lesson a day</b> (about 20–25 minutes): a warm-up with past mistakes and questions that are due again, today's topics with examples where you do more and more of the steps,\n      a mixed set of everything learned so far, and a short exit test.<br>\n      3️⃣ <b>A topic becomes 🟢 "mastered"</b> only after you pass an exit test and another check on a different day.<br>\n      4️⃣ <b>The day before the last one</b>: a full practice test + fixing weak points. <b>The evening before the test</b>: only past mistakes and successes, short and light.\n    </div>\n    <div style="margin-top:14px">\n      <label style="font-weight:700">When is the test? </label>\n      <input type="date" id="examDateInput" class="dateinput" value="${def}">\n      <div style="color:#5a6b7d;font-size:14px;margin-top:4px">Choose the date of the test. If there are fewer days left, the plan gets shorter without skipping any topic.</div>\n    </div>\n    <div class="center" style="margin-top:16px"><button class="btn btn-main" onclick="beginDiagnostic()">🔍 Start the check (${TOPICS.length} questions)</button></div>\n  </div>`);
 }
 function beginDiagnostic(){
   const inp=$("examDateInput");
@@ -1501,11 +1520,11 @@ function beginDiagnostic(){
 function renderDiagQ(){
   const host=$("planHost");
   const it=diagRun.items[diagRun.idx]; const t=TOPIC_BY_ID[it.tid];
-  host.innerHTML=`<div class="card center"><b>🔍 אבחון פתיחה</b> — שאלה ${diagRun.idx+1} מתוך ${diagRun.items.length}<br><span style="color:#5a6b7d">שאלה אחת מכל נושא · עונים בכנות — ככה התוכנית תדע במה להתמקד</span></div><div id="diagQ"></div><div id="diagNav" class="center" style="margin:12px 0"></div>`;
+  host.innerHTML=tr(`<div class="card center"><b>🔍 אבחון פתיחה</b> — שאלה ${diagRun.idx+1} מתוך ${diagRun.items.length}<br><span style="color:#5a6b7d">שאלה אחת מכל נושא · עונים בכנות — ככה התוכנית תדע במה להתמקד</span></div><div id="diagQ"></div><div id="diagNav" class="center" style="margin:12px 0"></div>`,`<div class="card center"><b>🔍 Starting check</b>: question ${diagRun.idx+1} of ${diagRun.items.length}<br><span style="color:#5a6b7d">One question from each topic · answer honestly, so the plan knows what to focus on</span></div><div id="diagQ"></div><div id="diagNav" class="center" style="margin:12px 0"></div>`);
   mountQuestion($("diagQ"), it.q, {tag:`${t.emoji} ${t.name}`}, (ft,fc)=>{
     diagRun.results[it.tid]=fc;
     recordAnswer(it.tid, it.idx, fc);
-    $("diagNav").innerHTML=`<button class="btn btn-main" onclick="diagNext()">${diagRun.idx<diagRun.items.length-1? "לשאלה הבאה ➜":"סיום האבחון 🏁"}</button>`;
+    $("diagNav").innerHTML=`<button class="btn btn-main" onclick="diagNext()">${diagRun.idx<diagRun.items.length-1? tr("לשאלה הבאה ➜",`Next question ➜`):tr("סיום האבחון 🏁",`Finish the check 🏁`)}</button>`;
   });
 }
 function diagNext(){
@@ -1525,19 +1544,19 @@ function finishDiagnostic(){
   plan.assignments=buildAssignments(plan);
   store.plan=plan; saveStore();
   renderPlanHome();
-  showCeleb("🗓️","האבחון הסתיים והתוכנית מוכנה! רואים אותך ביום 1 💪");
+  showCeleb("🗓️",tr("האבחון הסתיים והתוכנית מוכנה! רואים אותך ביום 1 💪",`The check is finished and the plan is ready! See you on day 1 💪`));
 }
 /* ---------- plan home ---------- */
 function dayKindLabel(plan, day){
   const k=planDayKind(plan, day);
-  return k==="coverage"? "📚 יום כיסוי נושאים" : k==="mock"? "🎓 מבחן מדומה + תיקונים" : k==="mockEve"? "🎓 מבחן קצר + מחזור טעויות" : k==="eve"? "🌙 ערב מבחן — חזרה קלילה" : "⚡ יום מרוכז";
+  return k==="coverage"? tr("📚 יום כיסוי נושאים",`📚 Topics day`) : k==="mock"? tr("🎓 מבחן מדומה + תיקונים",`🎓 Practice test + fixes`) : k==="mockEve"? tr("🎓 מבחן קצר + מחזור טעויות",`🎓 Short test + mistakes round`) : k==="eve"? tr("🌙 ערב מבחן — חזרה קלילה",`🌙 Evening before the test: light review`) : tr("⚡ יום מרוכז",`⚡ Intensive day`);
 }
 function renderPlanHome(){
   const plan=store.plan, today=planDayNumber();
   const greens=greenCount();
   const yellows=TOPICS.filter(t=>["yellow","learned"].includes(plan.topicState[t.id].status)).length;
   const reds=TOPICS.filter(t=> plan.topicState[t.id].status==="red").length;
-  let html=`<div class="card" id="planHomeCard">
+  let html=tr(`<div class="card" id="planHomeCard">
     <h3 style="margin:0 0 6px">🗓️ היום: יום ${today} מתוך ${plan.totalDays} · נשארו ${daysLeftToExam()} ימים למבחן</h3>
     <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planHomeCard').innerText)" title="השמעת התוכנית" aria-label="השמעת התוכנית">🔊</button></div>
     <div class="bigbar"><div style="width:${readinessPct()}%"></div></div>
@@ -1546,31 +1565,31 @@ function renderPlanHome(){
       ${plan.sessionsDone[today]? `<div style="font-weight:700;color:#2b7a5b">✅ שיעור היום הושלם! אפשר לעשות עוד אחד לכיף</div><button class="btn btn-new" style="margin-top:8px" onclick="startSession(${today})">🔁 שיעור נוסף היום</button>`
         : `<button class="btn btn-main" onclick="startSession(${today})">▶️ התחל את שיעור יום ${today} — ${dayKindLabel(plan,today)}</button>`}
     </div>
-  </div>`;
-  html+=`<div class="card"><h3 style="margin-top:0">📆 השבוע במבט אחד</h3>`;
+  </div>`,`<div class="card" id="planHomeCard">\n    <h3 style="margin:0 0 6px">🗓️ Today: day ${today} of ${plan.totalDays} · days left to the test: ${daysLeftToExam()}</h3>\n    <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planHomeCard').innerText)" title="Read the plan aloud" aria-label="Read the plan aloud">🔊</button></div>\n    <div class="bigbar"><div style="width:${readinessPct()}%"></div></div>\n    <div style="color:#5a6b7d;font-size:14.5px;margin-top:4px">Ready: ${greens} of ${TOPICS.length} topics are 🟢 mastered · 🟡 ${yellows} on the way · 🔴 ${reds} need practice</div>\n    <div class="center" style="margin-top:12px">\n      ${plan.sessionsDone[today]? `<div style="font-weight:700;color:#2b7a5b">✅ Today's lesson is done! You can do one more for fun</div><button class="btn btn-new" style="margin-top:8px" onclick="startSession(${today})">🔁 Another lesson today</button>` : `<button class="btn btn-main" onclick="startSession(${today})">▶️ Start day ${today}: ${eO(dayKindLabel(plan,today))}</button>`}\n    </div>\n  </div>`);
+  html+=tr(`<div class="card"><h3 style="margin-top:0">📆 השבוע במבט אחד</h3>`,`<div class="card"><h3 style="margin-top:0">📆 The week at a glance</h3>`);
   for(let d=1; d<=plan.totalDays; d++){
     const topics=(plan.assignments.byDay[d]||[]).map(id=> TOPIC_BY_ID[id].emoji+" "+TOPIC_BY_ID[id].name).join(" · ");
     const extras=(plan.assignments.extra[d]||[]).map(id=> TOPIC_BY_ID[id].name).join(", ");
-    html+=`<div class="daycard ${d===today? "today":""} ${plan.sessionsDone[d]? "done":""}">
+    html+=tr(`<div class="daycard ${d===today? "today":""} ${plan.sessionsDone[d]? "done":""}">
       <div class="dt">יום ${d} — ${dayKindLabel(plan,d)} ${plan.sessionsDone[d]? "✅":""}</div>
       <div class="dd">${planDayKind(plan,d)==="coverage"? (topics||"—") + (extras? `<br>🔁 חיזוק חוזר: ${extras}`:"") : planDayKind(plan,d)==="mock"? "מבחן מדומה במבנה המבחן + תיקון ממוקד של נושאים שנפלו בו" : planDayKind(plan,d)==="mockEve"? "מבחן מדומה קצר + מחזור טעויות והצלחות" : planDayKind(plan,d)==="eve"? "רק שאלות שפעם טעינו בהן + שאלות שכבר הצלחנו בהן — קצר ומחזק ביטחון" : "כל הנושאים ביום אחד, בקצב מרוכז"}</div>
-    </div>`;
+    </div>`,`<div class="daycard ${d===today? "today":""} ${plan.sessionsDone[d]? "done":""}">\n      <div class="dt">Day ${d}: ${eO(dayKindLabel(plan,d))} ${plan.sessionsDone[d]? "✅":""}</div>\n      <div class="dd">${planDayKind(plan,d)==="coverage"? (topics||"—") + (extras? `<br>🔁 Extra practice: ${extras}`:"") : planDayKind(plan,d)==="mock"? "A practice test built like the real test + fixing the topics that went wrong" : planDayKind(plan,d)==="mockEve"? "A short practice test + a round of mistakes and successes" : planDayKind(plan,d)==="eve"? "Only questions you once got wrong + questions you already got right. Short and good for confidence" : "All the topics in one intensive day"}</div>\n    </div>`);
   }
   html+=`</div>`;
-  html+=`<div class="card"><h3 style="margin-top:0">🗺️ מצב הנושאים</h3><div style="line-height:2">`;
+  html+=tr(`<div class="card"><h3 style="margin-top:0">🗺️ מצב הנושאים</h3><div style="line-height:2">`,`<div class="card"><h3 style="margin-top:0">🗺️ Topic map</h3><div style="line-height:2">`);
   html+= TOPICS.map(t=>{ const s=plan.topicState[t.id].status;
-    return `${t.emoji} ${t.name} ${s==="green"? "🟢 שולט": s==="learned"? "🟡 נלמד — ממתין לבדיקה חוזרת": s==="yellow"? "🟡 בדרך":"🔴 צריך חיזוק"}`; }).join("<br>");
+    return `${t.emoji} ${t.name} ${s==="green"? tr("🟢 שולט",`🟢 mastered`): s==="learned"? tr("🟡 נלמד — ממתין לבדיקה חוזרת",`🟡 learned, waiting for another check`): s==="yellow"? tr("🟡 בדרך",`🟡 on the way`):tr("🔴 צריך חיזוק",`🔴 needs practice`)}`; }).join("<br>");
   html+=`</div></div>`;
   const unres=Object.values(store.errors).filter(e=>!e.resolved).length;
-  html+=`<div class="parentpanel"><b>👨‍👩‍👦 מבט להורים:</b><br>
+  html+=tr(`<div class="parentpanel"><b>👨‍👩‍👦 מבט להורים:</b><br>
     שיעור היום: ${plan.sessionsDone[today]? "הושלם ✅":"טרם בוצע"} · נושאים: 🟢 ${greens} שולטים, 🟡 ${yellows} בתהליך, 🔴 ${reds} לחיזוק · ימים למבחן: ${daysLeftToExam()} · שאלות פתוחות למחזור טעויות: ${unres}.<br>
     💡 טיפ היום: ${PLAN_TIPS[(today-1)%PLAN_TIPS.length]}
     <div style="margin-top:10px"><button class="btn-danger" onclick="resetPlan()">↺ התחלה מחדש של המסלול (איפוס תוכנית)</button></div>
-  </div>`;
+  </div>`,`<div class="parentpanel"><b>👨‍👩‍👦 For parents:</b><br>\n    Today's lesson: ${plan.sessionsDone[today]? "done ✅":"not done yet"} · topics: 🟢 ${greens} mastered, 🟡 ${yellows} in progress, 🔴 ${reds} need practice · days to the test: ${daysLeftToExam()} · open questions in the mistakes round: ${unres}.<br>\n    💡 Tip of the day: ${eO(PLAN_TIPS[(today-1)%PLAN_TIPS.length])}\n    <div style="margin-top:10px"><button class="btn-danger" onclick="resetPlan()">↺ Start the plan again (reset the plan)</button></div>\n  </div>`);
   $("planHost").innerHTML=html;
 }
 function resetPlan(){
-  if(!confirm("לאפס את מסלול השבוע ולהתחיל אבחון מחדש? (ההתקדמות במאגרי השאלות תישמר)")) return;
+  if(!confirm(tr("לאפס את מסלול השבוע ולהתחיל אבחון מחדש? (ההתקדמות במאגרי השאלות תישמר)",`Reset the weekly plan and start the check again? (Progress in the question banks will be kept)`))) return;
   store.plan=null; saveStore(); renderPlanSetup(); updateMeters();
 }
 
@@ -1603,7 +1622,7 @@ function dueLeitner(limit){
   return out.slice(0, limit);
 }
 function learnCardHtml(t){
-  return `<b>${t.emoji} ${t.name} — נזכרים בקצרה:</b>` + t.learn.map(c=>`<div style="margin-top:8px"><b>${c.t}:</b> ${c.x}${c.e? `<br>💡 <i>${c.e}</i>`:""}</div>`).join("");
+  return tr(`<b>${t.emoji} ${t.name} — נזכרים בקצרה:</b>` + t.learn.map(c=>`<div style="margin-top:8px"><b>${c.t}:</b> ${c.x}${c.e? `<br>💡 <i>${c.e}</i>`:""}</div>`).join(""),`<b>${t.emoji} ${eO(t.name)}: a quick reminder</b>${t.learn.map(c=>`<div style="margin-top:8px"><b>${eO(c.t)}:</b> ${eO(c.x)}${c.e? `<br>💡 <i>${eO(c.e)}</i>`:""}</div>`).join("")}`);
 }
 function buildSessionBlocks(day){
   const plan=store.plan, kind=planDayKind(plan, day);
@@ -1611,13 +1630,13 @@ function buildSessionBlocks(day){
   const card=(html)=> B.push({type:"card", html});
   /* A. warm-up: unresolved errors first, then Leitner-due reviews */
   const warm=[];
-  Object.values(store.errors).filter(e=>!e.resolved).slice(0,4).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"warmup",{tag:"🔁 חימום — שאלה שפעם טעינו בה"}); if(s) warm.push(s); });
-  dueLeitner(4).forEach(r=>{ const s=sessRefItem(r.tid,r.idx,"warmup",{tag:"🔁 חימום חוזר — הגיע זמנה של השאלה"}); if(s) warm.push(s); });
-  if(warm.length){ card(`<b>🔁 חימום חוזר</b> — מתחילים משאלות שחוזרות מהזיכרון. דווקא המאמץ להיזכר הוא מה שמעביר את החומר לזיכרון ארוך־טווח.`); B.push(...warm); }
+  Object.values(store.errors).filter(e=>!e.resolved).slice(0,4).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"warmup",{tag:tr("🔁 חימום — שאלה שפעם טעינו בה",`🔁 Warm-up: a question you once got wrong`)}); if(s) warm.push(s); });
+  dueLeitner(4).forEach(r=>{ const s=sessRefItem(r.tid,r.idx,"warmup",{tag:tr("🔁 חימום חוזר — הגיע זמנה של השאלה",`🔁 Warm-up: this question is due again`)}); if(s) warm.push(s); });
+  if(warm.length){ card(tr(`<b>🔁 חימום חוזר</b> — מתחילים משאלות שחוזרות מהזיכרון. דווקא המאמץ להיזכר הוא מה שמעביר את החומר לזיכרון ארוך־טווח.`,`<b>🔁 Warm-up</b>: start with questions that come back from memory. The effort to remember is what moves things into long-term memory.`)); B.push(...warm); }
   /* B. mastery re-checks: topics whose exit passed on an EARLIER plan day */
   const recheckTopics=TOPICS.filter(t=>{ const s=plan.topicState[t.id]; return s.exitPass && !s.recheckPass && s.exitDay < day; }).map(t=>t.id);
   for(const tid of recheckTopics){
-    card(`<b>🔂 בדיקת זיכרון חוזרת: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>הנושא עבר מבחן יציאה ביום ${plan.topicState[tid].exitDay}. אם גם כאן יהיו 4 מתוך 5 נכונות — הנושא נהיה 🟢 שולט באופן רשמי!`);
+    card(tr(`<b>🔂 בדיקת זיכרון חוזרת: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>הנושא עבר מבחן יציאה ביום ${plan.topicState[tid].exitDay}. אם גם כאן יהיו 4 מתוך 5 נכונות — הנושא נהיה 🟢 שולט באופן רשמי!`,`<b>🔂 Memory check: ${TOPIC_BY_ID[tid].emoji} ${eO(TOPIC_BY_ID[tid].name)}</b><br>You passed the exit test for this topic on day ${plan.topicState[tid].exitDay}. If you get 4 out of 5 here too, the topic officially becomes 🟢 mastered!`));
     for(let i=0;i<5;i++){ const s=sessTake(tid, i%2?3:2, "recheck", {exitTid:tid}); if(s) B.push(s); }
   }
   /* C. topic blocks (coverage days) */
@@ -1636,17 +1655,17 @@ function buildSessionBlocks(day){
       }
     }
     for(const tid of extras){
-      card(`<b>🔁 חיזוק נוסף: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b> — נושא שסומן באבחון כטעון חיזוק מקבל היום סיבוב נוסף.`);
+      card(tr(`<b>🔁 חיזוק נוסף: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b> — נושא שסומן באבחון כטעון חיזוק מקבל היום סיבוב נוסף.`,`<b>🔁 Extra practice: ${TOPIC_BY_ID[tid].emoji} ${eO(TOPIC_BY_ID[tid].name)}</b>. The starting check showed that this topic needs practice, so it gets another round today.`));
       for(let i=0;i<3;i++){ const s=sessTake(tid,2,"practice"); if(s) B.push(s); }
     }
     if(kind!=="combined"){
       const covered=coveredTopicsUpTo(plan, day);
       if(covered.length>1){
-        card(`<b>🔀 סט מעורב</b> — שאלות מכל הנושאים שלמדנו עד עכשיו, מעורבבות כמו במבחן האמיתי.`);
+        card(tr(`<b>🔀 סט מעורב</b> — שאלות מכל הנושאים שלמדנו עד עכשיו, מעורבבות כמו במבחן האמיתי.`,`<b>🔀 Mixed set</b>: questions from all the topics we have learned so far, mixed like on the real test.`));
         for(let i=0;i<6;i++){ const s=sessTake(covered[i%covered.length], 0, "mixed"); if(s) B.push(s); }
       }
       for(const tid of todays){
-        card(`<b>📝 מיני־מבחן יציאה: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>5 שאלות. 4 נכונות ומעלה = הנושא "נלמד" היום — וביום אחר תהיה בדיקה חוזרת שתהפוך אותו ל־🟢 שולט.`);
+        card(tr(`<b>📝 מיני־מבחן יציאה: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>5 שאלות. 4 נכונות ומעלה = הנושא "נלמד" היום — וביום אחר תהיה בדיקה חוזרת שתהפוך אותו ל־🟢 שולט.`,`<b>📝 Short exit test: ${TOPIC_BY_ID[tid].emoji} ${eO(TOPIC_BY_ID[tid].name)}</b><br>5 questions. 4 or more correct = the topic is "learned" today. On another day there will be one more check that makes it 🟢 mastered.`));
         for(let i=0;i<5;i++){ const s=sessTake(tid, i%2?3:2, "exit", {exitTid:tid}); if(s) B.push(s); }
       }
     }
@@ -1654,7 +1673,7 @@ function buildSessionBlocks(day){
   /* D. mock day */
   if(kind==="mock" || kind==="mockEve"){
     const nMock = kind==="mock"? 14 : 10;
-    card(`<b>🎓 מבחן מדומה</b> — ${nMock} שאלות במבנה המבחן האמיתי. הפעם בלי רמזים — כמו במבחן! בסוף נתקן יחד את הנושאים שנפלו.`);
+    card(tr(`<b>🎓 מבחן מדומה</b> — ${nMock} שאלות במבנה המבחן האמיתי. הפעם בלי רמזים — כמו במבחן! בסוף נתקן יחד את הנושאים שנפלו.`,`<b>🎓 Practice test</b>: ${nMock} questions built like the real test. No hints this time, just like on the test! At the end we fix the topics that went wrong.`));
     const items=[];
     const spec = nMock===14? [[0,2],[1,4],[2,5],[3,3]] : [[0,1],[1,3],[2,4],[3,2]];
     spec.forEach(([p,n])=>{ const arr=TOPICS.filter(t=>t.part===p); for(let i=0;i<n;i++){ const t=arr[(day+i)%arr.length]; const s=sessTake(t.id,(i%2)?3:2,"mock",{tag:PARTS[p].emoji+" "+PARTS[p].name}); if(s) items.push(s); } });
@@ -1662,9 +1681,9 @@ function buildSessionBlocks(day){
   }
   /* E. exam-eve: errors + confidence only */
   if(kind==="eve" || kind==="mockEve"){
-    card(`<b>🌙 חזרה קלילה</b> — רק שאלות שפעם טעינו בהן (הן חוזרות עד שייענו נכון בשני ימים נפרדים) ושאלות שכבר הצלחנו בהן פעם — הוכחת התקדמות. בלי חומר חדש!`);
-    Object.values(store.errors).filter(e=>!e.resolved).slice(0,8).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"errors",{tag:"🔁 מחזור טעויות"}); if(s) B.push(s); });
-    Object.values(store.errors).filter(e=>e.resolved).slice(0,6).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"confidence",{tag:"💪 הוכחת התקדמות — פעם טעינו בזה, ואחר כך הצלחנו!"}); if(s) B.push(s); });
+    card(tr(`<b>🌙 חזרה קלילה</b> — רק שאלות שפעם טעינו בהן (הן חוזרות עד שייענו נכון בשני ימים נפרדים) ושאלות שכבר הצלחנו בהן פעם — הוכחת התקדמות. בלי חומר חדש!`,`<b>🌙 Light review</b>: only questions you once got wrong (they come back until you get them right on two different days) and questions you already got right, to show your progress. Nothing new!`));
+    Object.values(store.errors).filter(e=>!e.resolved).slice(0,8).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"errors",{tag:tr("🔁 מחזור טעויות",`🔁 Mistakes round`)}); if(s) B.push(s); });
+    Object.values(store.errors).filter(e=>e.resolved).slice(0,6).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"confidence",{tag:tr("💪 הוכחת התקדמות — פעם טעינו בזה, ואחר כך הצלחנו!",`💪 Look how far you've come: you once got this wrong, and then you got it right!`)}); if(s) B.push(s); });
   }
   return B;
 }
@@ -1676,53 +1695,53 @@ function startSession(day){
   renderSessStep();
   window.scrollTo({top:0});
 }
-const PURPOSE_LBL={warmup:"🔁 חימום חוזר",recheck:"🔂 בדיקה חוזרת",exampleFull:"👀 דוגמה פתורה",exampleFade:"✏️ דוגמה — משלימים צעד",practice:"🏋️ תרגול",mixed:"🔀 סט מעורב",exit:"📝 מבחן יציאה",mock:"🎓 מבחן מדומה",errors:"🔁 מחזור טעויות",confidence:"💪 ביטחון",retryEnd:"🔁 חזרה על טעויות היום",repair:"🔧 תיקון ממוקד"};
+const PURPOSE_LBL={warmup:tr("🔁 חימום חוזר",`🔁 Warm-up`),recheck:tr("🔂 בדיקה חוזרת",`🔂 Memory check`),exampleFull:tr("👀 דוגמה פתורה",`👀 Solved example`),exampleFade:tr("✏️ דוגמה — משלימים צעד",`✏️ Example: complete a step`),practice:tr("🏋️ תרגול",`🏋️ Practice`),mixed:tr("🔀 סט מעורב",`🔀 Mixed set`),exit:tr("📝 מבחן יציאה",`📝 Exit test`),mock:tr("🎓 מבחן מדומה",`🎓 Practice test`),errors:tr("🔁 מחזור טעויות",`🔁 Mistakes round`),confidence:tr("💪 ביטחון",`💪 Confidence`),retryEnd:tr("🔁 חזרה על טעויות היום",`🔁 Back to today's mistakes`),repair:tr("🔧 תיקון ממוקד",`🔧 Fixing`)};
 function renderSessStep(){
   const host=$("planHost");
   if(sess.pos>=sess.blocks.length){
     if(!sess.endRetryDone && sess.missed.length){
       sess.endRetryDone=true;
-      sess.blocks.push({type:"card", html:`<b>🔁 לפני שמסיימים — חוזרים פעם נוספת על השאלות של היום שבהן טעינו</b>, כדי שהן ייכנסו למחזור החזרות ולא ילכו לאיבוד.`});
+      sess.blocks.push({type:"card", html:tr(`<b>🔁 לפני שמסיימים — חוזרים פעם נוספת על השאלות של היום שבהן טעינו</b>, כדי שהן ייכנסו למחזור החזרות ולא ילכו לאיבוד.`,`<b>🔁 Before we finish, one more time: the questions from today that you got wrong</b>, so that they enter the review round and don't get lost.`)});
       const seen=new Set();
-      sess.missed.forEach(r=>{ const key=r.tid+":"+r.idx; if(!seen.has(key)){ seen.add(key); sess.blocks.push({type:"q", ref:r, purpose:"retryEnd", tag:"🔁 ניסיון נוסף — שאלה מהיום"}); } });
+      sess.missed.forEach(r=>{ const key=r.tid+":"+r.idx; if(!seen.has(key)){ seen.add(key); sess.blocks.push({type:"q", ref:r, purpose:"retryEnd", tag:tr("🔁 ניסיון נוסף — שאלה מהיום",`🔁 Another try: a question from today`)}); } });
     } else { finishSession(); return; }
   }
   const step=sess.blocks[sess.pos];
   const total=sess.blocks.length;
-  host.innerHTML=`<div class="sessbar"><span>📅 שיעור יום ${sess.day} · צעד ${sess.pos+1} מתוך ${total}</span><span class="blocktag">${step.type==="card"? "📖 הסבר" : (PURPOSE_LBL[step.purpose]||"")}</span></div><div class="progress"><div style="width:${Math.round(100*sess.pos/total)}%"></div></div><div id="sessQ"></div><div id="sessNav" class="center" style="margin:12px 0"></div>`;
+  host.innerHTML=tr(`<div class="sessbar"><span>📅 שיעור יום ${sess.day} · צעד ${sess.pos+1} מתוך ${total}</span><span class="blocktag">${step.type==="card"? "📖 הסבר" : (PURPOSE_LBL[step.purpose]||"")}</span></div><div class="progress"><div style="width:${Math.round(100*sess.pos/total)}%"></div></div><div id="sessQ"></div><div id="sessNav" class="center" style="margin:12px 0"></div>`,`<div class="sessbar"><span>📅 Day ${sess.day} lesson · step ${sess.pos+1} of ${total}</span><span class="blocktag">${step.type==="card"? "📖 Explanation" : eO(PURPOSE_LBL[step.purpose]||"")}</span></div><div class="progress"><div style="width:${Math.round(100*sess.pos/total)}%"></div></div><div id="sessQ"></div><div id="sessNav" class="center" style="margin:12px 0"></div>`);
   if(step.type==="card"){
     $("sessQ").innerHTML=`<div class="card learncard"><div class="lx">${step.html}</div></div>`;
-    const spk=ttsBtnFor(()=>stripTags(step.html), "השמעת ההסבר");
+    const spk=ttsBtnFor(()=>stripTags(step.html), tr("השמעת ההסבר",`Read the explanation aloud`));
     const spw=document.createElement("div"); spw.className="center"; spw.style.marginTop="10px"; spw.appendChild(spk);
     $("sessQ").firstChild.appendChild(spw);
     speakAuto(stripTags(step.html));
-    $("sessNav").innerHTML=`<button class="btn btn-main" onclick="sessAdvance()">ממשיכים ➜</button>`;
+    $("sessNav").innerHTML=tr(`<button class="btn btn-main" onclick="sessAdvance()">ממשיכים ➜</button>`,`<button class="btn btn-main" onclick="sessAdvance()">Continue ➜</button>`);
     return;
   }
   if(step.purpose==="exampleFull"){ renderExampleFull(step); return; }
   mountQuestion($("sessQ"), step.ref.q, {tag: step.tag||PURPOSE_LBL[step.purpose]||"", preSteps: step.preSteps||null, showHint: step.purpose!=="mock"}, (ft,fc)=>{
     onSessAnswer(step, ft, fc);
-    $("sessNav").innerHTML=`<button class="btn btn-main" onclick="sessAdvance()">הבא ➜</button>`;
+    $("sessNav").innerHTML=tr(`<button class="btn btn-main" onclick="sessAdvance()">הבא ➜</button>`,`<button class="btn btn-main" onclick="sessAdvance()">Next ➜</button>`);
   });
 }
 function renderExampleFull(step){
   const q=step.ref.q;
   const host=$("sessQ");
   const card=document.createElement("div"); card.className="card";
-  card.innerHTML=`<div class="qnum">👀 דוגמה פתורה — מסתכלים איך פותרים, צעד־צעד</div><div class="qtext">${q.text}</div>${q.viz||""}`;
+  card.innerHTML=tr(`<div class="qnum">👀 דוגמה פתורה — מסתכלים איך פותרים, צעד־צעד</div><div class="qtext">${q.text}</div>${q.viz||""}`,`<div class="qnum">👀 Solved example: see how to solve it, step by step</div><div class="qtext">${eO(q.text)}</div>${q.viz||""}`);
   const opts=document.createElement("div"); opts.className="opts";
-  (q.open? [q.ans] : q.opts).forEach(op=>{ const b=document.createElement("button"); b.className="opt"+(op===q.ans?" right":""); b.innerHTML=`<span class="ot">${op}</span>`; b.disabled=true; opts.appendChild(b); });
+  (q.open? [q.ans] : q.opts).forEach(op=>{ const b=document.createElement("button"); b.className="opt"+(op===q.ans?" right":""); b._op=op; b.innerHTML=`<span class="ot">${op}</span>`; b.disabled=true; opts.appendChild(b); });
   card.appendChild(opts);
   const sb=document.createElement("div"); sb.className="stepsbox"; sb.style.display="block";
-  sb.innerHTML=`<div class="stt">📘 הפתרון המלא:</div><ol>${stepsOf(q).map(s=>`<li>${s}</li>`).join("")}</ol><div style="margin-top:6px">💡 ${q.why}</div>`;
+  sb.innerHTML=tr(`<div class="stt">📘 הפתרון המלא:</div><ol>${stepsOf(q).map(s=>`<li>${s}</li>`).join("")}</ol><div style="margin-top:6px">💡 ${q.why}</div>`,`<div class="stt">📘 The full solution:</div><ol>${stepsOf(q).map(s=>`<li>${eO(s)}</li>`).join("")}</ol><div style="margin-top:6px">💡 ${eO(q.why)}</div>`);
   card.appendChild(sb);
   const exTxt = stripTags(q.text) + ". " + stepsOf(q).map(st=>stripTags(st)).join(". ") + ". " + stripTags(q.why);
-  const spk=ttsBtnFor(()=>exTxt, "השמעת הדוגמה");
+  const spk=ttsBtnFor(()=>exTxt, tr("השמעת הדוגמה",`Read the example aloud`));
   const spw=document.createElement("div"); spw.className="center"; spw.style.marginTop="10px"; spw.appendChild(spk);
   card.appendChild(spw);
   host.appendChild(card);
   speakAuto(exTxt);
-  $("sessNav").innerHTML=`<button class="btn btn-main" onclick="sessAdvance()">הבנתי — ממשיכים ➜</button>`;
+  $("sessNav").innerHTML=tr(`<button class="btn btn-main" onclick="sessAdvance()">הבנתי — ממשיכים ➜</button>`,`<button class="btn btn-main" onclick="sessAdvance()">Got it, continue ➜</button>`);
 }
 function sessAdvance(){ sess.pos++; renderSessStep(); window.scrollTo({top:0,behavior:"smooth"}); }
 function onSessAnswer(step, firstTry, finalCorrect){
@@ -1741,7 +1760,7 @@ function onSessAnswer(step, firstTry, finalCorrect){
       if(s.c>=4){ ts.recheckPass=true; ts.status="green"; }
       else if(!sess.repairsAdded.has(step.exitTid)){
         sess.repairsAdded.add(step.exitTid);
-        sess.blocks.push({type:"card", html:`<b>🔧 הבדיקה החוזרת ב${TOPIC_BY_ID[step.exitTid].name} לא עברה הפעם — לא נורא!</b> עושים עכשיו תיקון קצר של 4 שאלות, והנושא ייבדק שוב ביום הבא.`});
+        sess.blocks.push({type:"card", html:tr(`<b>🔧 הבדיקה החוזרת ב${TOPIC_BY_ID[step.exitTid].name} לא עברה הפעם — לא נורא!</b> עושים עכשיו תיקון קצר של 4 שאלות, והנושא ייבדק שוב ביום הבא.`,`<b>🔧 The memory check for ${eO(TOPIC_BY_ID[step.exitTid].name)} didn't pass this time. No worries!</b> Now a short fix of 4 questions, and the topic will be checked again next time.`)});
         for(let i=0;i<4;i++){ const r=sessTake(step.exitTid, 2, "repair"); if(r) sess.blocks.push(r); }
       }
       saveStore();
@@ -1754,7 +1773,7 @@ function onSessAnswer(step, firstTry, finalCorrect){
       sess.mockRepairDone=true;
       const missTopics=Object.keys(sess.mockMisses).slice(0,3);
       if(missTopics.length){
-        sess.blocks.push({type:"card", html:`<b>🔧 תיקון נקודות תורפה מהמבחן המדומה</b> — נתרגל עכשיו בקצרה את הנושאים שנפלו: ${missTopics.map(id=> TOPIC_BY_ID[id].emoji+" "+TOPIC_BY_ID[id].name).join(", ")}.`});
+        sess.blocks.push({type:"card", html:tr(`<b>🔧 תיקון נקודות תורפה מהמבחן המדומה</b> — נתרגל עכשיו בקצרה את הנושאים שנפלו: ${missTopics.map(id=> TOPIC_BY_ID[id].emoji+" "+TOPIC_BY_ID[id].name).join(", ")}.`,`<b>🔧 Fixing weak points from the practice test</b>: now a short practice of the topics that went wrong: ${missTopics.map(id=> TOPIC_BY_ID[id].emoji+" "+eO(TOPIC_BY_ID[id].name)).join(", ")}.`)});
         missTopics.forEach(mt=>{ for(let i=0;i<4;i++){ const r=sessTake(mt, 2, "repair"); if(r) sess.blocks.push(r); } });
       }
     }
@@ -1767,29 +1786,29 @@ function finishSession(){
     const s=sess.exitScores[tid], ts=plan.topicState[tid];
     const pass = s.a>=4 && s.c>=Math.ceil(0.8*s.a) && s.c>=4;
     if(pass && !ts.exitPass){ ts.exitPass=true; ts.exitDay=day; if(ts.status!=="green") ts.status="learned"; }
-    if(pass) lines.push(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן היציאה עבר (${s.c}/${s.a}) — ${ts.status==="green"? "🟢 שולט" : "נלמד! ביום אחר תהיה בדיקה חוזרת לסגירת ה־🟢"}`);
+    if(pass) lines.push(tr(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן היציאה עבר (${s.c}/${s.a}) — ${ts.status==="green"? "🟢 שולט" : "נלמד! ביום אחר תהיה בדיקה חוזרת לסגירת ה־🟢"}`,`📝 <b>${eO(TOPIC_BY_ID[tid].name)}</b>: exit test passed (${s.c}/${s.a}), ${ts.status==="green"? "🟢 mastered" : "learned! On another day there will be one more check to make it 🟢"}`));
     else {
-      lines.push(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן יציאה ${s.c}/${s.a} — עדיין לא 80%. הנושא יחזור לתרגול נוסף.`);
+      lines.push(tr(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן יציאה ${s.c}/${s.a} — עדיין לא 80%. הנושא יחזור לתרגול נוסף.`,`📝 <b>${eO(TOPIC_BY_ID[tid].name)}</b>: exit test ${s.c}/${s.a}, not 80% yet. The topic will come back for more practice.`));
       const nd=day+1;
       if(nd<=coverageDaysCount(plan) && planDayKind(plan, nd)==="coverage"){ (plan.assignments.extra[nd]=plan.assignments.extra[nd]||[]); if(!plan.assignments.extra[nd].includes(tid)) plan.assignments.extra[nd].push(tid); }
     }
   }
   for(const tid of Object.keys(sess.recheckScores)){
     const s=sess.recheckScores[tid];
-    lines.push(`🔂 <b>${TOPIC_BY_ID[tid].name}</b>: בדיקה חוזרת ${s.c}/${s.a} — ${plan.topicState[tid].status==="green"? "🟢 הנושא שולט באופן רשמי!" : "ייבדק שוב ביום הבא"}`);
+    lines.push(tr(`🔂 <b>${TOPIC_BY_ID[tid].name}</b>: בדיקה חוזרת ${s.c}/${s.a} — ${plan.topicState[tid].status==="green"? "🟢 הנושא שולט באופן רשמי!" : "ייבדק שוב ביום הבא"}`,`🔂 <b>${eO(TOPIC_BY_ID[tid].name)}</b>: memory check ${s.c}/${s.a}, ${plan.topicState[tid].status==="green"? "🟢 the topic is officially mastered!" : "it will be checked again next time"}`));
   }
   plan.sessionsDone[day]=epochDay();
   saveStore();
   const unres=Object.values(store.errors).filter(e=>!e.resolved).length;
-  $("planHost").innerHTML=`<div class="card center">
+  $("planHost").innerHTML=tr(`<div class="card center">
     <div class="mini-illus">${ILLUS.flagMini}</div>
     <h3 style="margin:6px 0">שיעור יום ${day} הושלם!</h3>
     <div style="text-align:right;line-height:1.9">${lines.length? lines.join("<br>") : "עבדת יפה היום! כל הכבוד."}</div>
     <div style="margin-top:10px">🏆 מוכנות: <b>${readinessPct()}%</b> (${greenCount()}/${TOPICS.length} נושאים 🟢) · כיסוי מאגרים: ${Math.round(100*coverageCount()/TOTAL_BANK)}% · טעויות פתוחות למחזור: ${unres}</div>
     <div style="margin-top:14px"><button class="btn btn-main" onclick="renderPlanHome()">🗓️ חזרה לתוכנית</button> <button class="btn-ghost" onclick="showTopics()">← לעמוד הבית</button></div>
-  </div>`;
-  const finTxt = `שיעור יום ${day} הושלם! ` + stripTags(lines.length ? lines.join(" ") : "עבדת יפה היום!");
-  const finBtn = ttsBtnFor(()=>finTxt, "השמעת הסיכום");
+  </div>`,`<div class="card center">\n    <div class="mini-illus">${ILLUS.flagMini}</div>\n    <h3 style="margin:6px 0">Day ${day} lesson finished!</h3>\n    <div style="text-align:left;line-height:1.9">${lines.length? lines.map(eO).join("<br>") : "You worked well today! Well done."}</div>\n    <div style="margin-top:10px">🏆 Ready: <b>${readinessPct()}%</b> (${greenCount()}/${TOPICS.length} topics 🟢) · banks covered: ${Math.round(100*coverageCount()/TOTAL_BANK)}% · open mistakes: ${unres}</div>\n    <div style="margin-top:14px"><button class="btn btn-main" onclick="renderPlanHome()">🗓️ Back to the plan</button> <button class="btn-ghost" onclick="showTopics()">← Home page</button></div>\n  </div>`);
+  const finTxt = tr(`שיעור יום ${day} הושלם! ` + stripTags(lines.length ? lines.join(" ") : "עבדת יפה היום!"),`Day ${day} lesson finished! ${stripTags(lines.length ? lines.join(" ") : "You worked well today!")}`);
+  const finBtn = ttsBtnFor(()=>finTxt, tr("השמעת הסיכום",`Read the summary aloud`));
   const finWrap = document.createElement("div"); finWrap.className="center"; finWrap.style.marginTop="10px"; finWrap.appendChild(finBtn);
   $("planHost").firstChild.appendChild(finWrap);
   speakAuto(finTxt);
@@ -1814,6 +1833,7 @@ renderHome();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}
 </script>
 <script type="module" src="../shared/cloud.js"></script>
+<script id="lang-init" src="../grade4-path/lang-init.js?v=245d8e1d"></script>
 <script id="test-gen">
 /* מחולל מבחנים (22/11/2026). להסרה: למחוק את הבלוק, את details#genFold, את הסגנון test-gen-css ואת div#printArea. */
 let lastCfg=null;
@@ -1841,23 +1861,23 @@ function genBuild(cfg){
 }
 function startCustom(cfg){
   cfg=cfg||genConfig();
-  if(!cfg.tids.length){ $("genMsg").textContent="בחרו לפחות נושא אחד."; return; }
+  if(!cfg.tids.length){ $("genMsg").textContent=tr("בחרו לפחות נושא אחד.",`Choose at least one topic.`); return; }
   lastCfg=cfg; $("genMsg").textContent="";
   hideAllPanes(); $("mockPane").style.display="";
   mockQs=genBuild(cfg); mockSel=Array(mockQs.length).fill(null);
-  $("mockTitle").textContent="🛠️ מבחן שבניתם — "+cfg.tids.length+" נושאים";
-  $("mockCounter").textContent="מבחן מותאם — "+mockQs.length+" שאלות";
+  $("mockTitle").textContent=tr("🛠️ מבחן שבניתם — "+cfg.tids.length+" נושאים",`🛠️ The test you built: ${cfg.tids.length} ${cfg.tids.length===1?"topic":"topics"}`);
+  $("mockCounter").textContent=tr("מבחן מותאם — "+mockQs.length+" שאלות",`Custom test: ${mockQs.length} questions`);
   $("mockFill").style.width="0%"; $("mockResult").style.display="none"; $("mockSubmit").style.display="";
   renderListQuiz("mockQuiz", mockQs, mockSel, "mk"); window.scrollTo({top:0});
 }
 function mockAgain(){ if(lastCfg) startCustom(lastCfg); else startMock(); }
 function printTest(direct){
-  if(direct||!mockQs.length){ const cfg=genConfig(); if(!cfg.tids.length){ $("genMsg").textContent="בחרו לפחות נושא אחד."; return; } lastCfg=cfg; mockQs=genBuild(cfg); mockSel=Array(mockQs.length).fill(null); }
+  if(direct||!mockQs.length){ const cfg=genConfig(); if(!cfg.tids.length){ $("genMsg").textContent=tr("בחרו לפחות נושא אחד.",`Choose at least one topic.`); return; } lastCfg=cfg; mockQs=genBuild(cfg); mockSel=Array(mockQs.length).fill(null); }
   let a=$("printArea"); if(!a){ a=document.createElement("div"); a.id="printArea"; document.body.appendChild(a); }
   const strip=h=>String(h||"");
-  let q=`<h2>מבחן בחשבון — כיתה ד׳</h2><p>שם: ____________ &nbsp; תאריך: ____________ &nbsp; ציון: ______</p>`;
-  mockQs.forEach((it,i)=>{ q+=`<div class="pq"><b>${i+1}.</b> ${strip(it.q.text)}${it.q.viz||""}`+(it.q.open? `<div class="line"></div><div class="line"></div>` : `<div>`+it.q.opts.map((o,j)=>`${"אבגד"[j]}. ${o}`).join(" &nbsp;&nbsp; ")+`</div>`)+`</div>`; });
-  q+=`<div class="pans"><h2>דף תשובות</h2>`+mockQs.map((it,i)=>`<div class="pq"><b>${i+1}.</b> ${it.q.open? it.q.ans : "אבגד"[it.q.opts.indexOf(it.q.ans)]+". "+it.q.ans}</div>`).join("")+`</div>`;
+  let q=tr(`<h2>מבחן בחשבון — כיתה ד׳</h2><p>שם: ____________ &nbsp; תאריך: ____________ &nbsp; ציון: ______</p>`,`<h2>Math test, grade 4</h2><p>Name: ____________ &nbsp; Date: ____________ &nbsp; Score: ______</p>`);
+  mockQs.forEach((it,i)=>{ q+=`<div class="pq"><b>${i+1}.</b> ${strip(it.q.text)}${it.q.viz||""}`+(it.q.open? `<div class="line"></div><div class="line"></div>` : `<div>`+it.q.opts.map((o,j)=>`${tr("אבגד",`ABCD`)[j]}. ${o}`).join(" &nbsp;&nbsp; ")+`</div>`)+`</div>`; });
+  q+=tr(`<div class="pans"><h2>דף תשובות</h2>`+mockQs.map((it,i)=>`<div class="pq"><b>${i+1}.</b> ${it.q.open? it.q.ans : "אבגד"[it.q.opts.indexOf(it.q.ans)]+". "+it.q.ans}</div>`).join("")+`</div>`,`<div class="pans"><h2>Answer sheet</h2>${mockQs.map((it,i)=>`<div class="pq"><b>${i+1}.</b> ${it.q.open? eO(it.q.ans) : "ABCD"[it.q.opts.indexOf(it.q.ans)]+". "+eO(it.q.ans)}</div>`).join("")}</div>`);
   a.innerHTML=q; window.print();
 }
 genInit();
@@ -1910,7 +1930,7 @@ genInit();
 const M=(...p)=>`<span class="lm">${p.join(" ")}</span>`;
 const mas=e=>`<span class="mas">${e}</span>`;
 const cm=(t,ok)=>({ask:t[0],opts:t.slice(1),ok:ok});
-const PVH=["מאות<br>אלפים","עשרות<br>אלפים","אלפים","מאות","עשרות","יחידות"];
+const PVH=[tr("מאות<br>אלפים",`hundred<br>thousands`),tr("עשרות<br>אלפים",`ten<br>thousands`),tr("אלפים",`thousands`),tr("מאות",`hundreds`),tr("עשרות",`tens`),tr("יחידות",`ones`)];
 function pvt(n, hi, val){
   const s=String(n).padStart(6," ").split("");
   let h=`<table class="pvt" dir="ltr"><tr>${PVH.map((t,i)=>`<th class="${i<3?"k":""}">${t}</th>`).join("")}</tr><tr>`;
@@ -1929,105 +1949,105 @@ const LSV=(svg)=>`<div class="lsvg">${svg}</div>`;
 /* slide: {say, html, rows, grid:[R,C,r,c], tapGrid:{r,c,need}, ask:{ask,opts,ok}} */
 const L={
 n1:[
- {say:`${mas("🔤")}במספר גדול שמים <b>פסיק</b> אחרי שלוש ספרות מימין. מה ש<b>לפני</b> הפסיק — זה מספר ה<b>אלפים</b>.`,
-  html:big("345","678","שלוש מאות ארבעים וחמישה אלף · שש מאות שבעים ושמונה"),
-  ask:cm(["כמה אלפים יש במספר "+M("345,678")+"?",M("345"),M("678"),M("3")],0)},
- {say:`${mas("0️⃣")}אחרי הפסיק תמיד <b>שלוש ספרות</b>. אין מאות או עשרות? כותבים <b>0</b> — האפס שומר את המקום.`,
-  html:big("30","005","שלושים אלף וחמש"),
-  ask:cm(["איך כותבים בספרות ״שבעים אלף ושמונה״?",M("70,008"),M("7,008"),M("70,800")],0)},
- {say:`${mas("🗣️")}קוראים קודם את האלפים, אומרים ״אלף״, ואז את שלוש הספרות שאחרי הפסיק.`,
+ {say:tr(`${mas("🔤")}במספר גדול שמים <b>פסיק</b> אחרי שלוש ספרות מימין. מה ש<b>לפני</b> הפסיק — זה מספר ה<b>אלפים</b>.`,`${mas("🔤")}In a big number, put a <b>comma</b> after three digits from the right. What comes <b>before</b> the comma is the number of <b>thousands</b>.`),
+  html:big("345","678",tr("שלוש מאות ארבעים וחמישה אלף · שש מאות שבעים ושמונה",`three hundred forty-five thousand · six hundred seventy-eight`)),
+  ask:cm([tr("כמה אלפים יש במספר "+M("345,678")+"?",`How many thousands are in the number ${M("345,678")}?`),M("345"),M("678"),M("3")],0)},
+ {say:tr(`${mas("0️⃣")}אחרי הפסיק תמיד <b>שלוש ספרות</b>. אין מאות או עשרות? כותבים <b>0</b> — האפס שומר את המקום.`,`${mas("0️⃣")}After the comma there are always <b>three digits</b>. No hundreds or tens? Write <b>0</b>. The zero holds the place.`),
+  html:big("30","005",tr("שלושים אלף וחמש",`thirty thousand and five`)),
+  ask:cm([tr("איך כותבים בספרות ״שבעים אלף ושמונה״?",`How do you write "seventy thousand and eight" in digits?`),M("70,008"),M("7,008"),M("70,800")],0)},
+ {say:tr(`${mas("🗣️")}קוראים קודם את האלפים, אומרים ״אלף״, ואז את שלוש הספרות שאחרי הפסיק.`,`${mas("🗣️")}First read the thousands, say "thousand", and then read the three digits after the comma.`),
   html:big("102","040"),
-  ask:cm(["איך קוראים את המספר?","מאה ושניים אלף וארבעים","מאה ושניים אלף וארבע מאות","שנים־עשר אלף וארבעים"],0)}],
+  ask:cm([tr("איך קוראים את המספר?",`How do you read the number?`),tr("מאה ושניים אלף וארבעים",`one hundred two thousand and forty`),tr("מאה ושניים אלף וארבע מאות",`one hundred two thousand, four hundred`),tr("שנים־עשר אלף וארבעים",`twelve thousand and forty`)],0)}],
 n2:[
- {say:`${mas("🏛️")}זו <b>טבלת ערך המקום</b>. מימין: יחידות, עשרות, מאות — ומשמאל להן האלפים. כל מקום שמאלה גדול <b>פי 10</b>.`,
-  html:pvt(473215,4,"הספרה 7 נמצאת במקום עשרות האלפים — ערכה 70,000"),
-  ask:cm(["מה הערך של הספרה 3 במספר "+M("473,215")+"?",M("3,000"),M("3"),M("300")],0)},
- {say:`${mas("🔍")}<b>ספרה</b> היא רק סימן. ה<b>ערך</b> שלה תלוי במקום. ושאלה מכשילה: ״כמה מאות <b>שלמות</b>?״ — לוקחים את כל מה שמשמאל, כולל מקום המאות.`,
-  html:pvt(34567,2,"ב־34,567 יש 345 מאות שלמות (הספרה 5 היא רק ספרת המאות)"),
-  ask:cm(["כמה אלפים שלמים יש ב־"+M("34,567")+"?",M("34"),M("4"),M("345")],0)}],
+ {say:tr(`${mas("🏛️")}זו <b>טבלת ערך המקום</b>. מימין: יחידות, עשרות, מאות — ומשמאל להן האלפים. כל מקום שמאלה גדול <b>פי 10</b>.`,`${mas("🏛️")}This is the <b>place value chart</b>. From the right: ones, tens, hundreds, and to their left the thousands. Each place to the left is <b>10 times</b> greater.`),
+  html:pvt(473215,4,tr("הספרה 7 נמצאת במקום עשרות האלפים — ערכה 70,000",`The digit 7 is in the ten thousands place, so its value is 70,000`)),
+  ask:cm([tr("מה הערך של הספרה 3 במספר "+M("473,215")+"?",`What is the value of the digit 3 in the number ${M("473,215")}?`),M("3,000"),M("3"),M("300")],0)},
+ {say:tr(`${mas("🔍")}<b>ספרה</b> היא רק סימן. ה<b>ערך</b> שלה תלוי במקום. ושאלה מכשילה: ״כמה מאות <b>שלמות</b>?״ — לוקחים את כל מה שמשמאל, כולל מקום המאות.`,`${mas("🔍")}A <b>digit</b> is only a sign. Its <b>value</b> depends on the place. And a tricky question: "How many <b>whole</b> hundreds?" Take everything on the left, including the hundreds place.`),
+  html:pvt(34567,2,tr("ב־34,567 יש 345 מאות שלמות (הספרה 5 היא רק ספרת המאות)",`34,567 has 345 whole hundreds (the digit 5 is only the hundreds digit)`)),
+  ask:cm([tr("כמה אלפים שלמים יש ב־"+M("34,567")+"?",`How many whole thousands are in ${M("34,567")}?`),M("34"),M("4"),M("345")],0)}],
 n3:[
- {say:`${mas("🧩")}<b>פירוק</b>: כל ספרה (שאינה 0) הופכת למחובר לפי המקום שלה.`,
+ {say:tr(`${mas("🧩")}<b>פירוק</b>: כל ספרה (שאינה 0) הופכת למחובר לפי המקום שלה.`,`${mas("🧩")}<b>Breaking up</b>: every digit (that is not 0) becomes an addend according to its place.`),
   html:pvt(405320,null,"405,320 = 400,000 + 5,000 + 300 + 20"),
-  ask:cm(["מה חסר? "+M("405,320 = 400,000 + 5,000 + □ + 20"),M("300"),M("3,000"),M("30")],0)},
- {say:`${mas("🧱")}פירוק לא רגיל: <b>25 אלפים ו־34 מאות</b>. מחשבים כל חלק לבד ומחברים: ${M("25,000 + 3,400 = 28,400")}.`,
-  ask:cm(["12 אלפים ו־15 מאות הם:",M("13,500"),M("12,150"),M("27,000")],0)}],
+  ask:cm([tr("מה חסר? "+M("405,320 = 400,000 + 5,000 + □ + 20"),`What is missing? ${M("405,320 = 400,000 + 5,000 + □ + 20")}`),M("300"),M("3,000"),M("30")],0)},
+ {say:tr(`${mas("🧱")}פירוק לא רגיל: <b>25 אלפים ו־34 מאות</b>. מחשבים כל חלק לבד ומחברים: ${M("25,000 + 3,400 = 28,400")}.`,`${mas("🧱")}An unusual way to break up: <b>25 thousands and 34 hundreds</b>. Calculate each part on its own and add: ${M("25,000 + 3,400 = 28,400")}.`),
+  ask:cm([tr("12 אלפים ו־15 מאות הם:",`12 thousands and 15 hundreds make:`),M("13,500"),M("12,150"),M("27,000")],0)}],
 n4:[
- {say:`${mas("⚖️")}משווים: קודם <b>כמה ספרות</b>. אם שווה — משווים <b>מהספרה השמאלית</b>, עד שמוצאים הבדל.`,
-  html:pvt(45210,2)+pvt(45120,2,"עשרות האלפים שוות, האלפים שווים — במאות: 2 > 1, לכן 45,210 > 45,120"),
-  ask:cm(["מי גדול יותר?",M("100,000"),M("99,999"),"הם שווים"],0)},
- {say:`${mas("🏗️")}בונים את המספר ה<b>גדול</b> ביותר: הספרה הגדולה — הכי שמאלה. ה<b>קטן</b> ביותר: הקטנה שמאלה — אבל <b>לא 0</b>!`,
-  ask:cm(["מהו המספר הגדול ביותר מהספרות 3, 0, 7, 5?",M("7,530"),M("3,057"),M("7,350")],0)}],
+ {say:tr(`${mas("⚖️")}משווים: קודם <b>כמה ספרות</b>. אם שווה — משווים <b>מהספרה השמאלית</b>, עד שמוצאים הבדל.`,`${mas("⚖️")}To compare: first <b>how many digits</b>. If it is equal, compare <b>from the leftmost digit</b> until you find a difference.`),
+  html:pvt(45210,2)+pvt(45120,2,tr("עשרות האלפים שוות, האלפים שווים — במאות: 2 > 1, לכן 45,210 > 45,120",`The ten thousands are equal, the thousands are equal. In the hundreds: 2 > 1, so 45,210 > 45,120`)),
+  ask:cm([tr("מי גדול יותר?",`Which one is greater?`),M("100,000"),M("99,999"),tr("הם שווים",`They are equal`)],0)},
+ {say:tr(`${mas("🏗️")}בונים את המספר ה<b>גדול</b> ביותר: הספרה הגדולה — הכי שמאלה. ה<b>קטן</b> ביותר: הקטנה שמאלה — אבל <b>לא 0</b>!`,`${mas("🏗️")}To build the <b>greatest</b> number: the greatest digit goes on the far left. The <b>smallest</b> number: the smallest digit on the left, but <b>not 0</b>!`),
+  ask:cm([tr("מהו המספר הגדול ביותר מהספרות 3, 0, 7, 5?",`What is the greatest number you can make from the digits 3, 0, 7, 5?`),M("7,530"),M("3,057"),M("7,350")],0)}],
 n5:[
- {say:`${mas("📏")}על ישר המספרים: בין ${M("40,000")} ל־${M("50,000")} יש 10 קפיצות שוות. כל קפיצה: ${M("10,000 ÷ 10 = 1,000")}.`,
+ {say:tr(`${mas("📏")}על ישר המספרים: בין ${M("40,000")} ל־${M("50,000")} יש 10 קפיצות שוות. כל קפיצה: ${M("10,000 ÷ 10 = 1,000")}.`,`${mas("📏")}On the number line: between ${M("40,000")} and ${M("50,000")} there are 10 equal jumps. Each jump: ${M("10,000 ÷ 10 = 1,000")}.`),
   html:LSV(svgNumLine(40000,1000,6,[0,10])),
-  ask:cm(["איזה מספר מסומן בחץ?",M("46,000"),M("40,600"),M("47,000")],0)},
- {say:`${mas("🎯")}<b>עיגול</b>: מסתכלים על הספרה שמימין למקום שאליו מעגלים. 0–4 ← למטה. 5–9 ← למעלה.`,
-  html:LSV(svgNumLine(34000,100,6.72,[0,5,10]))+`<div class="pvcap">34,672 קרוב יותר ל־35,000 מאשר ל־34,000</div>`,
-  ask:cm(["עגלו את "+M("34,672")+" לאלף הקרוב:",M("35,000"),M("34,000"),M("34,700")],0)}],
+  ask:cm([tr("איזה מספר מסומן בחץ?",`Which number does the arrow show?`),M("46,000"),M("40,600"),M("47,000")],0)},
+ {say:tr(`${mas("🎯")}<b>עיגול</b>: מסתכלים על הספרה שמימין למקום שאליו מעגלים. 0–4 ← למטה. 5–9 ← למעלה.`,`${mas("🎯")}<b>Rounding</b>: look at the digit to the right of the place you are rounding to. 0–4 → down. 5–9 → up.`),
+  html:tr(LSV(svgNumLine(34000,100,6.72,[0,5,10]))+`<div class="pvcap">34,672 קרוב יותר ל־35,000 מאשר ל־34,000</div>`,`${LSV(svgNumLine(34000,100,6.72,[0,5,10]))}<div class="pvcap">34,672 is closer to 35,000 than to 34,000</div>`),
+  ask:cm([tr("עגלו את "+M("34,672")+" לאלף הקרוב:",`Round ${M("34,672")} to the nearest thousand:`),M("35,000"),M("34,000"),M("34,700")],0)}],
 n6:[
- {say:`${mas("➕")}חיבור <b>בטור</b>: ספרה מתחת לספרה לפי המקום. מחברים מימין, ו<b>מעבירים 1</b> כשיש 10 או יותר.`,
+ {say:tr(`${mas("➕")}חיבור <b>בטור</b>: ספרה מתחת לספרה לפי המקום. מחברים מימין, ו<b>מעבירים 1</b> כשיש 10 או יותר.`,`${mas("➕")}Adding <b>in columns</b>: digit under digit, by place. Add from the right, and <b>carry 1</b> when there are 10 or more.`),
   html:vert(64280,9750,"+",74030),
-  ask:cm(["בעמודת העשרות: 8 + 5 = 13. מה כותבים ומה מעבירים?","כותבים 3, מעבירים 1","כותבים 13","כותבים 1, מעבירים 3"],0)},
- {say:`${mas("➖")}חיסור <b>בטור</b> עם <b>פריטה</b>: כשהספרה למעלה קטנה — לוקחים 1 מהמקום שמשמאל. ובסוף <b>בודקים בחיבור</b>!`,
+  ask:cm([tr("בעמודת העשרות: 8 + 5 = 13. מה כותבים ומה מעבירים?",`In the tens column: 8 + 5 = 13. What do you write and what do you carry?`),tr("כותבים 3, מעבירים 1",`write 3, carry 1`),tr("כותבים 13",`write 13`),tr("כותבים 1, מעבירים 3",`write 1, carry 3`)],0)},
+ {say:tr(`${mas("➖")}חיסור <b>בטור</b> עם <b>פריטה</b>: כשהספרה למעלה קטנה — לוקחים 1 מהמקום שמשמאל. ובסוף <b>בודקים בחיבור</b>!`,`${mas("➖")}Subtracting <b>in columns</b> with <b>borrowing</b>: when the top digit is smaller, borrow 1 from the place on the left. And at the end <b>check by adding</b>!`),
   html:vert(300000,45678,"−",254322),
-  ask:cm(["איך בודקים שהחיסור נכון?","מחברים את התוצאה עם המספר שהחסרנו","מחסרים שוב","כופלים ב־10"],0)},
- {say:`${mas("👣")}<b>עוקב</b> = המספר + 1. <b>קודם</b> = המספר − 1. שימו לב למעבר: ${M("99,999 + 1 = 100,000")}.`,
-  ask:cm(["מהו הקודם ל־"+M("300,000")+"?",M("299,999"),M("299,000"),M("300,001")],0)}],
+  ask:cm([tr("איך בודקים שהחיסור נכון?",`How do you check that the subtraction is correct?`),tr("מחברים את התוצאה עם המספר שהחסרנו",`add the answer and the number we subtracted`),tr("מחסרים שוב",`subtract again`),tr("כופלים ב־10",`multiply by 10`)],0)},
+ {say:tr(`${mas("👣")}<b>עוקב</b> = המספר + 1. <b>קודם</b> = המספר − 1. שימו לב למעבר: ${M("99,999 + 1 = 100,000")}.`,`${mas("👣")}The number <b>after</b> = the number + 1. The number <b>before</b> = the number − 1. Watch the change: ${M("99,999 + 1 = 100,000")}.`),
+  ask:cm([tr("מהו הקודם ל־"+M("300,000")+"?",`What number comes just before ${M("300,000")}?`),M("299,999"),M("299,000"),M("300,001")],0)}],
 n7:[
- {say:`${mas("✖️")}כופלים ב־100 ← כל ספרה זזה <b>שני מקומות שמאלה</b>, ומימין נכנסים שני אפסים.`,
+ {say:tr(`${mas("✖️")}כופלים ב־100 ← כל ספרה זזה <b>שני מקומות שמאלה</b>, ומימין נכנסים שני אפסים.`,`${mas("✖️")}Multiply by 100 → every digit moves <b>two places to the left</b>, and two zeros come in on the right.`),
   html:pvt(345,null)+pvt(34500,null,"345 × 100 = 34,500"),
   ask:cm([M("26 × 1,000 = ?"),M("26,000"),M("2,600"),M("260")],0)},
- {say:`${mas("➗")}חילוק ב־10, 100, 1,000 — <b>מורידים</b> אפסים מהסוף: ${M("45,000 ÷ 1,000 = 45")}.`,
+ {say:tr(`${mas("➗")}חילוק ב־10, 100, 1,000 — <b>מורידים</b> אפסים מהסוף: ${M("45,000 ÷ 1,000 = 45")}.`,`${mas("➗")}Dividing by 10, 100, 1,000: <b>remove</b> zeros from the end: ${M("45,000 ÷ 1,000 = 45")}.`),
   ask:cm([M("78,000 ÷ 100 = ?"),M("780"),M("78"),M("7,800")],0)},
- {say:`${mas("🔁")}<b>סדרה</b>: מוצאים את ההפרש בין שני מספרים צמודים — זה הכלל.`,
+ {say:tr(`${mas("🔁")}<b>סדרה</b>: מוצאים את ההפרש בין שני מספרים צמודים — זה הכלל.`,`${mas("🔁")}<b>Sequence</b>: find the difference between two numbers next to each other. That is the rule.`),
   html:`<div class="lbig small" dir="rtl">${sepList([45200,46200,47200])}<span class="sep">;</span> □</div>`,
-  ask:cm(["מה הבא בסדרה?",M("48,200"),M("47,300"),M("57,200")],0)}],
+  ask:cm([tr("מה הבא בסדרה?",`What comes next in the sequence?`),M("48,200"),M("47,300"),M("57,200")],0)}],
 g1:[
- {say:`${mas("🐜")}נמלה הולכת <b>מסביב</b> למלבן. הדרך שהיא עוברת היא ה<b>היקף</b>: מחברים את כל הצלעות.`,
-  html:LSV(svgRect(8,5,"8 ס״מ","5 ס״מ")),
-  ask:cm(["מה ההיקף?",M("26")+" ס״מ",M("40")+" ס״מ",M("13")+" ס״מ"],0)},
- {say:`${mas("🟦")}בריבוע 4 צלעות שוות: צלע × 4. במלבן: 2 × (אורך + רוחב).`,
-  html:LSV(svgRect(6,6,"6 ס״מ",null,{sq:true})),
-  ask:cm(["מה ההיקף של הריבוע?",M("24")+" ס״מ",M("36")+" ס״מ",M("12")+" ס״מ"],0)},
- {say:`${mas("🕵️")}צלע חסרה: ההיקף של מלבן 30 ס״מ והאורך 9. <b>חצי היקף</b> = אורך + רוחב = 15. הרוחב: ${M("15 − 9 = 6")}.`,
-  ask:cm(["היקף ריבוע 32 ס״מ. מה אורך הצלע?",M("8")+" ס״מ",M("16")+" ס״מ",M("28")+" ס״מ"],0)}],
+ {say:tr(`${mas("🐜")}נמלה הולכת <b>מסביב</b> למלבן. הדרך שהיא עוברת היא ה<b>היקף</b>: מחברים את כל הצלעות.`,`${mas("🐜")}An ant walks <b>around</b> the rectangle. The path it walks is the <b>perimeter</b>: add all the sides.`),
+  html:LSV(svgRect(8,5,tr("8 ס״מ",`8 cm`),tr("5 ס״מ",`5 cm`))),
+  ask:cm([tr("מה ההיקף?",`What is the perimeter?`),tr(M("26")+" ס״מ",`${M("26")} cm`),tr(M("40")+" ס״מ",`${M("40")} cm`),tr(M("13")+" ס״מ",`${M("13")} cm`)],0)},
+ {say:tr(`${mas("🟦")}בריבוע 4 צלעות שוות: צלע × 4. במלבן: 2 × (אורך + רוחב).`,`${mas("🟦")}A square has 4 equal sides: side × 4. A rectangle: 2 × (length + width).`),
+  html:LSV(svgRect(6,6,tr("6 ס״מ",`6 cm`),null,{sq:true})),
+  ask:cm([tr("מה ההיקף של הריבוע?",`What is the perimeter of the square?`),tr(M("24")+" ס״מ",`${M("24")} cm`),tr(M("36")+" ס״מ",`${M("36")} cm`),tr(M("12")+" ס״מ",`${M("12")} cm`)],0)},
+ {say:tr(`${mas("🕵️")}צלע חסרה: ההיקף של מלבן 30 ס״מ והאורך 9. <b>חצי היקף</b> = אורך + רוחב = 15. הרוחב: ${M("15 − 9 = 6")}.`,`${mas("🕵️")}A missing side: the perimeter of a rectangle is 30 cm and the length is 9. <b>Half of the perimeter</b> = length + width = 15. The width: ${M("15 − 9 = 6")}.`),
+  ask:cm([tr("היקף ריבוע 32 ס״מ. מה אורך הצלע?",`The perimeter of a square is 32 cm. How long is each side?`),tr(M("8")+" ס״מ",`${M("8")} cm`),tr(M("16")+" ס״מ",`${M("16")} cm`),tr(M("28")+" ס״מ",`${M("28")} cm`)],0)}],
 g2:[
- {say:`${mas("🎨")}<b>שטח</b> = כמה משבצות בתוך הצורה. לחצו וצבעו <b>8 משבצות</b> — זו צורה ששטחה 8.`,
+ {say:tr(`${mas("🎨")}<b>שטח</b> = כמה משבצות בתוך הצורה. לחצו וצבעו <b>8 משבצות</b> — זו צורה ששטחה 8.`,`${mas("🎨")}<b>Area</b> = how many squares are inside the shape. Tap and color <b>8 squares</b>. That is a shape with an area of 8.`),
   tapGrid:{r:4,c:6,need:8}},
- {say:`${mas("✏️")}<b>היקף</b> במשבצות = סופרים את הצלעות <b>מסביב</b> לצורה (לא את הקווים בפנים).`,
-  html:LSV(svgCells(new Set([7,8,9,13,14,15]),6,4))+`<div class="pvcap">מלבן של 2 על 3 משבצות: שטח 6</div>`,
-  ask:cm(["מה ההיקף של המלבן הירוק?",M("10"),M("6"),M("12")],0)}],
+ {say:tr(`${mas("✏️")}<b>היקף</b> במשבצות = סופרים את הצלעות <b>מסביב</b> לצורה (לא את הקווים בפנים).`,`${mas("✏️")}<b>Perimeter</b> on a grid = count the edges <b>around</b> the shape (not the lines inside).`),
+  html:tr(LSV(svgCells(new Set([7,8,9,13,14,15]),6,4))+`<div class="pvcap">מלבן של 2 על 3 משבצות: שטח 6</div>`,`${LSV(svgCells(new Set([7,8,9,13,14,15]),6,4))}<div class="pvcap">A rectangle of 2 by 3 squares: area 6</div>`),
+  ask:cm([tr("מה ההיקף של המלבן הירוק?",`What is the perimeter of the green rectangle?`),M("10"),M("6"),M("12")],0)}],
 g3:[
- {say:`${mas("🟩")}במלבן הזה 4 שורות, ובכל שורה 7 משבצות. במקום לספור אחת־אחת — כופלים: ${M("7 × 4 = 28")}.`,
+ {say:tr(`${mas("🟩")}במלבן הזה 4 שורות, ובכל שורה 7 משבצות. במקום לספור אחת־אחת — כופלים: ${M("7 × 4 = 28")}.`,`${mas("🟩")}This rectangle has 4 rows, with 7 squares in each row. Don't count one by one, multiply: ${M("7 × 4 = 28")}.`),
   grid:[4,7,4,0],
-  ask:cm(["מלבן באורך 8 ס״מ וברוחב 5 ס״מ. מה השטח?",M("40")+" סמ״ר",M("26")+" ס״מ",M("13")+" סמ״ר"],0)},
- {say:`${mas("📦")}שטח מודדים ב<b>יחידות ריבועיות</b>: סמ״ר (ריבוע של 1 ס״מ על 1 ס״מ) או מ״ר. אורך והיקף — ב־ס״מ או מ׳.`,
-  ask:cm(["באיזו יחידה מודדים את שטח רצפת הכיתה?","מ״ר","ס״מ","מ׳"],0)},
- {say:`${mas("🕵️")}צלע חסרה: שטח 48 סמ״ר, אורך 8 ס״מ. איזה מספר כפול 8 נותן 48? ${M("48 ÷ 8 = 6")}.`,
-  ask:cm(["שטח של ריבוע 36 סמ״ר. מה אורך הצלע?",M("6")+" ס״מ",M("9")+" ס״מ",M("18")+" ס״מ"],0)}],
+  ask:cm([tr("מלבן באורך 8 ס״מ וברוחב 5 ס״מ. מה השטח?",`A rectangle is 8 cm long and 5 cm wide. What is its area?`),tr(M("40")+" סמ״ר",`${M("40")} square cm`),tr(M("26")+" ס״מ",`${M("26")} cm`),tr(M("13")+" סמ״ר",`${M("13")} square cm`)],0)},
+ {say:tr(`${mas("📦")}שטח מודדים ב<b>יחידות ריבועיות</b>: סמ״ר (ריבוע של 1 ס״מ על 1 ס״מ) או מ״ר. אורך והיקף — ב־ס״מ או מ׳.`,`${mas("📦")}Area is measured in <b>square units</b>: square cm (a square of 1 cm by 1 cm) or square m. Length and perimeter: in cm or m.`),
+  ask:cm([tr("באיזו יחידה מודדים את שטח רצפת הכיתה?",`Which unit do we use for the area of the classroom floor?`),tr("מ״ר",`square m`),tr("ס״מ",`cm`),tr("מ׳",`m`)],0)},
+ {say:tr(`${mas("🕵️")}צלע חסרה: שטח 48 סמ״ר, אורך 8 ס״מ. איזה מספר כפול 8 נותן 48? ${M("48 ÷ 8 = 6")}.`,`${mas("🕵️")}A missing side: area 48 square cm, length 8 cm. Which number times 8 gives 48? ${M("48 ÷ 8 = 6")}.`),
+  ask:cm([tr("שטח של ריבוע 36 סמ״ר. מה אורך הצלע?",`The area of a square is 36 square cm. How long is its side?`),tr(M("6")+" ס״מ",`${M("6")} cm`),tr(M("9")+" ס״מ",`${M("9")} cm`),tr(M("18")+" ס״מ",`${M("18")} cm`)],0)}],
 g4:[
- {say:`${mas("✂️")}צורה מורכבת? <b>חותכים</b> אותה לשני מלבנים, מחשבים שטח לכל אחד ומחברים.`,
+ {say:tr(`${mas("✂️")}צורה מורכבת? <b>חותכים</b> אותה לשני מלבנים, מחשבים שטח לכל אחד ומחברים.`,`${mas("✂️")}A complex shape? <b>Cut</b> it into two rectangles, find the area of each one and add.`),
   html:LSV(svgPoly([[0,0],[6,0],[6,3],[10,3],[10,8],[0,8]],[6,3,4,5,10,8],[1]))+`<div class="pvcap">6 × 8 = 48 · 4 × 5 = 20</div>`,
-  ask:cm(["מה השטח של הצורה?",M("68"),M("80"),M("36")],0)},
- {say:`${mas("🧭")}צלע חסרה בצורה עם פינות ישרות: הצלע הארוכה = סכום הקצרות שמולה. למטה 10, למעלה 6 ו־□ ← □ = 4.`,
-  ask:cm(["למטה 15, ולמעלה שתי צלעות: 9 ו־□. מהו □?",M("6"),M("24"),M("9")],0)}],
+  ask:cm([tr("מה השטח של הצורה?",`What is the area of the shape?`),M("68"),M("80"),M("36")],0)},
+ {say:tr(`${mas("🧭")}צלע חסרה בצורה עם פינות ישרות: הצלע הארוכה = סכום הקצרות שמולה. למטה 10, למעלה 6 ו־□ ← □ = 4.`,`${mas("🧭")}A missing side in a shape with right-angle corners: the long side = the sum of the short sides across from it. Bottom 10, top 6 and □ → □ = 4.`),
+  ask:cm([tr("למטה 15, ולמעלה שתי צלעות: 9 ו־□. מהו □?",`The bottom is 15, and the top has two sides: 9 and □. What is □?`),M("6"),M("24"),M("9")],0)}],
 g5:[
- {say:`${mas("🔄")}לשני המלבנים <b>אותו היקף</b> (20 ס״מ). אבל השטח שונה!`,
+ {say:tr(`${mas("🔄")}לשני המלבנים <b>אותו היקף</b> (20 ס״מ). אבל השטח שונה!`,`${mas("🔄")}Both rectangles have <b>the same perimeter</b> (20 cm). But the areas are different!`),
   html:LSV(svgRect(9,1,"9","1"))+LSV(svgRect(5,5,"5","5",{sq:true})),
-  ask:cm(["לאיזה מלבן שטח גדול יותר?","5 על 5","9 על 1","השטחים שווים"],0)},
- {say:`${mas("🔍")}מגדילים <b>את שתי הצלעות</b> פי 2: מלבן 3 על 4 (שטח 12) הופך ל־6 על 8 (שטח 48).`,
-  ask:cm(["פי כמה גדל השטח?","פי 4","פי 2","פי 8"],0)}],
+  ask:cm([tr("לאיזה מלבן שטח גדול יותר?",`Which rectangle has the greater area?`),tr("5 על 5",`5 by 5`),tr("9 על 1",`9 by 1`),tr("השטחים שווים",`the areas are equal`)],0)},
+ {say:tr(`${mas("🔍")}מגדילים <b>את שתי הצלעות</b> פי 2: מלבן 3 על 4 (שטח 12) הופך ל־6 על 8 (שטח 48).`,`${mas("🔍")}Make <b>both sides</b> 2 times longer: a 3 by 4 rectangle (area 12) becomes 6 by 8 (area 48).`),
+  ask:cm([tr("פי כמה גדל השטח?",`How many times greater is the area?`),tr("פי 4",`4 times`),tr("פי 2",`2 times`),tr("פי 8",`8 times`)],0)}],
 w1:[
- {say:`${mas("📖")}המתכון: קוראים עד הסוף ← מה ידוע? מה שואלים? ← כותבים תרגיל ← פותרים ← בודקים ← עונים במשפט.`,
-  html:`<table class="kw"><tr><td>ביחד · בסך הכול</td><td>➕</td></tr><tr><td>נשאר · בכמה יותר · ההפרש</td><td>➖</td></tr><tr><td>בכל קופסה... בכמה קופסאות</td><td>✖️</td></tr></table>`,
-  ask:cm(["״בכמה תושבים יותר?״ — איזו פעולה?","חיסור","חיבור","כפל"],0)},
- {say:`${mas("📦")}בקופסה 100 מסמרים. ב־45 קופסאות: ${M("45 × 100 = 4,500")} מסמרים.`,
-  ask:cm(["בחבילה 1,000 דפים. כמה דפים ב־12 חבילות?",M("12,000"),M("1,012"),M("1,200")],0)}],
+ {say:tr(`${mas("📖")}המתכון: קוראים עד הסוף ← מה ידוע? מה שואלים? ← כותבים תרגיל ← פותרים ← בודקים ← עונים במשפט.`,`${mas("📖")}The recipe: read to the end → what do you know? what is being asked? → write an exercise → solve → check → answer in a sentence.`),
+  html:tr(`<table class="kw"><tr><td>ביחד · בסך הכול</td><td>➕</td></tr><tr><td>נשאר · בכמה יותר · ההפרש</td><td>➖</td></tr><tr><td>בכל קופסה... בכמה קופסאות</td><td>✖️</td></tr></table>`,`<table class="kw"><tr><td>together · in all</td><td>➕</td></tr><tr><td>left · how many more · the difference</td><td>➖</td></tr><tr><td>in each box... in how many boxes</td><td>✖️</td></tr></table>`),
+  ask:cm([tr("״בכמה תושבים יותר?״ — איזו פעולה?",`"How many more residents?" Which operation is it?`),tr("חיסור",`subtraction`),tr("חיבור",`addition`),tr("כפל",`multiplication`)],0)},
+ {say:tr(`${mas("📦")}בקופסה 100 מסמרים. ב־45 קופסאות: ${M("45 × 100 = 4,500")} מסמרים.`,`${mas("📦")}There are 100 nails in a box. In 45 boxes: ${M("45 × 100 = 4,500")} nails.`),
+  ask:cm([tr("בחבילה 1,000 דפים. כמה דפים ב־12 חבילות?",`There are 1,000 sheets of paper in a pack. How many sheets are in 12 packs?`),M("12,000"),M("1,012"),M("1,200")],0)}],
 w2:[
- {say:`${mas("🏡")}<b>מסביב</b> (גדר, מסגרת, סרט, ריצה מסביב) ← <b>היקף</b>. <b>לכסות</b> (ריצוף, שטיח, דשא, צביעה) ← <b>שטח</b>.`,
-  ask:cm(["כמה מטרים של גדר צריך לגינה?","היקף","שטח"],0)},
- {say:`${mas("🧮")}בעיה בשני שלבים: שטיח 3 על 4 מ׳, כל מ״ר עולה 20 ש״ח. קודם שטח: ${M("3 × 4 = 12")}. אחר כך מחיר: ${M("12 × 20 = 240")}.`,
-  ask:cm(["רצפה 5 על 4 מ׳, כל מ״ר 30 ש״ח. כמה עולה הריצוף?",M("600")+" ש״ח",M("540")+" ש״ח",M("270")+" ש״ח"],0)}]
+ {say:tr(`${mas("🏡")}<b>מסביב</b> (גדר, מסגרת, סרט, ריצה מסביב) ← <b>היקף</b>. <b>לכסות</b> (ריצוף, שטיח, דשא, צביעה) ← <b>שטח</b>.`,`${mas("🏡")}<b>Around</b> (fence, frame, ribbon, running around) → <b>perimeter</b>. <b>Cover</b> (tiles, carpet, grass, paint) → <b>area</b>.`),
+  ask:cm([tr("כמה מטרים של גדר צריך לגינה?",`How many meters of fence does the garden need?`),tr("היקף",`perimeter`),tr("שטח",`area`)],0)},
+ {say:tr(`${mas("🧮")}בעיה בשני שלבים: שטיח 3 על 4 מ׳, כל מ״ר עולה 20 ש״ח. קודם שטח: ${M("3 × 4 = 12")}. אחר כך מחיר: ${M("12 × 20 = 240")}.`,`${mas("🧮")}A two-step problem: a carpet is 3 by 4 m, and each square m costs 20 shekels. First the area: ${M("3 × 4 = 12")}. Then the price: ${M("12 × 20 = 240")}.`),
+  ask:cm([tr("רצפה 5 על 4 מ׳, כל מ״ר 30 ש״ח. כמה עולה הריצוף?",`A floor is 5 by 4 m, and each square m costs 30 shekels. How much does the tiling cost?`),tr(M("600")+" ש״ח",`${M("600")} shekels`),tr(M("540")+" ש״ח",`${M("540")} shekels`),tr(M("270")+" ש״ח",`${M("270")} shekels`)],0)}]
 };
 function bar(r){
   const host=document.createElement("div"); host.className="lbars";
@@ -2046,7 +2066,7 @@ function bar(r){
 window.mountLesson=function(host,id){
   const S=L[id]; if(!S) return;
   const card=document.createElement("div"); card.className="card lesson";
-  card.innerHTML=`<h3>🎬 שיעור מצויר ואינטראקטיבי</h3><div class="ls-dots"></div><div class="ls-body"></div><div class="ls-msg" aria-live="polite"></div><div class="ls-nav"><button class="bk">⬅ חזרה</button><button class="nx">הבא ➡</button></div>`;
+  card.innerHTML=tr(`<h3>🎬 שיעור מצויר ואינטראקטיבי</h3><div class="ls-dots"></div><div class="ls-body"></div><div class="ls-msg" aria-live="polite"></div><div class="ls-nav"><button class="bk">⬅ חזרה</button><button class="nx">הבא ➡</button></div>`,`<h3>🎬 Illustrated interactive lesson</h3><div class="ls-dots"></div><div class="ls-body"></div><div class="ls-msg" aria-live="polite"></div><div class="ls-nav"><button class="bk">⬅ Back</button><button class="nx">Next ➡</button></div>`);
   host.appendChild(card);
   const dots=card.querySelector(".ls-dots"), body=card.querySelector(".ls-body"), msg=card.querySelector(".ls-msg"), nx=card.querySelector(".nx"), bk=card.querySelector(".bk");
   let i=0, restart=false; const passed=S.map(()=>false);
@@ -2066,12 +2086,12 @@ window.mountLesson=function(host,id){
       for(let a=0;a<R;a++)for(let b2=0;b2<C;b2++){ const e=document.createElement("i"); if(a<rr)e.classList.add("r"); if(b2<cc)e.classList.add("c"); g.appendChild(e);} vis.appendChild(g); }
     if(s.html) vis.insertAdjacentHTML("beforeend", s.html);
     if(s.tapGrid){ const tg=s.tapGrid, g=document.createElement("div"); g.className="lgrid tapg"; g.style.gridTemplateColumns=`repeat(${tg.c},auto)`;
-      for(let a=0;a<tg.r*tg.c;a++){ const e=document.createElement("i"); e.onclick=()=>{ e.classList.toggle("r"); const n=g.querySelectorAll("i.r").length; msg.style.color=n===tg.need?"#2E7D4F":"#7C3AED"; msg.textContent=n===tg.need?`👏 בדיוק! צבעתם ${n} משבצות — השטח ${n}`:`צבועות ${n} מתוך ${tg.need}`; passed[i]=n===tg.need; ready(); }; g.appendChild(e); }
+      for(let a=0;a<tg.r*tg.c;a++){ const e=document.createElement("i"); e.onclick=()=>{ e.classList.toggle("r"); const n=g.querySelectorAll("i.r").length; msg.style.color=n===tg.need?"#2E7D4F":"#7C3AED"; msg.textContent=n===tg.need?tr(`👏 בדיוק! צבעתם ${n} משבצות — השטח ${n}`,`👏 Exactly! You colored ${n} squares, so the area is ${n}`):tr(`צבועות ${n} מתוך ${tg.need}`,`${n} of ${tg.need} colored`); passed[i]=n===tg.need; ready(); }; g.appendChild(e); }
       vis.appendChild(g); }
     if(vis.children.length) body.appendChild(vis);
     if(needTap){
       const chk=()=>{ const n=needTap.b.querySelectorAll(".lcell.on").length; msg.style.color=n===needTap.n?"#2E7D4F":"#7C3AED";
-        msg.textContent=n===needTap.n?"👏 בדיוק!":`צבועים ${n} מתוך ${needTap.n}`; passed[i]=n===needTap.n; ready(); };
+        msg.textContent=n===needTap.n?tr("👏 בדיוק!",`👏 Exactly!`):tr(`צבועים ${n} מתוך ${needTap.n}`,`${n} of ${needTap.n} colored`); passed[i]=n===needTap.n; ready(); };
       needTap.b.querySelectorAll(".lcell").forEach(c=>c.addEventListener("click",()=>setTimeout(chk,0)));
     }
     if(s.ask){
@@ -2079,17 +2099,17 @@ window.mountLesson=function(host,id){
       const ob=document.createElement("div"); ob.className="ls-opts";
       const order=s.ask.opts.map((o,k)=>[o,k]).sort(()=>Math.random()-.5);
       order.forEach(([o,k])=>{ const bt=document.createElement("button"); bt.innerHTML=o; bt.onclick=()=>{
-        if(k===s.ask.ok){ bt.className="ok"; msg.style.color="#2E7D4F"; msg.textContent="🎉 נכון! כל הכבוד"; passed[i]=true; ob.querySelectorAll("button").forEach(x=>x.disabled=true); ready(); }
-        else { bt.className="no"; msg.style.color="#B3382E"; msg.textContent="כמעט… נסו שוב, חשבו על התמונה למעלה"; } };
+        if(k===s.ask.ok){ bt.className="ok"; msg.style.color="#2E7D4F"; msg.textContent=tr("🎉 נכון! כל הכבוד",`🎉 Correct! Well done`); passed[i]=true; ob.querySelectorAll("button").forEach(x=>x.disabled=true); ready(); }
+        else { bt.className="no"; msg.style.color="#B3382E"; msg.textContent=tr("כמעט… נסו שוב, חשבו על התמונה למעלה",`Almost… Try again and think about the picture above`); } };
         ob.appendChild(bt); });
       a.appendChild(ob); body.appendChild(a);
     }
     if(!s.ask && !needTap && !s.tapGrid) passed[i]=true;
     bk.style.visibility=i?"visible":"hidden";
-    nx.textContent=i===S.length-1?"סיימתי 🎉":"הבא ➡";
+    nx.textContent=i===S.length-1?tr("סיימתי 🎉",`I'm done 🎉`):tr("הבא ➡",`Next ➡`);
     ready();
   }
-  nx.onclick=()=>{ if(restart){ restart=false; i=0; passed.fill(false); render(); return; } if(i<S.length-1){ i++; render(); } else { if(window.Play) Play.lesson(); body.innerHTML=`<div class="ls-say">${mas("🏆")}כל הכבוד! סיימתם את השיעור. עכשיו אפשר לעבור לכרטיסי הלמידה למטה, ואחר כך לאימון.</div>`; msg.textContent=""; dots.innerHTML=S.map(()=>'<i class="done"></i>').join(""); nx.textContent="שיעור מחדש 🔁"; restart=true; } };
+  nx.onclick=()=>{ if(restart){ restart=false; i=0; passed.fill(false); render(); return; } if(i<S.length-1){ i++; render(); } else { if(window.Play) Play.lesson(); body.innerHTML=tr(`<div class="ls-say">${mas("🏆")}כל הכבוד! סיימתם את השיעור. עכשיו אפשר לעבור לכרטיסי הלמידה למטה, ואחר כך לאימון.</div>`,`<div class="ls-say">${mas("🏆")}Well done! You finished the lesson. Now you can go to the learning cards below, and then to training.</div>`); msg.textContent=""; dots.innerHTML=S.map(()=>'<i class="done"></i>').join(""); nx.textContent=tr("שיעור מחדש 🔁",`Start the lesson again 🔁`); restart=true; } };
   bk.onclick=()=>{ if(i>0){ i--; render(); } };
   render();
 };
@@ -2110,29 +2130,29 @@ window.mountLesson=function(host,id){
 (function(){
 /* Hebrew explainer videos (checked 20.12.2026: exist + embeddable via oEmbed/watch page) */
 const V={
- n1:[["rpOemgxsNM4","המבנה העשרוני — כיתה ד׳ (אני10)","11:53"]],
- n2:[["rpOemgxsNM4","המבנה העשרוני וערך המקום — כיתה ד׳ (אני10)","11:53"]],
- n3:[["rpOemgxsNM4","פירוק מספרים במבנה העשרוני — כיתה ד׳ (אני10)","11:53"]],
- n4:[["axIUb91atCc","סימני גדול, קטן ושווה (אני10)","6:34"]],
- n5:[["Ew3527wOkrg","עיגול מספרים — כיתה ד׳ (אני10)","11:51"],["sSU6GBvW4bc","עיגול מספרים (אני10)","11:57"]],
- n6:[["77RY4Vcw6ko","חיבור וחיסור מספרים רב־ספרתיים","5:05"],["BBqN44poBCs","מציאת נעלם בחיבור ובחיסור — כיתה ד׳ (אני10)","5:33"]],
- n7:[["rqWSp068L7s","כפל וחילוק בעשרות ובמאות — כיתה ד׳ (אני10)","6:25"],["m65yXbmYvjU","כפל ב־10, 100, 1000 (שידורים לאומיים)","26:55"]],
- g1:[["ERnFq4TJMLw","איך מחשבים שטח והיקף של ריבוע ומלבן","4:29"],["P8G3F9lVhDA","כיתה ד׳ — שטח, סמ״ר, שטח והיקף","11:16"]],
- g2:[["sTxbtvmA5h8","שטח של מלבן — עשר אצבעות","4:58"],["P8G3F9lVhDA","כיתה ד׳ — שטח, סמ״ר, שטח והיקף","11:16"]],
- g3:[["ERnFq4TJMLw","איך מחשבים שטח והיקף של ריבוע ומלבן","4:29"],["q3kP451HcWc","כיתה ד׳ — שטח מלבן (שיעור מלא, שידורים לאומיים)","45:14"]],
- g4:[["r_cirVQ0Rbg","שטח והיקף של מצולעים — שאלות מבחן (אני10)","3:09"]],
- g5:[["JQHK223Xa3I","כיתה ד׳ — שטח והיקף מלבן (שיעור מלא, שידורים לאומיים)","30:20"]],
- w1:[["6W9jWWmlBnY","חיבור וחיסור של מאות ואלפים — כיתה ד׳ (אני10)","13:34"]],
- w2:[["ERnFq4TJMLw","איך מחשבים שטח והיקף של ריבוע ומלבן","4:29"],["r_cirVQ0Rbg","שטח והיקף של מצולעים — שאלות מבחן (אני10)","3:09"]]
+ n1:[["rpOemgxsNM4",tr("המבנה העשרוני — כיתה ד׳ (אני10)",`Place value, grade 4 (Ani10)`),"11:53"]],
+ n2:[["rpOemgxsNM4",tr("המבנה העשרוני וערך המקום — כיתה ד׳ (אני10)",`Decimal structure and place value, grade 4 (Ani10)`),"11:53"]],
+ n3:[["rpOemgxsNM4",tr("פירוק מספרים במבנה העשרוני — כיתה ד׳ (אני10)",`Breaking up numbers by place, grade 4 (Ani10)`),"11:53"]],
+ n4:[["axIUb91atCc",tr("סימני גדול, קטן ושווה (אני10)",`The signs greater than, less than and equal (Ani10)`),"6:34"]],
+ n5:[["Ew3527wOkrg",tr("עיגול מספרים — כיתה ד׳ (אני10)",`Rounding numbers, grade 4 (Ani10)`),"11:51"],["sSU6GBvW4bc",tr("עיגול מספרים (אני10)",`Rounding numbers (Ani10)`),"11:57"]],
+ n6:[["77RY4Vcw6ko",tr("חיבור וחיסור מספרים רב־ספרתיים",`Adding and subtracting numbers with many digits`),"5:05"],["BBqN44poBCs",tr("מציאת נעלם בחיבור ובחיסור — כיתה ד׳ (אני10)",`Finding the missing number in addition and subtraction, grade 4 (Ani10)`),"5:33"]],
+ n7:[["rqWSp068L7s",tr("כפל וחילוק בעשרות ובמאות — כיתה ד׳ (אני10)",`Multiplying and dividing by tens and hundreds, grade 4 (Ani10)`),"6:25"],["m65yXbmYvjU",tr("כפל ב־10, 100, 1000 (שידורים לאומיים)",`Multiplying by 10, 100, 1000 (national broadcast lessons)`),"26:55"]],
+ g1:[["ERnFq4TJMLw",tr("איך מחשבים שטח והיקף של ריבוע ומלבן",`How to calculate the area and perimeter of a square and a rectangle`),"4:29"],["P8G3F9lVhDA",tr("כיתה ד׳ — שטח, סמ״ר, שטח והיקף",`Grade 4: area, square cm, area and perimeter`),"11:16"]],
+ g2:[["sTxbtvmA5h8",tr("שטח של מלבן — עשר אצבעות",`Area of a rectangle (Eser Etzbaot)`),"4:58"],["P8G3F9lVhDA",tr("כיתה ד׳ — שטח, סמ״ר, שטח והיקף",`Grade 4: area, square cm, area and perimeter`),"11:16"]],
+ g3:[["ERnFq4TJMLw",tr("איך מחשבים שטח והיקף של ריבוע ומלבן",`How to calculate the area and perimeter of a square and a rectangle`),"4:29"],["q3kP451HcWc",tr("כיתה ד׳ — שטח מלבן (שיעור מלא, שידורים לאומיים)",`Grade 4: area of a rectangle (full lesson, national broadcast lessons)`),"45:14"]],
+ g4:[["r_cirVQ0Rbg",tr("שטח והיקף של מצולעים — שאלות מבחן (אני10)",`Area and perimeter of polygons: test questions (Ani10)`),"3:09"]],
+ g5:[["JQHK223Xa3I",tr("כיתה ד׳ — שטח והיקף מלבן (שיעור מלא, שידורים לאומיים)",`Grade 4: area and perimeter of a rectangle (full lesson, national broadcast lessons)`),"30:20"]],
+ w1:[["6W9jWWmlBnY",tr("חיבור וחיסור של מאות ואלפים — כיתה ד׳ (אני10)",`Adding and subtracting hundreds and thousands, grade 4 (Ani10)`),"13:34"]],
+ w2:[["ERnFq4TJMLw",tr("איך מחשבים שטח והיקף של ריבוע ומלבן",`How to calculate the area and perimeter of a square and a rectangle`),"4:29"],["r_cirVQ0Rbg",tr("שטח והיקף של מצולעים — שאלות מבחן (אני10)",`Area and perimeter of polygons: test questions (Ani10)`),"3:09"]]
 };
 window.mountVideos=function(host,id){
   const L=V[id]; if(!L) return;
   const c=document.createElement("div"); c.className="card vids";
-  c.innerHTML=`<h3>🎥 צפו בסרטון הסבר</h3><div class="vlist"></div>`;
+  c.innerHTML=tr(`<h3>🎥 צפו בסרטון הסבר</h3><div class="vlist"></div>`,`<h3>🎥 Watch a video (in Hebrew)</h3><div class="vlist"></div>`);
   const list=c.querySelector(".vlist");
   L.forEach(([vid,t,len])=>{
     const w=document.createElement("div");
-    w.innerHTML=`<button class="vbtn" aria-label="הפעלת סרטון: ${t}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg"><span class="play">▶️</span><span class="len">${len}</span></button><div class="vcap">${t}</div>`;
+    w.innerHTML=tr(`<button class="vbtn" aria-label="הפעלת סרטון: ${t}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg"><span class="play">▶️</span><span class="len">${len}</span></button><div class="vcap">${t}</div>`,`<button class="vbtn" aria-label="Play video: ${t}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg"><span class="play">▶️</span><span class="len">${len}</span></button><div class="vcap">${t}</div>`);
     w.querySelector(".vbtn").onclick=()=>{
       const f=document.createElement("iframe"); f.className="vframe";
       f.src=`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1&hl=he`;
