@@ -1,0 +1,66 @@
+/* כלי העברית של כיתה ו׳ (grade6-hebrew/tools.js) — 24/12/2026. כל המחלקות מתחילות ב-hx-. */
+.hx{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;direction:rtl;font-size:20px;font-weight:700}
+.hx-w{unicode-bidi:isolate;font-weight:800}
+.hx-en{unicode-bidi:isolate;font-size:.86em;font-weight:600;color:#3F5B8C}
+.hx-mean{width:100%;font-size:15px;font-weight:600;line-height:1.4;color:#3F5B8C;text-align:center}
+.mw .hx button{font-size:20px;font-weight:800;color:var(--mwi);background:#fff;border:2px solid var(--mwl);border-radius:14px;min-height:48px;min-width:48px;padding:6px 12px;box-shadow:0 3px 0 var(--mwl);transition:transform .08s}
+.mw .hx button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--mwl)}
+.mw .hx button.hx-on{background:var(--mwa);border-color:var(--mwa);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--mwa) 60%,#000)}
+/* tap: a sentence, letter tiles, or word tiles */
+.hx-tap{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+.hx-letters{flex-wrap:nowrap;gap:5px}
+.mw .hx-letters button{flex:0 1 54px;min-width:30px;min-height:64px;padding:0;font-size:30px;font-weight:900}
+.hx-chips{display:grid;grid-template-columns:1fr 1fr;width:min(100%,340px)}
+.mw .hx-chips button{min-height:54px}
+/* sorting */
+.hx-now{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.hx-now b{padding:6px 22px;border-radius:16px;background:var(--mwa);color:#fff;font-size:26px;font-weight:900}
+.hx-now small,.hx-done{font-size:14px;font-weight:700;color:#4B5563}
+.hx-bins{display:flex;gap:8px;width:100%;align-items:stretch}
+.hx-bin{flex:1;min-width:0;min-height:176px;display:flex;flex-direction:column;gap:6px;padding:6px;border:3px dashed var(--mwl);border-radius:18px;background:var(--mws);cursor:pointer}
+.mw .hx .hx-binh{width:100%;min-height:52px;padding:4px 2px;font-size:16px;line-height:1.2}
+.mw .hx .hx-binh:disabled{opacity:1;box-shadow:none}
+.hx-in{display:flex;flex-direction:column;gap:6px}
+.mw .hx .hx-chip{width:100%;min-height:44px;padding:2px;font-size:16px;box-shadow:none;overflow-wrap:anywhere}
+/* pairs */
+.hx-match{flex-direction:row;align-items:stretch;gap:14px}
+.hx-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mw .hx .hx-m{position:relative;flex:1;width:100%;min-height:58px;padding:6px 8px;font-size:18px;line-height:1.25}
+.hx-m i{position:absolute;top:-9px;inset-inline-start:-7px;min-width:24px;height:24px;border-radius:50%;font-size:14px;font-style:normal;line-height:24px;color:#fff;background:var(--hp);display:none}
+.hx-m.hx-p i{display:block}
+.mw .hx .hx-m.hx-p{border-color:var(--hp);background:color-mix(in srgb,var(--hp) 12%,#fff);box-shadow:0 3px 0 var(--hp)}
+.mw .hx .hx-m.hx-act{border-color:var(--mwa);outline:3px solid var(--mwa);outline-offset:1px}
+.hx-p0{--hp:#1D4ED8}.hx-p1{--hp:#B45309}.hx-p2{--hp:#047857}.hx-p3{--hp:#7E22CE}
+.mw .hx-wide .hx-m{font-size:16px}
+/* a sentence with a missing word */
+.hx-line{font-size:22px;font-weight:800;line-height:1.9;text-align:center}
+.hx-slot{display:inline-block;min-width:84px;min-height:38px;line-height:36px;padding:0 10px;border-bottom:4px dashed var(--mwa);vertical-align:middle}
+.hx-slot.hx-full{border-bottom-style:solid;color:var(--mwa);background:var(--mws);border-radius:10px 10px 0 0}
+.hx-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* the verb machine */
+.hx-word{display:flex;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:4px 18px;border:3px solid var(--mwa);border-radius:18px;background:var(--mws);font-size:34px;font-weight:900}
+.hx-word i{font-style:normal;color:var(--mwa);min-width:8px}
+.hx-dial{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hx-dial small{font-size:15px;font-weight:800;color:#4B5563}
+.hx-row,.hx-pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mw .hx .hx-no{font-size:16px}
+/* punctuation */
+.mw .hx-pal button{min-width:50px;min-height:50px;font-size:26px;font-weight:900;line-height:1}
+.hx-gaps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 2px;line-height:1.3}
+.hx-pair{display:inline-flex;align-items:center;gap:2px}
+.mw .hx .hx-gap{min-width:36px;min-height:46px;padding:0 4px;border:2px dashed #B9C6BE;border-radius:10px;box-shadow:none;font-size:26px;font-weight:900;line-height:1}
+.mw .hx .hx-gap.hx-full{border:2px solid var(--mwa);background:var(--mws);color:var(--mwa)}
+.hx-left{font-size:14px;font-weight:700;color:#4B5563;text-align:center}
+.hx-bump{animation:hx-b .3s}@keyframes hx-b{50%{transform:scale(1.08);color:var(--mwb)}}
+/* spelling */
+.hx-spell{gap:8px}
+.hx-sr{display:flex;align-items:center;gap:8px;width:min(100%,360px);padding:6px 10px;border-radius:16px;background:var(--mws)}
+.hx-sw{flex:1;min-width:0;font-size:24px;font-weight:900;line-height:1.2}
+.hx-sw u{display:inline-block;min-width:22px;height:30px;line-height:28px;text-align:center;text-decoration:none;border-bottom:3px dashed var(--mwa);vertical-align:bottom;color:var(--mwa)}
+.hx-sw u.hx-full{border-bottom-style:solid}
+.hx-sw small{display:block;font-size:13px;font-weight:600;color:#3F5B8C;text-align:right}
+.mw .hx-sr button{font-size:24px;min-width:52px}
+.mw-shown .hx button.hx-on,.mw-shown .hx-slot.hx-full,.mw-shown .hx-gap.hx-full,.mw-shown .hx-word{outline:3px solid #0EA5E9;outline-offset:1px}
+@media (max-width:350px){.hx-letters{gap:3px}.mw .hx-letters button{font-size:26px}.mw .hx .hx-chip{font-size:15px}.hx-bins{gap:5px}}
+@media (min-width:700px){.hx-match{width:520px}.hx-bins{max-width:560px}}
+@media (prefers-reduced-motion:reduce){.hx-bump{animation:none}.mw .hx button{transition:none}}
