@@ -57,3 +57,24 @@
 .hm-opts{margin-top:8px;grid-template-columns:repeat(4,1fr);gap:8px}.hm .hm-opts .opt{min-height:70px;padding:6px 2px}
 .hm-done{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hm *,.hm{animation:none!important;transition:none!important}}
+/* HANDS-HE — עברית */
+.hm-host{margin:14px 0;padding:12px 10px;border:3px solid #cfe0d6;border-radius:22px;background:#fbfffc}
+.hm-trace{display:block;width:min(100%,290px);margin:0 auto;border:3px solid #cfe0d6;border-radius:22px;background:#fff;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hm-trace path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hm-ghost{stroke:#dfe8e2;stroke-width:13}.hm-ink{stroke:#b0206a;stroke-width:11}.hm-arrow{stroke:#1b7a43;stroke-width:2.4}
+.hm-dot{fill:#1b7a43}.hm-dotn{fill:#fff;font:800 8.5px Arial,sans-serif}.hm-demo{fill:#ffb03a;stroke:#24324a;stroke-width:1.5}
+.hm-hunt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:350px;margin:0 auto}
+.hm-btn.hm-let{min-width:0;min-height:72px;padding:4px;font-size:40px;line-height:1.1}.hm-row .hm-btn.hm-let{width:88px}
+.hm-btn.on{border-color:#1b7a43;background:#e4f6ea}.hm-btn.sel{border-color:#b0206a;background:#ffe9f4}.hm-btn.used{opacity:.25}
+.hm-big{width:130px;height:104px;margin:0 auto 8px;border:3px dashed #9fb8aa;border-radius:20px;background:#fff;font-size:60px;font-weight:800;line-height:96px}
+.hm-mark{color:#b0206a}
+.hm-pic{font-size:64px;line-height:1.2}
+.hm-hs{gap:8px;min-height:74px}.hm-ht{gap:10px;margin-top:14px}
+.hm-hs .hm-slot{width:58px;height:70px;font-size:34px}.hm-btn.hm-tile{min-width:58px;min-height:70px;padding:4px 8px;font-size:36px}
+.hm-hs .hm-slot.wide{width:auto;min-width:88px;padding:0 10px;height:62px;font-size:26px;line-height:56px}.hm-btn.hm-tile.wide{font-size:26px;padding:4px 14px}
+.hm-match{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hm-match>div{display:grid;gap:10px}
+.hm-btn.hm-word{min-width:0;height:70px;padding:2px;font-size:28px}.hm-btn.hm-word.pic{font-size:40px}
+.hm-word.p1{background:#ffe08a}.hm-word.p2{background:#bfe3ff}.hm-word.p3{background:#d6f0de}.hm-word.p4{background:#f3d1f0}
+.hm-btn.hm-spic{min-width:0;width:72px;height:72px;padding:0;font-size:40px}
+.hm-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.hm-btn.hm-bin{min-width:0;height:128px;flex-direction:column;gap:4px;border-radius:14px 14px 34px 34px;background:#fff8e6}.hm-bin b{font-size:48px;line-height:1}.hm-bin i{font-style:normal;font-size:28px;min-height:36px}
