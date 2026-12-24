@@ -62,6 +62,12 @@ async function answer(page, ex, text) {
     assert.equal(await page.locator('.pick[open]').count(), 0, 'topic list collapsed');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal scroll at 375px');
 
+    step('כפתור הניצוצות יושב בכותרת ולא מכסה את התוכן');
+    assert.equal(await page.locator('.kit-hero #pl-chip').count(), 1);
+    assert.equal(await page.locator('#pl-mas').count(), 0);
+    const over = await page.evaluate(() => { const c = document.getElementById('pl-chip').getBoundingClientRect(), t = document.querySelector('.kh-title').getBoundingClientRect(), h = document.querySelector('.kh-home').getBoundingClientRect(); const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return hit(c, t) || hit(c, h); });
+    assert.equal(over, false, 'chip does not overlap title or home');
+
     step('בדיקת פתיחה: שאלה לכל נושא, ונושא שנענה "לא יודע" הוא השיעור הראשון');
     await page.click('#nextTask');
     await page.click('#ago');
@@ -78,7 +84,7 @@ async function answer(page, ex, text) {
     await page.click('#cont');
     assert.equal((await page.locator('h1').textContent()).trim(), weakest);
     assert.equal(await page.locator('.kit-hero').isVisible(), false, 'lesson is not covered by the site header');
-    assert.equal(await page.evaluate(() => { const r = document.getElementById('pl-root'); return !r || getComputedStyle(r).display === 'none'; }), true, 'mascot hidden while practicing');
+    assert.equal(await page.evaluate(() => { const r = document.getElementById('pl-root'); return !r || !r.offsetParent; }), true, 'mascot hidden while practicing');
     await page.click('#exit');
 
     step('כלי פיתוח מוסתרים, גיבוי מוצג');

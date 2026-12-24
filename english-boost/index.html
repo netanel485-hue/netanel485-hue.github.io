@@ -255,7 +255,19 @@ body.eb-busy main{padding-top:env(safe-area-inset-top);padding-bottom:32px}
 .top h1:focus{outline:none}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
-<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-lift="72"></script>
+<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
+<style id="eb-chip-css">
+/* EB-CHIP — במקום ניצוץ הצף: כפתור קטן של הניצוצות בתוך הכותרת, שלא מכסה כלום (24/12/2026). להסרה: למחוק את הבלוק ואת script#eb-chip-js. */
+.kit-hero #pl-root{position:relative!important;inset:auto!important;z-index:2;flex:0 0 auto}
+.kit-hero .pl-chip{min-height:44px;padding:6px 12px;font-size:15px;background:rgba(0,0,0,.28);box-shadow:none;white-space:nowrap}
+.kit-hero .pl-pop{left:0;bottom:-26px}
+.kit-hero~#pl-space,body>#pl-space{display:none}
+@media (max-width:420px){.kit-hero .kh-pal{display:none}.kit-hero .kh-title{font-size:21px;white-space:nowrap}.kit-hero{gap:8px}.kit-hero .pl-chip{font-size:0;gap:0;padding:6px 10px}.kit-hero .pl-chip span{font-size:14px}}
+@media (max-width:350px){.kit-hero .kh-title{font-size:16.5px}.kit-hero .pl-chip{padding:6px 8px}.kit-hero .kh-sub{font-size:13px}}
+</style>
+<script id="eb-chip-js">
+document.addEventListener('DOMContentLoaded',function(){try{var r=document.getElementById('pl-root'),h=document.querySelector('.kit-hero .kh-home');if(r&&h)h.parentNode.insertBefore(r,h);}catch(e){}});
+</script>
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#1D4ED8"><span class="kh-pal" aria-hidden="true">🗽</span><div class="kh-t"><div class="kh-title">English Boost</div><div class="kh-sub">10 דקות ביום</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
