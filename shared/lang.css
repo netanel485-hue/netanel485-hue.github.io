@@ -124,3 +124,5 @@ html.lh-bi .lh-wz:active{background-color:rgba(37,99,235,.04)}
 .lh-hint{margin:6px 0;padding:8px 12px;border-radius:12px;background:#EFF6FF;border:1.5px dashed #93C5FD;color:#1E3A8A;font-size:15px;font-weight:700;text-align:center}
 @media print{.lh-wflash,.lh-hint{display:none!important}}
 .lh-wbase{font-size:14px;color:#64748B}
+/* an answer button is a flex box: a term inside it became its own flex item and the space before it was lost ("400ס״מ") */
+.opt:has(.lh-term){display:block!important;align-content:center;text-align:center}
