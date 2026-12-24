@@ -3103,7 +3103,7 @@ const _NUMA='(?:'+_NUM+'|'+_ATOM+')';
 const _OP='[÷×+\\-*/=\\u2013]';
 const _MIX='-?(?:'+_NUM+'\\s+'+_ATOM+'|(?:'+_NUM+'\\s+)?'+_NUM+'\\/'+_NUM+'|'+_NUMA+')';
 const _TERM='(?:\\('+_MIX+'\\)|'+_MIX+')(?:\\s*\\(='+_MIX+'\\))?';
-const MATH_RE=new RegExp('('+_TERM+'(?:\\s*'+_OP+'\\s*'+_TERM+')*)','g');
+const MATH_RE=new RegExp('('+_TERM+'(?:\\s*'+_OP+'\\s*'+_TERM+')*(?:\\s*=\\s*\\?)?)','g'); // the closing "= ?" belongs to the exercise: outside the isolate it jumps to the wrong side
 // BIDI FIX 2: stacked-fraction markup (<span class="frac">) is first swapped for
 // placeholder atoms, so a mixed number and its whole expression land in ONE LTR
 // isolate instead of rendering reversed ("1 3/4 x 4" showed as "4 x 3/4 1").
@@ -3865,7 +3865,7 @@ function iAddSub(cfg,kind){
     return{text,options:makeOptions(A2,uniqWrongs(A2,[String(r+1),String(r-1),String(r+2),String(-r)])),answer:A2,
       explain:tr(`ירידה פירושה חיסור: ${start} - ${drop} = ${r}${r<0?' — כלומר '+(r===-1?'מעלה אחת':-r+' מעלות')+' מתחת לאפס':''}.`,`Dropping means subtracting: ${start} - ${drop} = ${r}${r<0?' — that is, '+(r===-1?'1 degree':-r+' degrees')+' below zero':''}.`)};
   }
-  text=tr(`חשבו: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)}</bdi> = ?`,`Calculate: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)}</bdi> = ?`);
+  text=tr(`חשבו: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ?</bdi>`,`Calculate: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ?</bdi>`);
   const other=sub?a+b:a-b;
   const A=String(ans);
   return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+1),String(ans-1),String(ans+2),String(other),String(-ans)])),answer:A,
