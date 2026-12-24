@@ -662,6 +662,8 @@
   W.addEventListener('keydown',onKey,true);
   W.addEventListener('scroll',function(){if(BUB)closeBubble();},{passive:true});
   W.addEventListener('resize',function(){if(BUB)closeBubble();});
+  /* back/forward shows a frozen copy of the page: if the language was changed meanwhile, load it again */
+  W.addEventListener('pageshow',function(e){if(e.persisted&&readMode(cfg.key)!==MODE)location.reload();});
 
   /* ---------- init ---------- */
   var DEF_ROOTS={ // grade 6 hub + math kit
