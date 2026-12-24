@@ -1,0 +1,135 @@
+{
+ "subject": "hal_weekly",
+ "topics": {
+  "halw-chayei-sarah": [
+   {
+    "he": "נטילת ידיים",
+    "tr": "n'ti-LAT ya-DA-yim",
+    "en": "netilat yadayim",
+    "def": "Ritual hand-washing with a cup before eating bread.",
+    "ex_he": "על נטילת ידיים מברכים ״על נטילת ידיים״.",
+    "ex_en": "For netilat yadayim you say the bracha ״על נטילת ידיים״ (Al netilat yadayim: \"about washing the hands\")."
+   },
+   {
+    "he": "על נטילת ידיים",
+    "tr": "al n'ti-LAT ya-DA-yim",
+    "en": "Al netilat yadayim",
+    "def": "The bracha said on washing hands before bread.",
+    "ex_he": "על נטילת ידיים מברכים ״על נטילת ידיים״.",
+    "ex_en": "For netilat yadayim you say the bracha ״על נטילת ידיים״ (Al netilat yadayim: \"about washing the hands\")."
+   },
+   {
+    "he": "רביעית",
+    "tr": "r'vi-IT",
+    "en": "revi'it",
+    "def": "The smallest amount of water needed for washing hands: 86 cm³ by the lenient opinion, 150 cm³ by the strict one.",
+    "ex_he": "לדעת המקילים רביעית היא 86 סמ״ק, ולדעת המחמירים 150 סמ״ק.",
+    "ex_en": "According to the lenient opinion a revi'it is 86 cm³, and according to the strict opinion it is 150 cm³."
+   },
+   {
+    "he": "חציצה",
+    "tr": "cha-tzi-TZA",
+    "en": "chatzitzah",
+    "def": "Something on the hand that blocks the water from reaching the skin.",
+    "ex_he": "למה פלסטר שאי אפשר להורידו בגלל הפצע אינו נחשב חציצה שחייבים להסיר?",
+    "ex_en": "Why isn't a bandage that cannot be taken off because of a cut a chatzitzah (barrier) that you are required to remove?"
+   },
+   {
+    "he": "חוצץ",
+    "tr": "cho-TZETZ",
+    "en": "chotzetz",
+    "def": "Something that blocks (separates) the hand from the water.",
+    "ex_he": "חוצץ הוא דבר שמפריד בין היד לבין המים — צריך להקפיד שלא יהיה דבר חוצץ בשעת הנטילה.",
+    "ex_en": "A chotzetz (barrier) is something that separates the hand from the water. You need to make sure nothing separates them while you wash."
+   },
+   {
+    "he": "נטלה",
+    "tr": "nat-LA",
+    "en": "washing cup",
+    "def": "The special cup with handles used for netilat yadayim.",
+    "ex_he": "למה הפתח הרחב של הנטלה קשור להלכה שלמדנו?",
+    "ex_en": "How is the washing cup's wide opening connected to the halacha we learned?"
+   },
+   {
+    "he": "טבעת",
+    "tr": "ta-BA-at",
+    "en": "ring",
+    "def": "A piece of jewelry on the finger that may block the water.",
+    "ex_he": "במקרה והטבעת רופפת על האצבע ומים נכנסים תחתיה — בדיעבד יצאה ידי חובה.",
+    "ex_en": "If the ring is loose on the finger and water gets under it, b'di'avad (after the fact) the obligation is fulfilled."
+   },
+   {
+    "he": "פלסטר",
+    "tr": "PLAS-ter",
+    "en": "bandage",
+    "def": "A covering on a wound; the halacha decides if it is a barrier.",
+    "ex_he": "ליוסי פצע ביד עם פלסטר שהוא לא יכול להוריד בגלל הפצע. האם הוא יכול לנטול עם הפלסטר?",
+    "ex_en": "Yossi has a cut on his hand with a bandage he cannot take off because of the cut. Can he wash with the bandage on?"
+   },
+   {
+    "he": "ציפורניים",
+    "tr": "tzi-po-ra-NA-yim",
+    "en": "fingernail",
+    "def": "The nails on the fingers; dirt under them can be a barrier.",
+    "ex_he": "לכלוך מתחת לציפורניים הוא חציצה — דבר המפריד בין היד לבין המים.",
+    "ex_en": "Dirt under the fingernails is a chatzitzah (barrier): something that separates the hand from the water."
+   },
+   {
+    "he": "ברכה לבטלה",
+    "tr": "bra-CHA l'va-ta-LA",
+    "en": "bracha l'vatala",
+    "def": "A bracha said in vain, which we are careful to avoid.",
+    "ex_he": "לשפוך מים רק על קצה היד ולברך — ברכה לבטלה",
+    "ex_en": "Pouring water only on the tip of the hand and saying the bracha: a bracha l'vatala (a blessing said in vain)"
+   },
+   {
+    "he": "בדיעבד",
+    "tr": "b'di-a-VAD",
+    "en": "b'di'avad",
+    "def": "After the fact: what counts if it was already done, even if not the best way.",
+    "ex_he": "במקרה והטבעת רופפת על האצבע ומים נכנסים תחתיה — בדיעבד יצאה ידי חובה.",
+    "ex_en": "If the ring is loose on the finger and water gets under it, b'di'avad (after the fact) the obligation is fulfilled."
+   },
+   {
+    "he": "טמא",
+    "tr": "ta-ME",
+    "en": "tamei",
+    "def": "Ritually impure.",
+    "ex_he": "המים שעל ידו נטמאו.",
+    "ex_en": "The water on his hand became impure (tamei)."
+   },
+   {
+    "he": "המוציא",
+    "tr": "ha-mo-TZI",
+    "en": "HaMotzi",
+    "def": "The bracha on bread, said after washing hands.",
+    "ex_he": "המוציא לחם מן הארץ",
+    "ex_en": "המוציא לחם מן הארץ (HaMotzi: \"who brings forth bread from the earth\")"
+   },
+   {
+    "he": "מחמיר",
+    "tr": "mach-MIR",
+    "en": "strict",
+    "def": "Following the stricter opinion in halacha.",
+    "ex_he": "לדעת המקילים רביעית היא 86 סמ״ק, ולדעת המחמירים 150 סמ״ק.",
+    "ex_en": "According to the lenient opinion a revi'it is 86 cm³, and according to the strict opinion it is 150 cm³."
+   },
+   {
+    "he": "הידור",
+    "tr": "hi-DUR",
+    "en": "hiddur",
+    "def": "Doing a mitzvah in an extra-beautiful or careful way.",
+    "ex_he": "כדי שבשפיכה אחת תירטב כל היד — זה טוב והידור",
+    "ex_en": "So the whole hand gets wet with one pour; that is good and a hiddur (doing the mitzvah in an extra-nice way)"
+   },
+   {
+    "he": "לכלוך",
+    "tr": "lich-LUCH",
+    "en": "dirt",
+    "def": "Something on the hand that should be removed before washing.",
+    "ex_he": "למי שיש ציפורניים צריך להקפיד לשים לב שאין תחתן לכלוך.",
+    "ex_en": "Anyone with long fingernails must be careful to check that there is no dirt under them."
+   }
+  ]
+ }
+}

@@ -1,0 +1,797 @@
+{
+ "subject": "mishna",
+ "topics": {
+  "mish-berachot": [
+   {
+    "he": "ברכה",
+    "tr": "bracha",
+    "en": "bracha",
+    "def": "A blessing: words of thanks to God, said before or after enjoying something.",
+    "ex_he": "ברכה בקול מכבדת את המעמד, מאפשרת לאחרים לענות אמן, ומחנכת את המברך ואת הסובבים להודות.",
+    "ex_en": "A bracha said aloud honors the moment, lets others answer amen, and teaches the person saying it and the people around to give thanks."
+   },
+   {
+    "he": "ברכות",
+    "tr": "Brachot",
+    "en": "brachot",
+    "def": "The plural of bracha: blessings.",
+    "ex_he": "מסכת ברכות פותחת את סדר זרעים ועוסקת בקריאת שמע, בתפילה ובברכות.",
+    "ex_en": "Tractate Berachot opens the order of Zeraim and deals with Kriat Shema, prayer, and brachot."
+   },
+   {
+    "he": "קריאת שמע",
+    "tr": "Kri'at Shema",
+    "en": "Kriat Shema",
+    "def": "Saying the Shema, the declaration that God is One, every morning and evening.",
+    "ex_he": "מסכת ברכות פותחת את סדר זרעים ועוסקת בקריאת שמע, בתפילה ובברכות.",
+    "ex_en": "Tractate Berachot opens the order of Zeraim and deals with Kriat Shema, prayer, and brachot."
+   },
+   {
+    "he": "תפילה",
+    "tr": "tfila",
+    "en": "prayer",
+    "def": "Speaking to God with set words; in the tractate it usually means the Amidah.",
+    "ex_he": "המפיל הוא שומר הלילה של הסידור — ברכה שהיא תפילה שלמה.",
+    "ex_en": "Hamapil is the siddur's night guard: a bracha that is a whole prayer."
+   },
+   {
+    "he": "עמידה",
+    "tr": "Amida",
+    "en": "Amidah",
+    "def": "The main prayer, said standing, three times a day.",
+    "ex_he": "לכן העמידה נשמעת כנאום אחד רצוף ולא כ־19 קטעים מנותקים.",
+    "ex_en": "That's why the Amidah sounds like one continuous speech and not 19 separate pieces."
+   },
+   {
+    "he": "שחרית",
+    "tr": "Shacharit",
+    "en": "Shacharit",
+    "def": "The morning prayer.",
+    "ex_he": "תפילת שחרית זמנה עד חצות היום לדעת חכמים, ורבי יהודה אומר עד ארבע שעות.",
+    "ex_en": "According to the Sages, the time for Shacharit is until midday, and Rabbi Yehuda says until four hours into the day."
+   },
+   {
+    "he": "מנחה",
+    "tr": "Mincha",
+    "en": "Mincha",
+    "def": "The afternoon prayer.",
+    "ex_he": "מנחה נאמרת אחר הצהריים, מחצות היום ועד סמוך לשקיעה.",
+    "ex_en": "Mincha is said in the afternoon, from midday until close to sunset."
+   },
+   {
+    "he": "ערבית",
+    "tr": "Arvit",
+    "en": "Arvit",
+    "def": "The evening prayer.",
+    "ex_he": "תולדות ערבית הן שיעור בהיווצרות של נורמות: קודם לב, אחר כך חוק.",
+    "ex_en": "The history of Arvit is a lesson in how norms form: first the heart, then the law."
+   },
+   {
+    "he": "ברכת המזון",
+    "tr": "Birkat ha-Mazon",
+    "en": "Birkat Hamazon",
+    "def": "The blessings said after a meal with bread.",
+    "ex_he": "מי שלא זימן עם חברים פספס חצי מברכת המזון.",
+    "ex_en": "Whoever never did a zimun with friends missed half of Birkat Hamazon."
+   },
+   {
+    "he": "ברכה אחרונה",
+    "tr": "bracha acharona",
+    "en": "after-blessing",
+    "def": "A bracha said after eating or drinking.",
+    "ex_he": "מתי מברכים ברכה אחרונה על אוכל?",
+    "ex_en": "When do you say an after-blessing on food?"
+   },
+   {
+    "he": "כזית",
+    "tr": "kezayit",
+    "en": "kezayit",
+    "def": "The amount of food the size of an olive; you need it for an after-blessing.",
+    "ex_he": "הכזית הוא סף המודעות: מתחתיו — טעמתי; מעליו — אכלתי וברכתי.",
+    "ex_en": "The kezayit is the line of awareness: below it, \"I tasted\"; above it, \"I ate and said a bracha.\""
+   },
+   {
+    "he": "צאת הכוכבים",
+    "tr": "tzeit ha-kochavim",
+    "en": "the stars come out",
+    "def": "The time at night when the stars come out; the evening Shema starts then.",
+    "ex_he": "זמן קריאת שמע של ערבית מתחיל מצאת הכוכבים, כשהלילה מתחיל באמת.",
+    "ex_en": "The time for the evening Shema begins when the stars come out, when night truly begins."
+   },
+   {
+    "he": "חצות",
+    "tr": "chatzot",
+    "en": "midnight",
+    "def": "The middle of the night (or of the day); the Sages set it as the limit for the evening Shema.",
+    "ex_he": "חכמים קבעו שיקראו עד חצות הלילה, כדי להרחיק את האדם מן העבירה שלא יירדם ויפסיד.",
+    "ex_en": "The Sages ruled that you should say it until midnight, to keep a person far from sin, so they won't fall asleep and miss it."
+   },
+   {
+    "he": "עלות השחר",
+    "tr": "alot ha-shachar",
+    "en": "dawn",
+    "def": "The first light of morning, before sunrise.",
+    "ex_he": "רבן גמליאל הסביר: חכמים אמרו \"עד חצות\" רק להרחיק, אבל החובה היא עד עלות השחר.",
+    "ex_en": "Rabban Gamliel explained: the Sages said \"until midnight\" only as a safety fence, but the obligation lasts until dawn."
+   },
+   {
+    "he": "המוציא",
+    "tr": "ha-Motzi",
+    "en": "HaMotzi",
+    "def": "The bracha said on bread.",
+    "ex_he": "על לחם מברכים \"המוציא לחם מן הארץ\", כי הלחם הוא עיקר המזון.",
+    "ex_en": "On bread we say \"HaMotzi lechem min ha'aretz\" (who brings out bread from the earth), because bread is the main food."
+   },
+   {
+    "he": "שהכל",
+    "tr": "she-ha-kol",
+    "en": "Shehakol",
+    "def": "The bracha for foods and drinks that have no special bracha, like water.",
+    "ex_he": "על מים ועל משקאות רגילים מברכים \"שהכל נהיה בדברו\".",
+    "ex_en": "On water and on ordinary drinks we say \"Shehakol nihyah bidvaro\" (that everything came to be by His word)."
+   },
+   {
+    "he": "מזונות",
+    "tr": "mezonot",
+    "en": "Mezonot",
+    "def": "The bracha on cake and other baked grain foods.",
+    "ex_he": "אורז הוא מהמאכלים המשביעים שברכתם מזונות אף שאינו מחמשת מיני דגן.",
+    "ex_en": "Rice is one of the filling foods whose bracha is Mezonot, even though it is not one of the five kinds of grain."
+   },
+   {
+    "he": "זימון",
+    "tr": "zimun",
+    "en": "zimun",
+    "def": "The invitation to bless together, said when three or more ate bread together.",
+    "ex_he": "זימון עשרה הוא רגע של \"קהילה בתוך סעודה\".",
+    "ex_en": "A zimun of ten is a moment of \"community inside a meal.\""
+   },
+   {
+    "he": "מצווה",
+    "tr": "mitzva",
+    "en": "mitzvah",
+    "def": "A commandment of the Torah or of the Sages.",
+    "ex_he": "המשנה בברכות היא המקור לכלל \"העוסק במצווה פטור מן המצווה\".",
+    "ex_en": "This mishnah in Berachot is the source of the rule \"someone busy with one mitzvah is exempt from another mitzvah.\""
+   },
+   {
+    "he": "הלכה",
+    "tr": "halacha",
+    "en": "halacha",
+    "def": "Jewish law: how we actually act.",
+    "ex_he": "מדידות ההלכה לקוחות מהמטבח עצמו: זית, ביצה, ככותבת.",
+    "ex_en": "The measures of halacha come from the kitchen itself: an olive, an egg, a date."
+   },
+   {
+    "he": "חכמים",
+    "tr": "chachamim",
+    "en": "the Sages",
+    "def": "The rabbis of the Mishnah and Talmud who taught and ruled.",
+    "ex_he": "תפילת שחרית זמנה עד חצות היום לדעת חכמים, ורבי יהודה אומר עד ארבע שעות.",
+    "ex_en": "According to the Sages, the time for Shacharit is until midday, and Rabbi Yehuda says until four hours into the day."
+   },
+   {
+    "he": "פסוק",
+    "tr": "pasuk",
+    "en": "verse",
+    "def": "One sentence of the Torah or the Tanach.",
+    "ex_he": "אפילו בין פירות התורה יש \"תור\" — וסדרו נלמד מהפסוק עצמו.",
+    "ex_en": "Even among the Torah's fruits there is a \"line,\" and its order is learned from the verse itself."
+   },
+   {
+    "he": "משנה",
+    "tr": "Mishna",
+    "en": "Mishnah",
+    "def": "The book of the Oral Torah, arranged by Rabbi Yehuda HaNasi; also one paragraph of it.",
+    "ex_he": "המשנה בברכות היא המקור לכלל \"העוסק במצווה פטור מן המצווה\".",
+    "ex_en": "This mishnah in Berachot is the source of the rule \"someone busy with one mitzvah is exempt from another mitzvah.\""
+   },
+   {
+    "he": "מסכת",
+    "tr": "masechet",
+    "en": "tractate",
+    "def": "One book of the Mishnah or Talmud, about one main subject.",
+    "ex_he": "מסכת ברכות פותחת את סדר זרעים ועוסקת בקריאת שמע, בתפילה ובברכות.",
+    "ex_en": "Tractate Berachot opens the order of Zeraim and deals with Kriat Shema, prayer, and brachot."
+   },
+   {
+    "he": "אמן",
+    "tr": "amen",
+    "en": "amen",
+    "def": "The word we answer after hearing a bracha; it means \"true, I agree.\"",
+    "ex_he": "אמן היא החתימה שכל אחד יכול לתת על ברכתו של אחר.",
+    "ex_en": "Amen is the signature anyone can add to someone else's bracha."
+   }
+  ],
+  "mish-shabbat": [
+   {
+    "he": "שבת",
+    "tr": "Shabbat",
+    "en": "Shabbat",
+    "def": "The seventh day, the day of rest.",
+    "ex_he": "בשבת אסורות ל\"ט (39) אבות מלאכה, כפי שמנו חכמים במשנה.",
+    "ex_en": "On Shabbat, 39 avot melacha are forbidden, as the Sages counted them in the Mishnah."
+   },
+   {
+    "he": "מלאכה",
+    "tr": "melacha",
+    "en": "melacha",
+    "def": "Creative work that is forbidden on Shabbat.",
+    "ex_he": "מהי \"מלאכה שאינה צריכה לגופה\"? תנו דוגמה.",
+    "ex_en": "What is \"a melacha not needed for its own sake\"? Give an example."
+   },
+   {
+    "he": "אבות מלאכה",
+    "tr": "avot melacha",
+    "en": "avot melacha",
+    "def": "The 39 main kinds of work forbidden on Shabbat.",
+    "ex_he": "בשבת אסורות ל\"ט (39) אבות מלאכה, כפי שמנו חכמים במשנה.",
+    "ex_en": "On Shabbat, 39 avot melacha are forbidden, as the Sages counted them in the Mishnah."
+   },
+   {
+    "he": "תולדה",
+    "tr": "tolda",
+    "en": "toldah",
+    "def": "A kind of work similar to a main melacha and forbidden like it.",
+    "ex_he": "האב והתולדה שווים בעונש ושונים בביוגרפיה: מקור מול דמיון.",
+    "ex_en": "The av and the toldah are equal in punishment and different in biography: source versus resemblance."
+   },
+   {
+    "he": "משכן",
+    "tr": "Mishkan",
+    "en": "Mishkan",
+    "def": "The Tabernacle, the portable Temple built in the desert.",
+    "ex_he": "צובע נלמד מצביעת הצמר ליריעות המשכן בצבעי תכלת וארגמן.",
+    "ex_en": "Dyeing is learned from dyeing the wool for the Mishkan's curtains in techelet (sky blue) and argaman (purple)."
+   },
+   {
+    "he": "מוקצה",
+    "tr": "muktze",
+    "en": "muktzeh",
+    "def": "An object we don't move on Shabbat.",
+    "ex_he": "מוקצה הוא חפץ שהוקצה מהדעת ואין מזיזים אותו בשבת, כמו כסף או כלי מלאכה.",
+    "ex_en": "Muktzeh is an object set aside in your mind and not moved on Shabbat, like money or work tools."
+   },
+   {
+    "he": "שבות",
+    "tr": "shvut",
+    "en": "shevut",
+    "def": "A Shabbat prohibition made by the Sages to protect the spirit of the day.",
+    "ex_he": "משל הגדר והבית: ל\"ט המלאכות הם הקירות, השבות הם הגדר והגינה.",
+    "ex_en": "The parable of the fence and the house: the 39 melachot are the walls; shevut is the fence and the garden."
+   },
+   {
+    "he": "תחום שבת",
+    "tr": "tchum Shabbat",
+    "en": "techum Shabbat",
+    "def": "The distance you may walk outside the town on Shabbat: 2,000 amot.",
+    "ex_he": "עד כמה מותר ללכת מחוץ ליישוב בשבת (תחום שבת)?",
+    "ex_en": "How far may you walk outside the town on Shabbat (techum Shabbat)?"
+   },
+   {
+    "he": "עירוב",
+    "tr": "eruv",
+    "en": "eruv",
+    "def": "A rule of the Sages that joins an area into one domain so you may carry in it.",
+    "ex_he": "קריאת עירוב היא מיומנות עירונית: עין שמחפשת חוט דק מעל הרחוב.",
+    "ex_en": "Reading an eruv is a city skill: an eye that looks for a thin wire above the street."
+   },
+   {
+    "he": "אמה",
+    "tr": "ama",
+    "en": "amot",
+    "def": "An old unit of length, about half a meter (plural: amot).",
+    "ex_he": "למה הייתה צריכה ההלכה להגדיר \"רשות הרבים\" בפרטים (16 אמה, מפולש, שישים ריבוא)?",
+    "ex_en": "Why did halacha need to define a \"public domain\" in detail (16 amot wide, open at both ends, 600,000 people)?"
+   },
+   {
+    "he": "זורע",
+    "tr": "zore'a",
+    "en": "sowing",
+    "def": "Planting seeds; one of the 39 melachot.",
+    "ex_he": "\"הזורע\" הוא אב מלאכה מעבודות השדה: זורע, חורש, קוצר ועוד.",
+    "ex_en": "\"Sowing\" is an av melacha from field work: sowing, plowing, harvesting, and more."
+   },
+   {
+    "he": "בורר",
+    "tr": "borer",
+    "en": "sorting",
+    "def": "Separating waste from food; one of the 39 melachot.",
+    "ex_he": "הרבנים עצמם הרחיבו את בורר למשל: כל חיינו הם מיון בין אוכל לפסולת.",
+    "ex_en": "The rabbis themselves turned borer into a parable: all of life is sorting food from waste."
+   },
+   {
+    "he": "מבעיר",
+    "tr": "mav'ir",
+    "en": "kindling",
+    "def": "Lighting a fire; one of the 39 melachot.",
+    "ex_he": "\"המבעיר\" הוא אב מלאכה של הדלקת אש, ומולו עומד \"המכבה\".",
+    "ex_en": "\"Kindling\" is the av melacha of lighting a fire, and its opposite is \"extinguishing.\""
+   },
+   {
+    "he": "כותב",
+    "tr": "kotev",
+    "en": "writing",
+    "def": "Writing two letters or more; one of the 39 melachot.",
+    "ex_he": "ציור וכתיבה נכללים באב המלאכה \"כותב\", ולכן משאירים את הציור לימות החול.",
+    "ex_en": "Drawing and writing are part of the av melacha \"writing,\" so we save drawing for weekdays."
+   },
+   {
+    "he": "בונה",
+    "tr": "bone",
+    "en": "building",
+    "def": "Building something that lasts; one of the 39 melachot.",
+    "ex_he": "המבחן של בונה הוא הקיום: בנייה שנועדה להישאר היא מלאכה, משחק מתפרק הוא משחק.",
+    "ex_en": "The test of building is lasting: building meant to stay is a melacha; a game that comes apart is a game."
+   },
+   {
+    "he": "מלאכת מחשבת",
+    "tr": "m'lechet machshevet",
+    "en": "melechet machshevet",
+    "def": "Planned, purposeful creative work, the kind the Torah forbade on Shabbat.",
+    "ex_he": "\"מלאכת מחשבת\" היא עבודת יצירה אנושית מתוכננת — זהו הקו המנחה של כל ל\"ט האבות.",
+    "ex_en": "\"Melechet machshevet\" is planned human creative work: that is the guiding line of all 39 avot."
+   },
+   {
+    "he": "רשות הרבים",
+    "tr": "reshut ha-rabim",
+    "en": "public domain",
+    "def": "A public area, like a main street.",
+    "ex_he": "למה הייתה צריכה ההלכה להגדיר \"רשות הרבים\" בפרטים (16 אמה, מפולש, שישים ריבוא)?",
+    "ex_en": "Why did halacha need to define a \"public domain\" in detail (16 amot wide, open at both ends, 600,000 people)?"
+   },
+   {
+    "he": "הוצאה",
+    "tr": "hotza'a",
+    "en": "carrying",
+    "def": "Moving an object from one domain to another; one of the 39 melachot.",
+    "ex_he": "הוצאה הופכת את ההלכה לאדריכלות של עיר שלמה.",
+    "ex_en": "Carrying turns halacha into the architecture of a whole city."
+   },
+   {
+    "he": "נולד",
+    "tr": "nolad",
+    "en": "nolad",
+    "def": "Something that came into being on Shabbat, like an egg laid on Shabbat; it is muktzeh.",
+    "ex_he": "\"נולד\" הוא סוג המוקצה הלוגי ביותר: אי אפשר להכין מראש דבר שלא היה קיים.",
+    "ex_en": "\"Nolad\" is the most logical kind of muktzeh: you can't prepare ahead of time something that didn't exist."
+   },
+   {
+    "he": "שוגג",
+    "tr": "shogeg",
+    "en": "shogeg",
+    "def": "Someone who did a forbidden thing by mistake.",
+    "ex_he": "שמות המצבים (מתעסק, שוגג, מזיד) הם כלי חשיבה לחיים שלמים.",
+    "ex_en": "The names of the states (mitasek, shogeg, mezid) are thinking tools for a whole life."
+   },
+   {
+    "he": "מזיד",
+    "tr": "mezid",
+    "en": "mezid",
+    "def": "Someone who did a forbidden thing on purpose.",
+    "ex_he": "שמות המצבים (מתעסק, שוגג, מזיד) הם כלי חשיבה לחיים שלמים.",
+    "ex_en": "The names of the states (mitasek, shogeg, mezid) are thinking tools for a whole life."
+   },
+   {
+    "he": "איסור",
+    "tr": "issur",
+    "en": "prohibition",
+    "def": "Something we are not allowed to do.",
+    "ex_he": "לא כל איסור שבת הוא מל\"ט המלאכות: יש גם שמירת אופיו של היום.",
+    "ex_en": "Not every Shabbat prohibition comes from the 39 melachot: there is also protecting the character of the day."
+   },
+   {
+    "he": "מותר",
+    "tr": "mutar",
+    "en": "allowed",
+    "def": "Something we are permitted to do.",
+    "ex_he": "ההבדל בין קריעה הורסת לבין חיתוך יוצר הוא ההבדל בין מותר לאסור.",
+    "ex_en": "The difference between a destructive tear and a creative cut is the difference between allowed and forbidden."
+   },
+   {
+    "he": "גרמא",
+    "tr": "grama",
+    "en": "grama",
+    "def": "Causing a result indirectly, like a Shabbat timer set before Shabbat.",
+    "ex_he": "מטבח השבת המודרני הוא מעבדה של גרמא והשפעות עקיפות.",
+    "ex_en": "The modern Shabbat kitchen is a laboratory of grama and indirect effects."
+   },
+   {
+    "he": "כלי שמלאכתו לאיסור",
+    "tr": "kli she-m'lachto l'issur",
+    "en": "a tool used for forbidden work",
+    "def": "A tool like a hammer, used mostly for forbidden work; moved only for a permitted need.",
+    "ex_he": "כלי שמלאכתו לאיסור — מה הדין הבסיסי בשבת?",
+    "ex_en": "A tool used for forbidden work: what is the basic law on Shabbat?"
+   }
+  ],
+  "mish-avot": [
+   {
+    "he": "מסכת אבות",
+    "tr": "Masechet Avot",
+    "en": "Tractate Avot",
+    "def": "The tractate of sayings of the Sages about good character.",
+    "ex_he": "הפתיחה מראה שמסכת אבות אינה חכמת אנשים פרטית אלא חלק ממסורת התורה שעברה ממשה רבנו.",
+    "ex_en": "The opening shows that Tractate Avot isn't private human wisdom but part of the Torah tradition passed down from Moses our teacher (Moshe Rabbeinu)."
+   },
+   {
+    "he": "אמרה",
+    "tr": "imra",
+    "en": "saying",
+    "def": "A short, wise sentence taught by a Sage.",
+    "ex_he": "אי אפשר לשאת הרצאה בכיס; אמרה אחת — אפשר.",
+    "ex_en": "You can't carry a lecture in your pocket, but you can carry one saying."
+   },
+   {
+    "he": "מידות",
+    "tr": "midot",
+    "en": "character",
+    "def": "Character traits: the way a person behaves and feels.",
+    "ex_he": "מידות נמדדות בכיוון: כלפי מעלה ענווה, כלפי הזולת — חום.",
+    "ex_en": "Character is measured by direction: humility toward Above, warmth toward others."
+   },
+   {
+    "he": "תורה",
+    "tr": "Tora",
+    "en": "Torah",
+    "def": "God's teaching: the Written Torah and the Oral Torah.",
+    "ex_he": "הלל סיכם את כל התורה במידה אחת: לא לעשות לחבר מה ששנוא עליך, ושאר התורה היא פירוש לזה.",
+    "ex_en": "Hillel summed up the whole Torah in one trait: don't do to your friend what is hateful to you, and the rest of the Torah explains this."
+   },
+   {
+    "he": "שמעון הצדיק",
+    "tr": "Shimon ha-Tzadik",
+    "en": "Shimon HaTzaddik",
+    "def": "A High Priest and one of the last of the Great Assembly.",
+    "ex_he": "על מה עומד העולם לפי שמעון הצדיק?",
+    "ex_en": "According to Shimon HaTzaddik, what does the world stand on?"
+   },
+   {
+    "he": "הלל הזקן",
+    "tr": "Hillel ha-Zaken",
+    "en": "Hillel the Elder",
+    "def": "A great Sage known for his patience and love of people.",
+    "ex_he": "הלל הזקן לימד שכל אדם אחראי על עצמו: \"אם אין אני לי מי לי, וכשאני לעצמי מה אני\".",
+    "ex_en": "Hillel the Elder taught that every person is responsible for himself: \"אִם אֵין אֲנִי לִי מִי לִי, וּכְשֶׁאֲנִי לְעַצְמִי מָה אֲנִי\" (If I am not for myself, who will be for me? And if I am only for myself, what am I?)."
+   },
+   {
+    "he": "שמאי",
+    "tr": "Shamai",
+    "en": "Shammai",
+    "def": "A great Sage, Hillel's partner, known for being strict.",
+    "ex_he": "שמאי לימד לקבל כל אדם בסבר פנים יפות — קבלת פנים חמה היא תחילתה של כל עזרה.",
+    "ex_en": "Shammai taught to greet every person with a cheerful face: a warm welcome is the start of all help."
+   },
+   {
+    "he": "רבי עקיבא",
+    "tr": "Rabi Akiva",
+    "en": "Rabbi Akiva",
+    "def": "A great Sage who called \"love your neighbor\" a great rule in the Torah.",
+    "ex_he": "רבי עקיבא מיפה את כל החיים בשיטת הגדר הנכונה לכל תחום.",
+    "ex_en": "Rabbi Akiva mapped all of life with the right kind of fence for each area."
+   },
+   {
+    "he": "בן זומא",
+    "tr": "Ben Zoma",
+    "en": "Ben Zoma",
+    "def": "The Sage who asked \"Who is wise? Who is strong? Who is rich? Who is honored?\"",
+    "ex_he": "מה פשר שאלת בן זומא \"איזהו מכובד\"? ותשובתה.",
+    "ex_en": "What is the point of Ben Zoma's question \"Who is honored?\", and what is its answer?"
+   },
+   {
+    "he": "רבי טרפון",
+    "tr": "Rabi Tarfon",
+    "en": "Rabbi Tarfon",
+    "def": "The Sage who said \"the day is short\" and \"it's not up to you to finish the work.\"",
+    "ex_he": "רבי טרפון הוא המורה לניהול זמן של כל הדורות.",
+    "ex_en": "Rabbi Tarfon is the time-management teacher of all generations."
+   },
+   {
+    "he": "גמילות חסדים",
+    "tr": "gmilut chasadim",
+    "en": "acts of kindness",
+    "def": "Doing kind things for others; one of the three things the world stands on.",
+    "ex_he": "על התורה, על העבודה ועל גמילות חסדים",
+    "ex_en": "On Torah, on worship, and on acts of kindness"
+   },
+   {
+    "he": "עבודה",
+    "tr": "avoda",
+    "en": "worship",
+    "def": "Serving God through prayer; one of the three things the world stands on.",
+    "ex_he": "על התורה, על העבודה ועל גמילות חסדים",
+    "ex_en": "On Torah, on worship, and on acts of kindness"
+   },
+   {
+    "he": "אנשי כנסת הגדולה",
+    "tr": "Anshei Knesset ha-Gdola",
+    "en": "Men of the Great Assembly",
+    "def": "The council of sages and prophets who led the Jews after the return from Babylonia.",
+    "ex_he": "אנשי כנסת הגדולה — שלושת הכללים שפותחים את מסכת אבות",
+    "ex_en": "The Men of the Great Assembly: the three rules that open Tractate Avot"
+   },
+   {
+    "he": "סייג",
+    "tr": "syag",
+    "en": "fence",
+    "def": "A safety rule that keeps a person far from a sin.",
+    "ex_he": "סייג טוב מגיע לפני הבעיה — ולכן הוא עובד בשקט.",
+    "ex_en": "A good fence comes before the problem, and that's why it works quietly."
+   },
+   {
+    "he": "גיבור",
+    "tr": "gibor",
+    "en": "strong",
+    "def": "Strong or a hero; for Ben Zoma, one who controls himself.",
+    "ex_he": "מה אמר בן זומא על \"איזהו גיבור\"?",
+    "ex_en": "What did Ben Zoma say about \"Who is strong?\""
+   },
+   {
+    "he": "עשיר",
+    "tr": "ashir",
+    "en": "rich",
+    "def": "Wealthy; for Ben Zoma, one who is happy with what he has.",
+    "ex_he": "מה לימד בן זומא בשאלה \"איזהו עשיר\"?",
+    "ex_en": "What did Ben Zoma teach about the question \"Who is rich?\""
+   },
+   {
+    "he": "חכם",
+    "tr": "chacham",
+    "en": "wise",
+    "def": "Wise; for Ben Zoma, one who learns from every person.",
+    "ex_he": "החכם של אבות נמדד בנימוסי שיחה: סדר, הקשבה ואמת.",
+    "ex_en": "The wise person of Avot is measured by conversation manners: order, listening, and truth."
+   },
+   {
+    "he": "לכף זכות",
+    "tr": "l'chaf zchut",
+    "en": "favorably",
+    "def": "Judging someone in a good light, looking for their merit.",
+    "ex_he": "לדון לכף זכות פירושו לפרש מעשים לטובה ולחפש הסבר חיובי, במקום למהר לגנות.",
+    "ex_en": "Judging favorably means explaining actions in a good way and looking for a positive explanation, instead of rushing to blame."
+   },
+   {
+    "he": "דרך ארץ",
+    "tr": "derech eretz",
+    "en": "derech eretz",
+    "def": "Good manners and decent behavior, and also making a living.",
+    "ex_he": "לימוד בלי פרנסה ועשייה אינו מחזיק מעמד — דרך ארץ היא חלק מהתורה עצמה.",
+    "ex_en": "Learning without a living and work doesn't last: derech eretz is part of the Torah itself."
+   },
+   {
+    "he": "יצרו",
+    "tr": "yitzro",
+    "en": "urges",
+    "def": "His inner drive or urge, especially the urge to do wrong.",
+    "ex_he": "שמעיה (ריחוק משררה) → עקביא (זכירת הסוף) → בן זומא (כובש את יצרו): קודם סביבה נכונה, אחר כך תודעת סוף, ובסוף ניצחון פנימי יומיומי",
+    "ex_en": "Shemaya (keeping away from power) → Akavya (remembering the end) → Ben Zoma (conquering your urges): first the right environment, then awareness of the end, and finally an everyday inner victory"
+   },
+   {
+    "he": "ענווה",
+    "tr": "anava",
+    "en": "humility",
+    "def": "Not thinking you are better than others.",
+    "ex_he": "מידות נמדדות בכיוון: כלפי מעלה ענווה, כלפי הזולת — חום.",
+    "ex_en": "Character is measured by direction: humility toward Above, warmth toward others."
+   },
+   {
+    "he": "כבוד",
+    "tr": "kavod",
+    "en": "honor",
+    "def": "Respect that you give to others or receive from them.",
+    "ex_he": "היפוך רודף הכבוד: הכבוד בא אל מי שלא רודף אחריו.",
+    "ex_en": "The opposite of chasing honor: honor comes to the one who doesn't chase it."
+   },
+   {
+    "he": "שכר",
+    "tr": "sachar",
+    "en": "reward",
+    "def": "What you receive in return for doing a good deed.",
+    "ex_he": "בן הא הא: השכר נמדד במאמץ ובקושי, לא רק בתוצאה.",
+    "ex_en": "Ben Hei Hei: the reward is measured by the effort and the difficulty, not only by the result."
+   },
+   {
+    "he": "עולם הבא",
+    "tr": "olam ha-ba",
+    "en": "World to Come",
+    "def": "The life of the soul after this world.",
+    "ex_he": "מי אמר: \"העולם הזה דומה לפרוזדור בפני העולם הבא; התקן עצמך בפרוזדור כדי שתיכנס לטרקלין\"?",
+    "ex_en": "Who said: \"This world is like a hallway before the World to Come; prepare yourself in the hallway so you can enter the main hall\"?"
+   }
+  ],
+  "mish-aveida": [
+   {
+    "he": "אבידה",
+    "tr": "aveida",
+    "en": "lost object",
+    "def": "Something its owner lost.",
+    "ex_he": "אבידה היא סיפור שמתפתח בזמן — וההלכה מלווה אותו בשלבים.",
+    "ex_en": "A lost object is a story that unfolds over time, and halacha goes along with it in stages."
+   },
+   {
+    "he": "מציאה",
+    "tr": "metzi'a",
+    "en": "find",
+    "def": "Something you found.",
+    "ex_he": "ככל שהמציאה גדולה וחריגה יותר — כך גדלה זהירות ההכרזה והבירור.",
+    "ex_en": "The bigger and more unusual the find, the more careful the announcing and checking must be."
+   },
+   {
+    "he": "השבת אבידה",
+    "tr": "hashavat aveida",
+    "en": "returning lost objects",
+    "def": "The mitzvah of giving a lost object back to its owner.",
+    "ex_he": "השבת אבידה היא מצוות יושר: עושים את הנכון גם כשאפשר היה לקחת בשקט.",
+    "ex_en": "Returning lost objects is a mitzvah of honesty: you do the right thing even when you could have quietly taken it."
+   },
+   {
+    "he": "סימן",
+    "tr": "siman",
+    "en": "siman",
+    "def": "An identifying mark that lets the owner prove the object is his.",
+    "ex_he": "הצד השני של הנוסחה: סימן + אין ייאוש = חובת הכרזה מלאה.",
+    "ex_en": "The other side of the formula: siman + no ye'ush = a full duty to announce."
+   },
+   {
+    "he": "ייאוש",
+    "tr": "ye'ush",
+    "en": "ye'ush",
+    "def": "When the owner gives up hope of getting his lost object back.",
+    "ex_he": "ייאוש הוא כשהמאבד מבין שהחפץ אבוד ולא יחזור אליו — אז במקרים מסוימים האבידה מותרת למוצא.",
+    "ex_en": "Ye'ush is when the person who lost it understands the object is lost and won't come back to him. Then, in certain cases, the lost object is permitted to the finder."
+   },
+   {
+    "he": "הכרזה",
+    "tr": "hachraza",
+    "en": "announcing",
+    "def": "Letting people know you found something so the owner can come for it.",
+    "ex_he": "המוסדות המודרניים הם ממשיכי דרכה של ההכרזה העתיקה בבתי הכנסת.",
+    "ex_en": "Modern institutions continue the ancient announcing in synagogues."
+   },
+   {
+    "he": "בעלים",
+    "tr": "ba'alim",
+    "en": "owner",
+    "def": "The person something belongs to.",
+    "ex_he": "לא רק המחיר קובע, אלא גם שהבעלים לא התייאשו מחפץ בעל סימן.",
+    "ex_en": "It's not only the price that decides, but also that the owners didn't give up hope on an object with a siman."
+   },
+   {
+    "he": "מוצא",
+    "tr": "motze",
+    "en": "finder",
+    "def": "The person who found something.",
+    "ex_he": "המצווה בנויה על יוזמה של המוצא, לא על מזלו של המאבד.",
+    "ex_en": "The mitzvah is built on the finder taking the first step, not on the luck of the one who lost it."
+   },
+   {
+    "he": "פיקדון",
+    "tr": "pikadon",
+    "en": "deposit",
+    "def": "Something kept safe for someone else, which must be given back.",
+    "ex_he": "כי היא אינה שלו — היא פיקדון בידו עד שתוחזר לבעלים",
+    "ex_en": "Because it isn't his: it's a deposit in his hands until it is returned to the owner"
+   },
+   {
+    "he": "שומר",
+    "tr": "shomer",
+    "en": "guardian",
+    "def": "A person responsible for keeping someone else's property safe.",
+    "ex_he": "האבידה נשארת ממונו של הבעלים; המוצא הוא רק שומר, ושומר אינו משתמש ברכוש שאינו שלו.",
+    "ex_en": "The lost object stays the owner's property; the finder is only a guardian, and a guardian doesn't use property that isn't his."
+   },
+   {
+    "he": "לא תוכל להתעלם",
+    "tr": "lo tuchal l'hitalem",
+    "en": "you may not ignore it",
+    "def": "The Torah's command not to walk past a lost object.",
+    "ex_he": "\"לא תוכל להתעלם\" היא אולי המילה החינוכית החשובה בפרשה כולה.",
+    "ex_en": "\"You may not ignore it\" may be the most important educational phrase in the whole passage."
+   },
+   {
+    "he": "השב תשיבם",
+    "tr": "hashev t'shivem",
+    "en": "you must return them",
+    "def": "The Torah's words commanding us to return lost objects.",
+    "ex_he": "התורה מצווה: \"השב תשיבם לאחיך\" — מצאת אבידה? מחזירים אותה לבעלים.",
+    "ex_en": "The Torah commands: \"הָשֵׁב תְּשִׁיבֵם לְאָחִיךָ\" (you must return them to your brother): did you find a lost object? Return it to its owner."
+   },
+   {
+    "he": "עד שיבוא אליהו",
+    "tr": "ad she-yavo Eliyahu",
+    "en": "until Elijah comes",
+    "def": "Kept and waiting until it becomes clear who the owner is.",
+    "ex_he": "שומר האבידה — ועד שיבוא אליהו",
+    "ex_en": "The Keeper of the Lost Object, and \"Until Elijah Comes\""
+   },
+   {
+    "he": "בבא מציעא",
+    "tr": "Bava Metzi'a",
+    "en": "Bava Metzia",
+    "def": "The tractate about money and property laws between people.",
+    "ex_he": "בבא מציעא משלבת משפט ואמונה: ההכרעה האנושית נתמכת באחריות לפני שמים.",
+    "ex_en": "Bava Metzia combines law and faith: the human decision is supported by responsibility before Heaven."
+   },
+   {
+    "he": "זוטו של ים",
+    "tr": "zuto shel yam",
+    "en": "zuto shel yam",
+    "def": "Things the sea swept in from an unknown place; the owners gave up on them.",
+    "ex_he": "כמו זוטו של ים: השיטפון מערבב ומרחיק — והייאוש ודאי.",
+    "ex_en": "Like zuto shel yam: the flood mixes things up and carries them far away, and the ye'ush is certain."
+   },
+   {
+    "he": "לפנים משורת הדין",
+    "tr": "lifnim mi-shurat ha-din",
+    "en": "beyond the letter of the law",
+    "def": "Doing more than the law requires, out of goodness.",
+    "ex_he": "זהו הסיפור המרכזי של \"לפנים משורת הדין\": לפעמים המטרה הגדולה — קידוש השם ואמון בין בני אדם — גוברת על הפטור הפורמלי.",
+    "ex_en": "This is the central story of \"beyond the letter of the law\": sometimes the big goal (kiddush HaShem and trust between people) wins over the formal exemption."
+   },
+   {
+    "he": "קידוש השם",
+    "tr": "kiddush ha-Shem",
+    "en": "kiddush HaShem",
+    "def": "Bringing honor to God's name through good actions.",
+    "ex_he": "קידוש השם אינו רק במעשים גדולים — הוא נבנה מאמון יומיומי של אנשים שפוגשים אותך.",
+    "ex_en": "Kiddush HaShem isn't only in big deeds; it's built from the everyday trust of the people who meet you."
+   },
+   {
+    "he": "רשות הרבים",
+    "tr": "reshut ha-rabim",
+    "en": "public place",
+    "def": "A place where many people pass, like a street.",
+    "ex_he": "מצא פירות מפוזרים ברשות הרבים. מה הדין לפי המשנה?",
+    "ex_en": "Someone found scattered fruit in a public place. What is the law according to the Mishnah?"
+   },
+   {
+    "he": "שבועה",
+    "tr": "shvu'a",
+    "en": "oath",
+    "def": "A serious promise in God's name that you are telling the truth.",
+    "ex_he": "פתיחת המסכת מציבה את האתגר: אמת ממונית בין שני צדדים שווים — והפתרון הוא חלוקה תחת שבועה.",
+    "ex_en": "The opening of the tractate sets out the challenge: money truth between two equal sides, and the solution is dividing it under an oath."
+   },
+   {
+    "he": "בית דין",
+    "tr": "beit din",
+    "en": "court",
+    "def": "A Jewish court of judges.",
+    "ex_he": "כל האבידות שייכות לבית דין",
+    "ex_en": "All lost objects belong to the court"
+   },
+   {
+    "he": "סימן מובהק",
+    "tr": "siman muvhak",
+    "en": "clear siman",
+    "def": "A mark only the owner could know, that can't be guessed.",
+    "ex_he": "שם בתוך ספר הוא סימן מובהק — מחזירים את הספר לבעליו בשמחה.",
+    "ex_en": "A name inside a book is a very clear siman: we return the book to its owner gladly."
+   },
+   {
+    "he": "הפקר",
+    "tr": "hefker",
+    "en": "ownerless",
+    "def": "Belonging to no one, so anyone may take it.",
+    "ex_he": "ילדה מצאה בחוף הים צמיד זהב. חברתה אומרת \"בחוף הכול הפקר!\" מה נכון?",
+    "ex_en": "A girl found a gold bracelet at the beach. Her friend says, \"At the beach, everything is ownerless!\" What is right?"
+   },
+   {
+    "he": "משתמר",
+    "tr": "mishtamer",
+    "en": "protected",
+    "def": "A protected place, where an object was put on purpose and will stay safe.",
+    "ex_he": "החלטת \"לוקחים או משאירים\" תלויה במקום: משתמר מול חשוף.",
+    "ex_en": "The decision \"take it or leave it\" depends on the place: protected versus exposed."
+   },
+   {
+    "he": "גניבה",
+    "tr": "gneva",
+    "en": "stealing",
+    "def": "Taking something that belongs to someone else.",
+    "ex_he": "הנחה מכוונת במקום רגיל אינה אבידה — וההתערבות עצמה עלולה להיות הגניבה.",
+    "ex_en": "Placing something on purpose in a normal spot isn't a loss, and getting involved may itself be the stealing."
+   }
+  ]
+ }
+}

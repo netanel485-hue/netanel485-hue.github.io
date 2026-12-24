@@ -1,0 +1,679 @@
+{
+ "subject": "halacha",
+ "topics": {
+  "hal-berachot": [
+   {
+    "he": "ברכה",
+    "tr": "bra-CHA",
+    "en": "bracha",
+    "def": "A short blessing that thanks HaShem, said before or after enjoying something.",
+    "ex_he": "טועמים בנימוס ומברכים את ברכתנו בשקט לפני הטעימה — הברכה היא שלנו, ואין בה כדי לפגוע בחבר",
+    "ex_en": "Taste politely and say your bracha quietly before tasting: the bracha is ours, and it does not hurt the friend"
+   },
+   {
+    "he": "ברכה אחרונה",
+    "tr": "bra-CHA a-cha-ro-NA",
+    "en": "after-bracha",
+    "def": "The blessing you say after you finish eating or drinking.",
+    "ex_he": "לפני שנהנים מברכים ברכה ראשונה, ואחרי האכילה מודים בברכה אחרונה.",
+    "ex_en": "Before you enjoy food you say a first bracha, and after eating you give thanks with a bracha acharonah (after-bracha)."
+   },
+   {
+    "he": "המוציא",
+    "tr": "ha-mo-TZI",
+    "en": "HaMotzi",
+    "def": "The bracha said on bread.",
+    "ex_he": "חלה היא פת — לחם — וברכתה \"המוציא\", ואחריה ברכת המזון.",
+    "ex_en": "Challah is pat (bread), so its bracha is \"HaMotzi,\" and after it you say Birkat Hamazon (Grace After Meals)."
+   },
+   {
+    "he": "בורא פרי העץ",
+    "tr": "bo-RE pri ha-ETZ",
+    "en": "Borei pri ha'etz",
+    "def": "The bracha said on fruit that grows on trees.",
+    "ex_he": "ילד בירך \"בורא פרי העץ\" על תפוח, ואז החליט לאכול גם אגס. מה נכון?",
+    "ex_en": "A child said \"Borei pri ha'etz\" on an apple and then decided to eat a pear too. What is correct?"
+   },
+   {
+    "he": "בורא פרי האדמה",
+    "tr": "bo-RE pri ha-a-da-MA",
+    "en": "Borei pri ha'adamah",
+    "def": "The bracha said on vegetables and plants that grow from the ground.",
+    "ex_he": "פופקורן הוא תירס שהתפוצץ בחום, ועדיין פרי האדמה — ברכתו \"בורא פרי האדמה\".",
+    "ex_en": "Popcorn is corn that popped from heat, and it is still a fruit of the ground: its bracha is \"Borei pri ha'adamah.\""
+   },
+   {
+    "he": "שהכל",
+    "tr": "she-ha-KOL",
+    "en": "Shehakol",
+    "def": "The general bracha said on foods like meat, milk, candy, and water.",
+    "ex_he": "על מים ומשקאות מברכים לפני השתייה \"שהכל נהיה בדברו\".",
+    "ex_en": "Before drinking water and other drinks, you say \"Shehakol nihyeh bidvaro\" (by whose word everything came to be)."
+   },
+   {
+    "he": "מזונות",
+    "tr": "me-zo-NOT",
+    "en": "Mezonot",
+    "def": "The bracha said on cakes, cookies, and pasta made from the five grains.",
+    "ex_he": "ביסלי ובמבה נראים דומים אך ברכותיהם שונות: ביסלי — מזונות, במבה — האדמה.",
+    "ex_en": "Bissli and Bamba look alike, but their brachot are different: Bissli is Mezonot, Bamba is Ha'adamah."
+   },
+   {
+    "he": "הגפן",
+    "tr": "ha-GE-fen",
+    "en": "Hagafen",
+    "def": "The bracha said on wine and grape juice.",
+    "ex_he": "מיץ סחוט מפרי אינו הפרי עצמו — רק יין זכה לברכת הגפן; שאר המיצים — \"שהכל\".",
+    "ex_en": "Juice squeezed from a fruit is not the fruit itself. Only wine got the bracha Hagafen; all other juices get \"Shehakol.\""
+   },
+   {
+    "he": "על המחיה",
+    "tr": "al ha-mich-YA",
+    "en": "Al hamichyah",
+    "def": "The short after-bracha said after cakes and other mezonot foods.",
+    "ex_he": "על המחיה (מזונות), על הגפן (יין), ועל העץ (פירות שבעת המינים) — כל אחד בנוסחו",
+    "ex_en": "Al hamichyah (mezonot), Al hagafen (wine), and Al ha'etz (fruits of the Seven Species), each in its own wording"
+   },
+   {
+    "he": "בורא נפשות",
+    "tr": "bo-RE naf-SHOT",
+    "en": "Borei nefashot",
+    "def": "The after-bracha said after most foods that are not bread or the Seven Species.",
+    "ex_he": "כיצד מסייעת ברכת \"בורא נפשות\" להבחין בין הודאה על הנאה לבין הודאה על קיום?",
+    "ex_en": "How does the bracha \"Borei nefashot\" help tell apart thanks for enjoyment and thanks for staying alive?"
+   },
+   {
+    "he": "ברכת המזון",
+    "tr": "bir-KAT ha-ma-ZON",
+    "en": "Birkat Hamazon",
+    "def": "The long blessing said after eating a meal with bread.",
+    "ex_he": "חלה היא פת — לחם — וברכתה \"המוציא\", ואחריה ברכת המזון.",
+    "ex_en": "Challah is pat (bread), so its bracha is \"HaMotzi,\" and after it you say Birkat Hamazon (Grace After Meals)."
+   },
+   {
+    "he": "כזית",
+    "tr": "ke-ZA-yit",
+    "en": "kezayit",
+    "def": "A small amount of food, about the size of an olive, used as a halachic measure.",
+    "ex_he": "ברכה ראשונה מברכים על כל טעימה, וברכה אחרונה רק כשאכל שיעור חשוב (כמו כזית)",
+    "ex_en": "You say a first bracha on any taste, but a bracha acharonah only when you ate a real amount (like a kezayit)"
+   },
+   {
+    "he": "עיקר",
+    "tr": "i-KAR",
+    "en": "ikar",
+    "def": "The main food in a mix, which decides the bracha.",
+    "ex_he": "מה ההבדל בין עיקר וטפל \"אובייקטיבי\" לבין עיקר וטפל שתלוי בכוונת האוכל?",
+    "ex_en": "What is the difference between \"objective\" ikar and tafel and ikar and tafel that depends on what the eater intends?"
+   },
+   {
+    "he": "טפל",
+    "tr": "ta-FEL",
+    "en": "tafel",
+    "def": "A side food that is covered by the bracha on the main food.",
+    "ex_he": "מה ההבדל בין עיקר וטפל \"אובייקטיבי\" לבין עיקר וטפל שתלוי בכוונת האוכל?",
+    "ex_en": "What is the difference between \"objective\" ikar and tafel and ikar and tafel that depends on what the eater intends?"
+   },
+   {
+    "he": "שבעת המינים",
+    "tr": "shiv-AT ha-mi-NIM",
+    "en": "Seven Species",
+    "def": "The seven special foods of the Land of Israel listed in the Torah.",
+    "ex_he": "רימון הוא פרי עץ — וגם אחד משבעת המינים שנשתבחה בהם הארץ.",
+    "ex_en": "A pomegranate is a tree fruit, and it is also one of the Seven Species that the Land of Israel is praised for."
+   },
+   {
+    "he": "ברכה לבטלה",
+    "tr": "bra-CHA l'va-ta-LA",
+    "en": "bracha l'vatala",
+    "def": "A bracha said for no reason, which we are careful not to say.",
+    "ex_he": "כי רוב הברכות הן מדברי חכמים וחשש \"ברכה לבטלה\" גובר בהן, ואילו ברכת המזון היא מן התורה — וספק בדבר תורה נוטה לחומרה",
+    "ex_en": "Because most brachot are from the Sages, and the worry about a \"bracha l'vatala\" (a blessing in vain) is stronger in them, while Birkat Hamazon is from the Torah, and a doubt in a Torah matter leans toward strictness"
+   }
+  ],
+  "hal-shabbat": [
+   {
+    "he": "שבת",
+    "tr": "sha-BAT",
+    "en": "Shabbat",
+    "def": "The seventh day of the week, a holy day of rest.",
+    "ex_he": "מדוע חשוב שילדים ישתתפו בהכנות לשבת ולא רק \"יקבלו\" שבת מוכנה?",
+    "ex_en": "Why is it important for children to take part in preparing for Shabbat and not only \"receive\" a ready Shabbat?"
+   },
+   {
+    "he": "מלאכה",
+    "tr": "m'la-CHA",
+    "en": "melacha",
+    "def": "A kind of creative work that is forbidden on Shabbat.",
+    "ex_he": "כל מלאכה נעשית לפני שבת, ובשבת נהנים לאור הנרות שהודלקו מבעוד מועד.",
+    "ex_en": "All melacha is done before Shabbat, and on Shabbat we enjoy the light of the candles lit ahead of time."
+   },
+   {
+    "he": "קידוש",
+    "tr": "ki-DUSH",
+    "en": "Kiddush",
+    "def": "The blessing over wine that welcomes Shabbat and makes it holy.",
+    "ex_he": "קידוש לבנה במוצאי שבת הוא גשר יפה בין מנוחת השבת להתחדשות החודש.",
+    "ex_en": "Kiddush Levanah on Motzei Shabbat is a lovely bridge between Shabbat rest and the renewal of the month."
+   },
+   {
+    "he": "הבדלה",
+    "tr": "hav-da-LA",
+    "en": "Havdalah",
+    "def": "The ceremony at the end of Shabbat that separates holy time from the week.",
+    "ex_he": "ההבדלה מדברת בשפת החושים: מה שאי אפשר לראות (נשמה) מטפלים בו במה שמריחים.",
+    "ex_en": "Havdalah speaks the language of the senses: what cannot be seen (a soul) is cared for with what can be smelled."
+   },
+   {
+    "he": "הדלקת נרות",
+    "tr": "had-la-KAT ne-ROT",
+    "en": "candle lighting",
+    "def": "Lighting the Shabbat candles before Shabbat begins.",
+    "ex_he": "אבא חוזר מאוחר מפעילות בצבא בערב שבת ומגיע אחרי הדלקת נרות. איך המשפחה תנהג ברוח השבת?",
+    "ex_en": "Dad is coming home late from army duty on Friday and arrives after candle lighting. How will the family act in the spirit of Shabbat?"
+   },
+   {
+    "he": "לחם משנה",
+    "tr": "LE-chem mish-NE",
+    "en": "lechem mishneh",
+    "def": "Two whole loaves of challah on the Shabbat table, in memory of the double manna.",
+    "ex_he": "שתי חלות — \"לחם משנה\" — זכר למן שירד כפול בערב שבת במדבר",
+    "ex_en": "Two challahs, \"lechem mishneh\" (double bread), in memory of the manna that fell double on Friday in the desert"
+   },
+   {
+    "he": "עונג שבת",
+    "tr": "O-neg sha-BAT",
+    "en": "oneg Shabbat",
+    "def": "Making Shabbat a delight with good food, rest, and joy.",
+    "ex_he": "משחקי קופסה וחברה רגועים הם מעונג שבת — בלי כתיבה, בלי כסף אמיתי ובלי חשמל; משחקים יחד ונהנים",
+    "ex_en": "Calm board games and company are part of oneg Shabbat, with no writing, no real money, and no electricity; you play together and enjoy"
+   },
+   {
+    "he": "פיקוח נפש",
+    "tr": "pi-KU-ach NE-fesh",
+    "en": "pikuach nefesh",
+    "def": "Saving a life, which comes before almost every other mitzvah, including Shabbat.",
+    "ex_he": "מה מלמד הדין ששבת נדחית מפני פיקוח נפש על ערכי התורה?",
+    "ex_en": "What does the rule that Shabbat is set aside for pikuach nefesh teach about the values of the Torah?"
+   },
+   {
+    "he": "תוספת שבת",
+    "tr": "to-SE-fet sha-BAT",
+    "en": "tosefet Shabbat",
+    "def": "Adding a little extra time to Shabbat at its start and end.",
+    "ex_he": "איזו בעיה פותר המושג \"תוספת שבת\" במעבר בין חול לקודש?",
+    "ex_en": "What problem does the idea of \"tosefet Shabbat\" solve in moving between weekday and holy?"
+   },
+   {
+    "he": "מלווה מלכה",
+    "tr": "m'la-VE mal-KA",
+    "en": "Melaveh Malkah",
+    "def": "A meal on Motzei Shabbat that escorts the Shabbat queen as she leaves.",
+    "ex_he": "כמו שמלווים מלכה בצאתה מהעיר, כך מלווים את השבת בסעודת מלווה מלכה במוצאי שבת.",
+    "ex_en": "Just as you escort a queen when she leaves the city, we escort Shabbat with a Melaveh Malkah meal on Motzei Shabbat."
+   },
+   {
+    "he": "סעודה שלישית",
+    "tr": "s'u-DA sh'li-SHIT",
+    "en": "seudah shlishit",
+    "def": "The third Shabbat meal, eaten on Shabbat afternoon.",
+    "ex_he": "בשבת אוכלים שלוש סעודות: בליל שבת, בבוקר, וסעודה שלישית אחר הצהריים.",
+    "ex_en": "On Shabbat you eat three meals: on Friday night, in the morning, and seudah shlishit (the third meal) in the afternoon."
+   },
+   {
+    "he": "מוצאי שבת",
+    "tr": "mo-tza-EI sha-BAT",
+    "en": "Motzei Shabbat",
+    "def": "Saturday night, right after Shabbat ends.",
+    "ex_he": "כמו שמלווים מלכה בצאתה מהעיר, כך מלווים את השבת בסעודת מלווה מלכה במוצאי שבת.",
+    "ex_en": "Just as you escort a queen when she leaves the city, we escort Shabbat with a Melaveh Malkah meal on Motzei Shabbat."
+   },
+   {
+    "he": "זכור",
+    "tr": "za-CHOR",
+    "en": "Zachor",
+    "def": "\"Remember\": the command to remember Shabbat with words like Kiddush.",
+    "ex_he": "זכור — לקדש את היום בדיבור ובקידוש; שמור — להישמר ממלאכה; ושניהם נאמרו בדיבור אחד",
+    "ex_en": "Zachor: to make the day holy with words and with kiddush; Shamor: to guard against melacha; and both were said in one utterance"
+   },
+   {
+    "he": "שמור",
+    "tr": "sha-MOR",
+    "en": "Shamor",
+    "def": "\"Keep\": the command to guard Shabbat by not doing melacha.",
+    "ex_he": "זכור — לקדש את היום בדיבור ובקידוש; שמור — להישמר ממלאכה; ושניהם נאמרו בדיבור אחד",
+    "ex_en": "Zachor: to make the day holy with words and with kiddush; Shamor: to guard against melacha; and both were said in one utterance"
+   },
+   {
+    "he": "ערב שבת",
+    "tr": "E-rev sha-BAT",
+    "en": "Erev Shabbat",
+    "def": "Friday, the day before Shabbat, when we prepare for it.",
+    "ex_he": "מה ההבדל בין \"ערב שבת\" כזמן הכנה לבין יום שישי רגיל בחו\"ל?",
+    "ex_en": "What is the difference between \"Erev Shabbat\" (Friday) as a time of preparation and a regular Friday outside Israel?"
+   },
+   {
+    "he": "יין",
+    "tr": "YA-yin",
+    "en": "wine",
+    "def": "Used for Kiddush and Havdalah, with the bracha Hagafen.",
+    "ex_he": "היין אינו נושא הקידוש — השבת היא הנושא; היין הוא הכוס שבה מרימים אותה.",
+    "ex_en": "The wine is not the subject of kiddush: Shabbat is the subject; the wine is the cup in which we raise it up."
+   }
+  ],
+  "hal-tefilla": [
+   {
+    "he": "תפילה",
+    "tr": "t'fi-LA",
+    "en": "tefillah",
+    "def": "Prayer: speaking to HaShem with praise, requests, and thanks.",
+    "ex_he": "חז\"ל בנו את התפילה כמפגש מסודר: שבח, בקשה, הודאה — דרך ארץ שמחנכת ליראה ולאהבה.",
+    "ex_en": "The Sages built tefillah as an orderly meeting: praise, request, thanks; good manners that teach awe and love."
+   },
+   {
+    "he": "שחרית",
+    "tr": "sha-cha-RIT",
+    "en": "Shacharit",
+    "def": "The morning prayer.",
+    "ex_he": "הסידור כולל את נוסח התפילות כסדרן — שחרית, מנחה, ערבית וברכות.",
+    "ex_en": "The siddur (prayer book) has the wording of the tefillot in order: Shacharit, Mincha, Ma'ariv, and brachot."
+   },
+   {
+    "he": "מנחה",
+    "tr": "min-CHA",
+    "en": "Mincha",
+    "def": "The afternoon prayer.",
+    "ex_he": "הילד הגיע לבית הכנסת והציבור כבר אומרים \"אשרי\" שלפני מנחה. מה יעשה?",
+    "ex_en": "The child arrived at shul, and the congregation is already saying the \"Ashrei\" before Mincha. What should he do?"
+   },
+   {
+    "he": "ערבית",
+    "tr": "ar-VIT",
+    "en": "Ma'ariv",
+    "def": "The evening prayer.",
+    "ex_he": "הסידור כולל את נוסח התפילות כסדרן — שחרית, מנחה, ערבית וברכות.",
+    "ex_en": "The siddur (prayer book) has the wording of the tefillot in order: Shacharit, Mincha, Ma'ariv, and brachot."
+   },
+   {
+    "he": "עמידה",
+    "tr": "a-mi-DA",
+    "en": "Amidah",
+    "def": "The central standing prayer, said quietly with feet together.",
+    "ex_he": "העמידה בנויה כדיבור לפני מלך: פותחים בשבח, מבקשים צרכים, ומסיימים בהודאה.",
+    "ex_en": "The Amidah is built like speaking before a king: you open with praise, ask for your needs, and end with thanks."
+   },
+   {
+    "he": "שמונה עשרה",
+    "tr": "sh'mo-NE es-RE",
+    "en": "Shemoneh Esrei",
+    "def": "Another name for the Amidah, meaning \"eighteen\" for its original eighteen brachot.",
+    "ex_he": "העמידה נקראת \"שמונה עשרה\" על שם מניינה המקורי, והיום יש בה תשע עשרה ברכות.",
+    "ex_en": "The Amidah is called \"Shemoneh Esrei\" (eighteen) after its original count, and today it has nineteen brachot."
+   },
+   {
+    "he": "קריאת שמע",
+    "tr": "k'ri-AT sh'MA",
+    "en": "Kriat Shema",
+    "def": "Saying the Shema, which declares that HaShem is one, morning and evening.",
+    "ex_he": "פסוקי דזמרה וברכות קריאת שמע מכינים את הלב בשבח עד שמגיעים לעמידה",
+    "ex_en": "Pesukei D'Zimrah and the brachot of Kriat Shema prepare the heart with praise until you reach the Amidah"
+   },
+   {
+    "he": "פסוקי דזמרה",
+    "tr": "p'su-KEI d'zim-RA",
+    "en": "Pesukei D'Zimrah",
+    "def": "The psalms of praise said in the morning before the Shema.",
+    "ex_he": "פסוקי דזמרה וברכות קריאת שמע מכינים את הלב בשבח עד שמגיעים לעמידה",
+    "ex_en": "Pesukei D'Zimrah and the brachot of Kriat Shema prepare the heart with praise until you reach the Amidah"
+   },
+   {
+    "he": "חזן",
+    "tr": "cha-ZAN",
+    "en": "chazzan",
+    "def": "The person who leads the prayers for the congregation.",
+    "ex_he": "בית כנסת חדש נפתח בשכונה ואין חזן קבוע. איך בוחרים שליחי ציבור?",
+    "ex_en": "A new shul has opened in the neighborhood, and there is no regular chazzan. How do you choose prayer leaders?"
+   },
+   {
+    "he": "חזרת הש\"ץ",
+    "tr": "cha-za-RAT ha-SHATZ",
+    "en": "Chazarat HaShatz",
+    "def": "The chazzan's repetition of the Amidah out loud.",
+    "ex_he": "מהי \"חזרת הש\"ץ\"?",
+    "ex_en": "What is \"Chazarat HaShatz\" (the chazzan's repetition)?"
+   },
+   {
+    "he": "מניין",
+    "tr": "min-YAN",
+    "en": "minyan",
+    "def": "A group of ten adult men needed for certain parts of the prayers.",
+    "ex_he": "תפילה בציבור במניין של עשרה מאפשרת לומר דברים שבקדושה כמו קדיש וקדושה.",
+    "ex_en": "Praying with a community in a minyan of ten allows saying holy parts like Kaddish and Kedushah."
+   },
+   {
+    "he": "קדושה",
+    "tr": "k'du-SHA",
+    "en": "Kedushah",
+    "def": "A holy part of the repeated Amidah, said only with a minyan.",
+    "ex_he": "בקדושה הגוף משתתף: קמים על קצות האצבעות כמו מי שמבקש לגעת בגבוה.",
+    "ex_en": "In Kedushah the body takes part: you rise on your tiptoes like someone trying to touch something high."
+   },
+   {
+    "he": "קדיש",
+    "tr": "ka-DISH",
+    "en": "Kaddish",
+    "def": "A prayer that praises HaShem's name, said with a minyan.",
+    "ex_he": "הקדיש נאמר בארמית כדי שכל העם — גם מי שלא ידע עברית — יבין ויענה.",
+    "ex_en": "Kaddish is said in Aramaic so that all the people, even those who did not know Hebrew, would understand and answer."
+   },
+   {
+    "he": "ברכת כהנים",
+    "tr": "bir-KAT ko-ha-NIM",
+    "en": "Birkat Kohanim",
+    "def": "The Priestly Blessing that the kohanim give the congregation.",
+    "ex_he": "ההכנות לברכת כהנים מראות כבוד: הגוף, המקום והלב מתכוננים למעמד של ברכה.",
+    "ex_en": "The preparations for Birkat Kohanim show respect: the body, the place, and the heart get ready for a moment of blessing."
+   },
+   {
+    "he": "כוונה",
+    "tr": "ka-va-NA",
+    "en": "kavanah",
+    "def": "Focus and meaning in the heart while praying.",
+    "ex_he": "איזה מתח קיים בתפילה בין \"קבע\" לבין \"כוונה\", ואיך חיים איתו?",
+    "ex_en": "What tension exists in tefillah between \"keva\" (fixed routine) and \"kavanah\" (focus), and how do we live with it?"
+   },
+   {
+    "he": "סידור",
+    "tr": "si-DUR",
+    "en": "siddur",
+    "def": "The prayer book.",
+    "ex_he": "\"אבינו שבשמים\" הוא אבא של כולם — והסידור פתוח לכל ילד וילדה.",
+    "ex_en": "\"Avinu shebashamayim\" (our Father in heaven) is everyone's Father, and the siddur is open to every boy and girl."
+   }
+  ],
+  "hal-tishrei": [
+   {
+    "he": "ראש השנה",
+    "tr": "rosh ha-sha-NA",
+    "en": "Rosh Hashanah",
+    "def": "The Jewish New Year and day of judgment, on 1–2 Tishrei.",
+    "ex_he": "מה ההבדל בין \"מלך\" בראש השנה ל\"אבא\" ביום כיפור באוויר התפילות?",
+    "ex_en": "In the mood of the tefillot, what is the difference between \"King\" on Rosh Hashanah and \"Father\" on Yom Kippur?"
+   },
+   {
+    "he": "שופר",
+    "tr": "sho-FAR",
+    "en": "shofar",
+    "def": "A ram's horn blown on Rosh Hashanah to wake us up to teshuvah.",
+    "ex_he": "מה ההבדל בין תקיעת שופר של ראש השנה לתקיעה בסוף יום כיפור?",
+    "ex_en": "What is the difference between the shofar blowing on Rosh Hashanah and the blowing at the end of Yom Kippur?"
+   },
+   {
+    "he": "תקיעה",
+    "tr": "t'ki-A",
+    "en": "tekiah",
+    "def": "One long, straight sound of the shofar.",
+    "ex_he": "שלושת הצירופים: תקיעה־שברים־תרועה־תקיעה, תקיעה־שברים־תקיעה, תקיעה־תרועה־תקיעה — תוקעים את כל הצירופים מפני שיש ספק איך נשמעה ה\"תרועה\" שבתורה",
+    "ex_en": "The three combinations: tekiah-shevarim-teruah-tekiah, tekiah-shevarim-tekiah, tekiah-teruah-tekiah; we blow all the combinations because there is a doubt about how the \"teruah\" in the Torah sounded"
+   },
+   {
+    "he": "שברים",
+    "tr": "sh'va-RIM",
+    "en": "shevarim",
+    "def": "Three broken sounds of the shofar.",
+    "ex_he": "תקיעה היא קול ישר, שברים נשמעים כיבבה שבורה, ותרועה כרעש קצר ורועד.",
+    "ex_en": "Tekiah is a straight sound, shevarim sound like broken sobbing, and teruah like a short, trembling noise."
+   },
+   {
+    "he": "תרועה",
+    "tr": "t'ru-A",
+    "en": "teruah",
+    "def": "Many short, quick sounds of the shofar.",
+    "ex_he": "תקיעה היא קול ישר, שברים נשמעים כיבבה שבורה, ותרועה כרעש קצר ורועד.",
+    "ex_en": "Tekiah is a straight sound, shevarim sound like broken sobbing, and teruah like a short, trembling noise."
+   },
+   {
+    "he": "תשליך",
+    "tr": "tash-LICH",
+    "en": "Tashlich",
+    "def": "A prayer said by water on Rosh Hashanah, symbolically throwing away sins.",
+    "ex_he": "בתשליך הולכים למקור מים ואומרים פסוקים — \"ותשליך במצולות ים כל חטאתם\".",
+    "ex_en": "At Tashlich we go to a source of water and say verses: ״ותשליך במצולות ים כל חטאתם״ (and You will cast all their sins into the depths of the sea)."
+   },
+   {
+    "he": "יום כיפור",
+    "tr": "yom ki-PUR",
+    "en": "Yom Kippur",
+    "def": "The Day of Atonement, the holiest fast day of the year.",
+    "ex_he": "למה מפטירים במנחה של יום כיפור דווקא ב\"יונה\" ולא בספר \"חגי\" של החגים?",
+    "ex_en": "Why is the haftarah at Yom Kippur Mincha specifically \"Jonah\" and not the book of \"Haggai\" about the holidays?"
+   },
+   {
+    "he": "וידוי",
+    "tr": "vi-DUI",
+    "en": "vidui",
+    "def": "Saying your sins out loud and asking forgiveness.",
+    "ex_he": "האלפבית של הווידוי אומר: אין פינה בלב שהתשובה לא תגיע אליה.",
+    "ex_en": "The alphabet of the vidui says: there is no corner of the heart that teshuvah cannot reach."
+   },
+   {
+    "he": "תשובה",
+    "tr": "t'shu-VA",
+    "en": "teshuvah",
+    "def": "Returning to the right path: regret, confession, and change.",
+    "ex_he": "יונה הוא נביא התשובה המתלבט — ולכן ספרו נקרא בשעה האחרונה שלפני הנעילה.",
+    "ex_en": "Jonah is the prophet of teshuvah who struggles, which is why his book is read in the last hour before Ne'ilah."
+   },
+   {
+    "he": "נעילה",
+    "tr": "n'i-LA",
+    "en": "Ne'ilah",
+    "def": "The closing prayer at the end of Yom Kippur.",
+    "ex_he": "יונה הוא נביא התשובה המתלבט — ולכן ספרו נקרא בשעה האחרונה שלפני הנעילה.",
+    "ex_en": "Jonah is the prophet of teshuvah who struggles, which is why his book is read in the last hour before Ne'ilah."
+   },
+   {
+    "he": "סוכה",
+    "tr": "su-KA",
+    "en": "sukkah",
+    "def": "A temporary hut we live in during Sukkot.",
+    "ex_he": "גשם בסוכות הוא חלק מהחוויה: הסוכה אמורה להיות בית נעים, לא מבחן סבל.",
+    "ex_en": "Rain on Sukkot is part of the experience: the sukkah is meant to be a pleasant home, not an endurance test."
+   },
+   {
+    "he": "סכך",
+    "tr": "s'CHACH",
+    "en": "sechach",
+    "def": "The branches that make the roof of the sukkah.",
+    "ex_he": "הסכך עשוי מדבר הגדל מן הארץ, ותפקידו להצל: צילו מרובה מחמתו.",
+    "ex_en": "The sechach is made of something that grows from the ground, and its job is to give shade: its shade is more than its sunlight."
+   },
+   {
+    "he": "ארבעת המינים",
+    "tr": "ar-ba-AT ha-mi-NIM",
+    "en": "Four Species",
+    "def": "The lulav, etrog, hadas, and aravah, taken together on Sukkot.",
+    "ex_he": "טעם וריח מרמזים על תורה ועל מעשים טובים — וכל ארבעת המינים יחד מסמלים שכל סוגי ישראל צריכים זה את זה",
+    "ex_en": "Taste and smell hint at Torah and good deeds, and all Four Species together show that all kinds of Jews need each other"
+   },
+   {
+    "he": "אתרוג",
+    "tr": "et-ROG",
+    "en": "etrog",
+    "def": "A citron fruit, one of the Four Species.",
+    "ex_he": "בחירת אתרוג היא שיעור ביופי של מצווה: לא \"כשר בדוחק\" אלא \"הדר\".",
+    "ex_en": "Choosing an etrog is a lesson in the beauty of a mitzvah: not \"barely kosher\" but \"hadar\" (beautiful)."
+   },
+   {
+    "he": "הושענא רבה",
+    "tr": "ho-sha-NA ra-BA",
+    "en": "Hoshana Rabbah",
+    "def": "The seventh day of Sukkot, with many prayers and beating the willow.",
+    "ex_he": "ראש השנה, עשרת ימי תשובה ויום כיפור, סוכות, הושענא רבה, שמיני עצרת ושמחת תורה",
+    "ex_en": "Rosh Hashanah, the Ten Days of Teshuvah and Yom Kippur, Sukkot, Hoshana Rabbah, Shemini Atzeret and Simchat Torah"
+   },
+   {
+    "he": "שמחת תורה",
+    "tr": "sim-CHAT to-RA",
+    "en": "Simchat Torah",
+    "def": "The holiday when we finish reading the Torah and start again.",
+    "ex_he": "ראש השנה, עשרת ימי תשובה ויום כיפור, סוכות, הושענא רבה, שמיני עצרת ושמחת תורה",
+    "ex_en": "Rosh Hashanah, the Ten Days of Teshuvah and Yom Kippur, Sukkot, Hoshana Rabbah, Shemini Atzeret and Simchat Torah"
+   },
+   {
+    "he": "אושפיזין",
+    "tr": "ush-pi-ZIN",
+    "en": "Ushpizin",
+    "def": "The \"heavenly guests\" invited into the sukkah each night.",
+    "ex_he": "האושפיזין מלמדים שהסוכה פתוחה תמיד — לאורחים משמים ולאורחים מהרחוב.",
+    "ex_en": "The Ushpizin teach that the sukkah is always open: to guests from heaven and to guests from the street."
+   },
+   {
+    "he": "סליחות",
+    "tr": "s'li-CHOT",
+    "en": "Selichot",
+    "def": "Prayers asking forgiveness, said in Elul and the Ten Days of Teshuvah.",
+    "ex_he": "סליחות נאמרות באשמורת הבוקר — קמים מוקדם כדי לבקש סליחה לפני הימים הנוראים.",
+    "ex_en": "Selichot are said in the early hours before morning: we get up early to ask forgiveness before the Yamim Nora'im."
+   },
+   {
+    "he": "אלול",
+    "tr": "e-LUL",
+    "en": "Elul",
+    "def": "The month before Tishrei, a time to prepare through teshuvah.",
+    "ex_he": "\"המלך בשדה\" הוא תמונת הקרבה של אלול: לא צריך לעלות לארמון — המלך בא אלינו.",
+    "ex_en": "\"The King in the field\" is the picture of closeness in Elul: you don't need to go up to the palace; the King comes to us."
+   }
+  ],
+  "hal-kashrut": [
+   {
+    "he": "כשרות",
+    "tr": "kash-RUT",
+    "en": "kashrut",
+    "def": "The Jewish laws about which foods may be eaten and how.",
+    "ex_he": "חותמת ההכשר על האריזה מעידה שהמוצר נבדק ופוקח על ידי משגיחי כשרות.",
+    "ex_en": "The hechsher stamp on the package shows that the product was checked and supervised by kashrut supervisors."
+   },
+   {
+    "he": "כשר",
+    "tr": "ka-SHER",
+    "en": "kosher",
+    "def": "Fit and suitable to eat according to halacha.",
+    "ex_he": "כיצד מחליטים מהי רמת ההידור במצוות שהמשפחה תאמץ (מהדרין מול כשר)?",
+    "ex_en": "How do you decide the level of hiddur (beautifying mitzvot) the family will take on (mehadrin versus kosher)?"
+   },
+   {
+    "he": "פרווה",
+    "tr": "PAR-ve",
+    "en": "pareve",
+    "def": "Food that is neither meat nor dairy, like fruit, vegetables, fish, and eggs.",
+    "ex_he": "להביא עוגה פרווה עם הכשר — כך גם החבר יוכל לאכול, וגם תוכל לאכול אחרי בשר",
+    "ex_en": "Bring a pareve cake with a hechsher: that way your friend can eat it too, and you can eat it after meat"
+   },
+   {
+    "he": "מעלה גרה",
+    "tr": "ma-a-LE ge-RA",
+    "en": "chews its cud",
+    "def": "Brings food back up from the stomach and chews it again, a sign of a kosher animal.",
+    "ex_he": "גמל — מעלה גרה, אבל פרסתו אינה שסועה לגמרי",
+    "ex_en": "A camel: it chews its cud, but its hoof is not completely split"
+   },
+   {
+    "he": "סנפיר וקשקשת",
+    "tr": "s'na-PIR v'kas-KE-set",
+    "en": "fins and scales",
+    "def": "The two signs of a kosher fish.",
+    "ex_he": "לא — אין להם סנפיר וקשקשת; שרצי המים אסורים, ורק דג עם שני הסימנים כשר",
+    "ex_en": "No: they have no fins and scales; water creatures are forbidden, and only a fish with both signs is kosher"
+   },
+   {
+    "he": "הכשר",
+    "tr": "hech-SHER",
+    "en": "hechsher",
+    "def": "A kashrut stamp from a supervising organization on a product.",
+    "ex_he": "חותמת ההכשר על האריזה מעידה שהמוצר נבדק ופוקח על ידי משגיחי כשרות.",
+    "ex_en": "The hechsher stamp on the package shows that the product was checked and supervised by kashrut supervisors."
+   },
+   {
+    "he": "משגיח",
+    "tr": "mash-GI-ach",
+    "en": "mashgiach",
+    "def": "A kashrut supervisor who checks that a place keeps the rules.",
+    "ex_he": "תעודה בלי משגיח היא חצי השגחה — המשגיח הופך אותה לחיה ויומיומית.",
+    "ex_en": "A certificate without a mashgiach is half the supervision: the mashgiach makes it alive and everyday."
+   },
+   {
+    "he": "צדקה",
+    "tr": "tz'da-KA",
+    "en": "tzedakah",
+    "def": "Giving money to people in need, as a duty of justice.",
+    "ex_he": "גבאות צדקה נחשבה לאחד התפקידים המכובדים בקהילה — אמון הוא המטבע שלה.",
+    "ex_en": "Being a gabbai tzedakah was considered one of the most respected jobs in the community: trust is its currency."
+   },
+   {
+    "he": "מעשר כספים",
+    "tr": "ma-a-SER k'sa-FIM",
+    "en": "ma'aser kesafim",
+    "def": "Giving a tenth of your earnings to tzedakah.",
+    "ex_he": "מדוע תרומה/מעשר מהמשכורת (מעשר כספים) נהיו המנהג המרכזי של צדקה בעיר המודרנית?",
+    "ex_en": "Why has giving a tenth of your salary (ma'aser kesafim) become the main custom of tzedakah in the modern city?"
+   },
+   {
+    "he": "גמילות חסדים",
+    "tr": "g'mi-LUT cha-sa-DIM",
+    "en": "gemilut chasadim",
+    "def": "Acts of kindness done with your body and time.",
+    "ex_he": "איזה מהמשפטים הבאים מסביר נכון את ההבדל בין צדקה לבין גמילות חסדים?",
+    "ex_en": "Which of the following sentences correctly explains the difference between tzedakah and gemilut chasadim?"
+   },
+   {
+    "he": "מתן בסתר",
+    "tr": "ma-TAN b'SE-ter",
+    "en": "giving in secret",
+    "def": "Giving tzedakah so the receiver doesn't know who gave.",
+    "ex_he": "במעלות הצדקה, מתן בסתר שבו שני הצדדים אנונימיים שומר על כבוד האדם במלואו.",
+    "ex_en": "In the levels of tzedakah, giving in secret where both sides are anonymous fully protects a person's dignity."
+   },
+   {
+    "he": "טבילת כלים",
+    "tr": "t'vi-LAT ke-LIM",
+    "en": "tevilat kelim",
+    "def": "Dipping new metal food dishes in a mikveh before first use.",
+    "ex_he": "טובלים אותם במקווה כלים בברכה (\"טבילת כלים\") — כך נהוג בכלים המיוצרים לשימוש אוכל",
+    "ex_en": "Dip them in a mikveh for dishes with a bracha (\"tevilat kelim\"): this is the practice for dishes made for food use"
+   },
+   {
+    "he": "שחיטה",
+    "tr": "sh'chi-TA",
+    "en": "shechitah",
+    "def": "Kosher slaughter of an animal, done with a perfectly sharp knife.",
+    "ex_he": "כיסוי הדם מלמד שגם בשחיטה כשרה יש יחס של כבוד לחיי היצור.",
+    "ex_en": "Covering the blood teaches that even in kosher shechitah there is respect for the life of the creature."
+   },
+   {
+    "he": "טריפה",
+    "tr": "t'rei-FA",
+    "en": "treifah",
+    "def": "An animal with a serious defect, which is not kosher even after shechitah.",
+    "ex_he": "לכן אומרים על בשר טוב \"כשר\", ועל חיה פגומה \"טריפה\" — דיוק במושגים הוא דיוק בהלכה.",
+    "ex_en": "That is why we call good meat \"kosher\" and a damaged animal \"treifah\": being exact with terms is being exact in halacha."
+   },
+   {
+    "he": "פאה",
+    "tr": "pe-A",
+    "en": "pe'ah",
+    "def": "The corner of a field left for the poor to harvest.",
+    "ex_he": "איך הייתה נראית עיר אם כל פינה בשדה הייתה נשארת לעניים (פאה בכל שדה)?",
+    "ex_en": "What would a city look like if every corner of a field stayed for the poor (pe'ah in every field)?"
+   },
+   {
+    "he": "עניי עירך קודמים",
+    "tr": "a-ni-YEI i-RE-cha kod-MIM",
+    "en": "the poor of your city come first",
+    "def": "The rule that tzedakah starts with those closest to you.",
+    "ex_he": "מה פירוש \"עניי עירך קודמים\"?",
+    "ex_en": "What does \"aniyei ircha kodmim\" (the poor of your city come first) mean?"
+   }
+  ]
+ }
+}

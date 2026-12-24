@@ -55,6 +55,7 @@ function fixMath(s){
     if(!ok) return run;
     return run.slice(0,a) + '<span class="m">' + core + '</span>' + run.slice(b);
   });
+  s = s.replace(/(<span class="m">[^<]*)<\/span>(\s*=\s*\?)/g, "$1$2</span>"); /* the closing "= ?" stays inside the LTR isolate */
   s = s.replace(/\u0001(\d+)\u0002/g, (m,i)=>atoms[+i]);
   s = s.replace(/\u0003([\uE000-\uF8FF])\u0004/g, (m,ch)=>tags[ch.charCodeAt(0)-0xE000]);
   return s;

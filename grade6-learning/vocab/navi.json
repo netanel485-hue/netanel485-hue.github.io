@@ -1,0 +1,895 @@
+{
+ "subject": "navi",
+ "topics": {
+  "nav-shmuel": [
+   {
+    "he": "ברכה",
+    "tr": "brachah",
+    "en": "blessing",
+    "def": "Good words asking HaShem to do good for someone.",
+    "ex_he": "עלי מכיר בכך שהאם ויתרה על בנה היחיד בגלל השאילה לה׳ — לכן הברכה היא על זרע חלופי שיינתן לה בביתה, תחת הבן שנמסר",
+    "ex_en": "Eli recognizes that the mother gave up her only son by lending him to HaShem — so the blessing is for other children who would be given to her at home, in place of the son she gave over"
+   },
+   {
+    "he": "שופט",
+    "tr": "shofet",
+    "en": "judge",
+    "def": "A leader who judged and led Israel before there were kings.",
+    "ex_he": "שמואל הוא השופט האחרון: נודד בין הערים לשפוט, וביתו ומזבחו ברמה.",
+    "ex_en": "Samuel is the last judge: he travels between the cities to judge, and his home and altar are in Ramah."
+   },
+   {
+    "he": "קרבן",
+    "tr": "korban",
+    "en": "sacrifice",
+    "def": "An offering brought to HaShem.",
+    "ex_he": "מה מיוחד בקרבן מצפה — ״טלה חלב אחד״?",
+    "ex_en": "What is special about the sacrifice at Mizpah — \"טלה חלב אחד\" (one nursing lamb)?"
+   },
+   {
+    "he": "נבואה",
+    "tr": "nevu'ah",
+    "en": "prophecy",
+    "def": "A message from HaShem given through a prophet.",
+    "ex_he": "מה יהיה גורל שרידי בית עלי בסוף הנבואה?",
+    "ex_en": "What will happen to the survivors of Eli's house at the end of the prophecy?"
+   },
+   {
+    "he": "חנה",
+    "tr": "Chana",
+    "en": "Hannah",
+    "def": "The mother of Samuel, who prayed in Shiloh for a son.",
+    "ex_he": "מה אמר אלקנה לחנה בבכייה?",
+    "ex_en": "What did Elkanah say to Hannah when she cried?"
+   },
+   {
+    "he": "שמואל",
+    "tr": "Shmuel",
+    "en": "Samuel",
+    "def": "The prophet and judge who anointed the first two kings of Israel.",
+    "ex_he": "מדוע קראה חנה לבנה ״שמואל״?",
+    "ex_en": "Why did Hannah name her son \"Shmuel\" (Samuel)?"
+   },
+   {
+    "he": "עלי",
+    "tr": "Eli",
+    "en": "Eli",
+    "def": "The Kohen Gadol and judge in Shiloh who raised young Samuel.",
+    "ex_he": "מהם פרטי מותו של עלי בדיוק?",
+    "ex_en": "What exactly are the details of Eli's death?"
+   },
+   {
+    "he": "אלקנה",
+    "tr": "Elkanah",
+    "en": "Elkanah",
+    "def": "Hannah's husband, from Ramah, who went up to Shiloh every year.",
+    "ex_he": "מה אמר אלקנה לחנה בבכייה?",
+    "ex_en": "What did Elkanah say to Hannah when she cried?"
+   },
+   {
+    "he": "פנינה",
+    "tr": "Peninah",
+    "en": "Peninnah",
+    "def": "Elkanah's other wife, who had children and upset Hannah.",
+    "ex_he": "פנינה — ולה היו ילדים, ולחנה אין ילדים",
+    "ex_en": "Peninnah — she had children, and Hannah had none"
+   },
+   {
+    "he": "שילה",
+    "tr": "Shiloh",
+    "en": "Shiloh",
+    "def": "The town where the Mishkan stood in the days of Eli.",
+    "ex_he": "מה עשתה חנה במר נפשה בשילה?",
+    "ex_en": "What did Hannah do in her bitter sorrow in Shiloh?"
+   },
+   {
+    "he": "משכן",
+    "tr": "Mishkan",
+    "en": "Mishkan",
+    "def": "The portable sanctuary (Tabernacle) where the Ark was kept.",
+    "ex_he": "בשילה עמד המשכן, ושם התפללה חנה במרת נפש ובכתה בכי רב.",
+    "ex_en": "The Mishkan stood in Shiloh, and there Hannah prayed with a bitter heart and cried and cried."
+   },
+   {
+    "he": "נדר",
+    "tr": "neder",
+    "en": "vow",
+    "def": "A promise made to HaShem that a person must keep.",
+    "ex_he": "מה נדרה חנה אם ייתן לה ה׳ בן?",
+    "ex_en": "What did Hannah vow if HaShem gave her a son?"
+   },
+   {
+    "he": "תפילה",
+    "tr": "tefilah",
+    "en": "prayer",
+    "def": "Speaking to HaShem; Hannah prayed quietly, from the heart.",
+    "ex_he": "מה מיוחד בתפילת חנה כמודל לתפילה, לפי המתואר?",
+    "ex_en": "According to the description, what is special about Hannah's prayer as a model for prayer?"
+   },
+   {
+    "he": "נביא",
+    "tr": "navi",
+    "en": "prophet",
+    "def": "A person HaShem speaks to and sends with a message.",
+    "ex_he": "מה מוכיח לפי הכתוב ששמואל התקבל כנביא נאמן לה׳?",
+    "ex_en": "According to the text, what proves that Samuel was accepted as a faithful prophet of HaShem?"
+   },
+   {
+    "he": "כהן",
+    "tr": "kohen",
+    "en": "Kohen",
+    "def": "A descendant of Aaron who serves in HaShem's sanctuary.",
+    "ex_he": "מה ענה האיש הזובח לנער הכהן?",
+    "ex_en": "What did the man bringing the sacrifice answer the Kohen's servant?"
+   },
+   {
+    "he": "ארון",
+    "tr": "aron",
+    "en": "Ark",
+    "def": "The holy chest that held the Tablets of the Covenant.",
+    "ex_he": "היכן שכן הארון כעשרים שנה אחרי שהוחזר?",
+    "ex_en": "Where did the Ark stay for about twenty years after it was returned?"
+   },
+   {
+    "he": "פלשתים",
+    "tr": "Plishtim",
+    "en": "Philistines",
+    "def": "A nation on the coast that fought Israel many times.",
+    "ex_he": "מה עשה שמואל לעם במצפה לפני הקרב עם פלשתים?",
+    "ex_en": "What did Samuel do with the people at Mizpah before the battle with the Philistines?"
+   },
+   {
+    "he": "חפני",
+    "tr": "Chofni",
+    "en": "Hophni",
+    "def": "One of Eli's two sons, who did not act properly as a Kohen.",
+    "ex_he": "מה היה חטאם של חפני ופנחס, בני עלי?",
+    "ex_en": "What was the sin of Hophni and Phinehas, Eli's sons?"
+   },
+   {
+    "he": "פנחס",
+    "tr": "Pinchas",
+    "en": "Phinehas",
+    "def": "Eli's second son, who died with Hophni in battle.",
+    "ex_he": "מה היה חטאם של חפני ופנחס, בני עלי?",
+    "ex_en": "What was the sin of Hophni and Phinehas, Eli's sons?"
+   },
+   {
+    "he": "דגון",
+    "tr": "Dagon",
+    "en": "Dagon",
+    "def": "The idol of the Philistines that fell before the Ark.",
+    "ex_he": "איזו משוואה מציב סיפור דגון בין אליל לאלוקים?",
+    "ex_en": "What comparison between an idol and God does the story of Dagon set up?"
+   },
+   {
+    "he": "מצפה",
+    "tr": "Mitzpah",
+    "en": "Mizpah",
+    "def": "The place where Samuel gathered Israel to pray and do teshuvah.",
+    "ex_he": "מה מיוחד בקרבן מצפה — ״טלה חלב אחד״?",
+    "ex_en": "What is special about the sacrifice at Mizpah — \"טלה חלב אחד\" (one nursing lamb)?"
+   },
+   {
+    "he": "רמה",
+    "tr": "Ramah",
+    "en": "Ramah",
+    "def": "Samuel's hometown, where he lived and judged.",
+    "ex_he": "שמואל הוא השופט האחרון: נודד בין הערים לשפוט, וביתו ומזבחו ברמה.",
+    "ex_en": "Samuel is the last judge: he travels between the cities to judge, and his home and altar are in Ramah."
+   },
+   {
+    "he": "פסוק",
+    "tr": "pasuk",
+    "en": "verse",
+    "def": "One sentence of the Tanach.",
+    "ex_he": "מה למד מהפסוק ״ותשובתו הרמתה כי שם ביתו״ על דמות ההנהגה של שמואל?",
+    "ex_en": "What do we learn from the verse \"ותשבתו הרמתה כי שם ביתו\" (He would return to Ramah, for his home was there) about Samuel's kind of leadership?"
+   }
+  ],
+  "nav-shaul": [
+   {
+    "he": "נבואה",
+    "tr": "nevu'ah",
+    "en": "prophecy",
+    "def": "A message from HaShem given through a prophet.",
+    "ex_he": "חמישה מהלכי התמוטטות בשיחה אחת: הצהרה, ראיית חוש, נבואה, פסוק עקרון, ווידוי שאינו משנה את פסק הדין.",
+    "ex_en": "Five moves of collapse in one conversation: a declaration, evidence of the senses, a prophecy, a verse of principle, and a confession that does not change the verdict."
+   },
+   {
+    "he": "מצווה",
+    "tr": "mitzvah",
+    "en": "command",
+    "def": "Something HaShem commands a person to do.",
+    "ex_he": "מדוע מצווה ה׳: ״אך כי העד תעיד בהם והגדת להם משפט המלך אשר ימלוך עליהם״?",
+    "ex_en": "Why does HaShem command: \"אך כי העד תעיד בהם והגדת להם משפט המלך אשר ימלך עליהם\" (But warn them clearly and tell them the law of the king who will rule over them)?"
+   },
+   {
+    "he": "שאול",
+    "tr": "Shaul",
+    "en": "Saul",
+    "def": "The first king of Israel, from the tribe of Benjamin.",
+    "ex_he": "במה נכשל שאול במלחמת עמלק?",
+    "ex_en": "How did Saul fail in the war against Amalek?"
+   },
+   {
+    "he": "מלך",
+    "tr": "melech",
+    "en": "king",
+    "def": "A ruler over a whole people; Israel asked Samuel for one.",
+    "ex_he": "מה ענה העם לאזהרת משפט המלך?",
+    "ex_en": "What did the people answer to the warning about the law of the king?"
+   },
+   {
+    "he": "משח",
+    "tr": "mashach",
+    "en": "anointed",
+    "def": "Poured oil on someone's head to make him king.",
+    "ex_he": "לקח פך שמן, יצק על ראשו, נשקו ואמר שה׳ משחו לנגיד על נחלתו",
+    "ex_en": "He took a jar of oil, poured it on his head, kissed him, and said that HaShem had anointed him ruler over His people"
+   },
+   {
+    "he": "שמן",
+    "tr": "shemen",
+    "en": "oil",
+    "def": "Olive oil used to anoint kings and Kohanim.",
+    "ex_he": "לקח פך שמן, יצק על ראשו, נשקו ואמר שה׳ משחו לנגיד על נחלתו",
+    "ex_en": "He took a jar of oil, poured it on his head, kissed him, and said that HaShem had anointed him ruler over His people"
+   },
+   {
+    "he": "קיש",
+    "tr": "Kish",
+    "en": "Kish",
+    "def": "Saul's father, whose lost donkeys led Saul to Samuel.",
+    "ex_he": "מי היה קיש ומה נאמר עליו?",
+    "ex_en": "Who was Kish, and what is said about him?"
+   },
+   {
+    "he": "אתונות",
+    "tr": "atonot",
+    "en": "donkeys",
+    "def": "Female donkeys; Saul was looking for his father's lost donkeys.",
+    "ex_he": "מה אמר שמואל לשאול על האתונות?",
+    "ex_en": "What did Samuel tell Saul about the donkeys?"
+   },
+   {
+    "he": "גלגל",
+    "tr": "Gilgal",
+    "en": "Gilgal",
+    "def": "The place where Saul offered a sacrifice without waiting for Samuel.",
+    "ex_he": "מה היה חטאו הראשון של שאול בגלגל?",
+    "ex_en": "What was Saul's first sin, at Gilgal?"
+   },
+   {
+    "he": "עמלק",
+    "tr": "Amalek",
+    "en": "Amalek",
+    "def": "The enemy nation HaShem told Saul to wipe out completely.",
+    "ex_he": "במה נכשל שאול במלחמת עמלק?",
+    "ex_en": "How did Saul fail in the war against Amalek?"
+   },
+   {
+    "he": "אגג",
+    "tr": "Agag",
+    "en": "Agag",
+    "def": "The king of Amalek whom Saul spared.",
+    "ex_he": "שחמל על אגג ועל מיטב הצאן ולא החרים הכול",
+    "ex_en": "That he spared Agag and the best of the sheep, and did not destroy everything"
+   },
+   {
+    "he": "יונתן",
+    "tr": "Yonatan",
+    "en": "Jonathan",
+    "def": "Saul's brave son, who later became David's best friend.",
+    "ex_he": "מה ענה נושא הכלים ליונתן?",
+    "ex_en": "What did the armor-bearer answer Jonathan?"
+   },
+   {
+    "he": "מכמש",
+    "tr": "Michmash",
+    "en": "Michmash",
+    "def": "The place where Jonathan and his armor-bearer attacked the Philistines.",
+    "ex_he": "אילו סוגי מחבוא מונה הכתוב במכמש?",
+    "ex_en": "What kinds of hiding places does the text list at Michmash?"
+   },
+   {
+    "he": "גורל",
+    "tr": "goral",
+    "en": "lot",
+    "def": "A drawing that shows HaShem's choice, like the one that chose Saul.",
+    "ex_he": "איך ענה יונתן כשנתפס בגורל?",
+    "ex_en": "How did Jonathan answer when he was picked by the lot?"
+   },
+   {
+    "he": "זבח",
+    "tr": "zevach",
+    "en": "sacrifice",
+    "def": "An animal offered to HaShem on an altar.",
+    "ex_he": "לפי שמואל, מה טוב יותר מזבח?",
+    "ex_en": "According to Samuel, what is better than sacrifice?"
+   },
+   {
+    "he": "עולה",
+    "tr": "olah",
+    "en": "burnt offering",
+    "def": "A sacrifice that is burned completely on the altar.",
+    "ex_he": "שהקריב בעצמו את העולה והחטאת ולא המתין לשמואל כפי שנצטווה להמתין שבעה ימים",
+    "ex_en": "That he offered the burnt offering and the sin offering himself and did not wait for Samuel, though he was commanded to wait seven days"
+   },
+   {
+    "he": "מזבח",
+    "tr": "mizbe'ach",
+    "en": "altar",
+    "def": "The place where sacrifices are offered.",
+    "ex_he": "וייעף העם מאד ויעט העם אל השלל ויאכלו על הדם ← אבן גדולה ושחיטה מסודרת ← ויבן שם שאול מזבח לה׳, אותו החל לבנות לה׳ ← נקרבה הלום אל האלקים, ולא ענהו ביום ההוא.",
+    "ex_en": "The people were very tired, and they rushed at the loot and ate with the blood → a big stone and proper slaughter → Saul built an altar to HaShem there, the first he began to build to HaShem → \"Let us come near to God here\" — but He did not answer him that day."
+   },
+   {
+    "he": "נחש",
+    "tr": "Nachash",
+    "en": "Nahash",
+    "def": "The Ammonite king who threatened Jabesh-Gilead.",
+    "ex_he": "את אנשי יבש גלעד מיד נחש העמוני",
+    "ex_en": "The people of Jabesh-Gilead, from Nahash the Ammonite"
+   },
+   {
+    "he": "יבש גלעד",
+    "tr": "Yavesh Gilad",
+    "en": "Jabesh-Gilead",
+    "def": "The town Saul saved from Nahash the Ammonite.",
+    "ex_he": "את אנשי יבש גלעד מיד נחש העמוני",
+    "ex_en": "The people of Jabesh-Gilead, from Nahash the Ammonite"
+   },
+   {
+    "he": "חטאתי",
+    "tr": "chatati",
+    "en": "I have sinned",
+    "def": "The words Saul and David each said when they were rebuked.",
+    "ex_he": "מהו היחס בין ״כבדני נא נגד זקני עמי״ לבין וידוי ״חטאתי\" שלפניו?",
+    "ex_en": "What is the relationship between \"כבדני נא נגד זקני עמי\" (Please honor me before the elders of my people) and the confession \"חטאתי\" (I have sinned) before it?"
+   },
+   {
+    "he": "ענווה",
+    "tr": "anavah",
+    "en": "humility",
+    "def": "Not thinking too much of yourself; Saul was humble at first.",
+    "ex_he": "הלוא בן ימיני אנכי, מקטני שבטי ישראל, ומשפחתי הצעירה מכל משפחות שבט בנימין — ולמה דברת אלי כדבר הזה? ענווה אמיתית של המועמד ביום משיחתו",
+    "ex_en": "\"Am I not from Benjamin, the smallest of the tribes of Israel, and my family the least of all the families of the tribe of Benjamin? Why do you say such a thing to me?\" — the true humility of the candidate on the day of his anointing"
+   }
+  ],
+  "nav-goliat": [
+   {
+    "he": "משיחה",
+    "tr": "meshichah",
+    "en": "anointing",
+    "def": "Pouring oil on the head to choose a king.",
+    "ex_he": "מה קרה לדוד מרגע המשיחה ״מהיום ההוא ומעלה\"?",
+    "ex_en": "What happened to David from the moment of the anointing, \"מהיום ההוא ומעלה\" (from that day on)?"
+   },
+   {
+    "he": "דוד",
+    "tr": "David",
+    "en": "David",
+    "def": "The shepherd from Bethlehem whom Samuel anointed as the next king.",
+    "ex_he": "מה שלח ישי עם דוד אל שאול?",
+    "ex_en": "What did Jesse send with David to Saul?"
+   },
+   {
+    "he": "ישי",
+    "tr": "Yishai",
+    "en": "Jesse",
+    "def": "David's father, from Bethlehem.",
+    "ex_he": "מה שלח ישי עם דוד אל שאול?",
+    "ex_en": "What did Jesse send with David to Saul?"
+   },
+   {
+    "he": "בית לחם",
+    "tr": "Beit Lechem",
+    "en": "Bethlehem",
+    "def": "David's hometown in Judah.",
+    "ex_he": "מה שאלו זקני בית לחם החרדים את שמואל?",
+    "ex_en": "What did the frightened elders of Bethlehem ask Samuel?"
+   },
+   {
+    "he": "אליאב",
+    "tr": "Eliav",
+    "en": "Eliab",
+    "def": "David's tall oldest brother, who was not chosen.",
+    "ex_he": "מה בדיוק כעס אליאב על דוד?",
+    "ex_en": "Why exactly was Eliab angry at David?"
+   },
+   {
+    "he": "לבב",
+    "tr": "levav",
+    "en": "heart",
+    "def": "HaShem looks at the heart, not at how a person looks.",
+    "ex_he": "כי האדם שופט לפי המראה והגובה, אבל ה׳ רואה ללבב — ובחירת דוד נעשתה לפי לבו",
+    "ex_en": "Because people judge by looks and height, but HaShem looks at the heart — and David was chosen because of his heart"
+   },
+   {
+    "he": "כינור",
+    "tr": "kinor",
+    "en": "harp",
+    "def": "The string instrument David played for Saul.",
+    "ex_he": "טז: חן וכינור ← יז–יח: ישיבה כפויה וברית וקידום ← יח: חתונה בתוך מלכודת: שלוש דרגות של אותו שבי מתוק־מריר.",
+    "ex_en": "Chapter 16: favor and the harp → chapters 17–18: forced stay, a covenant, and a promotion → chapter 18: a wedding inside a trap: three levels of the same bittersweet captivity."
+   },
+   {
+    "he": "גוליית",
+    "tr": "Golyat",
+    "en": "Goliath",
+    "def": "The Philistine giant who taunted Israel in the Valley of Elah.",
+    "ex_he": "באילו כלים נלחם דוד בגוליית?",
+    "ex_en": "What did David use to fight Goliath?"
+   },
+   {
+    "he": "עמק האלה",
+    "tr": "Emek HaElah",
+    "en": "Valley of Elah",
+    "def": "The valley where David fought Goliath.",
+    "ex_he": "מדוע הגיע דוד אל מחנה ישראל בעמק האלה?",
+    "ex_en": "Why did David come to Israel's camp in the Valley of Elah?"
+   },
+   {
+    "he": "קלע",
+    "tr": "kela",
+    "en": "sling",
+    "def": "A strap for throwing stones; David beat Goliath with one.",
+    "ex_he": "במקל, בחמישה חלוקי אבנים ובקלע",
+    "ex_en": "With a stick, five smooth stones, and a sling"
+   },
+   {
+    "he": "חנית",
+    "tr": "chanit",
+    "en": "spear",
+    "def": "A long weapon with a point; Saul threw one at David.",
+    "ex_he": "מהו סדר ההתקדמות של דוד בפרק יח עד החנית?",
+    "ex_en": "What is the order of David's rise in chapter 18, up to the spear?"
+   },
+   {
+    "he": "מיכל",
+    "tr": "Michal",
+    "en": "Michal",
+    "def": "Saul's daughter, David's wife, who helped him escape through a window.",
+    "ex_he": "כיצד הצילה מיכל את דוד משליחי שאול?",
+    "ex_en": "How did Michal save David from Saul's messengers?"
+   },
+   {
+    "he": "ברית",
+    "tr": "brit",
+    "en": "covenant",
+    "def": "A serious promise between two sides, like Jonathan and David's.",
+    "ex_he": "מה עשה יהונתן לדוד לאות ברית וידידות?",
+    "ex_en": "What did Jonathan do for David as a sign of covenant and friendship?"
+   },
+   {
+    "he": "חצים",
+    "tr": "chitzim",
+    "en": "arrows",
+    "def": "Jonathan shot arrows as a secret sign to David.",
+    "ex_he": "מכאן ואילך, תקשורת גלויה מסוכנת: תוכנית החצים היא תשובה ישירה לעולם שבו כל מקום מסתור מדווח תוך יום.",
+    "ex_en": "From here on, open communication is dangerous: the plan of the arrows is a direct answer to a world where every hiding place is reported within a day."
+   },
+   {
+    "he": "נוב",
+    "tr": "Nov",
+    "en": "Nob",
+    "def": "The city of Kohanim where Ahimelech gave David bread and a sword.",
+    "ex_he": "מה נתן אחימלך הכהן לדוד בנוב?",
+    "ex_en": "What did Ahimelech the Kohen give David in Nob?"
+   },
+   {
+    "he": "דואג",
+    "tr": "Do'eg",
+    "en": "Doeg",
+    "def": "Doeg the Edomite, who informed on the Kohanim of Nob.",
+    "ex_he": "איש מבני ישראל לא הרים יד בכוהנים; דואג עשה את המעשה הנורא, ורק אביתר בן אחימלך נמלט אל דוד.",
+    "ex_en": "None of the Israelites would raise a hand against the Kohanim; Doeg did the terrible deed, and only Abiathar son of Ahimelech escaped to David."
+   },
+   {
+    "he": "עדולם",
+    "tr": "Adulam",
+    "en": "Adullam",
+    "def": "The cave where about four hundred men gathered to David.",
+    "ex_he": "מי הצטרפו לדוד במערת עדולם, ומה הם אומרים על תחילת הנהגתו?",
+    "ex_en": "Who joined David in the cave of Adullam, and what does this say about the start of his leadership?"
+   },
+   {
+    "he": "עין גדי",
+    "tr": "Ein Gedi",
+    "en": "Ein Gedi",
+    "def": "The desert oasis where David cut the corner of Saul's coat.",
+    "ex_he": "מה כרת דוד בסתר במערה בעין גדי?",
+    "ex_en": "What did David secretly cut off in the cave at Ein Gedi?"
+   },
+   {
+    "he": "כנף",
+    "tr": "kanaf",
+    "en": "corner",
+    "def": "The edge of a coat; David cut off the corner of Saul's coat.",
+    "ex_he": "דוד כרת בסתר את כנף מעיל שאול ולא הרגו, כי הוא משיח ה׳",
+    "ex_en": "David secretly cut off the corner of Saul's coat and did not kill him, because he was HaShem's anointed"
+   },
+   {
+    "he": "משיח ה׳",
+    "tr": "meshi'ach HaShem",
+    "en": "HaShem's anointed",
+    "def": "The king anointed by HaShem, whom David would not harm.",
+    "ex_he": "כי לא רצה לשלוח ידו במשיח ה׳",
+    "ex_en": "Because he did not want to raise his hand against HaShem's anointed"
+   },
+   {
+    "he": "זיף",
+    "tr": "Zif",
+    "en": "Ziph",
+    "def": "The desert where David took Saul's spear and water jug.",
+    "ex_he": "מה לקח דוד ממחנה שאול במדבר זיף בלילה?",
+    "ex_en": "What did David take from Saul's camp in the Ziph desert at night?"
+   }
+  ],
+  "nav-king": [
+   {
+    "he": "פרשת",
+    "tr": "parashat",
+    "en": "story",
+    "def": "A passage of the Tanach about one event.",
+    "ex_he": "מה היה מקומו של דוד בעת פרשת בת שבע, לפי הפסוק הפותח?",
+    "ex_en": "Where was David during the story of Bathsheba, according to the opening verse?"
+   },
+   {
+    "he": "ברכה",
+    "tr": "brachah",
+    "en": "blessing",
+    "def": "Good words or good things that HaShem gives.",
+    "ex_he": "וישב ארון ה׳ בית עבד אדם הגתי שלשה חדשים, ויברך ה׳ את עבד אדם ואת כל ביתו — הברכה הנגלית היא הראיה שהסכנה אינה בארון אלא בגישה אליו.",
+    "ex_en": "The Ark of HaShem stayed in the house of Obed-edom the Gittite for three months, and HaShem blessed Obed-edom and all his house — the visible blessing is the proof that the danger is not in the Ark but in how one approaches it."
+   },
+   {
+    "he": "חברון",
+    "tr": "Chevron",
+    "en": "Hebron",
+    "def": "The city where David first ruled over Judah.",
+    "ex_he": "מה עשה אבנר בחברון לפני ששולח בשלום?",
+    "ex_en": "What did Abner do in Hebron before he was sent away in peace?"
+   },
+   {
+    "he": "ירושלים",
+    "tr": "Yerushalayim",
+    "en": "Jerusalem",
+    "def": "The city David conquered and made his capital.",
+    "ex_he": "ירושלים — מצודת ציון, היא עיר דוד",
+    "ex_en": "Jerusalem — the fortress of Zion, which is the City of David"
+   },
+   {
+    "he": "ציון",
+    "tr": "Tziyon",
+    "en": "Zion",
+    "def": "The fortress David captured, called the City of David.",
+    "ex_he": "ירושלים — מצודת ציון, היא עיר דוד",
+    "ex_en": "Jerusalem — the fortress of Zion, which is the City of David"
+   },
+   {
+    "he": "יבוסי",
+    "tr": "Yevusi",
+    "en": "Jebusites",
+    "def": "The people who lived in Jerusalem before David.",
+    "ex_he": "דוד לכד את מצודת ציון מיד היבוסי, ישב בה וקרא לה עיר דוד ובנה סביב.",
+    "ex_en": "David captured the fortress of Zion from the Jebusites, lived in it, called it the City of David, and built around it."
+   },
+   {
+    "he": "עוזה",
+    "tr": "Uzah",
+    "en": "Uzzah",
+    "def": "The man who touched the Ark and died.",
+    "ex_he": "היכן נשאר הארון שלושה חודשים אחרי מות עוזה?",
+    "ex_en": "Where did the Ark stay for three months after Uzzah died?"
+   },
+   {
+    "he": "עובד אדום",
+    "tr": "Oved Edom",
+    "en": "Obed-edom",
+    "def": "The man whose house was blessed while the Ark stayed there.",
+    "ex_he": "מדוע מוקם הארון בבית עובד אדום הגיתי שלושה חודשים?",
+    "ex_en": "Why was the Ark placed in the house of Obed-edom the Gittite for three months?"
+   },
+   {
+    "he": "אבנר",
+    "tr": "Avner",
+    "en": "Abner",
+    "def": "Saul's army commander, who later joined David and was killed by Joab.",
+    "ex_he": "מה אמר אבנר לעשהאל הרודף פעמיים?",
+    "ex_en": "What did Abner say twice to Asahel, who was chasing him?"
+   },
+   {
+    "he": "יואב",
+    "tr": "Yo'av",
+    "en": "Joab",
+    "def": "David's army commander, son of Zeruiah.",
+    "ex_he": "מה הציע אבנר ליואב ליד ברכת גבעון?",
+    "ex_en": "What did Abner suggest to Joab by the pool of Gibeon?"
+   },
+   {
+    "he": "נתן",
+    "tr": "Natan",
+    "en": "Nathan",
+    "def": "The prophet who rebuked David with the parable of the lamb.",
+    "ex_he": "מה אמר דוד מיד אחרי תוכחת נתן?",
+    "ex_en": "What did David say right after Nathan's rebuke?"
+   },
+   {
+    "he": "משל",
+    "tr": "mashal",
+    "en": "parable",
+    "def": "A short story that teaches a lesson about something else.",
+    "ex_he": "מה סיפר נתן הנביא לדוד במשל כבשת הרש?",
+    "ex_en": "What did Nathan the prophet tell David in the parable of the poor man's lamb?"
+   },
+   {
+    "he": "כבשה",
+    "tr": "kivsah",
+    "en": "lamb",
+    "def": "A young female sheep; the poor man's only lamb in Nathan's parable.",
+    "ex_he": "חרה אפו מאוד ואמר: ״חי ה׳ כי בן מוות האיש העושה זאת, ואת הכבשה ישלם ארבעתיים״",
+    "ex_en": "He became very angry and said: \"חי ה׳ כי בן מות האיש העשה זאת, ואת הכבשה ישלם ארבעתים\" (As HaShem lives, the man who did this deserves to die, and he must pay for the lamb four times over)"
+   },
+   {
+    "he": "בת שבע",
+    "tr": "Bat Sheva",
+    "en": "Bathsheba",
+    "def": "Uriah's wife, who later became Solomon's mother.",
+    "ex_he": "מה הייתה הודעת בת שבע לדוד, ואיך נמסרה?",
+    "ex_en": "What was Bathsheba's message to David, and how was it sent?"
+   },
+   {
+    "he": "אוריה",
+    "tr": "Uriyah",
+    "en": "Uriah",
+    "def": "Uriah the Hittite, a loyal soldier whom David sent to his death.",
+    "ex_he": "מהו ההיפוך המוסרי בין דוד לבין אוריה החתי בפרק יא?",
+    "ex_en": "What is the moral reversal between David and Uriah the Hittite in chapter 11?"
+   },
+   {
+    "he": "מפיבושת",
+    "tr": "Mefivoshet",
+    "en": "Mephibosheth",
+    "def": "Jonathan's son, who ate at David's table.",
+    "ex_he": "מי היה בנו הצעיר של מפיבושת?",
+    "ex_en": "Who was Mephibosheth's young son?"
+   },
+   {
+    "he": "חסד",
+    "tr": "chesed",
+    "en": "kindness",
+    "def": "Doing good for someone beyond what you must.",
+    "ex_he": "מה ניתן להסיק מהעמדת פרק ח (כיבושים) בין פרק ז (הבטחה) לפרק ט (חסד)?",
+    "ex_en": "What can we infer from placing chapter 8 (conquests) between chapter 7 (the promise) and chapter 9 (kindness)?"
+   },
+   {
+    "he": "אפוד",
+    "tr": "efod",
+    "en": "ephod",
+    "def": "A linen garment David wore when he danced before the Ark.",
+    "ex_he": "ודוד מכרכר בכל עז לפני ה׳, ודוד חגור אפוד בד — ונקלתי עוד מזאת והייתי שפל בעיני: התשובה למיכל היא תמצית תאולוגיית המעמד של הפרק.",
+    "ex_en": "David danced with all his strength before HaShem, and David was wearing a linen ephod — \"I will make myself even lower than this and be humble in my own eyes\": the answer to Michal is the summary of the chapter's view of status before God."
+   },
+   {
+    "he": "חירם",
+    "tr": "Chiram",
+    "en": "Hiram",
+    "def": "The king of Tyre who sent cedar wood to build David's house.",
+    "ex_he": "איזו ברכה נאמרה לדוד על ידי מלך צור חירם?",
+    "ex_en": "What gift did Hiram, king of Tyre, give David?"
+   },
+   {
+    "he": "תוכחה",
+    "tr": "tochechah",
+    "en": "rebuke",
+    "def": "Telling someone clearly that they did wrong.",
+    "ex_he": "במה מאשים נתן את דוד בלב התוכחה הגלויה?",
+    "ex_en": "What does Nathan accuse David of at the heart of his open rebuke?"
+   },
+   {
+    "he": "עד עולם",
+    "tr": "ad olam",
+    "en": "forever",
+    "def": "For all time; HaShem promised David a kingdom forever.",
+    "ex_he": "מדוע כפול הביטוי ״עד עולם\" בתפילת דוד ובדברי נתן?",
+    "ex_en": "Why is the phrase \"עד עולם\" (forever) repeated in David's prayer and in Nathan's words?"
+   }
+  ],
+  "nav-end": [
+   {
+    "he": "ברכה",
+    "tr": "brachah",
+    "en": "blessing",
+    "def": "Good words asking HaShem to do good for someone.",
+    "ex_he": "הכושי אומר את האמת בלשון ברכה־קללה: שפטך ה׳ מיד כל הקמים עליך, ומי שיהיה כנער הם אויביך — אבל המלך שומע רק מילה אחת: כנער. הנוסח הדיפלומטי של הרץ השני הוא שהופך את החדר לאבל",
+    "ex_en": "The Cushite tells the truth in words of blessing and curse: HaShem has judged for you against all who rose up against you, and those who will be like the young man are your enemies — but the king hears only one word: \"like the young man.\" The diplomatic wording of the second runner is what turns the room into mourning"
+   },
+   {
+    "he": "משיחה",
+    "tr": "meshichah",
+    "en": "anointing",
+    "def": "Pouring oil on the head to choose a king.",
+    "ex_he": "הבנים בוחרים במרכבה, סוסים וחמישים רצים — כלי התהילה הצבאית של אזהרת שמואל; והיורש החוקי רוכב על פרדת המלך האישית, בלי צבא, עם כהן ונביא וקרן שמן: הספר שם את שני כלי הרכב זה מול זה כשני מודלים של עלייה לשלטון — הצגה מול משיחה",
+    "ex_en": "The sons choose a chariot, horses, and fifty runners — the tools of military glory from Samuel's warning; and the lawful heir rides on the king's personal mule, without an army, with a Kohen, a prophet, and a horn of oil: the book puts the two vehicles opposite each other as two models of rising to power — a show against an anointing"
+   },
+   {
+    "he": "אבשלום",
+    "tr": "Avshalom",
+    "en": "Absalom",
+    "def": "David's son, who rebelled against him.",
+    "ex_he": "מה היה סופו של אבשלום בקרב?",
+    "ex_en": "What was Absalom's end in the battle?"
+   },
+   {
+    "he": "מרד",
+    "tr": "mered",
+    "en": "rebellion",
+    "def": "Rising up against a king to take his rule.",
+    "ex_he": "מהו ההבדל בין מרד אבשלום לבין מרד שבע בן בכרי?",
+    "ex_en": "What is the difference between Absalom's rebellion and the rebellion of Sheba son of Bichri?"
+   },
+   {
+    "he": "יער אפרים",
+    "tr": "Ya'ar Efrayim",
+    "en": "forest of Ephraim",
+    "def": "The forest where Absalom's army was defeated.",
+    "ex_he": "המלחמה הייתה ביער אפרים, והיער עצמו הכה באנשי אבשלום יותר מהחרב.",
+    "ex_en": "The war was in the forest of Ephraim, and the forest itself struck down more of Absalom's men than the sword did."
+   },
+   {
+    "he": "אחיתופל",
+    "tr": "Achitofel",
+    "en": "Ahithophel",
+    "def": "Absalom's wise adviser, whose advice was rejected.",
+    "ex_he": "מה עשה אחיתופל כשראה שעצתו לא נעשתה?",
+    "ex_en": "What did Ahithophel do when he saw that his advice was not followed?"
+   },
+   {
+    "he": "חושי",
+    "tr": "Chushai",
+    "en": "Hushai",
+    "def": "David's friend who broke Ahithophel's advice from the inside.",
+    "ex_he": "מהו ליבה של עצת חושי החלופית?",
+    "ex_en": "What is the heart of Hushai's other advice?"
+   },
+   {
+    "he": "עצה",
+    "tr": "etzah",
+    "en": "advice",
+    "def": "A suggestion about what to do.",
+    "ex_he": "איזו עצה נתן אחיתופל לאבשלום לתקוף את דוד בליל הבריחה?",
+    "ex_en": "What advice did Ahithophel give Absalom about attacking David on the night of the escape?"
+   },
+   {
+    "he": "שמעי",
+    "tr": "Shim'i",
+    "en": "Shimei",
+    "def": "The man from Saul's family who cursed David as he fled.",
+    "ex_he": "מה קילל שמעי, ובאיזה נוסח?",
+    "ex_en": "What did Shimei curse, and in what words?"
+   },
+   {
+    "he": "ברזילי",
+    "tr": "Barzilai",
+    "en": "Barzillai",
+    "def": "The old man from Gilead who fed David in Mahanaim.",
+    "ex_he": "מה בדיוק ביקש ברזילי במקום לבוא לירושלים?",
+    "ex_en": "What exactly did Barzillai ask for instead of coming to Jerusalem?"
+   },
+   {
+    "he": "עמשא",
+    "tr": "Amasa",
+    "en": "Amasa",
+    "def": "Absalom's army commander, whom David later appointed.",
+    "ex_he": "מה עשה האיש שעמד אצל גופת עמשא בדרך?",
+    "ex_en": "What did the man who stood by Amasa's body on the road do?"
+   },
+   {
+    "he": "גבעונים",
+    "tr": "Giv'onim",
+    "en": "Gibeonites",
+    "def": "The people Saul harmed against an old oath.",
+    "ex_he": "מה דרשו הגבעונים כדי להתפייס על דם בית שאול?",
+    "ex_en": "What did the Gibeonites demand to make peace over the blood of Saul's house?"
+   },
+   {
+    "he": "רצפה",
+    "tr": "Ritzpah",
+    "en": "Rizpah",
+    "def": "The mother who guarded her sons' bodies on the rock.",
+    "ex_he": "מתי ישבה רצפה על השק ומתי יכלו לקבור?",
+    "ex_en": "When did Rizpah sit on the sackcloth, and when could they bury them?"
+   },
+   {
+    "he": "מפקד",
+    "tr": "mifkad",
+    "en": "census",
+    "def": "A count of all the people.",
+    "ex_he": "מדוע נחשב המפקד לחטא, כפי שעולה מהסיפור עצמו?",
+    "ex_en": "Why was the census considered a sin, as the story itself shows?"
+   },
+   {
+    "he": "מגפה",
+    "tr": "magefah",
+    "en": "plague",
+    "def": "A deadly sickness that spreads among many people.",
+    "ex_he": "כמה מתו במגפה, והיכן נעצרה?",
+    "ex_en": "How many died in the plague, and where was it stopped?"
+   },
+   {
+    "he": "גורן",
+    "tr": "goren",
+    "en": "threshing floor",
+    "def": "A flat place for separating grain; David bought Araunah's.",
+    "ex_he": "על יד גורן ארונה היבוסי בירושלים",
+    "ex_en": "By the threshing floor of Araunah the Jebusite in Jerusalem"
+   },
+   {
+    "he": "ארונה",
+    "tr": "Aravnah",
+    "en": "Araunah",
+    "def": "The Jebusite whose threshing floor became the place of the altar.",
+    "ex_he": "על יד גורן ארונה היבוסי בירושלים",
+    "ex_en": "By the threshing floor of Araunah the Jebusite in Jerusalem"
+   },
+   {
+    "he": "גד",
+    "tr": "Gad",
+    "en": "Gad",
+    "def": "The prophet who gave David three choices of punishment.",
+    "ex_he": "אילו שלושה עונשים הציע גד הנביא לדוד לבחור מהם?",
+    "ex_en": "Which three punishments did Gad the prophet offer David to choose from?"
+   },
+   {
+    "he": "שלמה",
+    "tr": "Shlomo",
+    "en": "Solomon",
+    "def": "David's son, who became king after him.",
+    "ex_he": "מה ציווה דוד מיד עם המלכת שלמה?",
+    "ex_en": "What did David command right away to make Solomon king?"
+   },
+   {
+    "he": "אדוניה",
+    "tr": "Adoniyah",
+    "en": "Adonijah",
+    "def": "David's son who tried to make himself king.",
+    "ex_he": "מה עשה אדוניה כששמע ששלמה הומלך?",
+    "ex_en": "What did Adonijah do when he heard that Solomon had been made king?"
+   },
+   {
+    "he": "גיחון",
+    "tr": "Gichon",
+    "en": "Gihon",
+    "def": "The spring where Solomon was anointed king.",
+    "ex_he": "מה עשה דוד בגיחון של מלכים בעניין אבישג — ומה מלמדת שתיקתו של הפרק עליה?",
+    "ex_en": "What did David do at the Gihon in Kings regarding Abishag — and what does the chapter's silence about her teach?"
+   },
+   {
+    "he": "צוואה",
+    "tr": "tzava'ah",
+    "en": "last instructions",
+    "def": "What a person tells their family to do before they die.",
+    "ex_he": "איזו התאמה נכונה בין שלוש פקודות הצוואה?",
+    "ex_en": "Which match among the three orders of the last instructions is correct?"
+   },
+   {
+    "he": "שופר",
+    "tr": "shofar",
+    "en": "shofar",
+    "def": "A ram's horn blown at important moments.",
+    "ex_he": "בניהו ענה ״אמן״ — וכל ירושלים רעדה מקול השופר ושמחת העם ונגינת החלילים.",
+    "ex_en": "Benaiah answered \"Amen\" — and all Jerusalem shook with the sound of the shofar, the joy of the people, and the playing of flutes."
+   },
+   {
+    "he": "מזבח",
+    "tr": "mizbe'ach",
+    "en": "altar",
+    "def": "The place where sacrifices are offered.",
+    "ex_he": "מדוע מסתיים שמואל ב במזבח פרטי בגורן ולא במות דוד?",
+    "ex_en": "Why does Samuel II end with a private altar at a threshing floor and not with David's death?"
+   }
+  ]
+ }
+}

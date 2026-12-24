@@ -1,0 +1,603 @@
+{
+ "subject": "tefilla",
+ "topics": {
+  "tef-shachar": [
+   {
+    "he": "תפילה",
+    "tr": "Tefillah",
+    "en": "prayer",
+    "def": "Talking to God: thanking, praising, and asking.",
+    "ex_he": "נטילת ידיים של שחרית היא הכנה של טהרה ליום חדש של תפילה ומצוות.",
+    "ex_en": "Washing hands in the morning is a preparation of purity for a new day of prayer and mitzvot."
+   },
+   {
+    "he": "ברכה",
+    "tr": "Bracha",
+    "en": "bracha",
+    "def": "A blessing: a short sentence that thanks or praises God.",
+    "ex_he": "הברכה חותמת בהודאה: ״ברוך אתה ה׳, המחזיר נשמות לפגרים מתים״.",
+    "ex_en": "The bracha ends with thanks: \"ברוך אתה ה׳, המחזיר נשמות לפגרים מתים\" (Blessed are You, HaShem, who returns souls to lifeless bodies)."
+   },
+   {
+    "he": "ברכות השחר",
+    "tr": "Birchot hashachar",
+    "en": "Birchot Hashachar",
+    "def": "The morning blessings that thank God for each thing we can do when we wake up.",
+    "ex_he": "יום שנפתח בתודה נמשך אחרת: ברכות השחר הן כיוון־הלב של כל היום.",
+    "ex_en": "A day that starts with thanks goes differently: Birchot Hashachar point the heart in the right direction for the whole day."
+   },
+   {
+    "he": "מודה אני",
+    "tr": "Modeh ani",
+    "en": "Modeh Ani",
+    "def": "The first words you say in the morning, thanking God for giving back your soul.",
+    "ex_he": "״מודה אני״ נאמר מיד עם ההתעוררות, עוד לפני שקמים ונטלים ידיים.",
+    "ex_en": "Modeh Ani is said right when you wake up, even before you get up and wash your hands."
+   },
+   {
+    "he": "נשמה",
+    "tr": "Neshamah",
+    "en": "soul",
+    "def": "The pure, inner life that God gives every person.",
+    "ex_he": "האדם הוא גוף ונשמה — ולכל אחד מהם הודאה משלו בסדר הבוקר.",
+    "ex_en": "A person is a body and a soul, and each has its own thanks in the morning order."
+   },
+   {
+    "he": "הודאה",
+    "tr": "Hoda'ah",
+    "en": "thanks",
+    "def": "Saying thank you to God for what we already have.",
+    "ex_he": "האדם הוא גוף ונשמה — ולכל אחד מהם הודאה משלו בסדר הבוקר.",
+    "ex_en": "A person is a body and a soul, and each has its own thanks in the morning order."
+   },
+   {
+    "he": "שבח",
+    "tr": "Shevach",
+    "en": "praise",
+    "def": "Words that tell how great and good God is.",
+    "ex_he": "ישתבח היא ברכת החתימה של פסוקי דזמרה, ובה שבחים רבים לקב\"ה.",
+    "ex_en": "Yishtabach is the closing bracha of Pesukei Dezimra, and it is full of praises for God."
+   },
+   {
+    "he": "בקשה",
+    "tr": "Bakashah",
+    "en": "request",
+    "def": "Asking God for something we need.",
+    "ex_he": "סדר היום מלמד סדר נפש: קודם הודאה על הקיים, אחר כך בקשה על החסר.",
+    "ex_en": "The order of the day teaches an order of the soul: first thanks for what you have, then a request for what is missing."
+   },
+   {
+    "he": "פסוקי דזמרה",
+    "tr": "Pesukei dezimra",
+    "en": "Pesukei Dezimra",
+    "def": "The psalms of praise said in Shacharit before the Shema and the Amidah.",
+    "ex_he": "ישתבח היא ברכת החתימה של פסוקי דזמרה, ובה שבחים רבים לקב\"ה.",
+    "ex_en": "Yishtabach is the closing bracha of Pesukei Dezimra, and it is full of praises for God."
+   },
+   {
+    "he": "תהילים",
+    "tr": "Tehillim",
+    "en": "Tehillim",
+    "def": "The book of Psalms, songs of praise mostly by King David.",
+    "ex_he": "פסוקי דזמרה בנויים בעיקר ממזמורי תהילים — ספר השבח של דוד המלך.",
+    "ex_en": "Pesukei Dezimra is built mostly from psalms in Tehillim, the book of praise by King David."
+   },
+   {
+    "he": "מזמור",
+    "tr": "Mizmor",
+    "en": "psalm",
+    "def": "One song or chapter from the book of Tehillim.",
+    "ex_he": "״אשרי יושבי ביתך״ הוא פתיחה למזמור קמ״ה — ״תהילה לדוד״.",
+    "ex_en": "\"אשרי יושבי ביתך\" (Happy are those who dwell in Your house) is the opening to Psalm 145, \"תהילה לדוד\" (A praise of David)."
+   },
+   {
+    "he": "נטילת ידיים",
+    "tr": "Netilat yadayim",
+    "en": "washing hands",
+    "def": "Pouring water over your hands as a mitzvah before praying or eating bread.",
+    "ex_he": "ברכת נטילת הידיים היא ״אשר קדשנו במצותיו וצונו על נטילת ידיים״.",
+    "ex_en": "The bracha for washing hands is \"אשר קדשנו במצותיו וצונו על נטילת ידיים\" (who made us holy with His mitzvot and commanded us about washing the hands)."
+   },
+   {
+    "he": "ברכות התורה",
+    "tr": "Birchot hatorah",
+    "en": "brachot over the Torah",
+    "def": "The blessings said each morning for the gift of the Torah.",
+    "ex_he": "ברכות התורה הן: ״לעסוק בדברי תורה״, ״והערב נא״ ו״אשר בחר בנו״.",
+    "ex_en": "The brachot over the Torah are: \"לעסוק בדברי תורה\" (to busy ourselves with words of Torah), \"והערב נא\" (please make sweet), and \"אשר בחר בנו\" (who chose us)."
+   },
+   {
+    "he": "סידור",
+    "tr": "Siddur",
+    "en": "siddur",
+    "def": "The prayer book that holds the order of the prayers.",
+    "ex_he": "מזמור ל׳ — ״מזמור שיר חנוכת הבית לדוד״ — נאמר בשחרית לפני ״ברוך שאמר״ בסידורים רבים.",
+    "ex_en": "Psalm 30, \"מזמור שיר חנוכת הבית לדוד\" (A psalm, a song for the dedication of the House, by David), is said in Shacharit before Baruch She'amar in many siddurim (prayer books)."
+   },
+   {
+    "he": "כוונה",
+    "tr": "Kavanah",
+    "en": "kavanah",
+    "def": "Focusing your heart and mind on what you are saying.",
+    "ex_he": "כוונה בפסוק אחד פותחת את הלב לכל התפילה — איכות קודמת לכמות גם בשבח.",
+    "ex_en": "Kavanah in one verse opens the heart to the whole prayer: quality comes before quantity, in praise too."
+   },
+   {
+    "he": "שחרית",
+    "tr": "Shacharit",
+    "en": "Shacharit",
+    "def": "The morning prayer.",
+    "ex_he": "שחרית מטפסת במדרגות: מהודאה אישית, לשבח רחב, לקבלת מלכות, ולשיחה בעמידה.",
+    "ex_en": "Shacharit climbs like stairs: from personal thanks, to wide praise, to accepting God as King, to a conversation with Him in the Amidah."
+   },
+   {
+    "he": "דוד המלך",
+    "tr": "David hamelech",
+    "en": "King David",
+    "def": "The king of Israel who wrote most of the psalms.",
+    "ex_he": "פסוקי דזמרה בנויים בעיקר ממזמורי תהילים — ספר השבח של דוד המלך.",
+    "ex_en": "Pesukei Dezimra is built mostly from psalms in Tehillim, the book of praise by King David."
+   },
+   {
+    "he": "שירת הים",
+    "tr": "Shirat hayam",
+    "en": "Shirat Hayam",
+    "def": "The song Moses and Israel sang after the Red Sea split.",
+    "ex_he": "רוב פסוקי דזמרה הם מזמורי דוד; שירת הים היא שירתם של משה וישראל על הנס ההיסטורי.",
+    "ex_en": "Most of Pesukei Dezimra is psalms by David; Shirat Hayam is the song of Moses and Israel about the historic miracle."
+   },
+   {
+    "he": "חכמים",
+    "tr": "Chachamim",
+    "en": "Sages",
+    "def": "The great Torah teachers who set the prayers and laws.",
+    "ex_he": "חכמים סידרו את הברכות לפי מהלך הקימה הטבעי — כל שלב בבוקר מקבל הודאה משלו.",
+    "ex_en": "The Sages arranged the brachot by the natural steps of getting up, so each stage of the morning gets its own thanks."
+   },
+   {
+    "he": "הקב\"ה",
+    "tr": "Hakadosh baruch hu",
+    "en": "God",
+    "def": "\"The Holy One, blessed be He,\" a name for God.",
+    "ex_he": "\"אלוקי, נשמה שנתת בי טהורה היא\" — תפילת בוקר על מתנת הנשמה והאמון שהקב\"ה נותן בנו.",
+    "ex_en": "\"אלוקי, נשמה שנתת בי טהורה היא\" (My God, the soul You placed in me is pure) is a morning prayer about the gift of the soul and the trust God shows in us."
+   },
+   {
+    "he": "אשר יצר",
+    "tr": "Asher yatzar",
+    "en": "Asher Yatzar",
+    "def": "The bracha that thanks God for a body that works properly.",
+    "ex_he": "\"אשר יצר\" היא פסגת ההודאה על הגוף: פתחים ונקבים שפועלים בדיוק — ואין דבר מובן מאליו.",
+    "ex_en": "Asher Yatzar is the peak of thanks for the body: openings and passages that work exactly right, and nothing is to be taken for granted."
+   },
+   {
+    "he": "ישתבח",
+    "tr": "Yishtabach",
+    "en": "Yishtabach",
+    "def": "The bracha that closes Pesukei Dezimra.",
+    "ex_he": "ישתבח היא ברכת החתימה של פסוקי דזמרה, ובה שבחים רבים לקב\"ה.",
+    "ex_en": "Yishtabach is the closing bracha of Pesukei Dezimra, and it is full of praises for God."
+   },
+   {
+    "he": "ברוך שאמר",
+    "tr": "Baruch she'amar",
+    "en": "Baruch She'amar",
+    "def": "The bracha that opens Pesukei Dezimra.",
+    "ex_he": "כל יחידת תפילה תתחם בברכות: \"ברוך שאמר\" פותחת את השבח ו\"ישתבח\" חותמת אותו.",
+    "ex_en": "Each unit of prayer is framed by brachot: Baruch She'amar opens the praise and Yishtabach closes it."
+   },
+   {
+    "he": "אשרי",
+    "tr": "Ashrei",
+    "en": "Ashrei",
+    "def": "Psalm 145, a praise in alef-bet order said every day.",
+    "ex_he": "אשרי הוא מזמור אלפביתי של שבח: ה׳ טוב לכל, קרוב לכל קוראיו, ומשביע לכל חי.",
+    "ex_en": "Ashrei is an alphabetical psalm of praise: HaShem is good to all, close to all who call to Him, and satisfies every living thing."
+   }
+  ],
+  "tef-shacharit": [
+   {
+    "he": "קריאת שמע",
+    "tr": "Kri'at shema",
+    "en": "Shema",
+    "def": "The declaration that HaShem is One, said morning and evening.",
+    "ex_he": "קריאת שמע היא ההכרזה על ייחוד ה׳, ונאמרת בשחרית ובערבית.",
+    "ex_en": "Kriat Shema is the declaration that HaShem is One, and it is said in Shacharit and in Ma'ariv."
+   },
+   {
+    "he": "עמידה",
+    "tr": "Amidah",
+    "en": "Amidah",
+    "def": "The central prayer, said standing quietly before God.",
+    "ex_he": "הסדר רגשי: שבח, בקשה מסודרת, עמידה — ואז שפיכת הלב בתחינה.",
+    "ex_en": "The order follows the emotions: praise, orderly requests, the Amidah, and then pouring out the heart in pleading."
+   },
+   {
+    "he": "שמונה עשרה",
+    "tr": "Shmoneh esrei",
+    "en": "Shemoneh Esrei",
+    "def": "Another name for the Amidah (\"eighteen\"), though it has nineteen brachot.",
+    "ex_he": "בעמידת חול תשע־עשרה ברכות, אף ששמה ״שמונה עשרה״ — כי ברכה אחת נוספה מאוחר יותר.",
+    "ex_en": "The weekday Amidah has nineteen brachot, even though it is called Shemoneh Esrei (eighteen), because one bracha was added later."
+   },
+   {
+    "he": "חזרת הש\"ץ",
+    "tr": "Chazarat hashatz",
+    "en": "repetition",
+    "def": "When the prayer leader says the Amidah again out loud for everyone.",
+    "ex_he": "בקדושה אנו אומרים עם המלאכים את שבחם — וזו שיאה של חזרת הש״ץ בעמידה.",
+    "ex_en": "In Kedushah we say the angels' praise together with them, and it is the high point of the chazzan's repetition of the Amidah."
+   },
+   {
+    "he": "קדושה",
+    "tr": "Kedushah",
+    "en": "Kedushah",
+    "def": "The part of the repetition where everyone says \"Holy, holy, holy\" together.",
+    "ex_he": "בקדושה אנו אומרים עם המלאכים את שבחם — וזו שיאה של חזרת הש״ץ בעמידה.",
+    "ex_en": "In Kedushah we say the angels' praise together with them, and it is the high point of the chazzan's repetition of the Amidah."
+   },
+   {
+    "he": "קדיש",
+    "tr": "Kaddish",
+    "en": "Kaddish",
+    "def": "An Aramaic prayer that makes God's name holy, said with a minyan.",
+    "ex_he": "הקדיש מגדיל ומקדש את שם ה׳ בציבור, ומסמן מעברים בין חלקי התפילה.",
+    "ex_en": "The Kaddish makes HaShem's name great and holy in public, and marks the transitions between parts of the prayer."
+   },
+   {
+    "he": "מניין",
+    "tr": "Minyan",
+    "en": "minyan",
+    "def": "A group of ten needed for some public prayers.",
+    "ex_he": "החזרה הופכת את התפילה האישית לתפילת רבים אחת — ובה אומרים את הדברים הצריכים מניין.",
+    "ex_en": "The repetition turns personal prayer into one prayer of the many, and in it you say the parts that need a minyan."
+   },
+   {
+    "he": "ברכת כהנים",
+    "tr": "Birkat kohanim",
+    "en": "Birkat Kohanim",
+    "def": "The Priestly Blessing the Kohanim give the people.",
+    "ex_he": "לחש = תפילה אישית; חזרה = תפילה ציבורית בקול, הכוללת קדושה וברכת כהנים.",
+    "ex_en": "Silent = personal prayer; repetition = public prayer out loud, which includes Kedushah and Birkat Kohanim."
+   },
+   {
+    "he": "כהן",
+    "tr": "Kohen",
+    "en": "Kohen",
+    "def": "A descendant of Aaron the priest; he gets the first aliyah.",
+    "ex_he": "בשני ובחמישי עולים שלושה: כהן, לוי וישראל.",
+    "ex_en": "On Monday and Thursday three are called up: a Kohen, a Levi, and a Yisrael."
+   },
+   {
+    "he": "קריאת התורה",
+    "tr": "Kri'at hatorah",
+    "en": "Torah reading",
+    "def": "Reading from the Torah scroll in the synagogue.",
+    "ex_he": "קריאת התורה בציבור: שני, חמישי, שבת, חגים, ראש חודש וצומות.",
+    "ex_en": "The public Torah reading: Monday, Thursday, Shabbat, holidays, Rosh Chodesh, and fast days."
+   },
+   {
+    "he": "ספר התורה",
+    "tr": "Sefer torah",
+    "en": "Torah scroll",
+    "def": "The handwritten scroll of the Torah.",
+    "ex_he": "מה אומרים כשמגביהים את ספר התורה לפני הציבור?",
+    "ex_en": "What do people say when the Torah scroll is lifted up before the congregation?"
+   },
+   {
+    "he": "תחנון",
+    "tr": "Tachanun",
+    "en": "Tachanun",
+    "def": "A prayer asking for mercy after the Amidah on regular weekdays.",
+    "ex_he": "הקדיש גדל עם התפילה: מעברים קצרים באמצע — ובקשת קבלה מלאה אחרי העמידה והתחנון.",
+    "ex_en": "The Kaddish grows with the prayer: short transitions in the middle, and a full request for acceptance after the Amidah and Tachanun."
+   },
+   {
+    "he": "טלית",
+    "tr": "Tallit",
+    "en": "tallit",
+    "def": "The prayer shawl with tzitzit on its corners.",
+    "ex_he": "ברכת הטלית: ״אשר קדשנו במצותיו וצונו להתעטף בציצית״.",
+    "ex_en": "The bracha for the tallit: \"אשר קדשנו במצותיו וצונו להתעטף בציצית\" (who made us holy with His mitzvot and commanded us to wrap ourselves in tzitzit)."
+   },
+   {
+    "he": "תפילין",
+    "tr": "Tefillin",
+    "en": "tefillin",
+    "def": "Leather boxes with Torah passages, worn on the arm and head.",
+    "ex_he": "על תפילין של יד מברכים ״אשר קדשנו במצותיו וצונו להניח תפילין״.",
+    "ex_en": "Over the tefillin for the arm you say \"אשר קדשנו במצותיו וצונו להניח תפילין\" (who made us holy with His mitzvot and commanded us to put on tefillin)."
+   },
+   {
+    "he": "ציצית",
+    "tr": "Tzitzit",
+    "en": "tzitzit",
+    "def": "The strings on the corners of a tallit that remind us of the mitzvot.",
+    "ex_he": "ברכת הטלית: ״אשר קדשנו במצותיו וצונו להתעטף בציצית״.",
+    "ex_en": "The bracha for the tallit: \"אשר קדשנו במצותיו וצונו להתעטף בציצית\" (who made us holy with His mitzvot and commanded us to wrap ourselves in tzitzit)."
+   },
+   {
+    "he": "מלאכים",
+    "tr": "Mal'achim",
+    "en": "angels",
+    "def": "God's heavenly messengers who praise Him.",
+    "ex_he": "בקדושה אנו אומרים עם המלאכים את שבחם — וזו שיאה של חזרת הש״ץ בעמידה.",
+    "ex_en": "In Kedushah we say the angels' praise together with them, and it is the high point of the chazzan's repetition of the Amidah."
+   },
+   {
+    "he": "גאולה",
+    "tr": "Ge'ulah",
+    "en": "redemption",
+    "def": "Being set free and saved by God, like the Exodus from Egypt.",
+    "ex_he": "הסדר: ברכות שמע, קריאת שמע, ומיד אחריה העמידה — \"סמוך גאולה לתפילה\".",
+    "ex_en": "The order: the brachot of the Shema, the Shema, and right after it the Amidah: \"סמוך גאולה לתפילה\" (join redemption to prayer)."
+   },
+   {
+    "he": "בית הכנסת",
+    "tr": "Beit knesset",
+    "en": "synagogue",
+    "def": "The place where the community prays together.",
+    "ex_he": "התפילה מסתיימת לא בבקשה אלא במשימה: לצאת מבית הכנסת אל עולם שצריך תיקון.",
+    "ex_en": "The prayer ends not with a request but with a mission: to go out of the synagogue into a world that needs repair."
+   },
+   {
+    "he": "מלכות שמים",
+    "tr": "Malchut shamayim",
+    "en": "rule of Heaven",
+    "def": "Accepting God as our King.",
+    "ex_he": "כדי להתרכז ולקבל עול מלכות שמים בלי הסחות — מנהג של כוונה עמוקה",
+    "ex_en": "To concentrate and accept the rule of Heaven without distractions: a custom of deep kavanah"
+   },
+   {
+    "he": "בלחש",
+    "tr": "Belachash",
+    "en": "silent",
+    "def": "Said quietly, so only your lips move.",
+    "ex_he": "הציבור מתפלל בלחש, ואז שליח הציבור חוזר בקול — ובקדושה כולם עונים יחד.",
+    "ex_en": "The congregation prays silently, then the chazzan (prayer leader) repeats it out loud, and in Kedushah everyone answers together."
+   },
+   {
+    "he": "עלינו",
+    "tr": "Aleinu",
+    "en": "Aleinu",
+    "def": "The prayer at the end of the service about repairing the world.",
+    "ex_he": "שחרית היא מסע נפשי שלם: מי שצעד בו מגיע ל״עלינוׅ״ עם לב מלא ותפקיד ביד.",
+    "ex_en": "Shacharit is a whole journey of the soul: someone who walks it arrives at Aleinu with a full heart and a job in hand."
+   },
+   {
+    "he": "ברכו",
+    "tr": "Barchu",
+    "en": "Barchu",
+    "def": "The leader's call that opens the brachot of the Shema.",
+    "ex_he": "״ונקדשתי בתוך בני ישראל״ — שם ה׳ מתקדש בתוך ציבור, ולכן קדושה, קדיש וברכו נאמרים בעשרה.",
+    "ex_en": "\"ונקדשתי בתוך בני ישראל\" (I shall be made holy among the people of Israel): HaShem's name is made holy within a congregation, so Kedushah, Kaddish, and Barchu are said with ten."
+   },
+   {
+    "he": "שליח הציבור",
+    "tr": "Shaliach hatzibbur",
+    "en": "chazzan",
+    "def": "The prayer leader who prays out loud for the congregation.",
+    "ex_he": "הציבור מתפלל בלחש, ואז שליח הציבור חוזר בקול — ובקדושה כולם עונים יחד.",
+    "ex_en": "The congregation prays silently, then the chazzan (prayer leader) repeats it out loud, and in Kedushah everyone answers together."
+   },
+   {
+    "he": "ברכת אבות",
+    "tr": "Birkat avot",
+    "en": "Avot",
+    "def": "The first bracha of the Amidah, about Abraham, Isaac, and Jacob.",
+    "ex_he": "מגן אברהם (ברכת אבות)",
+    "ex_en": "\"מגן אברהם\" (Magen Avraham: Shield of Abraham), the bracha of Avot (the forefathers)"
+   },
+   {
+    "he": "מודים",
+    "tr": "Modim",
+    "en": "Modim",
+    "def": "The bracha of thanks near the end of the Amidah.",
+    "ex_he": "הגוף משתתף בתפילה: כורעים ב״ברוך״ וזוקפים בשם ה׳ — בפתיחה וב״מודים״.",
+    "ex_en": "The body takes part in prayer: you bow at \"ברוך\" (Baruch: Blessed) and stand up straight at HaShem's name, at the opening and at Modim."
+   }
+  ],
+  "tef-birkas": [
+   {
+    "he": "ברכת המזון",
+    "tr": "Birkat hamazon",
+    "en": "Birkat Hamazon",
+    "def": "The blessings said after a meal with bread.",
+    "ex_he": "ברכת המזון היא מצווה מהתורה: לאכול, לשבוע — ולברך.",
+    "ex_en": "Birkat Hamazon is a mitzvah from the Torah: to eat, to be satisfied, and to bless."
+   },
+   {
+    "he": "זימון",
+    "tr": "Zimun",
+    "en": "zimun",
+    "def": "The invitation to bless together when three or more ate.",
+    "ex_he": "הזימון גמיש: שמחה של מצווה נכנסת לתוך נוסח ההזמנה לברך.",
+    "ex_en": "The zimun is flexible: the joy of a mitzvah enters the wording of the invitation to bless."
+   },
+   {
+    "he": "שבת",
+    "tr": "Shabbat",
+    "en": "Shabbat",
+    "def": "The holy day of rest, the seventh day.",
+    "ex_he": "סדר הערב: תפילות קבלת השבת, קידוש — ורק אז המוציא וסעודה.",
+    "ex_en": "The order of the evening: the prayers of Kabbalat Shabbat, Kiddush, and only then Hamotzi and the meal."
+   },
+   {
+    "he": "קידוש",
+    "tr": "Kiddush",
+    "en": "Kiddush",
+    "def": "Making Shabbat holy with a blessing over wine.",
+    "ex_he": "סדר הערב: תפילות קבלת השבת, קידוש — ורק אז המוציא וסעודה.",
+    "ex_en": "The order of the evening: the prayers of Kabbalat Shabbat, Kiddush, and only then Hamotzi and the meal."
+   },
+   {
+    "he": "הבדלה",
+    "tr": "Havdalah",
+    "en": "Havdalah",
+    "def": "The ceremony that separates Shabbat from the weekday.",
+    "ex_he": "לכל פריט ברכתו: גפן ליין, מיני בשמים לריח, מאורי האש לנר — ובסוף ברכת ההבדלה.",
+    "ex_en": "Each item has its bracha: \"vine\" for wine, \"kinds of spices\" for smell, \"lights of fire\" for the candle, and at the end the bracha of Havdalah."
+   },
+   {
+    "he": "מעין שלוש",
+    "tr": "Me'ein shalosh",
+    "en": "Me'ein Shalosh",
+    "def": "One short after-bracha that sums up three brachot of Birkat Hamazon.",
+    "ex_he": "״על הגפן ועל פרי הגפן״ — ברכה מעין שלוש על היין.",
+    "ex_en": "\"על הגפן ועל פרי הגפן\" (for the vine and for the fruit of the vine): the Me'ein Shalosh bracha for wine."
+   },
+   {
+    "he": "המוציא",
+    "tr": "Hamotzi",
+    "en": "Hamotzi",
+    "def": "The bracha said before eating bread.",
+    "ex_he": "סדר הערב: תפילות קבלת השבת, קידוש — ורק אז המוציא וסעודה.",
+    "ex_en": "The order of the evening: the prayers of Kabbalat Shabbat, Kiddush, and only then Hamotzi and the meal."
+   },
+   {
+    "he": "מזונות",
+    "tr": "Mezonot",
+    "en": "mezonot",
+    "def": "Foods made from grain that are not bread, like cake.",
+    "ex_he": "אחרי מזונות ושבעת המינים מברכים את הברכה המקוצרת \"מעין שלוש\".",
+    "ex_en": "After grain foods (mezonot) and the seven species, you say the shortened bracha Me'ein Shalosh."
+   },
+   {
+    "he": "שבעת המינים",
+    "tr": "Shivat haminim",
+    "en": "seven species",
+    "def": "The seven special foods of the Land of Israel.",
+    "ex_he": "אחרי מזונות ושבעת המינים מברכים את הברכה המקוצרת \"מעין שלוש\".",
+    "ex_en": "After grain foods (mezonot) and the seven species, you say the shortened bracha Me'ein Shalosh."
+   },
+   {
+    "he": "בורא נפשות",
+    "tr": "Borei nefashot",
+    "en": "Borei Nefashot",
+    "def": "The after-bracha for most foods and for water.",
+    "ex_he": "מדרג ברור: לחם = ברכה מלאה מהתורה; מזונות = מעין שלוש; שאר מאכלים = בורא נפשות.",
+    "ex_en": "A clear ladder: bread = the full bracha from the Torah; mezonot = Me'ein Shalosh; other foods = Borei Nefashot."
+   },
+   {
+    "he": "קבלת שבת",
+    "tr": "Kabbalat shabbat",
+    "en": "Kabbalat Shabbat",
+    "def": "The prayers that welcome Shabbat on Friday night.",
+    "ex_he": "לפני ערבית של שבת אומרים קבלת שבת — מזמורים ופיוט \"לכה דודי\" לקראת שבת כלה.",
+    "ex_en": "Before Ma'ariv on Shabbat, we say Kabbalat Shabbat: psalms and the poem Lecha Dodi, welcoming Shabbat like a bride."
+   },
+   {
+    "he": "מוסף",
+    "tr": "Mussaf",
+    "en": "Mussaf",
+    "def": "The extra prayer on Shabbat and holidays.",
+    "ex_he": "שבת בבוקר: שחרית מלאה, קריאה ארוכה בתורה, ותפילת מוסף חגיגית.",
+    "ex_en": "Shabbat morning: a full Shacharit, a long Torah reading, and a festive Mussaf prayer."
+   },
+   {
+    "he": "סעודה",
+    "tr": "Se'udah",
+    "en": "meal",
+    "def": "A meal, especially one with bread.",
+    "ex_he": "סדר הערב: תפילות קבלת השבת, קידוש — ורק אז המוציא וסעודה.",
+    "ex_en": "The order of the evening: the prayers of Kabbalat Shabbat, Kiddush, and only then Hamotzi and the meal."
+   },
+   {
+    "he": "סעודה שלישית",
+    "tr": "Se'udah shlishit",
+    "en": "Seudah Shlishit",
+    "def": "The third meal on Shabbat afternoon.",
+    "ex_he": "סדר היום בנוי: תפילות הבוקר, סעודת היום, מנחה וסעודה שלישית — ובמוצאי שבת מעריב והבדלה.",
+    "ex_en": "The day is built in order: the morning prayers, the daytime meal, Mincha and Seudah Shlishit, and on Saturday night, Ma'ariv and Havdalah."
+   },
+   {
+    "he": "זמירות",
+    "tr": "Zemirot",
+    "en": "zemirot",
+    "def": "Songs sung at the Shabbat table.",
+    "ex_he": "עונג שבת: השמחה אינה רק מותרת — היא לב היום. לכן זמירות וסעודות הן חלק מהקדושה.",
+    "ex_en": "Oneg Shabbat (delight in Shabbat): joy is not only allowed, it is the heart of the day. That is why zemirot and meals are part of the holiness."
+   },
+   {
+    "he": "מים אחרונים",
+    "tr": "Mayim acharonim",
+    "en": "mayim acharonim",
+    "def": "Washing the fingertips before Birkat Hamazon.",
+    "ex_he": "לפני ברכת המזון נוהגים לרחוץ את האצבעות — ״מים אחרונים״ — כהכנה נקייה לברכה.",
+    "ex_en": "Before Birkat Hamazon it is the custom to wash the fingers, \"mayim acharonim,\" as a clean preparation for the bracha."
+   },
+   {
+    "he": "הפטרה",
+    "tr": "Haftarah",
+    "en": "haftarah",
+    "def": "A reading from the Prophets after the Torah reading.",
+    "ex_he": "המפטיר חותם: קורא סוף הפרשה ואחריה את ההפטרה בנביאים.",
+    "ex_en": "The maftir closes: he reads the end of the parashah and after it the haftarah from the Prophets."
+   },
+   {
+    "he": "ירושלים",
+    "tr": "Yerushalayim",
+    "en": "Jerusalem",
+    "def": "The holy city we pray will be rebuilt.",
+    "ex_he": "בברכת המזון ארבע ברכות: הזן, ברכת הארץ, בונה ירושלים, והטוב והמטיב.",
+    "ex_en": "Birkat Hamazon has four brachot: Hazan (who feeds), the bracha of the Land, Boneh Yerushalayim (who builds Jerusalem), and Hatov Vehametiv (who is good and does good)."
+   },
+   {
+    "he": "ארץ ישראל",
+    "tr": "Eretz yisrael",
+    "en": "Eretz Yisrael",
+    "def": "The Land of Israel.",
+    "ex_he": "מבט הסועד מתרחב: מהצלחת שלו, לארץ ישראל, לירושלים ולעם — ומסתיים באמונה בטוב תמידי.",
+    "ex_en": "The view of the person eating widens: from his own plate, to Eretz Yisrael, to Jerusalem and the people, and it ends with faith in a goodness that never stops."
+   },
+   {
+    "he": "יין",
+    "tr": "Yayin",
+    "en": "wine",
+    "def": "The drink used for Kiddush and Havdalah.",
+    "ex_he": "״על הגפן ועל פרי הגפן״ — ברכה מעין שלוש על היין.",
+    "ex_en": "\"על הגפן ועל פרי הגפן\" (for the vine and for the fruit of the vine): the Me'ein Shalosh bracha for wine."
+   },
+   {
+    "he": "בשמים",
+    "tr": "Besamim",
+    "en": "spices",
+    "def": "Sweet-smelling spices we smell at Havdalah.",
+    "ex_he": "מדרש ומנהג נפגשים: הבשמים הם ״טיפול״ ראשון בגעגוע של מוצאי שבת.",
+    "ex_en": "Midrash and custom meet: the spices are the first \"treatment\" for the longing of Saturday night."
+   },
+   {
+    "he": "לכה דודי",
+    "tr": "Lecha dodi",
+    "en": "Lecha Dodi",
+    "def": "The poem that welcomes Shabbat like a bride.",
+    "ex_he": "לפני ערבית של שבת אומרים קבלת שבת — מזמורים ופיוט \"לכה דודי\" לקראת שבת כלה.",
+    "ex_en": "Before Ma'ariv on Shabbat, we say Kabbalat Shabbat: psalms and the poem Lecha Dodi, welcoming Shabbat like a bride."
+   },
+   {
+    "he": "מלווה מלכה",
+    "tr": "Melaveh malkah",
+    "en": "Melaveh Malkah",
+    "def": "A small meal on Saturday night that escorts the Shabbat Queen.",
+    "ex_he": "מהי ״סעודת מלווה מלכה״?",
+    "ex_en": "What is the \"Melaveh Malkah\" meal?"
+   },
+   {
+    "he": "אורח",
+    "tr": "Ore'ach",
+    "en": "guest",
+    "def": "Someone eating at another family's home.",
+    "ex_he": "בסוף ברכת המזון המארח מתברך מפי אורחיו — הכרת טוב בתוך ההודאה עצמה.",
+    "ex_en": "At the end of Birkat Hamazon the host is blessed by his guests: gratitude inside the thanks itself."
+   },
+   {
+    "he": "בית המקדש",
+    "tr": "Beit hamikdash",
+    "en": "Temple",
+    "def": "The Holy Temple in Jerusalem.",
+    "ex_he": "רחמים על ישראל ובניין ירושלים ובית המקדש",
+    "ex_en": "Mercy on Israel and the rebuilding of Jerusalem and the Temple"
+   }
+  ]
+ }
+}
