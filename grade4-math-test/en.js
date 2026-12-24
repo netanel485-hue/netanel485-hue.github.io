@@ -1,7 +1,8 @@
 /* English for the fixed texts of this page (24/12/2026). Runs only in EN mode, before gen.js. Changing texts come from tr(he,en) in the scripts. */
 (function(){
   'use strict';
-  if(!window.TR||!TR.en)return;
+  var BI=!!(window.LH&&LH.mode==='bi');
+  if(!BI&&(!window.TR||!TR.en))return;
   var M={"מבחן בחשבון וגאומטריה":"Math and geometry test",
 "כיתה ד׳ · מספרים עד מיליון · שטח והיקף":"Grade 4 · numbers up to a million · area and perimeter",
 "חזרה למרכז של כיתה ד׳":"Back to the grade 4 hub",
@@ -102,6 +103,7 @@
 "🎓 מבחן חדש":"🎓 New test",
 "🖨️ הדפסה":"🖨️ Print",
 "ממשיכים! 🚀":"Continue! 🚀"};
+  if(BI){Object.keys(M).forEach(function(k){LH.pair(k,M[k]);});LH.pair('מבין מצוין','I understand it well');LH.pair('ופתרתי בקלות','and solved it easily');LH.pair('הבנתי את הרוב','I understood most of it');LH.pair('נזקקתי למעט עזרה','and needed a little help');LH.pair('נושא זה דורש','This topic needs');LH.pair('ממני תרגול נוסף','more practice');LH.pair('🚦 רמזור למידה — חלק א׳','🚦 How did it go? Part 1');LH.pair('🚦 רמזור למידה — חלק ב׳','🚦 How did it go? Part 2');LH.pair('🚦 רמזור למידה — חלק ג׳','🚦 How did it go? Part 3');LH.pair('🚦 רמזור למידה — חלק ד׳','🚦 How did it go? Part 4');return;} /* bi: small English labels (shared/lang.js) */
   function k(s){return s.replace(/\s+/g,' ').trim();}
   document.title='Math and geometry test, grade 4';
   var w=document.createTreeWalker(document.body,5,{acceptNode:function(n){return n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.nodeName)?2:1;}}),n;

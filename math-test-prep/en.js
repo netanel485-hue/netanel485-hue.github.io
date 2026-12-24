@@ -1,7 +1,8 @@
 /* English for the fixed texts of this page (24/12/2026). Runs only in EN mode, before gen.js. Changing texts come from tr(he,en) in the scripts. */
 (function(){
   'use strict';
-  if(!window.TR||!TR.en)return;
+  var BI=!!(window.LH&&LH.mode==='bi');
+  if(!BI&&(!window.TR||!TR.en))return;
   var M={
 "חזרה למרכז של כיתה ו׳": "Back to the grade 6 hub",
 "📤 שיתוף": "📤 Share",
@@ -83,6 +84,7 @@
 "14 שאלות מכל ארבעת החלקים, עם ציון ופירוט לפי חלקים": "14 questions from all four parts, with a score and results by part",
 "הערכה בנויה לפי ערכת החזרה של בית הספר (35 סוגי שאלות, 4 חלקים). בכל אחד מ־21 הנושאים יש מאגר של": "This kit is based on the school review kit (35 types of questions, 4 parts). Each of the 21 topics has a bank of",
 "🎓 מבחן מדומה חדש": "🎓 New practice test"};
+  if(BI){Object.keys(M).forEach(function(k){LH.pair(k,M[k]);});LH.pair('מבין מצוין','I understand it well');LH.pair('ופתרתי בקלות','and solved it easily');LH.pair('הבנתי את הרוב','I understood most of it');LH.pair('נזקקתי למעט עזרה','and needed a little help');LH.pair('נושא זה דורש','This topic needs');LH.pair('ממני תרגול נוסף','more practice');LH.pair('🚦 רמזור למידה — חלק א׳','🚦 How did it go? Part 1');LH.pair('🚦 רמזור למידה — חלק ב׳','🚦 How did it go? Part 2');LH.pair('🚦 רמזור למידה — חלק ג׳','🚦 How did it go? Part 3');LH.pair('🚦 רמזור למידה — חלק ד׳','🚦 How did it go? Part 4');return;} /* bi: small English labels (shared/lang.js) */
   function k(s){return s.replace(/\s+/g,' ').trim();}
   document.title='Math test review, grade 6';
   var w=document.createTreeWalker(document.body,5,{acceptNode:function(n){return n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.nodeName)?2:1;}}),n;

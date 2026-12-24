@@ -28,7 +28,8 @@
 
   G.data=function(DATA,AUDIO){
 
-    DATA.PAGES.forEach(function(p){p.titleHe=p.title;p.titleEn=titleEn(p);p.title=W.T(p.titleHe,p.titleEn);});
+    DATA.PAGES.forEach(function(p){p.titleHe=p.title;p.titleEn=titleEn(p);p.title=W.T(p.titleHe,p.titleEn);if(MODE==='bi'&&LH)LH.pair(p.titleHe,p.titleEn);});
+    if(MODE==='bi')D.querySelectorAll('[data-en]').forEach(function(e){LH.pair(e.textContent,e.getAttribute('data-en'));});
     if(EN)D.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en');});
     if(EN)D.querySelectorAll('[data-en-label]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-en-label'));});
   };

@@ -208,7 +208,7 @@
     /* ---------- map ---------- */
     function showMap() {
       view = { screen: 'map' }; sheet = null;
-      var n = course.stations.length, cur = currentIndex(S, course), GAP = 132, TOP = 20;
+      var n = course.stations.length, cur = currentIndex(S, course), GAP = window.LH && LH.mode === 'bi' ? 170 : 132, TOP = 20;
       var XS = [74, 50, 26, 50], pts = [], nodes = '';
       course.stations.forEach(function (s, i) {
         var x = XS[i % 4], y = TOP + i * GAP, un = isUnlocked(S, course, i), ss = st(i), cls = 'pa-node';

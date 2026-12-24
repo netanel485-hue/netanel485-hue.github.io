@@ -300,9 +300,58 @@
     }
     if(QUEUE.length){hlSched=true;raf(hlWork);}
   }
+  /* ---------- bi mode: small English under every button, card and heading (24/12/2026) ----------
+     Questions, answers, explanations and lessons keep their own 🇬🇧 button; here only navigation text. */
+  var SUBCAND='button,a[href],summary,[role=button],[onclick],label,h1,h2,h3,h4,.hs-lab',SUBS=new WeakMap();
+  var SUBSKIP='.lh-ui,.lh-term,[translate=no],script,style,textarea,select,svg,.pl-root,[class^="pl-"],#hubTopbar,.site-bar';
+  function labelEn(b){
+    var c=cleanClone(b),t=clean(c.textContent),hid=[],q=b.querySelectorAll('*');
+    for(var i=0;i<q.length;i++)if(HEBL.test(q[i].textContent)&&!isShown(q[i])&&!q[i].closest('.lh-ui'))hid.push(q[i].outerHTML);
+    if(hid.length){[].slice.call(c.querySelectorAll('*')).forEach(function(x){if(hid.indexOf(x.outerHTML)>=0)x.remove();});t=clean(c.textContent);}
+    if(!t||t.length>110||!HEBL.test(t))return null;
+    var r=IDX.get(t),m,fin=function(x){x=x.replace(/^[^A-Za-z0-9(“"$%+\-−]+/,'').trim();return x?x.charAt(0).toUpperCase()+x.slice(1):null;};
+    if(!r&&(m=/^([^\u0590-\u05FFA-Za-z0-9"«(“]+)(\S[\s\S]*)$/.exec(t)))r=IDX.get(m[2]);
+    if(r){var en=clean(keyOf(enRaw(r,b,1),r.html));if(en&&!HEBL.test(en))return fin(en);}
+    [].slice.call(c.querySelectorAll('br')).forEach(function(x){x.replaceWith(D.createTextNode(' '));});
+    var w=D.createTreeWalker(c,4),n,ui=W.G6UI&&W.G6UI.tr;
+    while((n=w.nextNode())){
+      var v=n.nodeValue;if(!HEBL.test(v))continue;
+      if(/^\s*(עמ[׳']|שיעור)\s[\d\s–,-]+$/.test(v)){n.nodeValue=' ';continue;} // page numbers need no English
+      var k=clean(v),p=IDX.get(k),e=p?keyOf(enRaw(p,b,1),p.html):null;
+      if(e==null&&(m=/^([^\u0590-\u05FFA-Za-z0-9"«(“]+)(\S[\s\S]*)$/.exec(k))){p=IDX.get(m[2]);if(p)e=keyOf(enRaw(p,b,1),p.html);}
+      if(e==null&&ui)e=ui(k,/^\s/.test(v)&&!!n.previousSibling);
+      if(e==null||HEBL.test(e))return null;
+      n.nodeValue=/^\s*/.exec(v)[0]+e+/\s*$/.exec(v)[0];
+    }
+    return fin(clean(c.textContent));
+  }
+  function subLabels(){
+    flushIdx();
+    var R=cfg.roots||{},no=[SUBSKIP,R.q,R.opts,R.fb,R.learn,cfg.noLabels,'.lh-lang'].filter(Boolean).join(','),seen=new Set(),todo=[];
+    var l=D.body.querySelectorAll(SUBCAND);
+    for(var i=0;i<l.length;i++){
+      var x=l[i];if(!HEBL.test(x.textContent)||!isShown(x)||x.closest(no))continue;
+      var w=D.createTreeWalker(x,4),n;
+      while((n=w.nextNode())){
+        if(!HEBL.test(n.nodeValue))continue;
+        var b=n.parentElement;if(b.closest(no))continue;
+        while(b!==x&&getComputedStyle(b).display.indexOf('inline')===0)b=b.parentElement;
+        if(!seen.has(b)){seen.add(b);todo.push(b);}
+      }
+    }
+    for(var j=0;j<todo.length;j++){
+      var o=todo[j],src=clean(cleanClone(o).textContent),was=SUBS.get(o);
+      if(was&&was.src===src&&was.el.parentNode===o)continue;
+      if(was)was.el.remove();
+      var en=labelEn(o);if(!en){SUBS.delete(o);continue;}
+      var s=el('span','lh-sub lh-ui',en),cs=getComputedStyle(o);s.setAttribute('dir','ltr');s.setAttribute('lang','en');
+      if(/flex/.test(cs.display)&&cs.flexDirection.indexOf('row')===0)o.classList.add('lh-subrow');
+      o.appendChild(s);SUBS.set(o,{src:src,el:s});
+    }
+  }
   function scan(){
     scanSched=false;
-    if(MODE==='bi'){sweepRows();var T=revealTargets();for(var i=0;i<T.length;i++)ensureRow(T[i][0],T[i][1]);markZones();maybeHint();}
+    if(MODE==='bi'){sweepRows();var T=revealTargets();for(var i=0;i<T.length;i++)ensureRow(T[i][0],T[i][1]);markZones();maybeHint();subLabels();}
     var ctx=ctxNow(),subj=ctx&&ctx.subject;
     if(MODE==='bi'&&subj&&cfg.data&&cfg.data[subj]&&!DATAP[subj])loadOne(subj); // lazy: on entering a subject
     if(MODE==='bi'&&subj&&cfg.gloss&&cfg.gloss[subj]&&!GLP[subj])loadGloss(subj); // lazy: on entering a subject
@@ -685,6 +734,7 @@
     if(o.fmt)cfg.fmt=o.fmt;
     if(o.say)cfg.say=o.say;
     if(o.skip)cfg.skip=o.skip; /* parts of a zone that are not translated (cards, buttons) */
+    if(o.noLabels)cfg.noLabels=o.noLabels; /* bi: no small English labels inside these */
     if(o.pairSubjects)cfg.pairSubjects=o.pairSubjects;
     cfg.roots=Object.assign({},DEF_ROOTS,o.roots||{});
     if(inited)return LH;inited=true;

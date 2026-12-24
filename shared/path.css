@@ -190,3 +190,4 @@
 }
 
 .pa .pa-step-p{color:#fff}
+.pa-node-n:has(.lh-sub){-webkit-line-clamp:unset;display:block;position:relative;z-index:1}.pa-node-n .lh-sub{font-size:11.5px;margin-top:0}
