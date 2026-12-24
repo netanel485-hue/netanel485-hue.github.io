@@ -181,7 +181,7 @@
         {
           "pattern": "^have$",
           "tag": "AGREEMENT_S",
-          "explainHe": "she היא גוף שלישי יחיד, ולכן לא have. וכאן גם right now, ולכן is having."
+          "explainHe": "זה קורה ממש עכשיו, והנושא הוא she, ולכן is וצורת ing: She is having a call."
         }
       ],
       "modelAnswer": "Right now she's having a call with a client.",
@@ -219,7 +219,7 @@
         {
           "pattern": "^i am not understand\\b",
           "tag": "BE_PLUS_VERB",
-          "explainHe": "שלילה של פועל רגיל: don't + פועל. I don't understand.",
+          "explainHe": "בשלילה של פועל רגיל אומרים don't ולא am not: I don't understand.",
           "hintHe": "איך שוללים באנגלית פועל רגיל?"
         },
         {
@@ -277,7 +277,7 @@
         {
           "pattern": "\\b(i am|he is|she is|we are|they are) (usually |always |often |normally )?(go|work|start|want|need|know|agree|understand|eat|drink|run|study|learn|play|read|write|cook)\\b",
           "tag": "BE_PLUS_VERB",
-          "explainHe": "am/is/are לא מגיעים עם פועל בסיסי. או I work (הרגל), או I'm working (עכשיו).",
+          "explainHe": "לא שמים am לפני פועל בסיסי. כשמדובר בהרגל: I usually work from home.",
           "hintHe": "שני פעלים צמודים כאן לא מסתדרים. מה צריך לשנות?"
         },
         {

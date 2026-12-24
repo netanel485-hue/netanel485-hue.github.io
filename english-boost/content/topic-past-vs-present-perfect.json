@@ -49,7 +49,7 @@
         {
           "pattern": "\\bi seen\\b",
           "tag": "PAST_FORM",
-          "explainHe": "seen בא רק אחרי have. העבר של see הוא saw.",
+          "explainHe": "הצורה seen באה רק אחרי have, ובעבר פשוט אומרים saw: I saw him.",
           "hintHe": "הצורה הזו לא יכולה לבוא לבד. מה צורת העבר?"
         },
         {
@@ -176,7 +176,7 @@
         {
           "pattern": "\\bhave (finished|finish|completed)\\b",
           "tag": "PAST_WITH_PP_TIME",
-          "explainHe": "last week הוא זמן מוגדר, ולכן I finished בלי have.",
+          "explainHe": "\"בשבוע שעבר\" הוא זמן מוגדר, ולכן עבר פשוט בלי have: I finished it last week.",
           "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
         },
         {
@@ -217,7 +217,7 @@
         {
           "pattern": "^have$",
           "tag": "PAST_WITH_PP_TIME",
-          "explainHe": "when שואל על זמן מוגדר בעבר, ולכן did ולא have."
+          "explainHe": "השאלה \"מתי\" מבקשת זמן מוגדר בעבר, ולכן did ולא have: When did you start?"
         },
         {
           "pattern": "^do$",
@@ -254,7 +254,7 @@
         {
           "pattern": "\\bhave (bought|got)\\b.*\\bago\\b|\\bago\\b.*\\bhave (bought|got)\\b",
           "tag": "PAST_WITH_PP_TIME",
-          "explainHe": "ago הוא זמן מוגדר, ולכן I bought בלי have.",
+          "explainHe": "עם ago הזמן מוגדר, ולכן עבר פשוט בלי have: I bought it two years ago.",
           "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
         },
         {
@@ -306,7 +306,7 @@
         {
           "pattern": "first time (that )?i (been|have be|have being) here",
           "tag": "PP_EXPERIENCE",
-          "explainHe": "הצורה המלאה היא have + been: I've been here.",
+          "explainHe": "אחרי have צריך כאן been: I've been here.",
           "hintHe": "הצורה הזו לא שלמה. איזה חלק חסר או שגוי?"
         }
       ],

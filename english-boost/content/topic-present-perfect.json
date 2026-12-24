@@ -39,7 +39,7 @@
         {
           "pattern": "\\bi (work|am working|am work)\\b.*\\bsince\\b|\\bsince\\b.*\\bi (work|am working|am work)\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "since מצביע על התחלה בעבר שנמשכת עד היום, ולכן צריך have worked ולא work.",
+          "explainHe": "זה התחיל בעבר ונמשך עד היום, ולכן צריך have: I've worked here since 2019.",
           "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
         },
         {
@@ -57,7 +57,7 @@
         {
           "pattern": "\\bhave (been )?work\\b|\\bhave working\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "אחרי have באה צורה שלישית (worked), או been working.",
+          "explainHe": "אחרי have באה הצורה השלישית: I have worked here.",
           "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
         }
       ],
@@ -147,7 +147,7 @@
         {
           "pattern": "^from$",
           "tag": "SINCE_FOR",
-          "explainHe": "למשך זמן משתמשים ב-for. from מגיע בדרך כלל עם to (from 9 to 5)."
+          "explainHe": "למשך זמן אומרים for, ו-from בא בדרך כלל יחד עם to: for five years."
         }
       ],
       "modelAnswer": "We've been waiting for an hour.",
@@ -180,7 +180,7 @@
         {
           "pattern": "have been knowing",
           "tag": "STATIVE_CONTINUOUS",
-          "explainHe": "know הוא פועל מצב ולא מקבל ‎-ing. אומרים I have known.",
+          "explainHe": "להכיר מישהו זה מצב ולא פעולה, ולכן בלי ing: I have known him for years.",
           "hintHe": "זה מצב או פעולה? מה זה אומר על צורת הפועל?"
         },
         {
@@ -226,7 +226,7 @@
         {
           "pattern": "\\bi am here\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "am הוא הווה. עם since צריך have been.",
+          "explainHe": "עם since המצב נמשך מהעבר עד היום, ולכן לא am אלא have been: I have been here since Monday.",
           "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
         },
         {
@@ -277,7 +277,7 @@
         {
           "pattern": "\\bi did not (hear|heard)\\b.*\\bsince\\b|\\bsince\\b.*\\bi did not (hear|heard)\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "since מחבר את העבר להיום, ולכן haven't heard ולא didn't hear.",
+          "explainHe": "המילה since מחברת את העבר להיום, ולכן לא didn't אלא haven't: I haven't heard from him since the meeting.",
           "hintHe": "השתיקה נמשכת עד היום. האם עבר פשוט מתאים?"
         },
         {
@@ -337,7 +337,7 @@
         {
           "pattern": "^how long (do you live|are you living|you live|you are living|did you live)",
           "tag": "PP_HOW_LONG",
-          "explainHe": "How long על משהו שנמשך עד היום מקבל have you lived, לא do you live.",
+          "explainHe": "שואלים על משהו שנמשך עד היום, ולכן have ולא do: How long have you lived there?",
           "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן בשאלה מתאים?"
         },
         {
@@ -397,7 +397,7 @@
         {
           "pattern": "\\b(have|has) (not |always |also )?(been )?(work|live|play|study|learn|know|teach|write|drive|love|like|want|use|speak|go|eat|drink|swim|train|collect|cook|listen|watch|paint|sing|ride)\\b|\\bbeen (run|read)\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "אחרי have באה צורה שלישית (worked), או been + פועל עם ing (been working).",
+          "explainHe": "אחרי have באה הצורה השלישית: I have worked here since 2019.",
           "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
         },
         {
@@ -409,7 +409,7 @@
         {
           "pattern": "^(i|we|my [a-z]+) (?!.*\\b(have|has)\\b)[a-z]+\\b.*\\bsince\\b",
           "tag": "PP_SINCE_TENSE",
-          "explainHe": "משהו שנמשך עד היום, עם since, מקבל have + V3 (I have played…, I have been playing…).",
+          "explainHe": "משהו שנמשך עד היום, עם since, צריך have וצורה שלישית: I have played since I was twelve.",
           "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
         }
       ],

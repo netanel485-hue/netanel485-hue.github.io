@@ -175,7 +175,7 @@
         {
           "pattern": "\\barrived to\\b",
           "tag": "PREP_PLACE",
-          "explainHe": "arrive at מקום: arrived at the airport. או got to the airport.",
+          "explainHe": "למקום מסוים אומרים arrive at ולא arrive to: We arrived at the airport.",
           "hintHe": "איזו מילת יחס באה אחרי הפועל הזה כשמגיעים למקום?"
         },
         {
@@ -193,7 +193,7 @@
         {
           "pattern": "\\bgot (late )?(the|at the|in the) airport\\b",
           "tag": "PREP_PLACE",
-          "explainHe": "get + to: got to the airport.",
+          "explainHe": "אחרי get צריך to לפני המקום: We got to the airport.",
           "hintHe": "מה מחבר בין הפועל הזה לבין המקום?"
         }
       ],

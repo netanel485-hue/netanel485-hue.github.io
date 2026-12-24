@@ -44,7 +44,7 @@
         {
           "pattern": "\\ban (software|developer|programmer)\\b|\\ba engineer\\b",
           "tag": "ART_A_AN",
-          "explainHe": "software מתחיל בצליל s, ולכן a. engineer לבד מתחיל בצליל תנועה, ולכן an.",
+          "explainHe": "המילה software מתחילה בעיצור ולכן לפניה a, אבל לפני engineer לבד בא an: I'm a software engineer.",
           "hintHe": "איך נשמע הצליל הראשון של המילה הבאה?"
         }
       ],
@@ -79,12 +79,12 @@
         {
           "pattern": "^a$",
           "tag": "ART_A_THE",
-          "explainHe": "זה קובץ מסוים ששניכם יודעים עליו (we talked about), ולכן the."
+          "explainHe": "מדובר בקובץ מסוים ששני הצדדים מכירים, ולכן the: the file we talked about."
         },
         {
           "pattern": "^—$",
           "tag": "ART_MISSING_THE",
-          "explainHe": "file הוא שם עצם ספיר ביחיד, הוא צריך article. כאן the."
+          "explainHe": "שם עצם ספיר ביחיד לא עומד לבד, וכאן מדובר בקובץ מסוים: the file we talked about."
         }
       ],
       "modelAnswer": "Can you send me the file we talked about yesterday?",

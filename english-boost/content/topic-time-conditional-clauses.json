@@ -95,7 +95,7 @@
         {
           "pattern": "^will rain$",
           "tag": "CLAUSE_WILL",
-          "explainHe": "אחרי if באים בהווה: If it rains. ה-will נמצא בחלק השני (we'll stay)."
+          "explainHe": "אחרי if בא הווה, וסימן העתיד נשאר בחלק השני: If it rains, we'll stay home."
         },
         {
           "pattern": "^rained$",
@@ -179,7 +179,7 @@
         {
           "pattern": "\\bif i (have|will have) more time\\b",
           "tag": "CLAUSE_TENSE",
-          "explainHe": "תנאי לא מציאותי: if + עבר (had), ובחלק השני would.",
+          "explainHe": "בתנאי לא מציאותי בא עבר אחרי if, ובחלק השני would: If I had time, I would learn.",
           "hintHe": "המצב דמיוני. איזה זמן בא אחרי מילת התנאי?"
         },
         {

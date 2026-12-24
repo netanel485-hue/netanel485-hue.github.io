@@ -40,7 +40,7 @@
         {
           "pattern": "\\bshe work\\b",
           "tag": "SV_MISSING_S",
-          "explainHe": "she + הווה פשוט = works.",
+          "explainHe": "הנושא הוא she, ולכן מוסיפים s לפועל: She works from home.",
           "hintHe": "מי הנושא, ומה זה עושה לסוף הפועל?"
         },
         {
@@ -242,12 +242,12 @@
         {
           "pattern": "^worrys$",
           "tag": "SV_SPELL_ES",
-          "explainHe": "עיצור + y הופך ל-ies: worries."
+          "explainHe": "עיצור ואחריו y הופך ל-ies: She worries."
         },
         {
           "pattern": "^worry$",
           "tag": "SV_MISSING_S",
-          "explainHe": "she + הווה פשוט: worries."
+          "explainHe": "הנושא הוא she, ולכן הפועל מקבל סיומת: She worries."
         }
       ],
       "modelAnswer": "She worries a lot about her job.",
@@ -319,7 +319,7 @@
         {
           "pattern": "\\bshe (study|learn|practice)\\b",
           "tag": "SV_MISSING_S",
-          "explainHe": "she היא גוף שלישי יחיד, ולכן studies או learns.",
+          "explainHe": "הנושא הוא she, ולכן הפועל מקבל סיומת: She studies English.",
           "hintHe": "מה קורה לסוף הפועל בגוף שלישי יחיד?"
         },
         {
@@ -412,7 +412,7 @@
         {
           "pattern": "\\bbuilding is\\b|\\b(kids|children) is\\b",
           "tag": "SV_PLURAL_VERB",
-          "explainHe": "הנושא הוא the kids ולא building, ולכן are.",
+          "explainHe": "הנושא הוא \"הילדים\" ולא \"הבניין\", ולכן are: The kids are very noisy.",
           "hintHe": "מי כאן רועש? הפועל צריך להתאים אליו."
         }
       ],

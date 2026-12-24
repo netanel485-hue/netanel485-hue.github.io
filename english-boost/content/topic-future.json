@@ -164,7 +164,7 @@
         {
           "pattern": "\\bi am (meet|see)\\b",
           "tag": "FUT_GOING_FORM",
-          "explainHe": "אחרי am צריך צורת ing: I'm meeting. או I'm going to meet.",
+          "explainHe": "אחרי am הפועל מקבל צורת ing: I'm meeting my manager.",
           "hintHe": "הצורה של הפועל אחרי am לא מתאימה. מה חסר?"
         }
       ],

@@ -51,7 +51,7 @@
         {
           "pattern": "^where (are you work|do you working)\\b",
           "tag": "Q_AUX_VERB",
-          "explainHe": "שתי אפשרויות: do + work, או are + working.",
+          "explainHe": "אחרי do בא פועל בסיסי, בלי ing: Where do you work?",
           "hintHe": "פועל העזר והפועל הראשי לא מתאימים זה לזה. מה לשנות?"
         },
         {
@@ -253,7 +253,7 @@
         {
           "pattern": "\\b(if|whether) he (comes|come)\\b",
           "tag": "IQ_IF_WILL",
-          "explainHe": "כאן if פירושו \"האם\", ולכן צריך עתיד: if he'll come. הכלל של הווה אחרי if הוא רק לתנאי.",
+          "explainHe": "כאן if פירושו \"האם\", ולכן צריך עתיד: I'm not sure if he'll come.",
           "hintHe": "הכוונה ל\"האם\", וזה עוד לא קרה. מה מראה עתיד?"
         },
         {

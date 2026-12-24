@@ -72,7 +72,7 @@
         {
           "pattern": "\\b(an?|one) (very |really )?(good |great )?advice\\b",
           "tag": "UNC_A",
-          "explainHe": "advice לא ספיר, ולכן בלי a: good advice, או a good piece of advice.",
+          "explainHe": "המילה advice לא ספירה, ולכן בלי a לפניה: He gave me good advice.",
           "hintHe": "האם \"עצה\" היא מילה שסופרים באנגלית?"
         },
         {
@@ -84,7 +84,7 @@
         {
           "pattern": "\\badvises?\\b",
           "tag": "ADVICE_SPELL",
-          "explainHe": "advice (שם עצם, צליל s) הוא העצה. advise (צליל z) הוא הפועל לייעץ.",
+          "explainHe": "עם c זו העצה עצמה, ועם s זה הפועל לייעץ: He gave me good advice.",
           "hintHe": "צריך כאן שם עצם, לא פועל. האם הכתיב מתאים?"
         }
       ],
