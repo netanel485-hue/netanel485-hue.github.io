@@ -105,5 +105,9 @@ if '--base' in sys.argv:
 
 for w_ in warns: print('⚠', w_)
 for f_ in fails: print('❌', f_)
+# grade6-path/gen-*.js, vocab.json, gloss.json are built from the kits and the grade 6 hub
+r = subprocess.run([sys.executable, 'tools/build_path6.py', '--check'], capture_output=True, text=True)
+if r.returncode: fail('grade6-path: ' + (r.stderr.strip().splitlines() or ['?'])[-1] + ' — להריץ python3 tools/build_path6.py')
+
 print(f'\n{len(PAGES)} דפים נבדקו · {len(fails)} כשלים · {len(warns)} אזהרות')
 sys.exit(1 if fails else 0)

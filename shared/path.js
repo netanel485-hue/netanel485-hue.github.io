@@ -7,7 +7,7 @@
    ההתקדמות נשמרת במכשיר בלבד (localStorage). כל המחלקות מתחילות ב-pa-. */
 (function () {
   'use strict';
-  var TR_ = window.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };
+  var TR_ = globalThis.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };
   var tr = TR_.tr, eO = TR_.e, _cap = TR_.cap;
 
   /* ================= pure rules (no DOM) ================= */
@@ -39,6 +39,7 @@
     if (!o || typeof o !== 'object' || o.v !== 1) return freshState();
     var s = freshState();
     if (o.st && typeof o.st === 'object' && !Array.isArray(o.st)) for (var k in o.st) s.st[k] = normSt(o.st[k]);
+    if (typeof o.last === 'string') s.last = o.last;   /* courses with chapters: where the child was */
     if (Array.isArray(o.review)) s.review = o.review.filter(validReview).map(function (r) {
       return { id: String(r.id || rid()), sid: r.sid, L: clampL(r.L), q: r.q, due: r.due, box: Math.floor(r.box) };
     }).slice(-REVIEW_CAP);
@@ -114,15 +115,25 @@
     return s;
   }
   function isUnlocked(state, course, i) {
-    if (i <= 0) return true;
+    if (i <= 0 || course.stations[i].open) return true;   /* open: first station of a chapter */
     var own = state.st[course.stations[i].id];
     if (own && own.stars.some(Boolean)) return true;
     var prev = state.st[course.stations[i - 1].id];
     return !!(prev && prev.stars[1]);
   }
+  /* courses with chapters (station.open) continue in the chapter the child used last, then in the next chapters, then in the earlier ones */
   function currentIndex(state, course) {
-    var last = 0;
-    for (var i = 0; i < course.stations.length; i++) {
+    var last = 0, from = 0, n = course.stations.length;
+    if (state.last && course.stations.some(function (s) { return s.open; })) {
+      var at = course.stations.findIndex(function (s) { return s.id === state.last; });
+      for (var c = at; c > 0; c--) if (course.stations[c].open) { from = c; break; }
+      for (var k = 0; at >= 0 && k < n; k++) {
+        var j = (from + k) % n, sj = state.st[course.stations[j].id];
+        if (isUnlocked(state, course, j) && !(sj && sj.stars[1])) return j;
+      }
+      return Math.max(0, at);
+    }
+    for (var i = 0; i < n; i++) {
       if (!isUnlocked(state, course, i)) break;
       last = i;
       var s = state.st[course.stations[i].id];
@@ -209,9 +220,14 @@
     function showMap() {
       view = { screen: 'map' }; sheet = null;
       var n = course.stations.length, cur = currentIndex(S, course), GAP = window.LH && LH.mode === 'bi' ? 170 : 132, TOP = 20;
-      var XS = [74, 50, 26, 50], pts = [], nodes = '';
+      var XS = [74, 50, 26, 50], pts = [], nodes = '', shift = 0, chaps = '', jump = '';
       course.stations.forEach(function (s, i) {
-        var x = XS[i % 4], y = TOP + i * GAP, un = isUnlocked(S, course, i), ss = st(i), cls = 'pa-node';
+        if (s.chap) {
+          var cy = TOP + i * GAP + shift; shift += 78;
+          chaps += '<h2 class="pa-chap" id="pa-ch' + i + '" style="top:' + cy + 'px"><span>' + (s.chapE || '') + ' ' + esc(s.chap) + '</span></h2>';
+          jump += '<button type="button" class="pa-jump" data-act="jump" data-i="' + i + '">' + (s.chapE || '') + ' ' + esc(s.chap) + '</button>';
+        }
+        var x = XS[i % 4], y = TOP + i * GAP + shift, un = isUnlocked(S, course, i), ss = st(i), cls = 'pa-node';
         if (!un) cls += ' is-locked'; else if (ss.stars[1]) cls += ' is-done';
         if (i === cur) cls += ' is-cur';
         pts.push([x, y + 36]);
@@ -220,9 +236,10 @@
           '<span class="pa-node-c"><span class="pa-node-e">' + s.emoji + '</span>' + (un ? '' : '<span class="pa-lock">🔒</span>') + '</span>' +
           '<span class="pa-node-n">' + esc(s.name) + '</span>' + starsHTML(ss.stars, 'sm') + '</button>';
       });
-      var H = TOP + (n - 1) * GAP + 150, d = '';
+      if (jump) jump = '<div class="pa-jumps">' + jump + '</div>';
+      var H = TOP + (n - 1) * GAP + shift + 150, d = '';
       pts.forEach(function (p, i) {
-        if (!i) { d = 'M' + p[0] + ' ' + p[1]; return; }
+        if (!i || course.stations[i].chap) { d += (d ? ' M' : 'M') + p[0] + ' ' + p[1]; return; }
         var a = pts[i - 1], m = (p[1] - a[1]) / 2;
         d += ' C' + a[0] + ' ' + (a[1] + m) + ',' + p[0] + ' ' + (p[1] - m) + ',' + p[0] + ' ' + p[1];
       });
@@ -231,16 +248,16 @@
         tr('<div class="pa-top"><div class="pa-top-t"><b>' + esc(course.title || 'המסלול') + '</b><span>' + done + ' מתוך ' + n + ' תחנות</span></div>' +
         '<button type="button" class="pa-parent-btn" data-act="parent">👪 להורים</button></div>' +
         '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>התחנה שלכם</small><b>' + esc(cs.name) + '</b></div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>ממשיכים</button></div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>ממשיכים</button></div>' + jump +
         '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + d + '"/></svg>' + nodes + '</div>','<div class="pa-top"><div class="pa-top-t"><b>' + esc(eO(course.title) || 'The path') + '</b><span>' + done + ' of ' + n + ' stations</span></div>' +
+        '<path d="' + d + '"/></svg>' + chaps + nodes + '</div>','<div class="pa-top"><div class="pa-top-t"><b>' + esc(eO(course.title) || 'The path') + '</b><span>' + done + ' of ' + n + ' stations</span></div>' +
         '<button type="button" class="pa-parent-btn" data-act="parent">👪 For parents</button></div>' +
         '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>Your station</small><b>' + esc(eO(cs.name)) + '</b></div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>Continue</button></div>' +
+        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>Continue</button></div>' + jump +
         '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + d + '"/></svg>' + nodes + '</div>'), false);
+        '<path d="' + d + '"/></svg>' + chaps + nodes + '</div>'), false);
       var c = root.querySelector('.pa-node.is-cur');
-      if (c && cur > 2) c.scrollIntoView({ block: 'center', behavior: 'auto' });
+      if (c && cur > 2 && !jump) c.scrollIntoView({ block: 'center', behavior: 'auto' });
     }
     function lockedSheet(i) {
       var s = course.stations[i], prev = course.stations[i - 1];
@@ -261,6 +278,7 @@
     /* ---------- station ---------- */
     function showStation(i, note) {
       view = { screen: 'station', i: i }; sheet = null;
+      if (S.last !== course.stations[i].id) { S.last = course.stations[i].id; save(); }
       var s = course.stations[i], ss = st(i);
       var next = !ss.stars[0] ? 'learn' : !ss.stars[1] ? 'practice' : !ss.stars[2] ? 'challenge' : 'practice';
       function step(act, icon, name, sub, done) {
@@ -294,13 +312,25 @@
       for (var j = 0; j <= cards.length; j++) dots += '<i class="' + (j < k ? 'done' : j === k ? 'cur' : '') + '"></i>';
       paint(tr(bar(quitBtn(), '📖 לומדים', '<div class="pa-dots" aria-label="כרטיס ' + (k + 1) + ' מתוך ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 רעיון ' + (k + 1) + ' מתוך ' + cards.length + '</div>' +
-        '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' +
+        '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>הבנתי ←</button>' +
         (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : '') + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 Idea ' + (k + 1) + ' of ' + cards.length + '</div>' +
-        '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' +
+        '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>Got it →</button>' +
         (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : '') + '</div>'));
+      if (c.tool && window.MW) startTool(c.tool);
+    }
+    /* a tool to play with inside the lesson: no score, as many times as you like */
+    function toolBox(c) {
+      return c.tool && window.MW ? '<div class="pa-card pa-try"><div class="pa-learn-n">' + tr('✋ נסו בעצמכם', '✋ Try it yourself') + '</div><div class="pa-mw"></div>' +
+        '<div class="pa-try-b"><button type="button" class="pa-btn pa-ghost" data-act="tool-show">' + tr('👀 הראו לי', '👀 Show me') + '</button>' +
+        '<button type="button" class="pa-btn pa-ghost" data-act="tool-new">' + tr('🔁 עוד אחד', '🔁 Another one') + '</button></div></div>' : '';
+    }
+    function startTool(type) {
+      var host = root.querySelector('.pa-try .pa-mw');
+      try { view.tool = type; view.handle = MW.render(host, MW.make(type, 1), null); }
+      catch (e) { var box = root.querySelector('.pa-try'); if (box) box.remove(); }
     }
     function quitBtn() { return tr('<button type="button" class="pa-icon" data-act="quit" aria-label="יציאה לתחנה">✕</button>','<button type="button" class="pa-icon" data-act="quit" aria-label="Exit to the station">✕</button>'); }
     function startTry(i) {
@@ -340,7 +370,7 @@
         if (r) {
           var rq = r.q, rs = stationById(r.sid);
           if (TR_.stale(rq) && rs) {   /* saved in another language: a fresh question of the same kind */
-            try { rq = (r.q.kind === 'mw' && r.q.type !== 'keypad' && window.MW ? MW.make(r.q.type, r.L) : rs.gen(r.L)) || r.q; } catch (e) { rq = r.q; }
+            try { rq = (r.q.kind === 'mw' && r.q.type !== 'keypad' && window.MW && MW.types.indexOf(r.q.type) >= 0 ? MW.make(r.q.type, r.L) : rs.gen(r.L)) || r.q; } catch (e) { rq = r.q; }
           }
           return { q: rq, sid: r.sid, L: r.L, review: r.id, mw: rq.kind === 'mw' };
         }
@@ -572,12 +602,15 @@
       if (b.disabled) return;
       switch (act) {
         case 'node': if (isUnlocked(S, course, i)) showStation(i); else lockedSheet(i); break;
+        case 'jump': var ch = root.querySelector('#pa-ch' + i); if (ch) ch.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); break;
         case 'parent': showParent(); break;
         case 'map': showMap(); break;
         case 'station': case 'quit': showStation(view.i); break;
         case 'learn': showLearn(view.i, 0); break;
         case 'learn-next': showLearn(view.i, view.k + 1); break;
         case 'learn-prev': showLearn(view.i, Math.max(0, view.k - 1)); break;
+        case 'tool-new': startTool(view.tool); break;
+        case 'tool-show': try { view.handle.showAnswer(); } catch (err) { } break;
         case 'practice': startPractice(view.i); break;
         case 'challenge': startChallenge(view.i, false); break;
         case 'testout': sheet = null; startChallenge(i, true); break;

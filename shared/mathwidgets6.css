@@ -1,0 +1,84 @@
+/* כלי החשבון של כיתה ו׳ (shared/mathwidgets6.js) — 24/12/2026. כל המחלקות מתחילות ב-mx-. */
+.mx-ex{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.mw .viz svg{max-width:100%;height:auto}
+.mx-out{font-size:17px;font-weight:700;text-align:center;min-height:28px}
+.mx-out.mx-big{font-size:32px;font-weight:900;min-height:44px}
+.mx-help{font-size:14px;font-weight:700;color:#4B5563;text-align:center}
+.mx-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:800}
+.mx-pm{display:inline-flex;align-items:center;gap:10px}
+.mx-pmv{min-width:44px;text-align:center;font-size:24px;font-variant-numeric:tabular-nums}
+.mw .mx-pmb,.mw .mx-mv{width:52px;height:48px;border:2px solid var(--mwl);border-radius:14px;background:#fff;color:var(--mwa);font-size:26px;font-weight:900;line-height:1;box-shadow:0 3px 0 var(--mwl)}
+.mw .mx-mv{width:84px}
+.mw .mx-pmb:disabled,.mw .mx-mv:disabled{opacity:.4}
+/* bars */
+.mx-bars{width:100%;display:flex;flex-direction:column;gap:10px}
+.mx-bar{display:flex;width:100%;height:64px;border:3px solid var(--mwi);border-radius:12px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.mx-ref{height:36px;cursor:default;opacity:.9}
+.mx-reft{text-align:center;font-weight:800;font-size:18px}
+.mx-c{flex:1;min-width:0}
+.mx-c+.mx-c{border-left:2px solid var(--mwi)}
+.mx-c.mx-on{background:var(--mwa)}
+.mx-on+.mx-c.mx-on{border-left-color:#fff}
+.mx-c.mx-alt{background:#F2A516}
+.mx-ref .mx-on{background:#8AA39A}
+.mx-ends{display:flex;justify-content:space-between;font-size:15px;font-weight:800;margin:-4px 0}
+/* hundred square: ten columns, filled from the top left, column by column */
+.mx-hund{display:grid;grid-template-rows:repeat(10,1fr);grid-template-columns:repeat(10,1fr);grid-auto-flow:column;width:min(100%,300px);aspect-ratio:1;border:3px solid var(--mwi);border-radius:8px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.mx-h{border-right:1px solid #9FB1A8;border-bottom:1px solid #D5DED9}
+.mx-h.mx-on{background:var(--mwa);border-color:rgba(255,255,255,.55)}
+/* groups */
+.mx-groups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.mw .mx-g{min-width:64px;min-height:56px;max-width:150px;padding:8px;border:3px solid var(--mwl);border-radius:16px;background:#fff;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:center}
+.mx-g i,.mx-left i{width:14px;height:14px;border-radius:50%;background:#5B7A9A;display:block}
+.mw .mx-g.mx-on{border-color:var(--mwa);background:color-mix(in srgb,var(--mwa) 16%,#fff)}
+.mx-g.mx-on i{background:var(--mwa)}
+.mx-left{display:flex;gap:5px;align-items:center;padding:8px;border:3px dashed #E0A458;border-radius:16px}
+.mx-left i{background:#E0A458}
+/* area */
+.mx-area{display:grid;width:min(100%,300px);aspect-ratio:1.15;border:3px solid var(--mwi);border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.mw .mx-a{border:1px solid #6F8379;background:#fff;padding:0;min-height:44px;border-radius:0}
+.mw .mx-a.mx-on{background:var(--mwa);border-color:#fff}
+/* typed fraction */
+.mx-fr{display:flex;align-items:center;justify-content:center;gap:12px}
+.mx-frx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mx-frx i{display:block;width:92px;height:4px;border-radius:2px;background:var(--mwi)}
+.mw .mx-f{width:84px;height:56px;border:3px solid var(--mwl);border-radius:14px;background:#fff;font-size:26px;font-weight:900;color:var(--mwi);padding:0}
+.mw .mx-f.mx-cur{border-color:var(--mwa);background:var(--mws)}
+.mw .mx-f small{font-size:13px;font-weight:700;color:#6B7280}
+/* place value */
+.mx-pv{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%}
+.mx-pvc{flex:1;min-width:0;max-width:78px;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:var(--mws);border:2px solid var(--mwl);border-radius:12px;padding:4px 1px;text-align:center}
+.mx-pvd{background:#FFF7E6;border-color:#F3D9A4}
+.mx-pvc small{font-size:11px;font-weight:800;line-height:1.15;min-height:26px;display:grid;place-items:center;letter-spacing:-.2px;overflow-wrap:anywhere}
+.mx-pvc b{font-size:28px;line-height:40px;min-height:40px;font-weight:900;color:var(--mwa)}
+.mx-pvc b.mx-z{color:#9CA3AF}
+.mx-dot{font-size:34px;font-weight:900;line-height:46px;width:10px;text-align:center}
+.mx-pv4 .mx-dot{align-self:center}
+.mx-pv4 .mx-pvc small{font-size:12px}
+/* ratio */
+.mx-jar{min-height:92px;width:100%;max-width:320px;border:3px solid var(--mwi);border-top-width:0;border-radius:4px 4px 26px 26px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-end;background:#F8FAFC}
+.mx-ball{width:24px;height:24px;border-radius:50%;display:block}
+.mx-ball.mx-s0{background:#DC2626}.mx-ball.mx-s1{background:#2563EB;border-radius:7px}
+.mx-side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mx-side.mx-s0>span{color:#B91C1C}.mx-side.mx-s1>span{color:#1D4ED8}
+/* towers */
+.mx-towers{display:flex;justify-content:center;align-items:flex-end;gap:8px;width:100%}
+.mx-tw{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:20px}
+.mx-blocks{height:190px;width:100%;max-width:56px;display:flex;flex-direction:column-reverse;gap:2px;border-bottom:4px solid var(--mwi)}
+.mx-blocks i{display:block;height:17px;border-radius:4px;background:var(--mwa)}
+.mx-twb{display:flex;gap:4px;width:100%}
+.mw .mx-twb .mx-pmb{flex:1;width:auto;min-width:0;padding:0}
+.mw-shown .mx-c.mx-on,.mw-shown .mx-h.mx-on,.mw-shown .mx-a.mx-on{background:#0284C7}
+.mw .frac{vertical-align:middle}
+.mx-ex .m{white-space:nowrap}
+.pa-fb .mx-ex{white-space:normal}
+.mw-cut .mx-bars{gap:6px}
+.mw-cut .mx-bar{height:38px;cursor:default}
+.mx-two{gap:12px}
+.mx-two .mx-pm{gap:4px}
+.mx-two .mx-pmv{min-width:36px}
+/* four towers: the buttons go one above the other */
+.mx-towers4 .mx-twb{flex-direction:column-reverse}
+.mw .mx-towers4 .mx-pmb{width:100%;flex:none}
+.mw-or-chip .frac,.mw-or-slot .frac{font-size:20px}
+@media (max-width:360px){.mx-out.mx-big{font-size:28px}.mx-pvc b{font-size:24px}.mx-pvc small{font-size:10px}}

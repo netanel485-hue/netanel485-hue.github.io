@@ -8,7 +8,7 @@
    להסרה: למחוק את shared/mathwidgets.js ו-shared/mathwidgets.css (כל המחלקות מתחילות ב-mw-). */
 (function (root) {
   'use strict';
-  var TR_ = window.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };
+  var TR_ = globalThis.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };
   var tr = TR_.tr, eO = TR_.e, _cap = TR_.cap;
 
   var TYPES = ['keypad', 'placevalue', 'numberline', 'grid', 'order'];
@@ -380,6 +380,9 @@
 
   /* ---------- public pure API ---------- */
   var MAKERS = { keypad: makeKeypad, placevalue: makePlace, numberline: makeLine, grid: makeGrid, order: makeOrder };
+  /* more types from another file (shared/mathwidgets6.js): {make, judge, build} or like:'<built-in type>' */
+  var EXT = {};
+  function kindOf(type) { return EXT[type] && EXT[type].like || type; }
   function make(type, L, rnd) {
     if (!MAKERS[type]) throw new Error('MW.make: unknown type ' + type);
     L = Math.max(1, Math.min(3, Math.round(L) || 1));
@@ -388,7 +391,8 @@
   /* returns {ok, why?} — why is a short Hebrew reason for a wrong grid answer */
   function judge(task, v) {
     if (v === null || v === undefined) return { ok: false };
-    switch (task.type) {
+    if (EXT[task.type] && !EXT[task.type].like) return EXT[task.type].judge(task, v);
+    switch (kindOf(task.type)) {
       case 'keypad': case 'placevalue': return { ok: toNum(v) === task.ans };
       case 'numberline': var x = toNum(v); return { ok: isFinite(x) && Math.abs(x - task.ans) <= (task.tol || 0) };
       case 'order':
@@ -408,7 +412,8 @@
   }
   function check(task, v) { return judge(task, v).ok; }
 
-  var MW = { types: TYPES.slice(), make: make, check: check, judge: judge, fmt: fmt, heb: heb, gridStats: gridStats };
+  function register(type, o) { EXT[type] = o; if (o.make) { MAKERS[type] = o.make; MW.types.push(type); } }
+  var MW = { register: register, types: TYPES.slice(), make: make, check: check, judge: judge, fmt: fmt, heb: heb, gridStats: gridStats };
 
   /* =================== DOM part (browser only) =================== */
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
@@ -490,9 +495,10 @@
         var t = h('div', 'mw-nl-tick' + (i === 0 || i === n ? ' mw-nl-end' : ''));
         t.style.left = (i / n * 100) + '%'; track.appendChild(t);
       }
-      var l0 = h('div', 'mw-nl-lab', fmt(task.from)); l0.style.left = '0%';
-      var l1 = h('div', 'mw-nl-lab', fmt(task.to)); l1.style.left = '100%';
+      var l0 = h('div', 'mw-nl-lab', task.ends ? task.ends[0] : fmt(task.from)); l0.style.left = '0%';
+      var l1 = h('div', 'mw-nl-lab', task.ends ? task.ends[1] : fmt(task.to)); l1.style.left = '100%';
       track.appendChild(l0); track.appendChild(l1);
+      (task.marks || []).forEach(function (m) { var lm = h('div', 'mw-nl-lab', m[1]); lm.style.left = (m[0] / n * 100) + '%'; track.appendChild(lm); track.children[m[0] + 1].classList.add('mw-nl-end'); });
       var mark = h('div', 'mw-nl-mark', '<span aria-hidden="true"></span>'); track.appendChild(mark);
       wrap.appendChild(track); body.appendChild(wrap);
       function place(i) { pos = i; mark.style.left = (i / n * 100) + '%'; mark.classList.add('mw-on'); track.setAttribute('aria-valuenow', String(i)); }
@@ -579,6 +585,8 @@
 
     order: function (body, task, changed) {
       var items = task.items, placed = [], locked = false, N = items.length;
+      function lab(v) { return task.labels ? task.labels[v] : B(fmt(v)); }
+      function say(v) { return task.labels ? lab(v).replace(/<\/span><span class="bot">/g, '/').replace(/<[^>]*>/g, '') : fmt(v); }
       var slots = h('div', 'mw-or-slots'), pool = h('div', 'mw-or-pool');
       var slotEls = [], chipEls = [];
       for (var s = 0; s < N; s++) (function (s) {
@@ -587,7 +595,7 @@
         slots.appendChild(b); slotEls.push(b);
       })(s);
       items.forEach(function (v, k) {
-        var c = btn('mw-or-chip', B(fmt(v)));
+        var c = btn('mw-or-chip', lab(v), task.labels ? say(v) : '');
         c.addEventListener('click', function () { if (!locked && placed.indexOf(k) < 0) { placed.push(k); draw(); changed(); } });
         pool.appendChild(c); chipEls.push(c);
       });
@@ -595,9 +603,9 @@
       function draw() {
         slotEls.forEach(function (b, s) {
           var k = placed[s];
-          b.innerHTML = '<span class="mw-or-i" aria-hidden="true">' + (s + 1) + '</span>' + (k === undefined ? '' : B(fmt(items[k])));
+          b.innerHTML = '<span class="mw-or-i" aria-hidden="true">' + (s + 1) + '</span>' + (k === undefined ? '' : lab(items[k]));
           b.classList.toggle('mw-full', k !== undefined); b.disabled = locked || k === undefined;
-          if (k !== undefined) b.setAttribute('aria-label', tr('מקום ' + (s + 1) + ': ' + fmt(items[k]) + ', הקישו כדי להחזיר', `Place ${s + 1}: ${fmt(items[k])}, tap to put it back`));
+          if (k !== undefined) b.setAttribute('aria-label', tr('מקום ' + (s + 1) + ': ' + say(items[k]) + ', הקישו כדי להחזיר', `Place ${s + 1}: ${say(items[k])}, tap to put it back`));
         });
         chipEls.forEach(function (c, k) { var used = placed.indexOf(k) >= 0; c.classList.toggle('mw-used', used); c.disabled = locked || used; });
       }
@@ -613,7 +621,8 @@
 
   function render(el, task, onAnswer, opts) {
     opts = opts || {};
-    if (!BUILD[task.type]) throw new Error('MW.render: unknown type ' + task.type);
+    var builder = BUILD[kindOf(task.type)] || (EXT[task.type] && EXT[task.type].build);
+    if (!builder) throw new Error('MW.render: unknown type ' + task.type);
     el.innerHTML = '';
     var rootEl = h('div', 'mw mw-' + task.type);
     var pr = h('div', 'mw-prompt', task.prompt);
@@ -630,7 +639,7 @@
       if (fb.className !== 'mw-fb') { fb.className = 'mw-fb'; fb.innerHTML = ''; }
       go.disabled = locked || v === null || key(v) === lastWrong;
     }
-    var w = BUILD[task.type](body, task, changed);
+    var w = builder(body, task, changed);
     function feedback(kind, html) { fb.className = 'mw-fb mw-fb-' + kind; fb.innerHTML = html; }
     go.addEventListener('click', function () {
       if (locked) return;
@@ -660,6 +669,7 @@
   }
 
   MW.render = render;
+  MW.ui = { h: h, btn: btn, keypad: keypad };
   if (typeof module !== 'undefined' && module.exports) module.exports = MW;
   if (root) root.MW = MW;
 })(typeof window !== 'undefined' ? window : null);
