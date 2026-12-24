@@ -8,7 +8,7 @@
 .mw button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
 .mw button:focus-visible,.mw .mw-nl-track:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
 .mw button:disabled{cursor:default}
-.mw-n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mw-n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block;max-width:100%}
 .mw-prompt{font-size:21px;font-weight:800;line-height:1.35;text-align:center}
 .mw-prompt .mw-n{font-weight:900}
 .mw-body{display:flex;flex-direction:column;align-items:center;gap:10px}

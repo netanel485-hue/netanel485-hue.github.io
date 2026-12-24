@@ -15,7 +15,7 @@
   }
   window.COURSE = {
     id: "g4",
-    title: "מסלול החשבון — כיתה ד׳",
+    title: tr("מסלול החשבון — כיתה ד׳","Math path, grade 4"),
     stations: TOPICS.map(function(t){
       return { id:t.id, emoji:t.emoji, name:t.name, desc:t.desc, learn:t.learn,
         gen:function(L){ return toItem(t.gen(L)); }, tasks: TASKS[t.id] || [] };
