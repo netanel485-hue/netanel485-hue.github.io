@@ -7,13 +7,16 @@
   var MODE=(G.LH&&G.LH.mode)||G.__TRMODE||'he',EN=MODE==='en',BI=MODE==='bi',MAP=new Map(),col=null;
   function bare(s){return String(s).replace(/<\/?[a-zA-Z][^<>]*>/g,'').replace(/[\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim();}
   function reg(he,en){
+    if(typeof en==='function')en=en();
     var k=bare(he);if(!k)return;
     if(k.length<400)MAP.set(k,en);
     if(k.length<700&&G.LH&&G.LH.pair)G.LH.pair(he,en);
   }
   function tr(he,en){if(EN)return en;if(BI&&he!==en){if(col)col.push([he,en]);if(col)MAP.set(bare(he),en);else reg(he,en);}return he;}
   /* English of a Hebrew piece that is used inside an English sentence */
-  function e(x){if(!BI||typeof x!=='string')return x;var v=MAP.get(bare(x));return v===undefined?x:v;}
+  function e(x){if(!BI||typeof x!=='string')return x;var k=bare(x),v=MAP.get(k);if(typeof v==='function')MAP.set(k,v=v());return v===undefined?x:v;}
+  /* a pair whose English is made only when it is needed */
+  function lazy(he,f){if(!BI)return;if(col){col.push([he,f]);MAP.set(bare(he),f);}else reg(he,f());}
   var ONE=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],
       TEN=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   function w3(n){
@@ -31,7 +34,7 @@
   }
   function and(a){a=a.map(e);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
   function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-  G.TR={mode:MODE,en:EN,bi:BI,tr:tr,e:e,L:function(h,n){return EN?n:h;},num:num,and:and,cap:cap,
+  G.TR={mode:MODE,en:EN,bi:BI,tr:tr,e:e,lazy:lazy,L:function(h,n){return EN?n:h;},num:num,and:and,cap:cap,
     /* "1 ten" / "3 tens" */
     cnt:function(x,w){w=e(w);return x+' '+(x===1?w.replace(/s$/,''):w);},
     /* question banks: keep the pairs on the question and register them only when it is shown */
@@ -41,7 +44,8 @@
       var t=q.text;Object.defineProperty(q,'text',{configurable:true,enumerable:true,get:function(){if(p){p.forEach(function(x){reg(x[0],x[1]);});p=null;}return t;}});
       return q;
     },
-    keep:function(){KEEP=new Map(MAP);},
+    /* once: a copy per bank grew past the limit, and then every question copied the whole map */
+    keep:function(){if(!KEEP.size)KEEP=new Map(MAP);},
     /* a saved question that was written in another language, or whose English is not known any more */
     stale:function(q){
       var s=String(q&&(q.text||q.prompt)||''),h=/[\u05D0-\u05EA]/.test(s);

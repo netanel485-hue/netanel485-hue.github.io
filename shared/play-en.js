@@ -3,6 +3,8 @@
 (function(){
   'use strict';
   if(document.documentElement.lang!=='en')return;
+  /* English punctuation goes on the right side ("Wow!" and not "!Wow") */
+  var st=document.createElement('style');st.id='play-en-css';st.textContent='html body #pl-root .pl-bub,html body .pl-modal{direction:ltr}';document.head.appendChild(st);
   var P=[['אלבום המדבקות שלי','My sticker album'],['ניצוץ — פותחים את אלבום המדבקות','Sparky: open the sticker album'],['הניצוצות שלי — אלבום','My sparks: album'],
   ['היי! אני ניצוץ — כל תשובה נכונה = ניצוצות ✨',"Hi! I'm Sparky. Every correct answer = sparks ✨"],['יוצאים לדרך? 🚀','Ready to go? 🚀'],['כל 5 שאלות = תיבת הפתעה 🎁','Every 5 questions = a surprise box 🎁'],
   ['יש! ✨','Yes! ✨'],['אלוף! 🏆','Champion! 🏆'],['בול! 🎯','Spot on! 🎯'],['וואו! 🤩','Wow! 🤩'],['מעולה! 💪','Excellent! 💪'],['צדקת! ✨','You got it! ✨'],
