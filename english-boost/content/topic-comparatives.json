@@ -1,0 +1,170 @@
+{
+  "id": "comparatives",
+  "order": 12,
+  "titleHe": "השוואות: יותר, הכי, כמו",
+  "summaryHe": "למה \"better\" ולא \"more better\", ואיך אומרים \"הכי\"",
+  "ruleHe": [
+    "בעברית \"יותר\" הוא מילה נפרדת. באנגלית מוסיפים לתואר קצר ‎-er, ואחריו than: My car is older than yours.",
+    "לפני תואר ארוך בא more, והתואר עצמו לא משתנה: This phone is more expensive than mine.",
+    "לא משתמשים ב-more וב-‎-er יחד. למילים good ו-bad יש צורות מיוחדות, better ו-worse: Your idea is better than mine.",
+    "\"הכי\" הוא the עם ‎-est, או the most לפני תואר ארוך: It's the cheapest option.",
+    "\"כמו\" בהשוואה של שוויון הוא as לפני התואר ועוד as אחריו: My job is as hard as yours."
+  ],
+  "examples": [
+    "My car is older than yours.",
+    "This phone is more expensive than mine.",
+    "It's the cheapest option.",
+    "My job is as hard as yours."
+  ],
+  "tags": {
+    "CMP_DOUBLE": "סימון כפול של השוואה",
+    "CMP_MORE_ER": "בחירה בין more ל-‎-er",
+    "CMP_THAN": "המילה שמחברת את ההשוואה",
+    "CMP_IRREG": "הצורות של good ו-bad",
+    "CMP_MOST": "איך אומרים \"הכי\"",
+    "CMP_AS": "השוואה של שוויון: \"כמו\""
+  },
+  "exercises": [
+    {
+      "id": "cmp-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "This laptop is ___ than my old one.",
+      "options": ["more fast", "faster", "more faster"],
+      "accept": ["faster"],
+      "errors": [
+        { "pattern": "^more fast$", "tag": "CMP_MORE_ER", "explainHe": "fast הוא תואר קצר, ולכן מוסיפים לו ‎-er: It is faster.", "hintHe": "התואר כאן קצר." },
+        { "pattern": "^more faster$", "tag": "CMP_DOUBLE", "explainHe": "‎-er כבר אומר \"יותר\", ולכן more מיותר: It is faster.", "hintHe": "מספיק לסמן \"יותר\" פעם אחת." }
+      ],
+      "modelAnswer": "This laptop is faster than my old one.",
+      "tests": { "accept": ["faster"], "flag": { "more fast": "CMP_MORE_ER", "more faster": "CMP_DOUBLE" } }
+    },
+    {
+      "id": "cmp-02",
+      "type": "translate",
+      "promptHe": "הבית שלי קטן יותר מהבית שלך.",
+      "accept": ["my (house|home|place)( is|'s) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?smaller than (yours|your (house|home|place|one))( is)?", "my (house|home|place)( is|'s) smaller in size than (yours|your house)"],
+      "errors": [
+        { "pattern": "\\bmore smaller\\b", "tag": "CMP_DOUBLE", "explainHe": "‎-er כבר אומר \"יותר\", ולכן more מיותר: My house is smaller.", "hintHe": "מספיק לסמן \"יותר\" פעם אחת." },
+        { "pattern": "\\bmore (small|little)\\b|\\bsmall(er)? more\\b|\\bis small than\\b", "tag": "CMP_MORE_ER", "explainHe": "small הוא תואר קצר, ולכן מוסיפים לו ‎-er: My house is smaller.", "hintHe": "התואר כאן קצר." },
+        { "pattern": "\\bsmaller (then|from|of|that|as|to) you", "tag": "CMP_THAN", "explainHe": "\"יותר מ...\" בהשוואה הוא than, לא from ולא then: smaller than yours.", "hintHe": "כדאי לבדוק את המילה שבאה אחרי התואר." }
+      ],
+      "modelAnswer": "My house is smaller than yours.",
+      "alternatives": ["My house is smaller than your house."],
+      "tests": { "accept": ["My house is smaller than yours.", "My home is smaller than your house"], "flag": { "My house is more smaller than yours": "CMP_DOUBLE", "My house is more small than yours": "CMP_MORE_ER", "My house is smaller from your house": "CMP_THAN" } }
+    },
+    {
+      "id": "cmp-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "My new job is more better than my old one.",
+      "accept": ["my new (job|one)( is|'s) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?better than (my|the) (old|previous|last|former) (one|job)( was)?", "my new job( is|'s) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?better than the one (i had|before)", "my new job( is|'s) an improvement over my old one"],
+      "errors": [
+        { "pattern": "\\bmore better\\b|\\bbetterer\\b", "tag": "CMP_DOUBLE", "explainHe": "better כבר אומר \"יותר טוב\", ולכן more מיותר: My new job is better.", "hintHe": "מספיק לסמן \"יותר\" פעם אחת." },
+        { "pattern": "\\bmore good\\b|\\bgooder\\b", "tag": "CMP_IRREG", "explainHe": "ל-good יש צורת השוואה מיוחדת: My new job is better.", "hintHe": "לתואר הזה יש צורה מיוחדת כשמשווים." },
+        { "pattern": "\\bbetter (then|from|of|that|as) (my|the)\\b", "tag": "CMP_THAN", "explainHe": "אחרי better בא than, לא from ולא then: better than my old one.", "hintHe": "כדאי לבדוק את המילה שבאה אחרי התואר." }
+      ],
+      "modelAnswer": "My new job is better than my old one.",
+      "tests": { "accept": ["My new job is better than my old one.", "My new job is much better than my old job"], "flag": { "My new job is more better than my old one": "CMP_DOUBLE", "My new job is more good than my old one": "CMP_IRREG", "My new job is better then my old one": "CMP_THAN" } }
+    },
+    {
+      "id": "cmp-04",
+      "type": "translate",
+      "promptHe": "זו המסעדה הכי טובה בעיר.",
+      "accept": ["(this|that|it)( is|'s) (by far |definitely )?the (very |absolute )?best (restaurant|place to eat) (in|around) ((the|this|our) (whole |entire )?(city|town)|town)", "(this|that|it)( is|'s) the (city|town)'s best restaurant", "(this|that) restaurant( is|'s) (by far )?the best( one| restaurant)? in ((the|this|our) (whole |entire )?(city|town)|town)", "(this|it)( is|'s) (by far )?the best restaurant (in|around) here"],
+      "errors": [
+        { "pattern": "\\bmost best\\b|\\bbestest\\b", "tag": "CMP_DOUBLE", "explainHe": "best כבר אומר \"הכי טוב\", ולכן most מיותר: the best restaurant.", "hintHe": "מספיק לסמן \"הכי\" פעם אחת." },
+        { "pattern": "\\b(most|more) good\\b|\\bgoodest\\b", "tag": "CMP_IRREG", "explainHe": "ל-good יש צורה מיוחדת ל\"הכי\": the best restaurant.", "hintHe": "לתואר הזה יש צורה מיוחדת כשמשווים." },
+        { "pattern": "(\\bis|\\b(it|that)'s|\\bthis|\\bit) best restaurant\\b|\\ba best restaurant\\b", "tag": "CMP_MOST", "explainHe": "לפני \"הכי\" צריך the: This is the best restaurant.", "hintHe": "חסרה מילה קטנה לפני \"הכי טובה\"." }
+      ],
+      "modelAnswer": "This is the best restaurant in the city.",
+      "alternatives": ["This is the best restaurant in town."],
+      "tests": { "accept": ["This is the best restaurant in the city.", "It's the best restaurant in town"], "flag": { "This is the most best restaurant in the city": "CMP_DOUBLE", "This is the most good restaurant in the city": "CMP_IRREG", "This is best restaurant in the city": "CMP_MOST" } }
+    },
+    {
+      "id": "cmp-05",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "The train is ___ than the bus.",
+      "options": ["more comfortable", "comfortabler", "the most comfortable"],
+      "accept": ["more comfortable"],
+      "errors": [
+        { "pattern": "^comfortabler$", "tag": "CMP_MORE_ER", "explainHe": "comfortable הוא תואר ארוך, ולכן שמים לפניו more: It is more comfortable.", "hintHe": "התואר כאן ארוך." },
+        { "pattern": "^the most comfortable$", "tag": "CMP_MOST", "explainHe": "the most הוא \"הכי\". כשמשווים בין שניים עם than אומרים more: It is more comfortable.", "hintHe": "כאן משווים בין שניים." }
+      ],
+      "modelAnswer": "The train is more comfortable than the bus.",
+      "tests": { "accept": ["more comfortable"], "flag": { "comfortabler": "CMP_MORE_ER", "the most comfortable": "CMP_MOST" } }
+    },
+    {
+      "id": "cmp-06",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "This is most expensive hotel in the area.",
+      "accept": ["(this|that|it)( is|'s) (by far )?the (most expensive|priciest|costliest) (hotel|one) (in|around) (the|this) area", "this hotel( is|'s) (by far )?the (most expensive|priciest|costliest)( one| hotel)? in (the|this) area", "(this|it)( is|'s) the area's most expensive hotel"],
+      "errors": [
+        { "pattern": "\\bmost (expensivest|priciest)\\b", "tag": "CMP_DOUBLE", "explainHe": "מסמנים \"הכי\" רק פעם אחת: the most expensive hotel.", "hintHe": "מספיק לסמן \"הכי\" פעם אחת." },
+        { "pattern": "\\bexpensive(st|r)\\b", "tag": "CMP_MORE_ER", "explainHe": "expensive הוא תואר ארוך, ולכן שמים לפניו most: the most expensive hotel.", "hintHe": "התואר כאן ארוך." },
+        { "pattern": "(\\bis|\\b(it|that)'s|\\bthis|\\bit) most expensive (hotel|one)\\b|\\ba most expensive\\b", "tag": "CMP_MOST", "explainHe": "לפני \"הכי\" צריך the: This is the most expensive hotel.", "hintHe": "חסרה מילה קטנה לפני \"הכי יקר\"." }
+      ],
+      "modelAnswer": "This is the most expensive hotel in the area.",
+      "tests": { "accept": ["This is the most expensive hotel in the area.", "It's the most expensive hotel in the area"], "flag": { "This is the most expensivest hotel in the area": "CMP_DOUBLE", "This is the expensivest hotel in the area": "CMP_MORE_ER", "This is most expensive hotel in the area": "CMP_MOST" } }
+    },
+    {
+      "id": "cmp-07",
+      "type": "translate",
+      "promptHe": "הבן שלי כבר גבוה כמוני.",
+      "accept": ["my (son|boy)( is|'s) (already|now) ((just |about )?as tall as (me|i am|i|myself)|(the same height as|the same height as) (me|i am)|my height)", "my (son|boy) already is as tall as (me|i am|i)", "my (son|boy)( is|'s) ((just )?as tall as (me|i am|i)|the same height as (me|i am)|my height) (already|now)", "(already )?my son( is|'s) as tall as (me|i am)"],
+      "errors": [
+        { "pattern": "\\btall like (me|i)\\b|\\bas tall (like|than|then|that)\\b|(\\bis|'s|\\balready|\\bso|\\bnow) tall (as|than|then)\\b|\\btall same\\b", "tag": "CMP_AS", "explainHe": "\"כמו\" עם תואר נאמר עם as משני הצדדים: as tall as me.", "hintHe": "צריך אותה מילה קטנה משני צדי התואר." }
+      ],
+      "modelAnswer": "My son is already as tall as me.",
+      "alternatives": ["My son is already as tall as I am."],
+      "tests": { "accept": ["My son is already as tall as me.", "My son is already as tall as I am"], "flag": { "My son is already tall like me": "CMP_AS" } }
+    },
+    {
+      "id": "cmp-08",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "My commute isn't as long than yours.",
+      "accept": ["my commute( is|'s) not (nearly |quite |even )?(as|so|that) long as (yours|your commute|your one)( is)?", "my commute( is|'s) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?shorter than (yours|your commute)( is)?", "my commute( is|'s) less long than yours", "your commute( is|'s) longer than mine"],
+      "errors": [
+        { "pattern": "\\b(as|so) long (than|then|like|from|that)\\b|\\bnot long (as|like|than)\\b", "tag": "CMP_AS", "explainHe": "אם פותחים ב-as, גם סוגרים ב-as: as long as yours.", "hintHe": "צריך אותה מילה קטנה משני צדי התואר." },
+        { "pattern": "\\bmore (short|long)\\b", "tag": "CMP_MORE_ER", "explainHe": "לתואר קצר לא מוסיפים more אלא ‎-er: My commute is shorter.", "hintHe": "התואר כאן קצר." },
+        { "pattern": "\\b(shorter|longer) (then|from|of|that) you", "tag": "CMP_THAN", "explainHe": "אחרי תואר עם ‎-er בא than: shorter than yours.", "hintHe": "כדאי לבדוק את המילה שבאה אחרי התואר." }
+      ],
+      "modelAnswer": "My commute isn't as long as yours.",
+      "alternatives": ["My commute is shorter than yours."],
+      "vocab": [{ "en": "commute", "he": "הנסיעה לעבודה וחזרה" }],
+      "tests": { "accept": ["My commute isn't as long as yours.", "My commute is shorter than yours"], "flag": { "My commute isn't as long than yours": "CMP_AS", "My commute is more short than yours": "CMP_MORE_ER", "My commute is shorter then yours": "CMP_THAN" } }
+    },
+    {
+      "id": "cmp-09",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "It was ___ day of my life.",
+      "options": ["happiest", "the most happiest", "the happiest"],
+      "accept": ["the happiest"],
+      "errors": [
+        { "pattern": "^happiest$", "tag": "CMP_MOST", "explainHe": "לפני \"הכי\" צריך the: It was the happiest day.", "hintHe": "חסרה מילה קטנה לפני \"הכי\"." },
+        { "pattern": "^the most happiest$", "tag": "CMP_DOUBLE", "explainHe": "‎-est כבר אומר \"הכי\", ולכן most מיותר: It was the happiest day.", "hintHe": "מספיק לסמן \"הכי\" פעם אחת." }
+      ],
+      "modelAnswer": "It was the happiest day of my life.",
+      "tests": { "accept": ["the happiest"], "flag": { "happiest": "CMP_MOST", "the most happiest": "CMP_DOUBLE" } }
+    },
+    {
+      "id": "cmp-10",
+      "type": "translate",
+      "promptHe": "מזג האוויר היום גרוע יותר מאתמול.",
+      "accept": ["the weather (today( is|'s)|is|'s) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?worse (today )?than ((it was )?yesterday|yesterday's( weather)?)", "the weather's (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?worse (today )?than (it was )?yesterday", "today('s weather is|'s weather's| the weather is| the weather's) (much |a lot |way |far |even |so much |a bit |a little |slightly |significantly )?worse than (it was yesterday|yesterday|yesterday's( weather)?)"],
+      "errors": [
+        { "pattern": "\\bmore wors(e|t)\\b|\\bworser\\b", "tag": "CMP_DOUBLE", "explainHe": "worse כבר אומר \"יותר גרוע\", ולכן more מיותר: The weather is worse.", "hintHe": "מספיק לסמן \"יותר\" פעם אחת." },
+        { "pattern": "\\bmore bad\\b|\\bbadder\\b|\\bworst than\\b", "tag": "CMP_IRREG", "explainHe": "ל-bad יש צורת השוואה מיוחדת: The weather is worse.", "hintHe": "לתואר הזה יש צורה מיוחדת כשמשווים." },
+        { "pattern": "\\bworse (today )?(then|from|of|that|as) (it|yesterday)", "tag": "CMP_THAN", "explainHe": "אחרי worse בא than, לא from ולא then: worse than yesterday.", "hintHe": "כדאי לבדוק את המילה שבאה אחרי התואר." }
+      ],
+      "modelAnswer": "The weather today is worse than yesterday.",
+      "alternatives": ["Today's weather is worse than yesterday's."],
+      "tests": { "accept": ["The weather today is worse than yesterday.", "The weather is worse today than it was yesterday"], "flag": { "The weather today is more worse than yesterday": "CMP_DOUBLE", "The weather today is more bad than yesterday": "CMP_IRREG", "The weather today is worse from yesterday": "CMP_THAN" } }
+    }
+  ]
+}

@@ -4,10 +4,12 @@
   "titleHe": "משפטי תנאי וזמן: if / when",
   "summaryHe": "למה \"when I arrive\" ולא \"when I will arrive\"",
   "ruleHe": [
-    "בעברית אומרים \"כשאגיע\" בעתיד. באנגלית אחרי when, if, as soon as, before, after, until באים בהווה: I'll call you when I arrive.",
-    "ה-will נשאר בחלק השני של המשפט: If it rains, we'll stay home.",
-    "תנאי לא מציאותי (\"אם היה לי... הייתי\"): if + past simple, ובחלק השני would: If I had more time, I'd learn Spanish.",
-    "לא שמים would אחרי if. ובמשפט כזה נהוג If I were you."
+    "בעברית אומרים \"כשאגיע\" בעתיד. באנגלית אחרי when בא הווה: I'll call you when I arrive",
+    "כך גם אחרי if, before, after, until ו-as soon as: Lock the door before you leave",
+    "סימן העתיד נשאר רק בחלק השני של המשפט: If it rains, we'll stay home",
+    "כש-if פירושו \"האם\", כן אומרים will: I'm not sure if he'll come",
+    "בתנאי לא מציאותי בא עבר אחרי if, ובחלק השני would: If I had more time, I'd learn Spanish",
+    "לא שמים would אחרי if. \"במקומך\" זה: If I were you, I'd take the job"
   ],
   "examples": [
     "I'll call you when I arrive.",
@@ -18,85 +20,473 @@
   "tags": {
     "CLAUSE_WILL": "will אחרי if/when",
     "CLAUSE_TENSE": "זמן לא מתאים במשפט התנאי",
-    "COND2_WOULD": "would אחרי if"
+    "COND2_WOULD": "would אחרי if",
+    "CALL_TO": "call בלי to",
+    "AS_SOON_AS": "as soon as"
   },
   "exercises": [
     {
       "id": "tc-01",
       "type": "translate",
       "promptHe": "אני אתקשר אליך כשאגיע.",
-      "accept": ["i will (call|phone) you (when|once|as soon as) i (arrive|get there|get here|land)", "i will give you a call when i (arrive|get there)", "(when|once|as soon as) i (arrive|get there|get here|land) i will (call|phone) you"],
+      "accept": [
+        "i (will|am going to) (call|phone) you (when|once|as soon as) i (arrive|get there|get here|get in|land|have arrived|am there)",
+        "i will give you a call (when|once|as soon as) i (arrive|get there|get here|get in|land)",
+        "(when|once|as soon as) i (arrive|get there|get here|get in|land|have arrived|am there) i will (call you|phone you|give you a call)"
+      ],
       "errors": [
-        { "pattern": "\\b(when|once|as soon as) i will\\b", "tag": "CLAUSE_WILL", "explainHe": "אחרי when באים בהווה, גם כשמדובר בעתיד: when I arrive." }
+        {
+          "pattern": "\\b(when|once|as soon as) i will\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי when באים בהווה, גם כשמדובר בעתיד: when I arrive.",
+          "hintHe": "יש יותר מדי סימני עתיד. באיזה חלק זה מיותר?"
+        },
+        {
+          "pattern": "^i call you\\b|\\barrive i call\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "בחלק הראשי צריך עתיד: I'll call you.",
+          "hintHe": "החלק הראשי מדבר על העתיד. האם זה נראה בו?"
+        },
+        {
+          "pattern": "\\b(when|once|as soon as) i (arrived|arriving)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "אחרי when באים בהווה: when I arrive.",
+          "hintHe": "ההגעה עוד לא קרתה. האם הצורה מתאימה?"
+        },
+        {
+          "pattern": "\\bcall to you\\b",
+          "tag": "CALL_TO",
+          "explainHe": "אחרי call אין to: I'll call you.",
+          "hintHe": "בעברית יש כאן מילת יחס. האם גם באנגלית?"
+        }
       ],
       "modelAnswer": "I'll call you when I arrive.",
-      "tests": { "accept": ["I'll call you when I arrive.", "When I get there, I'll call you"], "flag": { "I'll call you when I will arrive": "CLAUSE_WILL" } }
+      "tests": {
+        "accept": [
+          "I'll call you when I arrive.",
+          "When I get there, I'll call you",
+          "When I arrive, I'll give you a call",
+          "I'll give you a call once I arrive",
+          "I'm going to call you when I arrive"
+        ],
+        "flag": {
+          "I'll call you when I will arrive": "CLAUSE_WILL",
+          "I call you when I arrive": "CLAUSE_TENSE",
+          "I'll call you when I arrived": "CLAUSE_TENSE",
+          "I'll call to you when I arrive": "CALL_TO"
+        }
+      }
     },
     {
       "id": "tc-02",
       "type": "choose",
-      "promptHe": "בחר:",
+      "diag": true,
+      "promptHe": "לבחור:",
       "promptEn": "If it ___ tomorrow, we'll stay home.",
-      "options": ["rains", "will rain", "rained"],
-      "accept": ["rains"],
+      "options": [
+        "rains",
+        "will rain",
+        "rained"
+      ],
+      "accept": [
+        "rains"
+      ],
       "errors": [
-        { "pattern": "^will rain$", "tag": "CLAUSE_WILL", "explainHe": "אחרי if באים בהווה: If it rains. ה-will נמצא בחלק השני (we'll stay)." },
-        { "pattern": "^rained$", "tag": "CLAUSE_TENSE", "explainHe": "זה תנאי אמיתי על מחר, ולכן הווה: If it rains." }
+        {
+          "pattern": "^will rain$",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי if באים בהווה: If it rains. ה-will נמצא בחלק השני (we'll stay)."
+        },
+        {
+          "pattern": "^rained$",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "זה תנאי אמיתי על מחר, ולכן הווה: If it rains."
+        }
       ],
       "modelAnswer": "If it rains tomorrow, we'll stay home.",
-      "tests": { "accept": ["rains"], "flag": { "will rain": "CLAUSE_WILL", "rained": "CLAUSE_TENSE" } }
+      "tests": {
+        "accept": [
+          "rains"
+        ],
+        "flag": {
+          "will rain": "CLAUSE_WILL",
+          "rained": "CLAUSE_TENSE"
+        }
+      }
     },
     {
       "id": "tc-03",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "If you will need help, call me.",
-      "accept": ["if you need (any )?help call me", "call me if you need (any )?help"],
+      "accept": [
+        "if you( ever)? need (any |some |my )?help (please )?(call me|give me a call)",
+        "(please )?(call me|give me a call) if you( ever)? need (any |some |my )?help"
+      ],
       "errors": [
-        { "pattern": "\\bif you will need\\b", "tag": "CLAUSE_WILL", "explainHe": "אחרי if באים בהווה: If you need help." }
+        {
+          "pattern": "\\bif you will need\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי if באים בהווה: If you need help.",
+          "hintHe": "יש כאן סימן עתיד מיותר. איפה הוא?"
+        },
+        {
+          "pattern": "\\bif you would need\\b",
+          "tag": "COND2_WOULD",
+          "explainHe": "לא שמים would אחרי if: If you need help.",
+          "hintHe": "מה לא יכול לבוא מיד אחרי מילת התנאי?"
+        },
+        {
+          "pattern": "\\bcall to me\\b",
+          "tag": "CALL_TO",
+          "explainHe": "אחרי call אין to: call me.",
+          "hintHe": "בעברית יש כאן מילת יחס. האם גם באנגלית?"
+        }
       ],
       "modelAnswer": "If you need help, call me.",
-      "tests": { "accept": ["If you need help, call me.", "Call me if you need any help"], "flag": { "If you will need help call me": "CLAUSE_WILL" } }
+      "tests": {
+        "accept": [
+          "If you need help, call me.",
+          "Call me if you need any help",
+          "If you need help, please call me",
+          "Call me if you need some help",
+          "If you need help, give me a call"
+        ],
+        "flag": {
+          "If you will need help call me": "CLAUSE_WILL",
+          "If you would need help, call me": "COND2_WOULD",
+          "If you need help, call to me": "CALL_TO"
+        }
+      }
     },
     {
       "id": "tc-04",
       "type": "translate",
       "promptHe": "אם היה לי יותר זמן, הייתי לומד ספרדית.",
-      "accept": ["if i had more time i( would|'d) (learn|study) spanish", "i( would|'d) (learn|study) spanish if i had more time"],
+      "accept": [
+        "if i had more time i( would|'d) (learn|study|be learning|be studying) spanish",
+        "i( would|'d) (learn|study|be learning|be studying) spanish if i had more time",
+        "if i( had|'d) had more time i( would|'d) have (learned|studied) spanish",
+        "i( would|'d) have (learned|studied) spanish if i( had|'d) had more time"
+      ],
       "errors": [
-        { "pattern": "^if i would have\\b", "tag": "COND2_WOULD", "explainHe": "לא שמים would אחרי if. If I had more time, I'd learn." },
-        { "pattern": "^if i (have|will have) more time i( would|'d)", "tag": "CLAUSE_TENSE", "explainHe": "תנאי לא מציאותי: if + עבר (had), ובחלק השני would." }
+        {
+          "pattern": "\\bif i( would|'d) (have|had)\\b",
+          "tag": "COND2_WOULD",
+          "explainHe": "לא שמים would אחרי if. If I had more time, I'd learn.",
+          "hintHe": "מה לא יכול לבוא מיד אחרי מילת התנאי?"
+        },
+        {
+          "pattern": "\\bif i (have|will have) more time\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "תנאי לא מציאותי: if + עבר (had), ובחלק השני would.",
+          "hintHe": "המצב דמיוני. איזה זמן בא אחרי מילת התנאי?"
+        },
+        {
+          "pattern": "\\bhad more time i (will|learn|learned|study|studied)\\b|^i (will|learn|learned) .*\\bhad more time\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "בחלק השני של תנאי לא מציאותי צריך would: I'd learn.",
+          "hintHe": "המצב דמיוני. איזה פועל עזר חסר בחלק השני?"
+        },
+        {
+          "pattern": "\\b(would|'d) (learned|learning|studied|studying|to learn)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "אחרי would בא פועל בצורת הבסיס: I'd learn.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        }
       ],
       "modelAnswer": "If I had more time, I'd learn Spanish.",
-      "alternatives": ["I would study Spanish if I had more time."],
-      "tests": { "accept": ["If I had more time, I'd learn Spanish.", "If I had more time I would study Spanish"], "flag": { "If I would have more time, I would learn Spanish": "COND2_WOULD", "If I have more time I would learn Spanish": "CLAUSE_TENSE" } }
+      "alternatives": [
+        "I would study Spanish if I had more time."
+      ],
+      "tests": {
+        "accept": [
+          "If I had more time, I'd learn Spanish.",
+          "If I had more time I would study Spanish",
+          "If I'd had more time, I would have learned Spanish",
+          "If I had had more time, I would've studied Spanish",
+          "If I had more time, I'd be learning Spanish"
+        ],
+        "flag": {
+          "If I would have more time, I would learn Spanish": "COND2_WOULD",
+          "If I have more time I would learn Spanish": "CLAUSE_TENSE",
+          "If I had more time I will learn Spanish": "CLAUSE_TENSE",
+          "If I had more time I would learned Spanish": "CLAUSE_TENSE"
+        }
+      }
     },
     {
       "id": "tc-05",
       "type": "translate",
       "promptHe": "ברגע שאסיים, אשלח לך את הקובץ.",
-      "accept": ["(as soon as|once|when) i (finish|am done|have finished) i will send you the file", "i will send you the file (as soon as|once|when) i (finish|am done|have finished)", "(as soon as|once|when) i (finish|am done|have finished) i will send the file to you"],
+      "accept": [
+        "(as soon as|once|when|the moment) i (finish|am done|am finished|have finished) i (will|am going to) send (you the file|the file to you)",
+        "i (will|am going to) send (you the file|the file to you) (as soon as|once|when|the moment) i (finish|am done|am finished|have finished)"
+      ],
       "errors": [
-        { "pattern": "\\b(as soon as|once|when) i will\\b", "tag": "CLAUSE_WILL", "explainHe": "אחרי as soon as באים בהווה: As soon as I finish." }
+        {
+          "pattern": "\\b(as soon as|once|when|the moment|as soon) i will\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי as soon as באים בהווה: As soon as I finish.",
+          "hintHe": "יש יותר מדי סימני עתיד. באיזה חלק זה מיותר?"
+        },
+        {
+          "pattern": "\\b(as soon as|once|when) i finished\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "זה עוד לא קרה. אחרי as soon as באים בהווה: As soon as I finish.",
+          "hintHe": "זה עוד לא הסתיים. האם הצורה מתאימה?"
+        },
+        {
+          "pattern": "^i send\\b|\\bfinish i send\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "בחלק הראשי צריך עתיד: I'll send.",
+          "hintHe": "השליחה עוד לפנינו. האם זה נראה בפועל?"
+        },
+        {
+          "pattern": "\\bas soon i\\b",
+          "tag": "AS_SOON_AS",
+          "explainHe": "הביטוי המלא הוא as soon as.",
+          "hintHe": "הביטוי של \"ברגע ש\" לא שלם. מה חסר בו?"
+        }
       ],
       "modelAnswer": "As soon as I finish, I'll send you the file.",
-      "vocab": [{ "en": "as soon as", "he": "ברגע ש..." }],
-      "tests": { "accept": ["As soon as I finish, I'll send you the file.", "I'll send you the file once I'm done"], "flag": { "As soon as I will finish I will send you the file": "CLAUSE_WILL" } }
+      "vocab": [
+        {
+          "en": "as soon as",
+          "he": "ברגע ש..."
+        }
+      ],
+      "tests": {
+        "accept": [
+          "As soon as I finish, I'll send you the file.",
+          "I'll send you the file once I'm done",
+          "I'll send the file to you as soon as I finish",
+          "As soon as I'm finished, I'll send you the file",
+          "The moment I finish, I'll send you the file"
+        ],
+        "flag": {
+          "As soon as I will finish I will send you the file": "CLAUSE_WILL",
+          "As soon as I finished I will send you the file": "CLAUSE_TENSE",
+          "I send you the file as soon as I finish": "CLAUSE_TENSE",
+          "As soon I finish I will send you the file": "AS_SOON_AS"
+        }
+      }
     },
     {
       "id": "tc-06",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "If I ___ you, I would take the job.",
-      "options": ["were", "am", "would be"],
-      "accept": ["were"],
+      "options": [
+        "were",
+        "am",
+        "would be"
+      ],
+      "accept": [
+        "were"
+      ],
       "errors": [
-        { "pattern": "^am$", "tag": "CLAUSE_TENSE", "explainHe": "אתה לא באמת הוא, זה תנאי לא מציאותי: If I were you." },
-        { "pattern": "^would be$", "tag": "COND2_WOULD", "explainHe": "לא שמים would אחרי if: If I were you." }
+        {
+          "pattern": "^am$",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "אתה לא באמת הוא, זה תנאי לא מציאותי: If I were you."
+        },
+        {
+          "pattern": "^would be$",
+          "tag": "COND2_WOULD",
+          "explainHe": "לא שמים would אחרי if: If I were you."
+        }
       ],
       "modelAnswer": "If I were you, I would take the job.",
-      "vocab": [{ "en": "if I were you", "he": "במקומך" }],
-      "tests": { "accept": ["were"], "flag": { "am": "CLAUSE_TENSE", "would be": "COND2_WOULD" } }
+      "vocab": [
+        {
+          "en": "if I were you",
+          "he": "במקומך"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "were"
+        ],
+        "flag": {
+          "am": "CLAUSE_TENSE",
+          "would be": "COND2_WOULD"
+        }
+      }
+    },
+    {
+      "id": "tc-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I won't start until you will be ready.",
+      "accept": [
+        "i (will not|am not going to|am not gonna) (start|begin) (until|till|before|unless) you are ready( to start)?",
+        "(until|till) you are ready i (will not|am not going to) (start|begin)",
+        "i will wait to start until you are ready",
+        "i will (only )?(start|begin) (only )?(when|once|after) you are ready",
+        "i will wait (until|till) you are ready( to start)?( before i start| before starting)?"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(until|till|before|when|once) you will\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי until באים בהווה, גם כשמדובר בעתיד: until you're ready.",
+          "hintHe": "יש שני סימנים של עתיד. באיזה חלק הוא מיותר?"
+        },
+        {
+          "pattern": "\\b(until|till|before) you (ready|be ready|were ready)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "אחרי until באים בהווה, וכאן צריך are: until you're ready.",
+          "hintHe": "באיזה זמן ובאיזו צורה בא הפועל אחרי מילת הזמן?"
+        }
+      ],
+      "modelAnswer": "I won't start until you're ready.",
+      "tests": {
+        "accept": [
+          "I won't start until you're ready.",
+          "I will not start until you are ready",
+          "I'm not going to start until you're ready",
+          "I won't begin until you're ready"
+        ],
+        "flag": {
+          "I won't start until you'll be ready": "CLAUSE_WILL",
+          "I won't start until you ready": "CLAUSE_TENSE"
+        }
+      }
+    },
+    {
+      "id": "tc-08",
+      "type": "translate",
+      "promptHe": "נצא לטיול אחרי שהגשם ייפסק.",
+      "accept": [
+        "we (will|are going to) (go (on|for) a (hike|walk|trip|stroll)|go hiking|go out for a (walk|hike)|take a (walk|trip|hike)|leave (for|on) (the|our) trip|go on (the|our) (trip|hike)) (after|once|when|as soon as) (the rain (stops|has stopped|ends|is over)|it stops raining|it has stopped raining)",
+        "(after|once|when|as soon as) (the rain (stops|has stopped|ends|is over)|it stops raining) we (will|are going to) (go (on|for) a (hike|walk|trip|stroll)|go hiking|go out for a (walk|hike)|take a (walk|trip|hike))"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(after|once|when|as soon as) (the rain|it) will\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי after באים בהווה, גם כשמדובר בעתיד: after the rain stops.",
+          "hintHe": "יש שני סימנים של עתיד. באיזה חלק הוא מיותר?"
+        },
+        {
+          "pattern": "\\b(after|once|when|as soon as) (the rain|it) (stop|stopped|stopping)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "הגשם עוד לא נפסק, ואחרי after בא הווה: after the rain stops.",
+          "hintHe": "באיזה זמן ובאיזו צורה בא הפועל אחרי מילת הזמן?"
+        },
+        {
+          "pattern": "^we (go|take)\\b|\\b(stops|raining) we (go|take)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "בחלק הראשי צריך עתיד: We'll go for a walk.",
+          "hintHe": "החלק הראשי מדבר על מה שיקרה. האם זה נראה בו?"
+        }
+      ],
+      "modelAnswer": "We'll go for a walk after the rain stops.",
+      "alternatives": [
+        "We'll go on a trip after the rain stops."
+      ],
+      "tests": {
+        "accept": [
+          "We'll go for a walk after the rain stops.",
+          "We'll go on a trip after the rain stops",
+          "We'll go for a hike after it stops raining",
+          "After the rain stops, we'll go for a walk"
+        ],
+        "flag": {
+          "We'll go for a walk after the rain will stop": "CLAUSE_WILL",
+          "We'll go for a walk after the rain stopped": "CLAUSE_TENSE",
+          "We go for a walk after the rain stops": "CLAUSE_TENSE"
+        }
+      }
+    },
+    {
+      "id": "tc-09",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "Please lock the door before you ___.",
+      "options": [
+        "will leave",
+        "left",
+        "leave"
+      ],
+      "accept": [
+        "leave"
+      ],
+      "errors": [
+        {
+          "pattern": "^will leave$",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי before באים בהווה, גם כשמדובר בעתיד: before you leave."
+        },
+        {
+          "pattern": "^left$",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "היציאה עוד לא קרתה, ולכן הווה: before you leave."
+        }
+      ],
+      "modelAnswer": "Please lock the door before you leave.",
+      "tests": {
+        "accept": [
+          "leave"
+        ],
+        "flag": {
+          "will leave": "CLAUSE_WILL",
+          "left": "CLAUSE_TENSE"
+        }
+      }
+    },
+    {
+      "id": "tc-10",
+      "type": "translate",
+      "promptHe": "תכתוב לי ברגע שתנחת.",
+      "accept": [
+        "(please )?((text|message|write|write to|email) me|let me know|(send|drop|shoot) me a (message|text|text message|line)) (as soon as|once|when|the moment|the minute) (you (land|have landed)|your (plane|flight) lands)( please)?",
+        "(as soon as|once|when|the moment|the minute) you (land|have landed) (please )?((text|message|write|write to|email) me|let me know|send me a (message|text|text message))"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(as soon as|once|when|the moment|as soon) you will\\b",
+          "tag": "CLAUSE_WILL",
+          "explainHe": "אחרי as soon as באים בהווה, גם כשמדובר בעתיד: as soon as you land.",
+          "hintHe": "הנחיתה עוד לפנינו, אבל מה הזמן אחרי מילת זמן?"
+        },
+        {
+          "pattern": "\\bas soon you\\b|\\bas soon that\\b",
+          "tag": "AS_SOON_AS",
+          "explainHe": "הביטוי המלא הוא as soon as.",
+          "hintHe": "הביטוי של \"ברגע ש\" לא שלם. מה חסר בו?"
+        },
+        {
+          "pattern": "\\b(as soon as|once|when) you (landed|landing)\\b",
+          "tag": "CLAUSE_TENSE",
+          "explainHe": "הנחיתה עוד לא קרתה, ואחרי as soon as בא הווה: as soon as you land.",
+          "hintHe": "הנחיתה עוד לא קרתה. האם הצורה מתאימה?"
+        }
+      ],
+      "modelAnswer": "Text me as soon as you land.",
+      "alternatives": [
+        "Write to me as soon as you land."
+      ],
+      "vocab": [
+        {
+          "en": "text me",
+          "he": "לשלוח לי הודעה"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "Text me as soon as you land.",
+          "Write to me as soon as you land",
+          "Write me as soon as you land",
+          "Message me when you land"
+        ],
+        "flag": {
+          "Text me as soon as you will land": "CLAUSE_WILL",
+          "Text me as soon you land": "AS_SOON_AS",
+          "Text me as soon as you landed": "CLAUSE_TENSE"
+        }
+      }
     }
   ]
 }

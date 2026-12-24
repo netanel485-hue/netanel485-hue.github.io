@@ -195,7 +195,7 @@ test('mixed review needs at least two started topics', () => {
 // ---------- נתונים שמורים: גרסה, עדכון וגיבוי ----------
 test('migrateData: empty, current, old, newer, broken', () => {
   assert.equal(EB.migrateData(null).status, 'empty');
-  const cur = { v: EB.DATA_V, progress: { a: { state: 'learning' } }, attempts: [{ ex: 'x', date: 1 }], vocab: [], mixedDay: null };
+  const cur = { v: EB.DATA_V, progress: { a: { state: 'learning' } }, attempts: [{ ex: 'x', date: 1 }], vocab: [], mixedDay: null, extra: [], placement: null };
   const ok = EB.migrateData(cur);
   assert.equal(ok.status, 'ok'); assert.deepEqual(ok.data, cur); assert.notEqual(ok.data, cur, 'returns a copy');
   const old = EB.migrateData({ progress: {}, attempts: [{ ex: 'x', date: 1 }, { bad: true }] });
@@ -207,7 +207,7 @@ test('migrateData: empty, current, old, newer, broken', () => {
 
 test('backup round trip and bad files', () => {
   const data = { v: EB.DATA_V, progress: { t: { state: 'practicing', box: 2, nextDue: 5, last: 4 } },
-    attempts: [{ ex: 'a', date: 10 }, { ex: 'b', date: 11 }], vocab: [{ en: 'since', he: 'מאז' }], mixedDay: '2026-11-18' };
+    attempts: [{ ex: 'a', date: 10 }, { ex: 'b', date: 11 }], vocab: [{ en: 'since', he: 'מאז' }], mixedDay: '2026-11-18', extra: [], placement: null };
   const r = EB.readBackup(EB.makeBackup(data, 1234));
   assert.equal(r.error, undefined); assert.deepEqual(r.data, data); assert.equal(r.exportedAt, 1234);
   assert.deepEqual(r.counts, { attempts: 2, vocab: 1, topics: 1 });
@@ -307,4 +307,61 @@ test('week summary counts only the last 7 days', () => {
   const w = EB.weekSummary(atts, EB.mistakeCards(atts, [LT], at(9, 500)), at(9, 500));
   assert.equal(w.days, 2); assert.equal(w.answers, 3); assert.equal(Math.round(w.accuracy * 100), 67);
   assert.equal(w.newMistakes, 0, 'the X mistake started on day 0'); assert.equal(w.proofs, 2);
+});
+
+// ---------- בדיקת פתיחה, הכתבה, טקסט לתיקון (24/12/2026) ----------
+const editor = JSON.parse(fs.readFileSync(path.join(CONTENT, 'editor.json'), 'utf8'));
+test('placement: one choose question per topic, weak topics first, all kept', () => {
+  const items = EB.placementItems(topics);
+  assert.equal(items.length, topics.length);
+  const weak = topics[5].id, r = { [topics[0].id]: true, [weak]: false };
+  const o = EB.orderTopics(topics, { results: r });
+  assert.equal(o[0].id, weak); assert.equal(o[o.length - 1].id, topics[0].id); assert.equal(o.length, topics.length);
+  assert.deepEqual(EB.orderTopics(topics, { results: null, skipped: true }), topics);
+  assert.equal(EB.todayPlan(o, {}, [], 1e12)[0].topic.id, weak);
+});
+test('dictation: what sounds the same is accepted, real differences are not', () => {
+  const ok = (a, b) => assert.ok(EB.dictationCheck(a, b).ok, a);
+  ok('the news is good', 'The news is good.'); ok("they will not come", "They won't come."); ok("it is raining", "It's raining.");
+  ok('I have worked here for 3 years', "I've worked here for three years."); ok('wait okay', 'Wait, OK?'); ok('he has been here', "He's been here."); ok('I would tell you', "I'd tell you.");
+  const r = EB.dictationCheck('She work from home', 'She works from home.');
+  assert.ok(!r.ok); assert.equal(r.right, 3); assert.equal(r.total, 4);
+  assert.ok(!EB.dictationCheck("its raining", "It's raining.").ok);
+});
+test('dictation items: only from answered exercises, not-yet-dictated first', () => {
+  assert.deepEqual(EB.dictationItems(topics, [], [], 4), []);
+  const at = topics[0].exercises.map(e => ({ ex: e.id, topic: topics[0].id, date: 1, outcome: 'correct' }));
+  const a = EB.dictationItems(topics, at, [], 4); assert.ok(a.length >= 3);
+  const ids = a.map(x => x.ex.id), b = EB.dictationItems(topics, at, [{ kind: 'dict', ids, date: 5 }], 3);
+  assert.ok(b.filter(x => ids.includes(x.ex.id)).length < b.length);
+});
+test('skill of the day: at most one a day, from the second day, alternating', () => {
+  const D = 86400000, n = new Date(2026, 11, 24, 10).getTime(), can = { dict: true, editor: true };
+  assert.equal(EB.skillOfDay(can, [{ date: n }], [], n), null);
+  const at = [{ date: n - D }];
+  assert.equal(EB.skillOfDay(can, at, [], n), 'editor');
+  const done = { kind: 'editor', id: 'x', date: n, day: EB.dayKey(n) };
+  assert.equal(EB.skillOfDay(can, at, [done], n), null);
+  assert.equal(EB.skillOfDay(can, at, [done], n + D), 'dict');
+  assert.equal(EB.skillOfDay({ dict: false, editor: true }, at, [done], n + D), 'editor');
+});
+test('week summary counts dictation and editing', () => {
+  const n = Date.now(), w = EB.weekSummary([], [], n, [{ kind: 'dict', date: n, correct: 3, total: 4 }]);
+  assert.equal(w.days, 1); assert.equal(w.answers, 4);
+});
+test('editor passages: valid, and every fix is accepted while the mistake is not', () => {
+  const ids = new Set(), byId = Object.fromEntries(topics.map(t => [t.id, t]));
+  assert.ok(editor.passages.length >= 10);
+  for (const p of editor.passages) {
+    assert.ok(!ids.has(p.id)); ids.add(p.id);
+    const marks = EB.passageParts(p).filter(x => x.t === 'fix').map(x => x.n);
+    assert.deepEqual([...marks].sort(), p.fixes.map(f => f.n).sort(), p.id);
+    for (const f of p.fixes) {
+      assert.ok(EB.checkFix(f.right, f), `${p.id}/${f.n} right`); assert.ok(!EB.checkFix(f.wrong, f), `${p.id}/${f.n} wrong accepted`);
+      assert.ok(!/\n/.test(f.wrong)); assert.ok(byId[f.topic] && f.tag in byId[f.topic].tags, `${p.id}/${f.n} tag`); assert.ok(f.explainHe);
+      f.accept.forEach(a => assert.doesNotThrow(() => new RegExp(a)));
+    }
+    assert.ok(p.options.length >= 3 && p.options[p.answer] && p.questionWhyHe, p.id);
+    assert.ok(!/\[\[/.test(EB.correctedText(p)));
+  }
 });

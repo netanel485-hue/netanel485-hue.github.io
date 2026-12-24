@@ -1,0 +1,169 @@
+{
+  "id": "modals",
+  "order": 14,
+  "titleHe": "can, should, must, might",
+  "summaryHe": "למה \"should talk\" בלי to, ומה ההבדל בין \"לא חייב\" ל\"אסור\"",
+  "ruleHe": [
+    "בעברית אומרים \"יכול לנהוג\". אחרי can, could, should, must, might בא פועל בסיס, בלי to ובלי s: She can drive.",
+    "המילים האלה עומדות לבד. בשלילה מוסיפים להן not, ולא מצרפים do: I can't come tonight.",
+    "עצה היא should, חובה היא must או have to, ו\"אולי\" הוא might: It might rain later.",
+    "\"לא חייב\" הוא don't have to, כלומר אפשר גם בלי: You don't have to wait.",
+    "\"אסור\" הוא משהו אחר לגמרי, must not או can't: You must not park here."
+  ],
+  "examples": [
+    "She can drive.",
+    "You should talk to your manager.",
+    "It might rain later.",
+    "You don't have to wait."
+  ],
+  "tags": {
+    "MOD_TO": "מתי מוסיפים to",
+    "MOD_BASE": "צורת הפועל אחרי פועל העזר",
+    "MOD_DO": "do עם can או must",
+    "MOD_NOT_HAVE_TO": "\"לא חייב\" מול \"אסור\"",
+    "MOD_COULD": "יכולת בעבר"
+  },
+  "exercises": [
+    {
+      "id": "mod-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "She ___ three languages.",
+      "options": ["can to speak", "can speaks", "can speak"],
+      "accept": ["can speak"],
+      "errors": [
+        { "pattern": "^can to speak$", "tag": "MOD_TO", "explainHe": "אחרי can בא פועל בסיס בלי to: She can speak.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "^can speaks$", "tag": "MOD_BASE", "explainHe": "אחרי can הפועל נשאר בצורת הבסיס, בלי s: She can speak.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "She can speak three languages.",
+      "tests": { "accept": ["can speak"], "flag": { "can to speak": "MOD_TO", "can speaks": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-02",
+      "type": "translate",
+      "promptHe": "אני לא יכול לבוא הערב.",
+      "accept": ["i (cannot|can not|am not able to|am unable to|will not be able to) (come|come over|come by|make it|be there|attend)( there)? (tonight|this evening)", "(tonight|this evening) i (cannot|can not|am not able to|am unable to|will not be able to) (come|come over|make it|be there)"],
+      "errors": [
+        { "pattern": "\\b(do|am|does|will) not can\\b|\\bi (not|no) can\\b", "tag": "MOD_DO", "explainHe": "can עומד לבד, ובשלילה מוסיפים לו רק not: I can't come.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" },
+        { "pattern": "\\bcan ?not to\\b", "tag": "MOD_TO", "explainHe": "אחרי can't בא פועל בסיס בלי to: I can't come.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "\\bcan ?not (coming|came|comes)\\b", "tag": "MOD_BASE", "explainHe": "אחרי can't בא פועל בצורת הבסיס: I can't come.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "I can't come tonight.",
+      "alternatives": ["I can't make it tonight."],
+      "vocab": [{ "en": "make it", "he": "להצליח להגיע" }],
+      "tests": { "accept": ["I can't come tonight.", "I cannot come this evening"], "flag": { "I don't can come tonight": "MOD_DO", "I can't to come tonight": "MOD_TO", "I can't coming tonight": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "You should to talk to your manager.",
+      "accept": ["you( really)? (should|ought to|need to|have to|must)( really| probably| definitely)? (talk|speak|have a (talk|word|chat)) (to|with) your (manager|boss)( about (it|this))?", "(maybe |perhaps |i think )?you should (talk|speak) (to|with) your (manager|boss)"],
+      "errors": [
+        { "pattern": "\\bshould to\\b", "tag": "MOD_TO", "explainHe": "אחרי should בא פועל בסיס בלי to: You should talk.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "\\bshould (talking|talked|talks|speaking|spoke)\\b", "tag": "MOD_BASE", "explainHe": "אחרי should בא פועל בצורת הבסיס: You should talk.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "You should talk to your manager.",
+      "tests": { "accept": ["You should talk to your manager.", "You should speak with your manager"], "flag": { "You should to talk to your manager": "MOD_TO", "You should talking to your manager": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-04",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "The museum is free today. You ___ pay.",
+      "options": ["don't have to", "must not", "don't must"],
+      "accept": ["do not have to"],
+      "errors": [
+        { "pattern": "^must not$", "tag": "MOD_NOT_HAVE_TO", "explainHe": "must not פירושו שאסור. כאן פשוט אין צורך: You don't have to pay.", "hintHe": "אסור לשלם, או שאין צורך לשלם?" },
+        { "pattern": "^do not must$", "tag": "MOD_DO", "explainHe": "must לא בא עם don't. כשאין צורך אומרים: You don't have to pay.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" }
+      ],
+      "modelAnswer": "The museum is free today. You don't have to pay.",
+      "tests": { "accept": ["don't have to"], "flag": { "must not": "MOD_NOT_HAVE_TO", "don't must": "MOD_DO" } }
+    },
+    {
+      "id": "mod-05",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "She doesn't can find her keys.",
+      "accept": ["she( cannot| can not|( is|'s) (not able|unable) to| cannot seem to| does not seem to be able to) (find|locate) (her|the) keys", "she (cannot|can not) find them"],
+      "errors": [
+        { "pattern": "\\b(does|do|is|did) not can\\b|\\bshe (not|no) can\\b", "tag": "MOD_DO", "explainHe": "can עומד לבד, ובשלילה מוסיפים לו רק not: She can't find her keys.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" },
+        { "pattern": "\\bcan ?not to\\b", "tag": "MOD_TO", "explainHe": "אחרי can't בא פועל בסיס בלי to: She can't find.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "\\bcan ?not (finds|found|finding)\\b", "tag": "MOD_BASE", "explainHe": "אחרי can't בא פועל בצורת הבסיס: She can't find.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "She can't find her keys.",
+      "tests": { "accept": ["She can't find her keys.", "She cannot find her keys"], "flag": { "She doesn't can find her keys": "MOD_DO", "She can't to find her keys": "MOD_TO", "She can't finds her keys": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-06",
+      "type": "translate",
+      "promptHe": "אתה לא חייב לענות עכשיו.",
+      "accept": ["you (do not (really )?(have|need) to|need not|are not obligated to|are not obliged to|are not required to) (answer|reply|respond|give an answer|give me an answer)( me| it| that| this| to me)? (now|right now|right away|immediately|at the moment|at this moment|just now)", "(right )?now you do not (have|need) to (answer|reply|respond)", "(there is|there's) no need (for you )?to (answer|reply|respond)( me)? (now|right now)", "you do not have to pick up (now|right now)"],
+      "errors": [
+        { "pattern": "\\b(do|are) not must\\b", "tag": "MOD_DO", "explainHe": "must לא בא עם don't. \"לא חייב\" הוא: You don't have to answer.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" },
+        { "pattern": "\\bmust not\\b|\\byou (cannot|can not)\\b", "tag": "MOD_NOT_HAVE_TO", "explainHe": "זה אומר שאסור לענות. \"לא חייב\" הוא: You don't have to answer.", "hintHe": "אסור לענות, או שאפשר גם לא לענות?" },
+        { "pattern": "\\bdo not (have|need) (answer|reply|respond)\\b", "tag": "MOD_TO", "explainHe": "ב-have to המילה to היא חלק מהביטוי: You don't have to answer.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" }
+      ],
+      "modelAnswer": "You don't have to answer now.",
+      "alternatives": ["You don't need to answer right now."],
+      "tests": { "accept": ["You don't have to answer now.", "You don't need to answer right now"], "flag": { "You don't must answer now": "MOD_DO", "You mustn't answer now": "MOD_NOT_HAVE_TO", "You don't have answer now": "MOD_TO" } }
+    },
+    {
+      "id": "mod-07",
+      "type": "translate",
+      "promptHe": "הוא אולי יאחר לפגישה.",
+      "accept": ["he (might|may|could)( just| possibly)? (be|be running|run|arrive|come|show up|get there|end up being) late (for|to) (the|our|his) (meeting|appointment)", "(maybe|perhaps|possibly) (he will|he's going to|he is going to) (be|arrive|come) late (for|to) (the|our) (meeting|appointment)", "he will (maybe|possibly|perhaps) be late (for|to) the (meeting|appointment)", "he maybe will be late (for|to) the (meeting|appointment)", "(it( is|'s) possible (that )?|there( is|'s) a chance (that )?)he will be late (for|to) the meeting"],
+      "errors": [
+        { "pattern": "\\b(might|may) to\\b", "tag": "MOD_TO", "explainHe": "אחרי might בא פועל בסיס בלי to: He might be late.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "\\bhe (might|may) (is|will|late|being|was|will be|comes|arrives)\\b", "tag": "MOD_BASE", "explainHe": "אחרי might בא פועל בסיס, וכאן זה be: He might be late.", "hintHe": "מה הפועל הראשי במשפט, ובאיזו צורה הוא?" }
+      ],
+      "modelAnswer": "He might be late for the meeting.",
+      "alternatives": ["He may be late for the meeting."],
+      "tests": { "accept": ["He might be late for the meeting.", "He may be late to the meeting"], "flag": { "He might to be late for the meeting": "MOD_TO", "He might late for the meeting": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-08",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "When I was five, I ___ already read.",
+      "options": ["can", "could", "could to"],
+      "accept": ["could"],
+      "errors": [
+        { "pattern": "^can$", "tag": "MOD_COULD", "explainHe": "מדובר בעבר, והעבר של can הוא could: I could already read.", "hintHe": "כדאי לשים לב לזמן של המשפט." },
+        { "pattern": "^could to$", "tag": "MOD_TO", "explainHe": "אחרי could בא פועל בסיס בלי to: I could read.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" }
+      ],
+      "modelAnswer": "When I was five, I could already read.",
+      "tests": { "accept": ["could"], "flag": { "can": "MOD_COULD", "could to": "MOD_TO" } }
+    },
+    {
+      "id": "mod-09",
+      "type": "translate",
+      "promptHe": "לא יכולתי לישון אתמול בלילה.",
+      "accept": ["i (could not|was not able to|was unable to|did not manage to)( really| even)? (sleep|fall asleep|get to sleep|get any sleep)( at all)? last night", "last night i (could not|was not able to|was unable to|did not manage to) (sleep|fall asleep|get to sleep|get any sleep)( at all)?"],
+      "errors": [
+        { "pattern": "\\bdid not (can|could)\\b|\\bi (not|no) could\\b", "tag": "MOD_DO", "explainHe": "could עומד לבד, ובשלילה מוסיפים לו רק not: I couldn't sleep.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" },
+        { "pattern": "\\bi can ?not\\b|\\bi do not can\\b", "tag": "MOD_COULD", "explainHe": "מדובר באתמול, והעבר של can't הוא couldn't: I couldn't sleep.", "hintHe": "כדאי לשים לב לזמן של המשפט." },
+        { "pattern": "\\bcould not to\\b", "tag": "MOD_TO", "explainHe": "אחרי couldn't בא פועל בסיס בלי to: I couldn't sleep.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" },
+        { "pattern": "\\bcould not (slept|sleeping|fell)\\b", "tag": "MOD_BASE", "explainHe": "couldn't כבר מסמן עבר, והפועל נשאר בבסיס: I couldn't sleep.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "I couldn't sleep last night.",
+      "tests": { "accept": ["I couldn't sleep last night.", "Last night I couldn't sleep"], "flag": { "I didn't can sleep last night": "MOD_DO", "I can't sleep last night": "MOD_COULD", "I couldn't to sleep last night": "MOD_TO", "I couldn't slept last night": "MOD_BASE" } }
+    },
+    {
+      "id": "mod-10",
+      "type": "rewrite",
+      "promptHe": "השלט צריך לומר שאסור לגעת. לתקן את המשפט:",
+      "promptEn": "You don't have to touch the paintings.",
+      "accept": ["(visitors |you )(must not|must never|cannot|can not|may not|should not|shall not|are not allowed to|are not permitted to|are not supposed to|are forbidden to) touch (the|these) paintings", "(visitors |you )are (prohibited|forbidden) from touching (the|these) paintings", "(please )?(do not|never) touch the paintings( please)?", "touching the paintings is (strictly )?(not allowed|not permitted|forbidden|prohibited)", "it( is|'s) (strictly )?(not allowed|not permitted|forbidden|prohibited) to touch the paintings", "no touching the paintings", "you (must|have to) not touch the paintings"],
+      "errors": [
+        { "pattern": "\\bdo not (have|need) to\\b", "tag": "MOD_NOT_HAVE_TO", "explainHe": "don't have to פירושו שאין צורך, אבל מותר. איסור הוא: You must not touch.", "hintHe": "המשפט אומר עכשיו \"אתה לא חייב לגעת\"." },
+        { "pattern": "\\bdo not must\\b|\\bmust do not\\b", "tag": "MOD_DO", "explainHe": "must עומד לבד, ובשלילה מוסיפים לו רק not: You must not touch.", "hintHe": "האם פועל העזר הזה צריך עוד פועל עזר בשלילה?" },
+        { "pattern": "\\b(must not|can ?not|should not) to\\b", "tag": "MOD_TO", "explainHe": "אחרי must not בא פועל בסיס בלי to: You must not touch.", "hintHe": "האם צריך מילה מחברת לפני הפועל הבא?" }
+      ],
+      "modelAnswer": "You must not touch the paintings.",
+      "alternatives": ["You can't touch the paintings."],
+      "tests": { "accept": ["You must not touch the paintings.", "You can't touch the paintings"], "flag": { "You don't have to touch the paintings": "MOD_NOT_HAVE_TO", "You don't must touch the paintings": "MOD_DO", "You must not to touch the paintings": "MOD_TO" } }
+    }
+  ]
+}

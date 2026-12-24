@@ -1,0 +1,157 @@
+{
+  "id": "gerund-infinitive",
+  "order": 13,
+  "titleHe": "פועל אחרי פועל: to או ‎-ing",
+  "summaryHe": "למה \"enjoy cooking\" אבל \"want to cook\", ואיך אומרים \"אני רוצה שתבוא\"",
+  "ruleHe": [
+    "בעברית אומרים \"רוצה לבשל\" וגם \"נהנה לבשל\". באנגלית הפועל הראשון קובע אם אחריו יבוא to או ‎-ing: I want to cook.",
+    "אחרי enjoy, finish, avoid, keep, mind בא פועל עם ‎-ing, בלי to: I enjoy cooking.",
+    "אחרי want, need, decide, hope, plan בא to ואחריו פועל בסיס: We decided to wait.",
+    "\"רוצה שמישהו יעשה\" נאמר בלי that. קודם האדם, ואז to והפועל: I want him to call me.",
+    "אחרי מילות יחס כמו for, about, without בא פועל עם ‎-ing: Thanks for calling."
+  ],
+  "examples": [
+    "I enjoy cooking.",
+    "We decided to wait.",
+    "I want him to call me.",
+    "Thanks for calling."
+  ],
+  "tags": {
+    "GI_ING": "הפועל אחרי enjoy, finish, avoid",
+    "GI_TO": "הפועל אחרי want, need, decide",
+    "GI_WANT_THAT": "\"רוצה שמישהו יעשה\"",
+    "GI_PREP": "הפועל אחרי מילת יחס"
+  },
+  "exercises": [
+    {
+      "id": "gi-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "I enjoy ___ in the morning.",
+      "options": ["to run", "running", "run"],
+      "accept": ["running"],
+      "errors": [
+        { "pattern": "^to run$", "tag": "GI_ING", "explainHe": "אחרי enjoy לא בא to אלא ‎-ing: I enjoy running.", "hintHe": "איזו צורה של פועל באה אחרי הפועל הראשון?" },
+        { "pattern": "^run$", "tag": "GI_ING", "explainHe": "אחרי enjoy הפועל מקבל ‎-ing: I enjoy running.", "hintHe": "איזו צורה של פועל באה אחרי הפועל הראשון?" }
+      ],
+      "modelAnswer": "I enjoy running in the morning.",
+      "tests": { "accept": ["running"], "flag": { "to run": "GI_ING", "run": "GI_ING" } }
+    },
+    {
+      "id": "gi-02",
+      "type": "translate",
+      "promptHe": "החלטנו להישאר בבית.",
+      "accept": ["we( have|'d| had)?( just)? (decided|chosen|chose|opted) to (stay|remain) (at )?home", "we( have)? decided to stay in", "we (made the decision|made a decision) to stay (at )?home", "we( have)? decided (that )?we( will| would|'d| are going to| were going to) stay (at )?home", "we( have)? decided on staying (at )?home"],
+      "errors": [
+        { "pattern": "\\b(decided|decide|chose) stay\\b|\\bdecided staying (at )?home$|\\bdecided to (staying|stayed)\\b|\\bdecided for (to )?stay", "tag": "GI_TO", "explainHe": "אחרי decide בא to ואחריו פועל בסיס: We decided to stay home.", "hintHe": "מה מחבר בין שני הפעלים, ובאיזו צורה בא השני?" }
+      ],
+      "modelAnswer": "We decided to stay home.",
+      "alternatives": ["We decided to stay at home."],
+      "tests": { "accept": ["We decided to stay home.", "We've decided to stay at home"], "flag": { "We decided staying home": "GI_TO" } }
+    },
+    {
+      "id": "gi-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "She finished to write the report.",
+      "accept": ["she(('s| has| is)?( just| already| finally)? finished|('s| is)( already| finally)? done) (writing|typing)( up)? the report( already)?", "she('s| has)? (completed|finished) the report", "she('s| has)? finished writing it"],
+      "errors": [
+        { "pattern": "\\bfinish(ed|es)? (to (write|writing)|write|wrote|from writing)\\b", "tag": "GI_ING", "explainHe": "אחרי finish בא פועל עם ‎-ing, בלי to: She finished writing.", "hintHe": "איזו צורה של פועל באה אחרי הפועל הראשון?" }
+      ],
+      "modelAnswer": "She finished writing the report.",
+      "tests": { "accept": ["She finished writing the report.", "She has finished writing the report"], "flag": { "She finished to write the report": "GI_ING" } }
+    },
+    {
+      "id": "gi-04",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "Thanks for ___ me yesterday.",
+      "options": ["help", "to help", "helping"],
+      "accept": ["helping"],
+      "errors": [
+        { "pattern": "^help$", "tag": "GI_PREP", "explainHe": "אחרי for הפועל מקבל ‎-ing: Thanks for helping me.", "hintHe": "איזו צורה של פועל באה אחרי מילת יחס?" },
+        { "pattern": "^to help$", "tag": "GI_PREP", "explainHe": "אחרי for לא מוסיפים to אלא ‎-ing: Thanks for helping me.", "hintHe": "איזו צורה של פועל באה אחרי מילת יחס?" }
+      ],
+      "modelAnswer": "Thanks for helping me yesterday.",
+      "tests": { "accept": ["helping"], "flag": { "help": "GI_PREP", "to help": "GI_PREP" } }
+    },
+    {
+      "id": "gi-05",
+      "type": "translate",
+      "promptHe": "אני רוצה שתתקשר אליו.",
+      "accept": ["i( really| just)? (want|need|would like|'d like) you to (call|phone|ring|telephone) him( up)?", "i( would|'d) (really )?like (for )?you to ((call|phone|give a call to) him|give him a (call|ring))", "i( really| just)? (want|need) you to give him a (call|ring)", "i( would|'d) (like|appreciate) it if you (called|would call) him"],
+      "errors": [
+        { "pattern": "\\b(want|like|need) that\\b|\\b(want|need) you (will )?(call|phone|calls)\\b|\\bwant to you\\b|\\bwant for you call\\b", "tag": "GI_WANT_THAT", "explainHe": "באנגלית לא אומרים want that. קודם האדם, ואז to: I want you to call him.", "hintHe": "אי אפשר לתרגם כאן את \"ש\" מילה במילה." },
+        { "pattern": "\\byou to (calling|called|calls)\\b", "tag": "GI_TO", "explainHe": "אחרי to בא פועל בסיס: I want you to call him.", "hintHe": "מה מחבר בין שני הפעלים, ובאיזו צורה בא השני?" }
+      ],
+      "modelAnswer": "I want you to call him.",
+      "alternatives": ["I'd like you to call him."],
+      "tests": { "accept": ["I want you to call him.", "I'd like you to call him"], "flag": { "I want that you call him": "GI_WANT_THAT", "I want you to calling him": "GI_TO" } }
+    },
+    {
+      "id": "gi-06",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "We need ___ the tickets today.",
+      "options": ["to buy", "buying", "buy"],
+      "accept": ["to buy"],
+      "errors": [
+        { "pattern": "^buying$", "tag": "GI_TO", "explainHe": "אחרי need בא to עם פועל בסיס, לא ‎-ing: We need to buy the tickets.", "hintHe": "מה מחבר בין שני הפעלים, ובאיזו צורה בא השני?" },
+        { "pattern": "^buy$", "tag": "GI_TO", "explainHe": "אחרי need חסר to: We need to buy the tickets.", "hintHe": "מה מחבר בין שני הפעלים, ובאיזו צורה בא השני?" }
+      ],
+      "modelAnswer": "We need to buy the tickets today.",
+      "tests": { "accept": ["to buy"], "flag": { "buying": "GI_TO", "buy": "GI_TO" } }
+    },
+    {
+      "id": "gi-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "My manager wants that I work on Sunday.",
+      "accept": ["my (manager|boss)( really)? (wants|needs|would like|'d like|expects) me to (work|come in) (on |this )?(sunday|sundays)", "my (manager|boss) wants me (working|to be working) (on |this )?sunday", "on (sunday|sundays) my (manager|boss) wants me to work"],
+      "errors": [
+        { "pattern": "\\bwants? (that|i)\\b|\\bwants? me (work|will work|works)\\b|\\bwants? to me\\b", "tag": "GI_WANT_THAT", "explainHe": "באנגלית לא אומרים want that. קודם האדם, ואז to: My manager wants me to work.", "hintHe": "אי אפשר לתרגם כאן את \"ש\" מילה במילה." },
+        { "pattern": "\\bme to (working|worked|works)\\b", "tag": "GI_TO", "explainHe": "אחרי to בא פועל בסיס: My manager wants me to work.", "hintHe": "מה מחבר בין שני הפעלים, ובאיזו צורה בא השני?" }
+      ],
+      "modelAnswer": "My manager wants me to work on Sunday.",
+      "tests": { "accept": ["My manager wants me to work on Sunday.", "My boss wants me to work Sunday"], "flag": { "My manager wants that I work on Sunday": "GI_WANT_THAT", "My manager wants me to working on Sunday": "GI_TO" } }
+    },
+    {
+      "id": "gi-08",
+      "type": "translate",
+      "promptHe": "הוא עזב בלי להגיד שלום.",
+      "accept": ["he('s| has| just)? (left|gone|went away|walked out|walked away|walked off|took off|headed out) without (even )?saying (goodbye|good-bye|good bye|bye|bye bye|bye-bye|farewell|his goodbyes)( to (me|us|anyone|anybody))?", "without (even )?saying (goodbye|bye) he left", "he left and (did not|never)( even)? (say|said) (goodbye|bye)", "he did not( even)? say (goodbye|bye) (when|before) he left"],
+      "errors": [
+        { "pattern": "\\bwithout (to (say|saying|tell)|say|said|tell)\\b", "tag": "GI_PREP", "explainHe": "without היא מילת יחס, ואחריה בא פועל עם ‎-ing: He left without saying goodbye.", "hintHe": "איזו צורה של פועל באה אחרי מילת יחס?" }
+      ],
+      "modelAnswer": "He left without saying goodbye.",
+      "vocab": [{ "en": "say goodbye", "he": "להיפרד, להגיד שלום ביציאה" }],
+      "tests": { "accept": ["He left without saying goodbye.", "He left without saying bye"], "flag": { "He left without to say goodbye": "GI_PREP" } }
+    },
+    {
+      "id": "gi-09",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I'm looking forward to meet you.",
+      "accept": ["((i am|we are)( really| so| very much)? )?looking forward to (meeting|seeing|getting to meet)( with)? you( in person| soon)?", "look forward to (meeting|seeing)( with)? you( in person| soon)?", "i( really| very much)? look forward to (meeting|seeing)( with)? you( in person| soon)?", "i am( really| very much)? looking (very much )?forward to (meeting|seeing)( with)? you( in person| soon)?", "i (cannot|can not) wait to meet you"],
+      "errors": [
+        { "pattern": "\\bforward to (meet|see|met)\\b|\\bforward (meet|meeting|for|seeing)\\b", "tag": "GI_PREP", "explainHe": "בביטוי הזה to היא מילת יחס, ולכן אחריה בא ‎-ing: I'm looking forward to meeting you.", "hintHe": "כאן to היא מילת יחס, לא חלק מהפועל הבא." }
+      ],
+      "modelAnswer": "I'm looking forward to meeting you.",
+      "vocab": [{ "en": "look forward to", "he": "לצפות בשמחה ל..." }],
+      "tests": { "accept": ["I'm looking forward to meeting you.", "I look forward to meeting you"], "flag": { "I'm looking forward to meet you": "GI_PREP" } }
+    },
+    {
+      "id": "gi-10",
+      "type": "translate",
+      "promptHe": "אני נמנע מלנהוג בשעות העומס.",
+      "accept": ["i( always| usually| generally)? (avoid|try to avoid|am avoiding) (driving|driving my car|driving a car) (during|in|at) (the )?(rush hour|rush hours|rush-hour|peak hours|peak traffic|busy hours|rush hour traffic|rush-hour traffic|heavy traffic hours)", "(during|in|at) (the )?(rush hour|rush hours|peak hours) i avoid driving", "i (stay away from|refrain from) driving (during|in|at) (the )?(rush hour|rush hours|peak hours)"],
+      "errors": [
+        { "pattern": "\\bavoid(ing)? (from |of )?(to )?(drive|to driving)\\b|\\bavoid(ing)? (from|of) driving\\b", "tag": "GI_ING", "explainHe": "אחרי avoid בא מיד פועל עם ‎-ing, בלי to ובלי from: I avoid driving.", "hintHe": "איזו צורה של פועל באה אחרי הפועל הראשון?" }
+      ],
+      "modelAnswer": "I avoid driving during rush hour.",
+      "vocab": [{ "en": "rush hour", "he": "שעת העומס בכבישים" }],
+      "tests": { "accept": ["I avoid driving during rush hour.", "I avoid driving in rush hour"], "flag": { "I avoid to drive during rush hour": "GI_ING" } }
+    }
+  ]
+}

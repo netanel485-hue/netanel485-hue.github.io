@@ -1,0 +1,182 @@
+{
+  "id": "there-is",
+  "order": 20,
+  "titleHe": "יש ואין: there is / it is / I have",
+  "summaryHe": "שלוש דרכים לתרגם \"יש\", \"קר היום\" ו\"יש לי\"",
+  "ruleHe": [
+    "\"יש\" = משהו קיים, ואומרים there is. ברבים אומרים there are: There are three bedrooms here.",
+    "בעבר \"היה\" ו\"היו\" הם there was ו-there were: There were a lot of people at the meeting.",
+    "בעברית אומרים \"קר היום\" בלי נושא. באנגלית חייבים it במזג אוויר, בשעה ובמרחק: It is cold today.",
+    "גם \"לוקח שעה\" צריך it בהתחלה: It takes an hour to get there.",
+    "\"יש לי\" הוא I have, ו\"אין לי\" הוא I don't have: I don't have time."
+  ],
+  "examples": [
+    "There's a problem with my computer.",
+    "There are three bedrooms in this apartment.",
+    "It's cold today.",
+    "I don't have time right now."
+  ],
+  "tags": {
+    "TI_THERE_IT": "בלבול בין it ל-there",
+    "TI_NO_IT": "חסר it",
+    "TI_NO_THERE": "חסר there is / there are",
+    "TI_IS_ARE": "יחיד ורבים אחרי there",
+    "TI_HAVE": "יש לי / אין לי"
+  },
+  "exercises": [
+    {
+      "id": "ti-01",
+      "type": "translate",
+      "promptHe": "קר היום.",
+      "accept": ["it( is|'?s) (very |so |really |pretty )?cold (out |outside |out there )?today", "today( is|'?s| it is| it's) (very |really )?cold( outside| out)?", "it( is|'?s) cold today (outside|out)", "it( is|'?s) a cold day( today)?", "the weather( is|'?s) cold today", "today( is|'?s) a cold day", "today the weather is cold"],
+      "errors": [
+        { "pattern": "^(is )?cold today$", "tag": "TI_NO_IT", "explainHe": "בעברית אין כאן נושא, אבל באנגלית חייבים it: It is cold today.", "hintHe": "בעברית אין נושא במשפט הזה. באנגלית חייבים אחד." },
+        { "pattern": "^it cold\\b|^today (it )?cold\\b", "tag": "TI_NO_IT", "explainHe": "באנגלית צריך גם נושא וגם פועל, ולכן פותחים ב-it is: It is cold today.", "hintHe": "יש במשפט גם נושא וגם פועל?" },
+        { "pattern": "^(today )?there( is|'?s) (very )?cold( today)?$", "tag": "TI_THERE_IT", "explainHe": "על מזג אוויר אומרים it is ולא there is: It is cold today.", "hintHe": "איך פותחים משפט על מזג אוויר?" }
+      ],
+      "modelAnswer": "It's cold today.",
+      "tests": { "accept": ["It's cold today.", "It is cold today", "Today it's cold"], "flag": { "Is cold today": "TI_NO_IT", "Cold today": "TI_NO_IT", "It cold today": "TI_NO_IT", "Today cold": "TI_NO_IT", "There is cold today": "TI_THERE_IT" } }
+    },
+    {
+      "id": "ti-02",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "___ three bedrooms in this apartment.",
+      "options": ["It is", "There are", "Have"],
+      "accept": ["there are"],
+      "errors": [
+        { "pattern": "^it is$", "tag": "TI_THERE_IT", "explainHe": "כשמשהו קיים או נמצא אומרים there ולא it: There are three bedrooms." },
+        { "pattern": "^have$", "tag": "TI_NO_THERE", "explainHe": "have צריך נושא, וכשאומרים מה יש במקום מתחילים ב-there: There are three bedrooms." }
+      ],
+      "modelAnswer": "There are three bedrooms in this apartment.",
+      "tests": { "accept": ["There are"], "flag": { "It is": "TI_THERE_IT", "Have": "TI_NO_THERE" } }
+    },
+    {
+      "id": "ti-03",
+      "type": "translate",
+      "promptHe": "אין לי זמן עכשיו.",
+      "accept": ["(right now |now |at the moment )?i (do not have|have no|have not got|do not have got|have not got|got no) (any |the |enough )?time( for (this|that|it))?( right now| now| at the moment| at this moment| just now| currently)?", "i (currently do not have|do not currently have) (any |the )?time"],
+      "errors": [
+        { "pattern": "^i have not (any )?time\\b", "tag": "TI_HAVE", "explainHe": "בשלילה have צריך לפניו don't: I don't have time.", "hintHe": "איזו מילת עזר צריך בשלילה בהווה?" },
+        { "pattern": "^i (not have|have not a|no have)\\b", "tag": "TI_HAVE", "explainHe": "כדי לשלול בהווה מוסיפים don't לפני הפועל: I don't have time.", "hintHe": "איזו מילת עזר צריך בשלילה בהווה?" },
+        { "pattern": "\\bthere( is|'?s) (no|not) time (to|with) me\\b|\\bto me there( is|'?s)|\\bthere( is|'?s) (not|no) to me\\b", "tag": "TI_HAVE", "explainHe": "\"אין לי\" אומרים עם have ולא עם there is: I don't have time.", "hintHe": "למי אין זמן? זה צריך להיות הנושא של המשפט." },
+        { "pattern": "^(do not|not) have time\\b", "tag": "TI_HAVE", "explainHe": "באנגלית חייבים לכתוב מי, ולכן מתחילים ב-I: I don't have time.", "hintHe": "חסרה מילה בתחילת המשפט. מי הנושא?" }
+      ],
+      "modelAnswer": "I don't have time right now.",
+      "alternatives": ["I have no time now."],
+      "tests": { "accept": ["I don't have time right now.", "I have no time now.", "I don't have time now"], "flag": { "I have not time now": "TI_HAVE", "I not have time now": "TI_HAVE", "I no have time now": "TI_HAVE", "There is no time to me now": "TI_HAVE", "There is not to me time now": "TI_HAVE", "Don't have time now": "TI_HAVE" } }
+    },
+    {
+      "id": "ti-04",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "There is many tourists in the city this week.",
+      "accept": ["(this week )?there are (so |very )?(many|a lot of|lots of|plenty of|numerous) tourists in (the city|town)( this week)?", "there are (many|a lot of|lots of) tourists this week in (the city|town)", "(this week )?(many|a lot of|lots of) tourists are in (the city|town)( this week)?", "(this week )?the city (is full of|has (many|a lot of|lots of)) tourists( this week)?"],
+      "errors": [
+        { "pattern": "\\bthere( is|'?s) (so |very )?many\\b|\\bthere is (a lot|lots) of tourists\\b", "tag": "TI_IS_ARE", "explainHe": "tourists הם רבים, ולכן אומרים there are: There are many tourists.", "hintHe": "יחיד או רבים?" },
+        { "pattern": "\\bit( is|'?s|( has)) (many|a lot of) tourists\\b", "tag": "TI_THERE_IT", "explainHe": "כשמשהו קיים או נמצא אומרים there ולא it: There are many tourists.", "hintHe": "איך פותחים משפט שאומר שמשהו נמצא במקום?" }
+      ],
+      "modelAnswer": "There are many tourists in the city this week.",
+      "alternatives": ["There are a lot of tourists in the city this week."],
+      "tests": { "accept": ["There are many tourists in the city this week.", "There are a lot of tourists in the city this week.", "This week there are many tourists in the city"], "flag": { "There is many tourists in the city this week": "TI_IS_ARE", "There is a lot of tourists in the city this week": "TI_IS_ARE", "It is many tourists in the city this week": "TI_THERE_IT" } }
+    },
+    {
+      "id": "ti-05",
+      "type": "translate",
+      "promptHe": "יש בעיה עם המחשב שלי.",
+      "accept": ["(there( is|'?s)|i (have|have got|am having)) (a problem|an issue|some problem|a problem going on|problems|some issues) with my (computer|laptop|pc)", "there are (problems|issues|some problems) with my (computer|laptop)", "my (computer|laptop|pc) (has|is having) (a problem|an issue|problems|issues)", "(there( is|'?s) something|something( is|'?s)) wrong with my (computer|laptop|pc)"],
+      "errors": [
+        { "pattern": "^(have|has|is|exists?) (a |an )?(problem|issue)\\b", "tag": "TI_NO_THERE", "explainHe": "באנגלית אי אפשר לפתוח ישר ב\"יש\", וצריך there is: There is a problem with my computer.", "hintHe": "איך פותחים משפט שאומר שמשהו קיים?" },
+        { "pattern": "^there (a |an )?(problem|issue)\\b|^there (have|has) (a |an )?(problem|issue)\\b", "tag": "TI_NO_THERE", "explainHe": "there לבדו לא מספיק, וצריך is אחריו: There is a problem.", "hintHe": "האם יש במשפט את הפועל הנכון אחרי המילה הראשונה?" },
+        { "pattern": "^there are (a|an) (problem|issue)\\b", "tag": "TI_IS_ARE", "explainHe": "a problem הוא יחיד, ולכן אומרים there is: There is a problem.", "hintHe": "בעיה אחת או כמה בעיות?" }
+      ],
+      "modelAnswer": "There's a problem with my computer.",
+      "alternatives": ["There's something wrong with my computer."],
+      "tests": { "accept": ["There's a problem with my computer.", "There's something wrong with my computer.", "There is a problem with my computer"], "flag": { "Have a problem with my computer": "TI_NO_THERE", "Is a problem with my computer": "TI_NO_THERE", "There a problem with my computer": "TI_NO_THERE", "There have a problem with my computer": "TI_NO_THERE", "There are a problem with my computer": "TI_IS_ARE" } }
+    },
+    {
+      "id": "ti-06",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Is very hot in here.",
+      "accept": ["(it( is|'?s)|it feels) (very|really|so|too|extremely) (hot|warm) (in|inside) (here|this room)", "in here it( is|'?s) (very|really|so) hot", "it( is|'?s) (very|really|so|too) hot here", "this (room|place) is (very|really|so) hot"],
+      "errors": [
+        { "pattern": "^(is )?(very|really|so) hot\\b", "tag": "TI_NO_IT", "explainHe": "בעברית \"חם פה\" הוא משפט שלם, אבל באנגלית חייבים it: It is very hot in here.", "hintHe": "מי הנושא של המשפט?" },
+        { "pattern": "^(in )?here( is|'?s) (very|really|so) hot\\b", "tag": "TI_NO_IT", "explainHe": "here הוא מקום ולא נושא, ולכן עדיין צריך it: It is very hot in here.", "hintHe": "המקום לא יכול להיות הנושא. מה חסר לפני הפועל?" },
+        { "pattern": "^there( is|'?s) (very|really|so) hot\\b", "tag": "TI_THERE_IT", "explainHe": "על חום וקור אומרים it is ולא there is: It is very hot in here.", "hintHe": "איך פותחים משפט על חום וקור?" }
+      ],
+      "modelAnswer": "It's very hot in here.",
+      "tests": { "accept": ["It's very hot in here.", "It is very hot in here", "It's really hot in here"], "flag": { "Is very hot in here": "TI_NO_IT", "Very hot in here": "TI_NO_IT", "Here is very hot": "TI_NO_IT", "In here is very hot": "TI_NO_IT", "There is very hot in here": "TI_THERE_IT" } }
+    },
+    {
+      "id": "ti-07",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "___ almost midnight. We should go home.",
+      "options": ["It is", "There is", "Is"],
+      "accept": ["it is"],
+      "errors": [
+        { "pattern": "^there is$", "tag": "TI_THERE_IT", "explainHe": "על השעה אומרים it is ולא there is: It is almost midnight." },
+        { "pattern": "^is$", "tag": "TI_NO_IT", "explainHe": "גם כשאומרים מה השעה חייבים נושא, והוא it: It is almost midnight." }
+      ],
+      "modelAnswer": "It is almost midnight. We should go home.",
+      "tests": { "accept": ["It is"], "flag": { "There is": "TI_THERE_IT", "Is": "TI_NO_IT" } }
+    },
+    {
+      "id": "ti-08",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Takes an hour to get to the airport.",
+      "accept": ["it (takes|will take|can take|usually takes) (me |us |you )?(about )?(an|one|1) hour to (get|drive|go|travel) to the airport", "(getting|driving) to the airport takes (me |us |you )?(an|one) hour", "to get to the airport it takes (an|one) hour", "it( is|'?s) an hour (to|from) the airport", "(the airport is|it is) an hour away", "the (drive|trip|ride) to the airport takes an hour"],
+      "errors": [
+        { "pattern": "^(is )?takes?\\b", "tag": "TI_NO_IT", "explainHe": "בעברית \"לוקח שעה\" בלי נושא, אבל באנגלית חייבים it: It takes an hour.", "hintHe": "בעברית אין נושא במשפט הזה. באנגלית חייבים אחד." },
+        { "pattern": "^there( is|'?s)? takes?\\b", "tag": "TI_THERE_IT", "explainHe": "על משך זמן אומרים it ולא there: It takes an hour.", "hintHe": "איך פותחים משפט על משך זמן?" }
+      ],
+      "modelAnswer": "It takes an hour to get to the airport.",
+      "vocab": [{ "en": "it takes an hour", "he": "זה לוקח שעה" }],
+      "tests": { "accept": ["It takes an hour to get to the airport.", "It takes one hour to get to the airport", "It takes me an hour to get to the airport"], "flag": { "Takes an hour to get to the airport": "TI_NO_IT", "Take an hour to get to the airport": "TI_NO_IT", "There takes an hour to get to the airport": "TI_THERE_IT" } }
+    },
+    {
+      "id": "ti-09",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "Are ___ any seats left?",
+      "options": ["they", "there", "it"],
+      "accept": ["there"],
+      "errors": [
+        { "pattern": "^they$", "tag": "TI_THERE_IT", "explainHe": "they הוא \"הם\", וכששואלים אם משהו קיים אומרים there: Are there any seats left?" },
+        { "pattern": "^it$", "tag": "TI_THERE_IT", "explainHe": "גם בשאלה, \"יש\" הוא there ולא it: Are there any seats left?" }
+      ],
+      "modelAnswer": "Are there any seats left?",
+      "tests": { "accept": ["there"], "flag": { "they": "TI_THERE_IT", "it": "TI_THERE_IT" } }
+    },
+    {
+      "id": "ti-10",
+      "type": "translate",
+      "promptHe": "היו הרבה אנשים בפגישה.",
+      "accept": ["there were (so |very )?(many|a lot of|lots of|plenty of) people (at|in|attending) the meeting", "(at|in) the meeting there were (many|a lot of|lots of) people", "(many|a lot of|lots of) people (were (at|in|present at)|attended|came to|showed up (at|to|for)) the meeting", "the meeting had (many|a lot of|lots of) people", "we had (many|a lot of|lots of) people (at|in) the meeting"],
+      "errors": [
+        { "pattern": "\\bthere was (many|a lot of|lots of|so many) people\\b", "tag": "TI_IS_ARE", "explainHe": "people הם רבים, ולכן בעבר אומרים there were: There were a lot of people.", "hintHe": "people הם יחיד או רבים?" },
+        { "pattern": "^it (was|were|had) (many|a lot of|lots of|so many) people\\b", "tag": "TI_THERE_IT", "explainHe": "כשמשהו היה קיים או נמצא אומרים there ולא it: There were a lot of people.", "hintHe": "איך פותחים משפט שאומר שמשהו היה במקום?" },
+        { "pattern": "^(were|was|had) (many|a lot of|lots of) people\\b", "tag": "TI_NO_THERE", "explainHe": "באנגלית אי אפשר לפתוח ישר ב\"היו\", וצריך there: There were a lot of people.", "hintHe": "איך פותחים משפט שאומר שמשהו היה במקום?" }
+      ],
+      "modelAnswer": "There were a lot of people at the meeting.",
+      "alternatives": ["A lot of people came to the meeting."],
+      "tests": { "accept": ["There were a lot of people at the meeting.", "A lot of people came to the meeting.", "There were many people at the meeting"], "flag": { "There was a lot of people at the meeting": "TI_IS_ARE", "There was many people in the meeting": "TI_IS_ARE", "It was a lot of people at the meeting": "TI_THERE_IT", "It was many people in the meeting": "TI_THERE_IT", "Were many people at the meeting": "TI_NO_THERE", "Had a lot of people in the meeting": "TI_NO_THERE" } }
+    },
+    {
+      "id": "ti-11",
+      "type": "translate",
+      "promptHe": "יש לי שתי פגישות היום.",
+      "accept": ["i (have|have got|got|am having) (two|2|a couple of) (meetings|appointments) (scheduled |planned )?(for )?today", "today i (have|have got|got|am having) (two|2|a couple of) (meetings|appointments)"],
+      "errors": [
+        { "pattern": "\\bto me there( are| is|'?s)|\\bthere( are| is|'?s) (to )?me\\b|\\bthere( are| is|'?s) (two|2) (meetings|appointments) (today )?to me\\b", "tag": "TI_HAVE", "explainHe": "\"יש לי\" אומרים עם have, והנושא הוא מי שיש לו: I have two meetings today.", "hintHe": "למי יש פגישות? זה צריך להיות הנושא של המשפט." },
+        { "pattern": "^(today )?(have|has) (two|2)\\b", "tag": "TI_HAVE", "explainHe": "באנגלית חייבים לכתוב למי יש, ולכן פותחים ב-I: I have two meetings today.", "hintHe": "חסרה מילה בתחילת המשפט. מי הנושא?" }
+      ],
+      "modelAnswer": "I have two meetings today.",
+      "alternatives": ["Today I have two meetings."],
+      "tests": { "accept": ["I have two meetings today.", "Today I have two meetings.", "I've got two meetings today"], "flag": { "To me there are two meetings today": "TI_HAVE", "There are to me two meetings today": "TI_HAVE", "There are two meetings to me today": "TI_HAVE", "Have two meetings today": "TI_HAVE" } }
+    }
+  ]
+}

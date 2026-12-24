@@ -4,10 +4,12 @@
   "titleHe": "Articles: a / an / the",
   "summaryHe": "מתי a, מתי the ומתי בלי כלום",
   "ruleHe": [
-    "בעברית אין מילה ל-a, ולכן קל לשכוח אותה. באנגלית שם עצם ספיר ביחיד כמעט תמיד צריך a/an או the.",
-    "a/an = אחד כלשהו, או כשמזכירים משהו בפעם הראשונה (I have a meeting). an לפני צליל של תנועה (an apartment, an hour).",
-    "the = משהו מסוים ששנינו יודעים על מה מדובר (the file we talked about), וגם עם הכי (the best).",
-    "בלי article: דברים כלליים ברבים או לא ספירים (Life is expensive, I like dogs). בעברית אומרים \"החיים\", באנגלית life בלי the."
+    "בעברית אין מילה כמו a, ולכן קל לשכוח אותה. באנגלית שם עצם ספיר ביחיד לא בא לבד, וגם לא מקצוע: I have a meeting",
+    "לפני צליל תנועה a הופכת ל-an, והצליל קובע ולא האות: I waited for an hour",
+    "כשמדובר במשהו מסוים ששני הצדדים מכירים, אומרים the: Can you send me the file?",
+    "גם עם \"הכי\" אומרים the: She's the best developer on the team",
+    "על דברים כלליים, ברבים או לא ספירים, לא שמים the: I like dogs",
+    "גם \"החיים\" באופן כללי באים בלי the, ובלשון יחיד: Life is expensive"
   ],
   "examples": [
     "I'm a software engineer.",
@@ -19,88 +21,459 @@
     "ART_MISSING_A": "חסר a/an",
     "ART_MISSING_THE": "חסר the",
     "ART_A_THE": "a במקום the או להפך",
-    "ART_A_AN": "a במקום an",
-    "ART_GENERAL_THE": "the על דבר כללי"
+    "ART_A_AN": "a / an",
+    "ART_GENERAL_THE": "the על דבר כללי",
+    "LIFE_SINGULAR": "life ביחיד"
   },
   "exercises": [
     {
       "id": "art-01",
       "type": "translate",
       "promptHe": "אני מהנדס תוכנה.",
-      "accept": ["i am an? (software )?(engineer|developer)"],
+      "accept": [
+        "i am (a (software (engineer|developer|dev)|developer|(computer )?programmer)|an engineer)",
+        "i work as a software (engineer|developer)"
+      ],
       "errors": [
-        { "pattern": "^i am (software )?(engineer|developer)$", "tag": "ART_MISSING_A",
-          "explainHe": "מקצוע ביחיד מקבל a: I'm a software engineer." }
+        {
+          "pattern": "^i am (software )?(engineer|developer)$",
+          "tag": "ART_MISSING_A",
+          "explainHe": "מקצוע ביחיד מקבל a: I'm a software engineer.",
+          "hintHe": "מה בא באנגלית לפני מקצוע ביחיד?"
+        },
+        {
+          "pattern": "\\ban (software|developer|programmer)\\b|\\ba engineer\\b",
+          "tag": "ART_A_AN",
+          "explainHe": "software מתחיל בצליל s, ולכן a. engineer לבד מתחיל בצליל תנועה, ולכן an.",
+          "hintHe": "איך נשמע הצליל הראשון של המילה הבאה?"
+        }
       ],
       "modelAnswer": "I'm a software engineer.",
-      "tests": { "accept": ["I'm a software engineer."], "flag": { "I am software engineer": "ART_MISSING_A" } }
+      "tests": {
+        "accept": [
+          "I'm a software engineer.",
+          "I am a software engineer",
+          "I'm a programmer",
+          "I work as a software engineer"
+        ],
+        "flag": {
+          "I am software engineer": "ART_MISSING_A",
+          "I'm an software engineer": "ART_A_AN"
+        }
+      }
     },
     {
       "id": "art-02",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "Can you send me ___ file we talked about yesterday?",
-      "options": ["a", "the", "—"],
-      "accept": ["the"],
+      "options": [
+        "a",
+        "the",
+        "—"
+      ],
+      "accept": [
+        "the"
+      ],
       "errors": [
-        { "pattern": "^a$", "tag": "ART_A_THE", "explainHe": "זה קובץ מסוים ששניכם יודעים עליו (we talked about), ולכן the." },
-        { "pattern": "^—$", "tag": "ART_MISSING_THE", "explainHe": "file הוא שם עצם ספיר ביחיד, הוא צריך article. כאן the." }
+        {
+          "pattern": "^a$",
+          "tag": "ART_A_THE",
+          "explainHe": "זה קובץ מסוים ששניכם יודעים עליו (we talked about), ולכן the."
+        },
+        {
+          "pattern": "^—$",
+          "tag": "ART_MISSING_THE",
+          "explainHe": "file הוא שם עצם ספיר ביחיד, הוא צריך article. כאן the."
+        }
       ],
       "modelAnswer": "Can you send me the file we talked about yesterday?",
-      "tests": { "accept": ["the"], "flag": { "a": "ART_A_THE", "—": "ART_MISSING_THE" } }
+      "tests": {
+        "accept": [
+          "the"
+        ],
+        "flag": {
+          "a": "ART_A_THE",
+          "—": "ART_MISSING_THE"
+        }
+      }
     },
     {
       "id": "art-03",
       "type": "translate",
       "promptHe": "יש לי פגישה בשלוש.",
-      "accept": ["i have (got )?a meeting at (3|three)( o'clock| ?p\\.?m\\.?)?", "i have a meeting at 3:00( ?p\\.?m\\.?)?"],
+      "accept": [
+        "(i have (got )?(a meeting|an appointment)|there is a meeting) (at|scheduled for) (3|three|15:00|3:00)( o'clock| ?p\\.?m\\.?| in the afternoon)?",
+        "at (3|three|15:00|3:00)( o'clock| ?p\\.?m\\.?| in the afternoon)? i have (got )?(a meeting|an appointment)",
+        "i have (got )?a (3|three|3:00) o'clock meeting"
+      ],
       "errors": [
-        { "pattern": "^i (have|have got) meeting", "tag": "ART_MISSING_A",
-          "explainHe": "meeting ביחיד, מוזכר בפעם הראשונה, ולכן a meeting." }
+        {
+          "pattern": "\\bhave (got )?(meeting|appointment)\\b",
+          "tag": "ART_MISSING_A",
+          "explainHe": "meeting ביחיד, מוזכר בפעם הראשונה, ולכן a meeting.",
+          "hintHe": "בעברית אין מילה כזו. מה חסר לפני שם העצם?"
+        },
+        {
+          "pattern": "\\bhave (got )?the meeting\\b",
+          "tag": "ART_A_THE",
+          "explainHe": "הפגישה מוזכרת בפעם הראשונה, ולכן a meeting.",
+          "hintHe": "האם זה משהו מסוים ומוכר, או אחד כלשהו?"
+        },
+        {
+          "pattern": "\\ba appointment\\b",
+          "tag": "ART_A_AN",
+          "explainHe": "appointment מתחיל בצליל תנועה, ולכן an.",
+          "hintHe": "איך נשמע הצליל הראשון של המילה הבאה?"
+        }
       ],
       "modelAnswer": "I have a meeting at three.",
-      "tests": { "accept": ["I have a meeting at 3 pm.", "I've got a meeting at three", "I have a meeting at 3 p.m."], "flag": { "I have meeting at 3": "ART_MISSING_A" } }
+      "tests": {
+        "accept": [
+          "I have a meeting at 3 pm.",
+          "I've got a meeting at three",
+          "I have a meeting at 3 p.m.",
+          "I have a meeting at 3:00",
+          "I've got a meeting at 3:00",
+          "At three I have a meeting"
+        ],
+        "flag": {
+          "I have meeting at 3": "ART_MISSING_A",
+          "I have the meeting at three": "ART_A_THE",
+          "I have a appointment at 3": "ART_A_AN"
+        }
+      }
     },
     {
       "id": "art-04",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "She is best developer in team.",
-      "accept": ["she('s| is) the best developer (in|on) the team"],
+      "accept": [
+        "she('s| is) the best developer (in|on) the team",
+        "she('s| is) the team's best developer"
+      ],
       "errors": [
-        { "pattern": "\\b(is|'s) best\\b", "tag": "ART_MISSING_THE", "explainHe": "עם הכי (best) תמיד the: the best." },
-        { "pattern": "\\b(in|on) team\\b", "tag": "ART_MISSING_THE", "explainHe": "צוות מסוים, ולכן the team." }
+        {
+          "pattern": "\\b(is|'s) best\\b",
+          "tag": "ART_MISSING_THE",
+          "explainHe": "לפני best צריך the או מילה כמו my: She is the best developer.",
+          "hintHe": "מה חסר לפני \"הכי טובה\"?"
+        },
+        {
+          "pattern": "\\b(in|on) team\\b",
+          "tag": "ART_MISSING_THE",
+          "explainHe": "צוות מסוים, ולכן the team.",
+          "hintHe": "מדובר בצוות מסוים. מה חסר לפניו?"
+        },
+        {
+          "pattern": "\\ba best\\b",
+          "tag": "ART_A_THE",
+          "explainHe": "יש רק אחת הכי טובה, ולכן the best ולא a best.",
+          "hintHe": "כמה יכולות להיות \"הכי טובות\"?"
+        },
+        {
+          "pattern": "\\b(in|on) a team\\b",
+          "tag": "ART_A_THE",
+          "explainHe": "צוות מסוים, ולכן the team.",
+          "hintHe": "האם זה צוות כלשהו, או צוות מסוים?"
+        }
       ],
       "modelAnswer": "She's the best developer on the team.",
-      "tests": { "accept": ["She's the best developer on the team."], "flag": { "She is the best developer in team": "ART_MISSING_THE" } }
+      "tests": {
+        "accept": [
+          "She's the best developer on the team.",
+          "She is the best developer on the team",
+          "She's the best developer in the team",
+          "She's the team's best developer"
+        ],
+        "flag": {
+          "She is the best developer in team": "ART_MISSING_THE",
+          "She is a best developer on the team": "ART_A_THE",
+          "She is the best developer on a team": "ART_A_THE",
+          "She is best developer on the team": "ART_MISSING_THE"
+        }
+      }
     },
     {
       "id": "art-05",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "I'm looking for ___ apartment in Tel Aviv.",
-      "options": ["a", "an", "the"],
-      "accept": ["an"],
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "accept": [
+        "an"
+      ],
       "errors": [
-        { "pattern": "^a$", "tag": "ART_A_AN", "explainHe": "apartment מתחיל בצליל תנועה, ולכן an." },
-        { "pattern": "^the$", "tag": "ART_A_THE", "explainHe": "אתה מחפש דירה כלשהי, לא דירה מסוימת, ולכן an." }
+        {
+          "pattern": "^a$",
+          "tag": "ART_A_AN",
+          "explainHe": "apartment מתחיל בצליל תנועה, ולכן an."
+        },
+        {
+          "pattern": "^the$",
+          "tag": "ART_A_THE",
+          "explainHe": "אתה מחפש דירה כלשהי, לא דירה מסוימת, ולכן an."
+        }
       ],
       "modelAnswer": "I'm looking for an apartment in Tel Aviv.",
-      "vocab": [{ "en": "look for", "he": "לחפש" }],
-      "tests": { "accept": ["an"], "flag": { "a": "ART_A_AN", "the": "ART_A_THE" } }
+      "vocab": [
+        {
+          "en": "look for",
+          "he": "לחפש"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "an"
+        ],
+        "flag": {
+          "a": "ART_A_AN",
+          "the": "ART_A_THE"
+        }
+      }
     },
     {
       "id": "art-06",
       "type": "translate",
       "promptHe": "החיים יקרים בעיר הזאת.",
-      "accept": ["life is (very |really |so )?expensive in this city", "living in this city is expensive", "this city is expensive to live in", "the cost of living (in this city is high|is high in this city)"],
+      "accept": [
+        "(life|living) is (very |really |so )?expensive in this (city|town)",
+        "(life|living) in this (city|town) is (very |really |so )?expensive",
+        "in this (city|town) life is (very |really |so )?expensive",
+        "(life|living) here is (very |really |so )?expensive",
+        "it('s| is) (very |really |so )?expensive to live in this (city|town)",
+        "this (city|town) is (very |really |so )?expensive( to live in)?",
+        "this (city|town) is an expensive place to live( in)?",
+        "the cost of living (in this (city|town) is (very |really |so )?high|is (very |really |so )?high in this (city|town))"
+      ],
       "errors": [
-        { "pattern": "^the life\\b", "tag": "ART_GENERAL_THE", "explainHe": "על החיים באופן כללי אומרים life בלי the." }
+        {
+          "pattern": "\\bthe life\\b",
+          "tag": "ART_GENERAL_THE",
+          "explainHe": "על החיים באופן כללי אומרים life בלי the.",
+          "hintHe": "זה נאמר באופן כללי. האם כל המילים נחוצות?"
+        },
+        {
+          "pattern": "\\b(life|lives) are\\b",
+          "tag": "LIFE_SINGULAR",
+          "explainHe": "\"החיים\" ברבים בעברית, אבל life ביחיד באנגלית: Life is expensive.",
+          "hintHe": "בעברית זה רבים. האם גם באנגלית?"
+        }
       ],
       "modelAnswer": "Life is expensive in this city.",
-      "alternatives": ["The cost of living is high in this city."],
-      "vocab": [{ "en": "the cost of living", "he": "יוקר המחיה" }],
-      "tests": { "accept": ["Life is expensive in this city."], "flag": { "The life is expensive in this city": "ART_GENERAL_THE" } }
+      "alternatives": [
+        "The cost of living is high in this city."
+      ],
+      "vocab": [
+        {
+          "en": "the cost of living",
+          "he": "יוקר המחיה"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "Life is expensive in this city.",
+          "Life in this city is expensive",
+          "It's expensive to live in this city",
+          "In this city, life is expensive"
+        ],
+        "flag": {
+          "The life is expensive in this city": "ART_GENERAL_THE",
+          "Life are expensive in this city": "LIFE_SINGULAR"
+        }
+      }
+    },
+    {
+      "id": "art-07",
+      "type": "translate",
+      "promptHe": "היא מורה בבית ספר קטן.",
+      "accept": [
+        "she( is|'s) (a) (school )?teacher (at|in) a (small|little) school",
+        "she (teaches|works as a teacher|is working as a teacher) (at|in) a (small|little) school"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(is|'s|as) (school )?teacher\\b",
+          "tag": "ART_MISSING_A",
+          "explainHe": "מקצוע ביחיד צריך a: She's a teacher.",
+          "hintHe": "מה בא באנגלית לפני מקצוע ביחיד?"
+        },
+        {
+          "pattern": "\\b(at|in) (small|little) school\\b",
+          "tag": "ART_MISSING_A",
+          "explainHe": "school ביחיד צריך a, והוא בא לפני שם התואר: at a small school.",
+          "hintHe": "בית הספר מוזכר בפעם הראשונה. מה חסר לפניו?"
+        }
+      ],
+      "modelAnswer": "She's a teacher at a small school.",
+      "alternatives": [
+        "She teaches at a small school."
+      ],
+      "tests": {
+        "accept": [
+          "She's a teacher at a small school.",
+          "She is a teacher at a small school",
+          "She's a teacher in a small school",
+          "She teaches in a small school"
+        ],
+        "flag": {
+          "She is teacher at a small school": "ART_MISSING_A",
+          "She's a teacher in small school": "ART_MISSING_A"
+        }
+      }
+    },
+    {
+      "id": "art-08",
+      "type": "translate",
+      "promptHe": "ילדים אוהבים ממתקים.",
+      "accept": [
+        "(kids|children) (really )?(love|like|enjoy) (candy|sweets|candies)"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bthe (kids|children)\\b",
+          "tag": "ART_GENERAL_THE",
+          "explainHe": "הכוונה לילדים באופן כללי, ולכן בלי the: Kids love candy.",
+          "hintHe": "האם מדובר בילדים מסוימים או בילדים בכלל?"
+        },
+        {
+          "pattern": "\\bthe (candy|candies|sweets)\\b",
+          "tag": "ART_GENERAL_THE",
+          "explainHe": "הכוונה לממתקים באופן כללי, ולכן בלי the: Kids love candy.",
+          "hintHe": "האם מדובר בממתקים מסוימים או בממתקים בכלל?"
+        }
+      ],
+      "modelAnswer": "Kids love candy.",
+      "alternatives": [
+        "Children like candy."
+      ],
+      "tests": {
+        "accept": [
+          "Kids love candy.",
+          "Children love candy",
+          "Kids like candy",
+          "Children like sweets"
+        ],
+        "flag": {
+          "The kids love candy": "ART_GENERAL_THE",
+          "Children like the candy": "ART_GENERAL_THE"
+        }
+      }
+    },
+    {
+      "id": "art-09",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Can you open window? It's hot in here.",
+      "accept": [
+        "(please )?((can|could|will|would) you )?(please )?open (the|a) window( please)?[?.]? (it( is|'s)|because it( is|'s)) (so |very |really |too |pretty )?hot in here",
+        "it( is|'s) (so |very |really |too )?hot in here[.]? (can|could) you (please )?open (the|a) window( please)?"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bopen window\\b",
+          "tag": "ART_MISSING_THE",
+          "explainHe": "בחדר יש חלון ששניכם רואים, ולכן the window. גם a window אפשרי, אבל לא בלי כלום.",
+          "hintHe": "איזו מילה קטנה חסרה לפני שם העצם?"
+        }
+      ],
+      "modelAnswer": "Can you open the window? It's hot in here.",
+      "tests": {
+        "accept": [
+          "Can you open the window? It's hot in here.",
+          "Could you open the window? It's hot in here.",
+          "Can you open the window, please? It's hot in here.",
+          "Can you please open the window? It is hot in here."
+        ],
+        "flag": {
+          "Can you open window? It's hot in here": "ART_MISSING_THE",
+          "Could you please open window? It is hot in here": "ART_MISSING_THE"
+        }
+      }
+    },
+    {
+      "id": "art-10",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "It took me ___ hour to find parking.",
+      "options": [
+        "a",
+        "the",
+        "an"
+      ],
+      "accept": [
+        "an"
+      ],
+      "errors": [
+        {
+          "pattern": "^a$",
+          "tag": "ART_A_AN",
+          "explainHe": "האות h במילה hour לא נשמעת, ולכן המילה מתחילה בצליל תנועה: an hour."
+        },
+        {
+          "pattern": "^the$",
+          "tag": "ART_A_THE",
+          "explainHe": "זה משך זמן של שעה אחת, לא שעה מסוימת: an hour."
+        }
+      ],
+      "modelAnswer": "It took me an hour to find parking.",
+      "vocab": [
+        {
+          "en": "find parking",
+          "he": "למצוא חניה"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "an"
+        ],
+        "flag": {
+          "a": "ART_A_AN",
+          "the": "ART_A_THE"
+        }
+      }
+    },
+    {
+      "id": "art-11",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "This is ___ in town.",
+      "options": [
+        "best bakery",
+        "a best bakery",
+        "the best bakery"
+      ],
+      "accept": [
+        "the best bakery"
+      ],
+      "errors": [
+        {
+          "pattern": "^best bakery$",
+          "tag": "ART_MISSING_THE",
+          "explainHe": "לפני \"הכי טובה\" צריך the: the best bakery."
+        },
+        {
+          "pattern": "^a best bakery$",
+          "tag": "ART_A_THE",
+          "explainHe": "יש רק אחת שהיא הכי טובה, ולכן the ולא a: the best bakery."
+        }
+      ],
+      "modelAnswer": "This is the best bakery in town.",
+      "tests": {
+        "accept": [
+          "the best bakery"
+        ],
+        "flag": {
+          "best bakery": "ART_MISSING_THE",
+          "a best bakery": "ART_A_THE"
+        }
+      }
     }
   ]
 }

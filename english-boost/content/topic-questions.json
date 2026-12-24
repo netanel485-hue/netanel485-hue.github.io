@@ -4,9 +4,12 @@
   "titleHe": "שאלות ושאלות עקיפות",
   "summaryHe": "do/does/did בשאלה, וסדר המילים ב-\"do you know where...\"",
   "ruleHe": [
-    "בעברית שאלה היא משפט רגיל עם סימן שאלה. באנגלית צריך פועל עזר לפני הנושא: Where do you work? What did she say?",
-    "אחרי do/does/did הפועל חוזר לצורת הבסיס, בלי s ובלי עבר: Does he work? What did she say?",
-    "שאלה עקיפה מתחילה ב-Do you know, Can you tell me או I'm not sure. אחרי הפתיחה הסדר כמו במשפט רגיל, ובלי do: Do you know where the station is?"
+    "בעברית שאלה יכולה להיראות כמו משפט רגיל. באנגלית צריך פועל עזר לפני הנושא: Where do you work?",
+    "אחרי do, does או did הפועל חוזר לצורת הבסיס: What did she say?",
+    "עם תואר, כמו \"כועסת\" או \"בטוח\", משתמשים ב-am, is או are ולא ב-do: Why is she angry?",
+    "כששואלים מי או מה עשה את הפעולה, לא מוסיפים did: Who called?",
+    "אחרי פתיחה כמו \"אתה יודע\" הסדר כמו במשפט רגיל, בלי do: Do you know where the station is?",
+    "כש-if פירושו \"האם\" והכוונה לעתיד, כן אומרים will: I'm not sure if he'll come"
   ],
   "examples": [
     "Where do you work?",
@@ -18,93 +21,486 @@
     "Q_NO_AUX": "שאלה בלי do/does/did",
     "Q_ORDER": "סדר מילים בשאלה",
     "Q_AUX_VERB": "פועל לא בסיסי אחרי do/does/did",
-    "IQ_ORDER": "סדר מילים בשאלה עקיפה"
+    "IQ_ORDER": "סדר מילים בשאלה עקיפה",
+    "IQ_IF_WILL": "if במובן \"האם\"",
+    "Q_BE": "חסר am/is/are"
   },
   "exercises": [
     {
       "id": "q-01",
       "type": "translate",
       "promptHe": "איפה אתה עובד?",
-      "accept": ["where do you work", "where are you working( now| these days)?"],
+      "accept": [
+        "where do you work( now| these days)?",
+        "where are you working( now| these days)?",
+        "(what|which) company do you work for"
+      ],
       "errors": [
-        { "pattern": "^where you work", "tag": "Q_NO_AUX", "explainHe": "בשאלה צריך do לפני הנושא: Where do you work?" },
-        { "pattern": "^where you are\\b", "tag": "Q_ORDER", "explainHe": "בשאלה are בא לפני you: Where are you working?" }
+        {
+          "pattern": "^where you work",
+          "tag": "Q_NO_AUX",
+          "explainHe": "בשאלה צריך do לפני הנושא: Where do you work?",
+          "hintHe": "מה צריך לבוא בשאלה לפני הנושא?"
+        },
+        {
+          "pattern": "^where you are\\b",
+          "tag": "Q_ORDER",
+          "explainHe": "בשאלה are בא לפני you: Where are you working?",
+          "hintHe": "מה סדר המילים בשאלה?"
+        },
+        {
+          "pattern": "^where (are you work|do you working)\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "שתי אפשרויות: do + work, או are + working.",
+          "hintHe": "פועל העזר והפועל הראשי לא מתאימים זה לזה. מה לשנות?"
+        },
+        {
+          "pattern": "^where (does|is) you\\b",
+          "tag": "Q_NO_AUX",
+          "explainHe": "עם you אומרים do: Where do you work?",
+          "hintHe": "האם פועל העזר מתאים לנושא?"
+        }
       ],
       "modelAnswer": "Where do you work?",
-      "tests": { "accept": ["Where do you work?"], "flag": { "Where you work?": "Q_NO_AUX", "Where you are working?": "Q_ORDER" } }
+      "tests": {
+        "accept": [
+          "Where do you work?",
+          "Where are you working?",
+          "Where do you work these days?",
+          "What company do you work for?"
+        ],
+        "flag": {
+          "Where you work?": "Q_NO_AUX",
+          "Where you are working?": "Q_ORDER",
+          "Where are you work?": "Q_AUX_VERB",
+          "Where does you work?": "Q_NO_AUX"
+        }
+      }
     },
     {
       "id": "q-02",
       "type": "rewrite",
-      "promptHe": "תקן את השאלה:",
+      "promptHe": "לתקן את השאלה:",
       "promptEn": "What time the meeting starts?",
-      "accept": ["what time does the meeting (start|begin)", "when does the meeting (start|begin)"],
+      "accept": [
+        "(at )?what time (does the meeting (start|begin)|is the meeting( starting)?)",
+        "when (does the meeting (start|begin)|is the meeting starting)"
+      ],
       "errors": [
-        { "pattern": "^what time the meeting", "tag": "Q_NO_AUX", "explainHe": "חסר does לפני הנושא: What time does the meeting start?" },
-        { "pattern": "\\bdoes the meeting (starts|begins)\\b", "tag": "Q_AUX_VERB", "explainHe": "ה-s עוברת ל-does, והפועל נשאר start." }
+        {
+          "pattern": "^((at )?what time|when) the meeting",
+          "tag": "Q_NO_AUX",
+          "explainHe": "חסר does לפני הנושא: What time does the meeting start?",
+          "hintHe": "מה צריך לבוא בשאלה לפני הנושא?"
+        },
+        {
+          "pattern": "\\bdoes the meeting (starts|begins|starting|started)\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "ה-s עוברת ל-does, והפועל נשאר start.",
+          "hintHe": "יש כבר פועל עזר. באיזו צורה בא הפועל הראשי?"
+        },
+        {
+          "pattern": "\\bdo the meeting\\b",
+          "tag": "Q_NO_AUX",
+          "explainHe": "the meeting = it, ולכן does.",
+          "hintHe": "האם פועל העזר מתאים לנושא ביחיד?"
+        },
+        {
+          "pattern": "\\bis the meeting (start|starts)\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "לפני start בא does: What time does the meeting start?",
+          "hintHe": "האם זה פועל העזר המתאים לפועל בצורת הבסיס?"
+        }
       ],
       "modelAnswer": "What time does the meeting start?",
-      "tests": { "accept": ["What time does the meeting start?"], "flag": { "What time the meeting starts?": "Q_NO_AUX", "What time does the meeting starts?": "Q_AUX_VERB" } }
+      "tests": {
+        "accept": [
+          "What time does the meeting start?",
+          "At what time does the meeting start?",
+          "What time is the meeting?",
+          "What time is the meeting starting?"
+        ],
+        "flag": {
+          "What time the meeting starts?": "Q_NO_AUX",
+          "What time does the meeting starts?": "Q_AUX_VERB",
+          "What time do the meeting start?": "Q_NO_AUX",
+          "What time is the meeting start?": "Q_AUX_VERB"
+        }
+      }
     },
     {
       "id": "q-03",
       "type": "translate",
       "promptHe": "אתה יודע איפה התחנה?",
-      "accept": ["do you know where the (train |bus )?station is"],
+      "accept": [
+        "(excuse me )?do you( happen to)? know where the (train |bus |subway |metro |light rail )?(station|stop) is"
+      ],
       "errors": [
-        { "pattern": "\\bwhere is the (train |bus )?station\\b", "tag": "IQ_ORDER", "explainHe": "בשאלה עקיפה הסדר כמו במשפט רגיל: where the station is." }
+        {
+          "pattern": "\\bwhere( is|'s) the ([a-z]+ )*(station|stop)\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "בשאלה עקיפה הסדר כמו במשפט רגיל: where the station is.",
+          "hintHe": "בחלק השני הסדר הוא של משפט רגיל. מה צריך לשנות?"
+        },
+        {
+          "pattern": "\\bwhere (does|do) the\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "בשאלה עקיפה אין do/does: where the station is.",
+          "hintHe": "זו שאלה בתוך שאלה. מה מיותר בחלק השני?"
+        }
       ],
       "modelAnswer": "Do you know where the station is?",
-      "tests": { "accept": ["Do you know where the station is?", "Do you know where the train station is"], "flag": { "Do you know where is the station?": "IQ_ORDER" } }
+      "tests": {
+        "accept": [
+          "Do you know where the station is?",
+          "Do you know where the train station is",
+          "Do you know where the bus stop is?",
+          "Do you know where the stop is?",
+          "Do you happen to know where the station is?"
+        ],
+        "flag": {
+          "Do you know where is the station?": "IQ_ORDER",
+          "Do you know where does the station is?": "IQ_ORDER"
+        }
+      }
     },
     {
       "id": "q-04",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "Can you tell me what time ___?",
-      "options": ["it is", "is it"],
-      "accept": ["it is"],
+      "options": [
+        "it is",
+        "is it"
+      ],
+      "accept": [
+        "it is"
+      ],
       "errors": [
-        { "pattern": "^is it$", "tag": "IQ_ORDER", "explainHe": "אחרי Can you tell me הסדר כמו במשפט רגיל: what time it is." }
+        {
+          "pattern": "^is it$",
+          "tag": "IQ_ORDER",
+          "explainHe": "אחרי Can you tell me הסדר כמו במשפט רגיל: what time it is."
+        }
       ],
       "modelAnswer": "Can you tell me what time it is?",
-      "tests": { "accept": ["it is"], "flag": { "is it": "IQ_ORDER" } }
+      "tests": {
+        "accept": [
+          "it is"
+        ],
+        "flag": {
+          "is it": "IQ_ORDER"
+        }
+      }
     },
     {
       "id": "q-05",
       "type": "translate",
       "promptHe": "מה היא אמרה?",
-      "accept": ["what did she say"],
+      "accept": [
+        "what( did|'d) she say"
+      ],
       "errors": [
-        { "pattern": "^what she (said|say)", "tag": "Q_NO_AUX", "explainHe": "בשאלה על עבר צריך did: What did she say?" },
-        { "pattern": "^what did she said", "tag": "Q_AUX_VERB", "explainHe": "ה-did כבר מראה עבר, והפועל חוזר לבסיס: say." }
+        {
+          "pattern": "^what she (said|say|did say|told)",
+          "tag": "Q_NO_AUX",
+          "explainHe": "בשאלה על עבר צריך did: What did she say?",
+          "hintHe": "מה צריך לבוא בשאלה לפני הנושא?"
+        },
+        {
+          "pattern": "^what did she (said|says|saying)",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "ה-did כבר מראה עבר, והפועל חוזר לבסיס: say.",
+          "hintHe": "יש כבר פועל עזר. באיזו צורה בא הפועל הראשי?"
+        },
+        {
+          "pattern": "^what (does|do|is|was) she (say|said|saying)\\b",
+          "tag": "Q_NO_AUX",
+          "explainHe": "בשאלה על עבר צריך did: What did she say?",
+          "hintHe": "זו שאלה על העבר. האם פועל העזר מראה את זה?"
+        }
       ],
       "modelAnswer": "What did she say?",
-      "tests": { "accept": ["What did she say?"], "flag": { "What she said?": "Q_NO_AUX", "What did she said?": "Q_AUX_VERB" } }
+      "tests": {
+        "accept": [
+          "What did she say?",
+          "What'd she say?",
+          "what did she say"
+        ],
+        "flag": {
+          "What she said?": "Q_NO_AUX",
+          "What did she said?": "Q_AUX_VERB",
+          "What does she said?": "Q_NO_AUX"
+        }
+      }
     },
     {
       "id": "q-06",
       "type": "translate",
       "promptHe": "אני לא בטוח אם הוא יבוא.",
-      "accept": ["i am not sure (if|whether) he( will come|( is|'s) coming|( is|'s) going to come|( will|'ll) be coming)", "i do not know (if|whether) he( will come|( is|'s) coming|( is|'s) going to come)"],
+      "accept": [
+        "i am (not sure|not certain|unsure) (if|whether)( or not)? he( will come|( is|'s) coming|( is|'s) going to come|( will|'ll) be coming)( or not)?",
+        "i do not know (if|whether)( or not)? he( will come|( is|'s) coming|( is|'s) going to come)( or not)?",
+        "i am not sure (that )?he( will come|( is|'s) coming|( is|'s) going to come)"
+      ],
       "errors": [
-        { "pattern": "\\b(if|whether) will he\\b", "tag": "IQ_ORDER", "explainHe": "זו לא שאלה ישירה, ולכן הסדר רגיל: if he will come." }
+        {
+          "pattern": "\\b(if|whether) (will|is|does) he\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "זו לא שאלה ישירה, ולכן הסדר רגיל: if he will come.",
+          "hintHe": "בחלק השני הסדר הוא של משפט רגיל. מה צריך לשנות?"
+        },
+        {
+          "pattern": "\\b(if|whether) he (comes|come)\\b",
+          "tag": "IQ_IF_WILL",
+          "explainHe": "כאן if פירושו \"האם\", ולכן צריך עתיד: if he'll come. הכלל של הווה אחרי if הוא רק לתנאי.",
+          "hintHe": "הכוונה ל\"האם\", וזה עוד לא קרה. מה מראה עתיד?"
+        },
+        {
+          "pattern": "^i not sure\\b",
+          "tag": "Q_BE",
+          "explainHe": "sure הוא תואר, ולכן צריך am: I'm not sure.",
+          "hintHe": "לפני שם תואר חסרה מילה קטנה. איזו?"
+        }
       ],
       "modelAnswer": "I'm not sure if he'll come.",
-      "alternatives": ["I'm not sure whether he's coming."],
-      "tests": { "accept": ["I'm not sure if he'll come.", "I don't know whether he is coming"], "flag": { "I'm not sure if will he come": "IQ_ORDER" } }
+      "alternatives": [
+        "I'm not sure whether he's coming."
+      ],
+      "tests": {
+        "accept": [
+          "I'm not sure if he'll come.",
+          "I don't know whether he is coming",
+          "I'm not sure he'll come",
+          "I'm not sure that he'll come",
+          "I'm not sure whether or not he'll come"
+        ],
+        "flag": {
+          "I'm not sure if will he come": "IQ_ORDER",
+          "I'm not sure if he comes": "IQ_IF_WILL",
+          "I not sure if he will come": "Q_BE"
+        }
+      }
     },
     {
       "id": "q-07",
       "type": "rewrite",
-      "promptHe": "תקן את השאלה:",
+      "promptHe": "לתקן את השאלה:",
       "promptEn": "Does he works here?",
-      "accept": ["does he work here"],
+      "accept": [
+        "does he work here"
+      ],
       "errors": [
-        { "pattern": "^does he works\\b", "tag": "Q_AUX_VERB", "explainHe": "ה-s עוברת ל-does: Does he work here?" }
+        {
+          "pattern": "^does he works\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "ה-s עוברת ל-does: Does he work here?",
+          "hintHe": "יש כבר פועל עזר. באיזו צורה בא הפועל הראשי?"
+        },
+        {
+          "pattern": "^do he\\b",
+          "tag": "Q_NO_AUX",
+          "explainHe": "עם he אומרים does: Does he work here?",
+          "hintHe": "האם פועל העזר מתאים לנושא?"
+        },
+        {
+          "pattern": "^(does he working|is he work|is he works)\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "אחרי does בא פועל בצורת הבסיס: Does he work here?",
+          "hintHe": "האם פועל העזר והפועל הראשי מתאימים זה לזה?"
+        },
+        {
+          "pattern": "^he works? here$",
+          "tag": "Q_NO_AUX",
+          "explainHe": "בשאלה צריך does לפני הנושא: Does he work here?",
+          "hintHe": "מה צריך לבוא בשאלה לפני הנושא?"
+        }
       ],
       "modelAnswer": "Does he work here?",
-      "tests": { "accept": ["Does he work here?"], "flag": { "Does he works here?": "Q_AUX_VERB" } }
+      "tests": {
+        "accept": [
+          "Does he work here?",
+          "does he work here",
+          "Does he work here"
+        ],
+        "flag": {
+          "Does he works here?": "Q_AUX_VERB",
+          "Do he work here?": "Q_NO_AUX",
+          "Is he work here?": "Q_AUX_VERB",
+          "He works here?": "Q_NO_AUX"
+        }
+      }
+    },
+    {
+      "id": "q-08",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "What ___ your sister do for a living?",
+      "options": [
+        "do",
+        "does",
+        "is"
+      ],
+      "accept": [
+        "does"
+      ],
+      "errors": [
+        {
+          "pattern": "^do$",
+          "tag": "Q_NO_AUX",
+          "explainHe": "your sister = she, ולכן does: What does she do?"
+        },
+        {
+          "pattern": "^is$",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "do כאן הוא הפועל הראשי, ולכן צריך לפני הנושא does ולא is: What does she do?"
+        }
+      ],
+      "modelAnswer": "What does your sister do for a living?",
+      "vocab": [
+        {
+          "en": "What do you do for a living?",
+          "he": "מה העבודה שלך?"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "does"
+        ],
+        "flag": {
+          "do": "Q_NO_AUX",
+          "is": "Q_AUX_VERB"
+        }
+      }
+    },
+    {
+      "id": "q-09",
+      "type": "translate",
+      "promptHe": "למה היא כועסת?",
+      "accept": [
+        "(so )?why( is|'s) she (so )?(angry|mad|upset)( right now| now)?",
+        "how come she( is|'s) (so )?(angry|mad|upset)",
+        "what( is|'s) she (so )?(angry|mad|upset) about",
+        "what made her (so )?(angry|mad|upset)"
+      ],
+      "errors": [
+        {
+          "pattern": "^why she\\b",
+          "tag": "Q_ORDER",
+          "explainHe": "בשאלה is בא לפני she: Why is she angry?",
+          "hintHe": "מה סדר המילים בשאלה, ומה בא לפני הנושא?"
+        },
+        {
+          "pattern": "^why (does|do|did) she (angry|mad|upset)\\b",
+          "tag": "Q_AUX_VERB",
+          "explainHe": "angry הוא תואר ולא פועל, ולכן is ולא does: Why is she angry?",
+          "hintHe": "המילה האחרונה היא תואר, לא פועל. איזה פועל עזר מתאים?"
+        }
+      ],
+      "modelAnswer": "Why is she angry?",
+      "alternatives": [
+        "Why is she upset?"
+      ],
+      "tests": {
+        "accept": [
+          "Why is she angry?",
+          "Why is she mad?",
+          "Why is she upset?",
+          "Why's she angry?"
+        ],
+        "flag": {
+          "Why she is angry?": "Q_ORDER",
+          "Why she angry?": "Q_ORDER",
+          "Why does she angry?": "Q_AUX_VERB"
+        }
+      }
+    },
+    {
+      "id": "q-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את השאלה:",
+      "promptEn": "Can you tell me where do you keep the printer paper?",
+      "accept": [
+        "((can|could|would) you )?(please )?tell me where you (keep|store) the printer paper( please| is)?",
+        "(can|could) you (please )?(tell|show) me where (you keep the printer paper|the printer paper is( kept)?)( please)?",
+        "do you know where the printer paper is( kept)?",
+        "where do you keep the printer paper"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bme where do you\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "אחרי Can you tell me הסדר כמו במשפט רגיל, בלי do: where you keep.",
+          "hintHe": "זו שאלה בתוך שאלה. מה מיותר בחלק השני?"
+        },
+        {
+          "pattern": "\\bme where( is|'s) the printer\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "אחרי Can you tell me הסדר כמו במשפט רגיל: where the printer paper is.",
+          "hintHe": "בחלק השני הסדר הוא של משפט רגיל. מה צריך לזוז?"
+        }
+      ],
+      "modelAnswer": "Can you tell me where you keep the printer paper?",
+      "tests": {
+        "accept": [
+          "Can you tell me where you keep the printer paper?",
+          "Could you tell me where you keep the printer paper?",
+          "Can you please tell me where you keep the printer paper?",
+          "Can you tell me where the printer paper is?"
+        ],
+        "flag": {
+          "Can you tell me where do you keep the printer paper?": "IQ_ORDER",
+          "Can you tell me where is the printer paper?": "IQ_ORDER"
+        }
+      }
+    },
+    {
+      "id": "q-11",
+      "type": "translate",
+      "promptHe": "אני לא יודע אם היא תסכים.",
+      "accept": [
+        "i (do not know|am not sure) (if|whether)( or not)? she( will|'ll| is going to|'s going to|'d| would) agree( to it| to that| or not)?",
+        "i am not sure (that )?she( will|'ll) agree",
+        "i have no idea (if|whether) she( will|'ll| is going to) agree"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(if|whether) (will|is|does) she\\b",
+          "tag": "IQ_ORDER",
+          "explainHe": "זו לא שאלה ישירה, ולכן הסדר רגיל: if she will agree.",
+          "hintHe": "בחלק השני הסדר הוא של משפט רגיל. מה צריך לזוז?"
+        },
+        {
+          "pattern": "\\b(if|whether) she agrees?$",
+          "tag": "IQ_IF_WILL",
+          "explainHe": "כאן if פירושו \"האם\", והתשובה תבוא בעתיד: if she'll agree.",
+          "hintHe": "ההסכמה עוד לא קרתה. מה מראה עתיד?"
+        },
+        {
+          "pattern": "^i (not know|not sure|am not know)\\b",
+          "tag": "Q_BE",
+          "explainHe": "השלילה היא I don't know, או I'm not sure.",
+          "hintHe": "משהו בשלילה של החלק הראשון לא שלם. מה?"
+        }
+      ],
+      "modelAnswer": "I don't know if she'll agree.",
+      "alternatives": [
+        "I'm not sure if she'll agree."
+      ],
+      "tests": {
+        "accept": [
+          "I don't know if she'll agree.",
+          "I don't know if she will agree",
+          "I don't know whether she'll agree",
+          "I'm not sure if she'll agree"
+        ],
+        "flag": {
+          "I don't know if will she agree": "IQ_ORDER",
+          "I don't know if she agrees": "IQ_IF_WILL",
+          "I not know if she will agree": "Q_BE"
+        }
+      }
     }
   ]
 }

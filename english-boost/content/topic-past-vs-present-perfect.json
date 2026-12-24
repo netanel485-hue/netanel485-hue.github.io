@@ -4,11 +4,12 @@
   "titleHe": "Past simple מול Present perfect",
   "summaryHe": "מתי saw ומתי have seen, ואיך אומרים \"לפני\" זמן",
   "ruleHe": [
-    "כשיש זמן מוגדר בעבר (yesterday, last week, in 2020, two years ago, when?) משתמשים ב-past simple: I saw him yesterday.",
-    "בלי זמן מוגדר, כשמדובר בניסיון או בתוצאה שקשורה להיום, משתמשים ב-present perfect: I've been to London three times.",
-    "\"לפני שנתיים\" = two years ago. לא before two years. ago בא אחרי הזמן.",
-    "אחרי it's the first time באים ב-present perfect: It's the first time I've been here. בעברית אומרים \"אני בא\", באנגלית I've been.",
-    "באנגלית אמריקאית אומרים גם I just finished ו-Did you eat yet? בעבר פשוט, וזה נכון. עם so far, ever ו-it's the first time נשארים ב-present perfect."
+    "כשיש זמן מוגדר בעבר, כמו אתמול או בשנה שעברה, משתמשים בעבר פשוט: I saw him yesterday",
+    "ניסיון חיים או תוצאה שקשורה להיום, בלי זמן מוגדר, באים עם have וצורה שלישית: I've been to London",
+    "את \"לפני\" אומרים עם ago, שבא אחרי הזמן ולא לפניו: I met her two years ago",
+    "שאלה על זמן בעבר נבנית עם did, והפועל חוזר לצורת הבסיס: When did you start?",
+    "אחרי \"זו הפעם הראשונה\" לא אומרים I am אלא I have been: It's the first time I've been here",
+    "באנגלית אמריקאית גם עבר פשוט נכון עם just ועם yet: Did you eat yet?"
   ],
   "examples": [
     "I met her two years ago.",
@@ -28,91 +29,438 @@
       "id": "pvp-01",
       "type": "translate",
       "promptHe": "ראיתי אותו אתמול.",
-      "accept": ["i saw him yesterday", "yesterday i saw him"],
+      "accept": [
+        "i (just )?saw him yesterday",
+        "yesterday i saw him"
+      ],
       "errors": [
-        { "pattern": "\\bhave seen\\b.*\\byesterday\\b", "tag": "PAST_WITH_PP_TIME", "explainHe": "yesterday הוא זמן מוגדר בעבר, ולכן past simple: I saw him yesterday." },
-        { "pattern": "^i seen\\b", "tag": "PAST_FORM", "explainHe": "seen בא רק אחרי have. העבר של see הוא saw." }
+        {
+          "pattern": "\\bhave saw\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "yesterday הוא זמן מוגדר, ולכן בלי have: I saw him yesterday.",
+          "hintHe": "יש כאן זמן מוגדר, וגם מילה מיותרת. איזו?"
+        },
+        {
+          "pattern": "\\bhave seen\\b.*\\byesterday\\b|\\byesterday\\b.*\\bhave seen\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "yesterday הוא זמן מוגדר בעבר, ולכן past simple: I saw him yesterday.",
+          "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
+        },
+        {
+          "pattern": "\\bi seen\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "seen בא רק אחרי have. העבר של see הוא saw.",
+          "hintHe": "הצורה הזו לא יכולה לבוא לבד. מה צורת העבר?"
+        },
+        {
+          "pattern": "\\bi (see|did saw|did seen|was see|seed) him\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "העבר של see הוא saw: I saw him.",
+          "hintHe": "איך נראה הפועל הזה בעבר?"
+        }
       ],
       "modelAnswer": "I saw him yesterday.",
-      "tests": { "accept": ["I saw him yesterday."], "flag": { "I have seen him yesterday": "PAST_WITH_PP_TIME", "I seen him yesterday": "PAST_FORM" } }
+      "tests": {
+        "accept": [
+          "I saw him yesterday.",
+          "I saw him yesterday",
+          "Yesterday, I saw him",
+          "I just saw him yesterday"
+        ],
+        "flag": {
+          "I have seen him yesterday": "PAST_WITH_PP_TIME",
+          "I seen him yesterday": "PAST_FORM",
+          "I have saw him yesterday": "PAST_WITH_PP_TIME",
+          "I see him yesterday": "PAST_FORM"
+        }
+      }
     },
     {
       "id": "pvp-02",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "I ___ to London three times so far.",
-      "options": ["have been", "went", "was"],
-      "accept": ["have been"],
+      "options": [
+        "have been",
+        "went",
+        "was"
+      ],
+      "accept": [
+        "have been"
+      ],
       "errors": [
-        { "pattern": "^went$", "tag": "PP_EXPERIENCE", "explainHe": "so far = עד עכשיו, ולכן present perfect: I've been." },
-        { "pattern": "^was$", "tag": "PP_EXPERIENCE", "explainHe": "so far = עד עכשיו, ולכן present perfect: I've been to London." }
+        {
+          "pattern": "^went$",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "so far = עד עכשיו, ולכן present perfect: I've been."
+        },
+        {
+          "pattern": "^was$",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "so far = עד עכשיו, ולכן present perfect: I've been to London."
+        }
       ],
       "modelAnswer": "I've been to London three times so far.",
-      "tests": { "accept": ["have been"], "flag": { "went": "PP_EXPERIENCE", "was": "PP_EXPERIENCE" } }
+      "tests": {
+        "accept": [
+          "have been"
+        ],
+        "flag": {
+          "went": "PP_EXPERIENCE",
+          "was": "PP_EXPERIENCE"
+        }
+      }
     },
     {
       "id": "pvp-03",
       "type": "translate",
       "promptHe": "פגשתי אותה לפני שנתיים.",
-      "accept": ["i met her (about |almost |over )?(two|2) years ago", "(about )?(two|2) years ago i met her"],
+      "accept": [
+        "i (first )?met her (about |almost |over )?(two|2) years ago",
+        "(about |almost |over )?(two|2) years ago i (first )?met her",
+        "it was (two|2) years ago that i met her"
+      ],
       "errors": [
-        { "pattern": "\\bbefore (two|2) years\\b", "tag": "AGO_BEFORE", "explainHe": "\"לפני שנתיים\" = two years ago. ago בא אחרי הזמן." },
-        { "pattern": "\\bhave met\\b.*\\bago\\b", "tag": "PAST_WITH_PP_TIME", "explainHe": "ago הוא זמן מוגדר בעבר, ולכן past simple: I met her." }
+        {
+          "pattern": "\\bbefore (two|2) years\\b|\\b(two|2) years before\\b",
+          "tag": "AGO_BEFORE",
+          "explainHe": "\"לפני שנתיים\" = two years ago. ago בא אחרי הזמן.",
+          "hintHe": "איך אומרים \"לפני\" כשסופרים זמן אחורה מהיום?"
+        },
+        {
+          "pattern": "\\bago (two|2) years\\b",
+          "tag": "AGO_BEFORE",
+          "explainHe": "ago בא אחרי הזמן: two years ago.",
+          "hintHe": "מה בא קודם באנגלית, המספר או מילת הזמן?"
+        },
+        {
+          "pattern": "\\bhave (met|meet)\\b.*\\bago\\b|\\bago\\b.*\\bhave (met|meet)\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "ago הוא זמן מוגדר בעבר, ולכן past simple: I met her.",
+          "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
+        },
+        {
+          "pattern": "\\bi (meet|meeted) her\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "העבר של meet הוא met: I met her.",
+          "hintHe": "מהי צורת העבר של הפועל הזה?"
+        }
       ],
       "modelAnswer": "I met her two years ago.",
-      "tests": { "accept": ["I met her two years ago.", "I met her 2 years ago"], "flag": { "I met her before two years": "AGO_BEFORE", "I have met her two years ago": "PAST_WITH_PP_TIME" } }
+      "tests": {
+        "accept": [
+          "I met her two years ago.",
+          "I met her 2 years ago",
+          "Two years ago, I met her",
+          "I first met her two years ago",
+          "I met her almost two years ago"
+        ],
+        "flag": {
+          "I met her before two years": "AGO_BEFORE",
+          "I have met her two years ago": "PAST_WITH_PP_TIME",
+          "I meet her two years ago": "PAST_FORM",
+          "I met her ago two years": "AGO_BEFORE"
+        }
+      }
     },
     {
       "id": "pvp-04",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "I have finished the project last week.",
-      "accept": ["i finished the project last week", "last week i finished the project"],
+      "accept": [
+        "i (finished|completed) the project last week",
+        "last week i (finished|completed) the project"
+      ],
       "errors": [
-        { "pattern": "\\bhave finished\\b.*\\blast week\\b", "tag": "PAST_WITH_PP_TIME", "explainHe": "last week הוא זמן מוגדר, ולכן I finished בלי have." }
+        {
+          "pattern": "\\bhave (finished|finish|completed)\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "last week הוא זמן מוגדר, ולכן I finished בלי have.",
+          "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
+        },
+        {
+          "pattern": "\\bi (am |was )?finish\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "זה קרה בשבוע שעבר, ולכן צורת עבר: I finished.",
+          "hintHe": "מהי צורת העבר של הפועל הזה?"
+        }
       ],
       "modelAnswer": "I finished the project last week.",
-      "tests": { "accept": ["I finished the project last week."], "flag": { "I have finished the project last week": "PAST_WITH_PP_TIME" } }
+      "tests": {
+        "accept": [
+          "I finished the project last week.",
+          "I completed the project last week",
+          "Last week, I finished the project",
+          "I finished the project last week"
+        ],
+        "flag": {
+          "I have finished the project last week": "PAST_WITH_PP_TIME",
+          "I finish the project last week": "PAST_FORM"
+        }
+      }
     },
     {
       "id": "pvp-05",
       "type": "choose",
-      "promptHe": "בחר:",
-      "promptEn": "When ___ you start this job?",
-      "options": ["did", "have", "do"],
-      "accept": ["did"],
-      "errors": [
-        { "pattern": "^have$", "tag": "PAST_WITH_PP_TIME", "explainHe": "when שואל על זמן מוגדר בעבר, ולכן did ולא have." },
-        { "pattern": "^do$", "tag": "PAST_QUESTION", "explainHe": "ההתחלה הייתה בעבר, ולכן did." }
+      "promptHe": "לבחור:",
+      "promptEn": "When ___ you start your last job?",
+      "options": [
+        "did",
+        "have",
+        "do"
       ],
-      "modelAnswer": "When did you start this job?",
-      "tests": { "accept": ["did"], "flag": { "have": "PAST_WITH_PP_TIME", "do": "PAST_QUESTION" } }
+      "accept": [
+        "did"
+      ],
+      "errors": [
+        {
+          "pattern": "^have$",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "when שואל על זמן מוגדר בעבר, ולכן did ולא have."
+        },
+        {
+          "pattern": "^do$",
+          "tag": "PAST_QUESTION",
+          "explainHe": "ההתחלה הייתה בעבר, ולכן did."
+        }
+      ],
+      "modelAnswer": "When did you start your last job?",
+      "tests": {
+        "accept": [
+          "did"
+        ],
+        "flag": {
+          "have": "PAST_WITH_PP_TIME",
+          "do": "PAST_QUESTION"
+        }
+      }
     },
     {
       "id": "pvp-06",
       "type": "translate",
       "promptHe": "קניתי מכונית חדשה לפני חודש.",
-      "accept": ["i (bought|got) a new car (a|one) month ago", "(a|one) month ago i (bought|got) a new car"],
+      "accept": [
+        "i (bought|got|purchased) (myself )?a (brand )?new car (about )?(a|one) month ago",
+        "(about )?(a|one) month ago i (bought|got|purchased) (myself )?a (brand )?new car"
+      ],
       "errors": [
-        { "pattern": "\\bbefore (a|one) month\\b", "tag": "AGO_BEFORE", "explainHe": "\"לפני חודש\" = a month ago." },
-        { "pattern": "\\bhave (bought|got)\\b.*\\bago\\b", "tag": "PAST_WITH_PP_TIME", "explainHe": "ago הוא זמן מוגדר, ולכן I bought בלי have." },
-        { "pattern": "\\bbuyed\\b", "tag": "PAST_FORM", "explainHe": "buy הוא פועל לא רגיל: bought." }
+        {
+          "pattern": "\\bbefore (a |one )?month\\b|\\b(a|one) month before\\b",
+          "tag": "AGO_BEFORE",
+          "explainHe": "\"לפני חודש\" = a month ago.",
+          "hintHe": "איך אומרים \"לפני\" כשסופרים זמן אחורה מהיום?"
+        },
+        {
+          "pattern": "\\bhave (bought|got)\\b.*\\bago\\b|\\bago\\b.*\\bhave (bought|got)\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "ago הוא זמן מוגדר, ולכן I bought בלי have.",
+          "hintHe": "יש כאן זמן מוגדר בעבר. האם צריך פועל עזר?"
+        },
+        {
+          "pattern": "\\bbuyed\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "buy הוא פועל לא רגיל: bought.",
+          "hintHe": "זה פועל לא רגיל. מהי צורת העבר שלו?"
+        },
+        {
+          "pattern": "\\bi (buy|have buy)\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "העבר של buy הוא bought.",
+          "hintHe": "מהי צורת העבר של הפועל הזה?"
+        }
       ],
       "modelAnswer": "I bought a new car a month ago.",
-      "tests": { "accept": ["I bought a new car a month ago.", "I got a new car one month ago"], "flag": { "I bought a new car before a month": "AGO_BEFORE", "I buyed a new car a month ago": "PAST_FORM" } }
+      "tests": {
+        "accept": [
+          "I bought a new car a month ago.",
+          "I got a new car one month ago",
+          "About a month ago I bought a new car",
+          "I purchased a new car a month ago",
+          "I bought a brand new car a month ago"
+        ],
+        "flag": {
+          "I bought a new car before a month": "AGO_BEFORE",
+          "I buyed a new car a month ago": "PAST_FORM",
+          "A month ago I have bought a new car": "PAST_WITH_PP_TIME",
+          "I buy a new car a month ago": "PAST_FORM"
+        }
+      }
     },
     {
       "id": "pvp-07",
       "type": "translate",
       "promptHe": "זו הפעם הראשונה שאני כאן.",
-      "accept": ["(it is|it's|this is) the first time (that )?i have (been|come) here"],
+      "accept": [
+        "(it is|it's|this is) the first time (that )?i have (ever )?(been|come) here",
+        "(it is|it's|this is) my first time (being )?here",
+        "i have never been here before"
+      ],
       "errors": [
-        { "pattern": "first time (that )?i (am|come|was) here", "tag": "PP_EXPERIENCE", "explainHe": "אחרי the first time באנגלית אומרים I've been here, גם כשבעברית אומרים \"אני כאן\"." }
+        {
+          "pattern": "first time (that )?i (am|am being|am coming|come|came|was) here",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "אחרי the first time באנגלית אומרים I've been here, גם כשבעברית אומרים \"אני כאן\".",
+          "hintHe": "מה הזמן באנגלית אחרי \"זו הפעם הראשונה\"?"
+        },
+        {
+          "pattern": "first time (that )?i (been|have be|have being) here",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "הצורה המלאה היא have + been: I've been here.",
+          "hintHe": "הצורה הזו לא שלמה. איזה חלק חסר או שגוי?"
+        }
       ],
       "modelAnswer": "It's the first time I've been here.",
-      "alternatives": ["This is the first time I've been here."],
-      "vocab": [{ "en": "it's the first time I've...", "he": "זו הפעם הראשונה ש..." }],
-      "tests": { "accept": ["It's the first time I've been here.", "This is the first time that I have been here"], "flag": { "This is the first time I am here": "PP_EXPERIENCE", "It's the first time I come here": "PP_EXPERIENCE" } }
+      "alternatives": [
+        "This is the first time I've been here."
+      ],
+      "vocab": [
+        {
+          "en": "it's the first time I've...",
+          "he": "זו הפעם הראשונה ש..."
+        }
+      ],
+      "tests": {
+        "accept": [
+          "It's the first time I've been here.",
+          "This is the first time that I have been here",
+          "This is my first time here",
+          "It's my first time here",
+          "It's my first time being here"
+        ],
+        "flag": {
+          "This is the first time I am here": "PP_EXPERIENCE",
+          "It's the first time I come here": "PP_EXPERIENCE",
+          "It's the first time I been here": "PP_EXPERIENCE"
+        }
+      }
+    },
+    {
+      "id": "pvp-08",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "We ___ our tickets two days ago.",
+      "options": [
+        "have booked",
+        "booked",
+        "book"
+      ],
+      "accept": [
+        "booked"
+      ],
+      "errors": [
+        {
+          "pattern": "^have booked$",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "two days ago הוא זמן מוגדר בעבר, ולכן בלי have: We booked."
+        },
+        {
+          "pattern": "^book$",
+          "tag": "PAST_FORM",
+          "explainHe": "זה כבר קרה, ולכן צורת עבר: We booked."
+        }
+      ],
+      "modelAnswer": "We booked our tickets two days ago.",
+      "tests": {
+        "accept": [
+          "booked"
+        ],
+        "flag": {
+          "have booked": "PAST_WITH_PP_TIME",
+          "book": "PAST_FORM"
+        }
+      }
+    },
+    {
+      "id": "pvp-09",
+      "type": "translate",
+      "promptHe": "לאן נסעת בקיץ שעבר?",
+      "accept": [
+        "(so )?where did you (go|travel|travel to|go to|fly|fly to|go away)( on vacation| for vacation| on holiday| on your vacation)? last summer",
+        "(so )?last summer where did you (go|travel|travel to)( on vacation)?",
+        "where did you go last summer (on|for) vacation"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bwhere (have you|you have)\\b",
+          "tag": "PAST_WITH_PP_TIME",
+          "explainHe": "last summer הוא זמן מוגדר בעבר, ולכן did ולא have: Where did you go?",
+          "hintHe": "הקיץ שעבר נגמר. האם הזמן שבחרת מתאים לזה?"
+        },
+        {
+          "pattern": "\\bdid you (went|traveled|flew|gone|going)\\b",
+          "tag": "PAST_FORM",
+          "explainHe": "ה-did כבר מראה עבר, והפועל חוזר לבסיס: Where did you go?",
+          "hintHe": "העבר כבר מופיע פעם אחת. מה קורה לפועל הראשי?"
+        },
+        {
+          "pattern": "\\bwhere (you|do you|are you)\\b",
+          "tag": "PAST_QUESTION",
+          "explainHe": "בשאלה על עבר צריך did לפני הנושא: Where did you go?",
+          "hintHe": "זו שאלה על העבר. איזה פועל עזר חסר?"
+        }
+      ],
+      "modelAnswer": "Where did you go last summer?",
+      "alternatives": [
+        "Where did you travel last summer?"
+      ],
+      "tests": {
+        "accept": [
+          "Where did you go last summer?",
+          "Where did you travel last summer?",
+          "Where did you travel to last summer?",
+          "Where did you go on vacation last summer?"
+        ],
+        "flag": {
+          "Where have you been last summer?": "PAST_WITH_PP_TIME",
+          "Where did you went last summer?": "PAST_FORM",
+          "Where you went last summer?": "PAST_QUESTION"
+        }
+      }
+    },
+    {
+      "id": "pvp-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "It's the second time I see this movie.",
+      "accept": [
+        "(it is|it's|this is) (only )?the second time (that )?i have (seen|watched|been seeing) this (movie|film)",
+        "(it is|it's|this is) (only )?my second time (seeing|watching) this (movie|film)",
+        "i am (seeing|watching) this (movie|film) for the second time",
+        "i have (already )?(seen|watched) this (movie|film) (twice|two times)( now)?",
+        "(it is|it's|this is) the second time (that )?i am (seeing|watching) this (movie|film)"
+      ],
+      "errors": [
+        {
+          "pattern": "second time (that )?i (see|saw|watch|watched)\\b",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "אחרי the second time אומרים I've seen, גם כשבעברית אומרים \"אני רואה\".",
+          "hintHe": "סופרים כמה פעמים זה קרה עד היום. איזה זמן מתאים?"
+        },
+        {
+          "pattern": "\\bi (seen|been seen)\\b|\\bi have (see|saw|watch)\\b",
+          "tag": "PP_EXPERIENCE",
+          "explainHe": "הצורה המלאה היא have ואחריו צורה שלישית: I've seen.",
+          "hintHe": "הצורה הזו מורכבת משני חלקים. האם שניהם נכונים?"
+        }
+      ],
+      "modelAnswer": "It's the second time I've seen this movie.",
+      "alternatives": [
+        "It's my second time seeing this movie."
+      ],
+      "tests": {
+        "accept": [
+          "It's the second time I've seen this movie.",
+          "This is the second time I've seen this movie",
+          "It is the second time that I have seen this movie",
+          "It's the second time I've watched this movie"
+        ],
+        "flag": {
+          "It's the second time I see this movie": "PP_EXPERIENCE",
+          "It's the second time I seen this movie": "PP_EXPERIENCE"
+        }
+      }
     }
   ]
 }

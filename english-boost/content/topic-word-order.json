@@ -1,0 +1,184 @@
+{
+  "id": "word-order",
+  "order": 18,
+  "titleHe": "סדר מילים במשפט",
+  "summaryHe": "איפה שמים always ו-really, ולמה לא \"I speak well English\"",
+  "ruleHe": [
+    "הסדר באנגלית קבוע יותר מבעברית: נושא, פועל, מושא. שום דבר לא נכנס בין הפועל למושא: She speaks English well.",
+    "מילות תדירות כמו always באות לפני הפועל הרגיל: I always drink coffee in the morning.",
+    "עם הפועל be הן באות אחריו: He is never late.",
+    "\"מאוד אוהב\" הוא לא very לפני פועל, אלא really: I really like this song.",
+    "מקום וזמן באים בסוף, וזמן יכול גם לפתוח את המשפט: I met my neighbor at the supermarket yesterday."
+  ],
+  "examples": [
+    "I always drink coffee in the morning.",
+    "My sister speaks English well.",
+    "I really like my job.",
+    "I take the bus to work every day."
+  ],
+  "tags": {
+    "WO_OBJECT": "המושא צמוד לפועל",
+    "WO_ADVERB": "מקום של always / often / never",
+    "WO_VERY": "very לפני פועל",
+    "WO_TIME": "ביטוי זמן באמצע המשפט",
+    "WO_SUBJECT": "הנושא לפני הפועל",
+    "WO_NEVER": "שלילה כפולה עם never"
+  },
+  "exercises": [
+    {
+      "id": "wo-01",
+      "type": "translate",
+      "promptHe": "אני תמיד שותה קפה בבוקר.",
+      "accept": ["i always (drink|have) (a |my |a cup of |some )?coffee (in the mornings?|every morning)", "(in the mornings?|every morning) i always (drink|have) (a |my |a cup of |some )?coffee", "i always (drink|have) (my |a )?morning coffee"],
+      "errors": [
+        { "pattern": "\\bi (drink|have) always\\b", "tag": "WO_ADVERB", "explainHe": "always בא לפני הפועל הרגיל, כמו בעברית \"תמיד שותה\": I always drink.", "hintHe": "איפה המקום של מילת התדירות ביחס לפועל?" },
+        { "pattern": "^always i (drink|have)\\b", "tag": "WO_ADVERB", "explainHe": "always לא פותח משפט כזה, אלא בא בין הנושא לפועל: I always drink.", "hintHe": "מה צריך לפתוח את המשפט: מילת התדירות או הנושא?" },
+        { "pattern": "\\b(drink|have) in the mornings? (a )?coffee\\b", "tag": "WO_OBJECT", "explainHe": "המושא צמוד לפועל, והזמן בא אחריו: drink coffee in the morning.", "hintHe": "מה שותים? זה צריך לבוא מיד אחרי הפועל." },
+        { "pattern": "^i in the mornings?\\b", "tag": "WO_TIME", "explainHe": "ביטוי זמן בא בסוף או בהתחלה, לא בין הנושא לפועל: I always drink coffee in the morning.", "hintHe": "ביטוי הזמן צריך לעבור לקצה המשפט." }
+      ],
+      "modelAnswer": "I always drink coffee in the morning.",
+      "alternatives": ["I always have coffee in the morning."],
+      "tests": { "accept": ["I always drink coffee in the morning.", "I always have coffee in the morning.", "In the morning I always drink coffee"], "flag": { "I drink always coffee in the morning": "WO_ADVERB", "Always I drink coffee in the morning": "WO_ADVERB", "I always drink in the morning coffee": "WO_OBJECT", "I in the morning always drink coffee": "WO_TIME" } }
+    },
+    {
+      "id": "wo-02",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "My sister ___.",
+      "options": ["speaks well English", "speaks English well", "well speaks English"],
+      "accept": ["speaks english well"],
+      "errors": [
+        { "pattern": "^speaks well english$", "tag": "WO_OBJECT", "explainHe": "לא מפרידים בין הפועל למושא, ולכן well בא בסוף: She speaks English well." },
+        { "pattern": "^well speaks english$", "tag": "WO_ADVERB", "explainHe": "well מתאר איך עושים את הפעולה, ולכן הוא בא בסוף ולא לפני הפועל: She speaks English well." }
+      ],
+      "modelAnswer": "My sister speaks English well.",
+      "tests": { "accept": ["speaks English well"], "flag": { "speaks well English": "WO_OBJECT", "well speaks English": "WO_ADVERB" } }
+    },
+    {
+      "id": "wo-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I very like this song.",
+      "accept": ["i (really |truly |really really |absolutely |very much |so )?(like|love|enjoy) this song", "i (do )?(really )?(like|love|enjoy) this song (very much|a lot|so much|a whole lot)"],
+      "errors": [
+        { "pattern": "\\bvery (like|love|enjoy)\\b", "tag": "WO_VERY", "explainHe": "very לא בא לפני פועל, ובמקומו אומרים really: I really like this song.", "hintHe": "איזו מילה מחזקת פועל, ולא תואר?" },
+        { "pattern": "\\b(like|love|enjoy) (very much|very|really|a lot|so much) this song\\b", "tag": "WO_OBJECT", "explainHe": "המושא צמוד לפועל, והחיזוק בא אחריו: I like this song very much.", "hintHe": "מה אוהבים? זה צריך לבוא מיד אחרי הפועל." }
+      ],
+      "modelAnswer": "I really like this song.",
+      "alternatives": ["I like this song very much.", "I like this song a lot."],
+      "tests": { "accept": ["I really like this song.", "I like this song very much.", "I like this song a lot."], "flag": { "I very like this song": "WO_VERY", "I very love this song": "WO_VERY", "I like very much this song": "WO_OBJECT", "I like a lot this song": "WO_OBJECT" } }
+    },
+    {
+      "id": "wo-04",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "He ___ his keys at home.",
+      "options": ["forgets often", "is often forget", "often forgets"],
+      "accept": ["often forgets"],
+      "errors": [
+        { "pattern": "^forgets often$", "tag": "WO_ADVERB", "explainHe": "often בא לפני הפועל הרגיל ולא בינו לבין המושא: He often forgets his keys." },
+        { "pattern": "^is often forget$", "tag": "WO_ADVERB", "explainHe": "עם פועל רגיל אין is, ו-often בא ישר לפניו: He often forgets." }
+      ],
+      "modelAnswer": "He often forgets his keys at home.",
+      "tests": { "accept": ["often forgets"], "flag": { "forgets often": "WO_ADVERB", "is often forget": "WO_ADVERB" } }
+    },
+    {
+      "id": "wo-05",
+      "type": "translate",
+      "promptHe": "אני מאוד אוהב את העבודה שלי.",
+      "accept": ["i (really |truly |absolutely |very much |so )?(like|love|enjoy) (my (job|work)|what i do)", "i (really )?(like|love|enjoy) my (job|work) (very much|a lot|so much)", "i am (very|really) (happy with|fond of) my (job|work)"],
+      "errors": [
+        { "pattern": "\\bvery (like|love|enjoy)\\b", "tag": "WO_VERY", "explainHe": "לפני פועל, \"מאוד\" הוא really ולא very: I really like my job.", "hintHe": "\"מאוד\" לפני פועל היא לא very." },
+        { "pattern": "\\b(like|love|enjoy) (very much|very|really|a lot|so much) my\\b", "tag": "WO_OBJECT", "explainHe": "המושא צמוד לפועל, והחיזוק בא אחריו: I like my job very much.", "hintHe": "מה אוהבים? זה צריך לבוא מיד אחרי הפועל." }
+      ],
+      "modelAnswer": "I really like my job.",
+      "alternatives": ["I like my job very much.", "I love my job."],
+      "tests": { "accept": ["I really like my job.", "I like my job very much.", "I love my job."], "flag": { "I very like my job": "WO_VERY", "I very love my work": "WO_VERY", "I like very much my job": "WO_OBJECT", "I love very much my work": "WO_OBJECT" } }
+    },
+    {
+      "id": "wo-06",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "We watched yesterday a great movie.",
+      "accept": ["we (watched|saw) a (great|really great) (movie|film) (yesterday|last night)", "yesterday we (watched|saw) a (great|really great) (movie|film)", "we (watched|saw) a (movie|film) yesterday (that|and it) was great", "the (movie|film) we (watched|saw) yesterday was great"],
+      "errors": [
+        { "pattern": "\\b(watched|saw) yesterday a\\b", "tag": "WO_OBJECT", "explainHe": "המושא בא מיד אחרי הפועל, והזמן אחריו: We watched a great movie yesterday.", "hintHe": "מה ראינו? זה צריך לבוא מיד אחרי הפועל." },
+        { "pattern": "^we yesterday\\b", "tag": "WO_TIME", "explainHe": "ביטוי זמן בא בסוף או בהתחלה, לא בין הנושא לפועל: Yesterday we watched a great movie.", "hintHe": "ביטוי הזמן צריך לעבור לקצה המשפט." },
+        { "pattern": "^yesterday (watched|saw) we\\b", "tag": "WO_SUBJECT", "explainHe": "גם אחרי yesterday הנושא בא לפני הפועל: Yesterday we watched.", "hintHe": "מה בא קודם באנגלית, הנושא או הפועל?" }
+      ],
+      "modelAnswer": "We watched a great movie yesterday.",
+      "alternatives": ["Yesterday we watched a great movie."],
+      "tests": { "accept": ["We watched a great movie yesterday.", "Yesterday we watched a great movie.", "We saw a great movie yesterday"], "flag": { "We watched yesterday a great movie": "WO_OBJECT", "We saw yesterday a great movie": "WO_OBJECT", "We yesterday watched a great movie": "WO_TIME", "Yesterday watched we a great movie": "WO_SUBJECT" } }
+    },
+    {
+      "id": "wo-07",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "Yesterday ___ to visit us.",
+      "options": ["my parents came", "came my parents", "did my parents come"],
+      "accept": ["my parents came"],
+      "errors": [
+        { "pattern": "^came my parents$", "tag": "WO_SUBJECT", "explainHe": "בעברית אפשר \"אתמול באו ההורים\", אבל באנגלית הנושא תמיד לפני הפועל: Yesterday my parents came." },
+        { "pattern": "^did my parents come$", "tag": "WO_SUBJECT", "explainHe": "זה סדר של שאלה, ובמשפט רגיל הנושא בא לפני הפועל: Yesterday my parents came." }
+      ],
+      "modelAnswer": "Yesterday my parents came to visit us.",
+      "tests": { "accept": ["my parents came"], "flag": { "came my parents": "WO_SUBJECT", "did my parents come": "WO_SUBJECT" } }
+    },
+    {
+      "id": "wo-08",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I every day take the bus to work.",
+      "accept": ["i (take|ride|catch) (the|a) bus to work (every day|everyday|each day|daily)", "(every|each) day i (take|ride|catch) (the|a) bus to work", "i (take|ride|catch) the bus (every day|everyday) to work", "(i go|every day i go) to work by bus( every day)?", "i go to work every day by bus"],
+      "errors": [
+        { "pattern": "^i (every|each) ?day\\b", "tag": "WO_TIME", "explainHe": "בעברית \"אני כל יום נוסע\" תקין, אבל באנגלית הזמן בא בסוף או בהתחלה: I take the bus every day.", "hintHe": "ביטוי הזמן צריך לעבור לקצה המשפט." },
+        { "pattern": "\\btake (every day|to work) the bus\\b", "tag": "WO_OBJECT", "explainHe": "המושא צמוד לפועל, ואחריו מקום וזמן: take the bus to work every day.", "hintHe": "במה נוסעים? זה צריך לבוא מיד אחרי הפועל." }
+      ],
+      "modelAnswer": "I take the bus to work every day.",
+      "alternatives": ["Every day I take the bus to work."],
+      "tests": { "accept": ["I take the bus to work every day.", "Every day I take the bus to work.", "Every day, I take the bus to work"], "flag": { "I every day take the bus to work": "WO_TIME", "I every day go to work by bus": "WO_TIME", "I take every day the bus to work": "WO_OBJECT" } }
+    },
+    {
+      "id": "wo-09",
+      "type": "translate",
+      "promptHe": "פגשתי את השכן שלי בסופר אתמול.",
+      "accept": ["i (met|saw|ran into|bumped into|met with) my neighbou?r (at|in) the (supermarket|grocery store|store|market) yesterday", "yesterday i (met|saw|ran into|bumped into) my neighbou?r (at|in) the (supermarket|grocery store|store|market)", "i (met|saw|ran into|bumped into) my neighbou?r yesterday (at|in) the (supermarket|grocery store|store|market)", "yesterday (at|in) the (supermarket|grocery store) i (met|saw|ran into|bumped into) my neighbou?r"],
+      "errors": [
+        { "pattern": "\\b(met|saw|ran into|bumped into) (yesterday|(at|in) the (supermarket|grocery store|store)( yesterday)?) my\\b", "tag": "WO_OBJECT", "explainHe": "המושא צמוד לפועל, ואחריו המקום והזמן: I met my neighbor at the supermarket yesterday.", "hintHe": "את מי פגשת? זה צריך לבוא מיד אחרי הפועל." },
+        { "pattern": "^i yesterday\\b", "tag": "WO_TIME", "explainHe": "ביטוי זמן בא בסוף או בהתחלה, לא בין הנושא לפועל: Yesterday I met my neighbor.", "hintHe": "ביטוי הזמן צריך לעבור לקצה המשפט." },
+        { "pattern": "^yesterday (met|saw) i\\b", "tag": "WO_SUBJECT", "explainHe": "גם אחרי yesterday הנושא בא לפני הפועל: Yesterday I met.", "hintHe": "מה בא קודם באנגלית, הנושא או הפועל?" }
+      ],
+      "modelAnswer": "I met my neighbor at the supermarket yesterday.",
+      "alternatives": ["Yesterday I ran into my neighbor at the grocery store."],
+      "vocab": [{ "en": "run into someone", "he": "לפגוש מישהו במקרה" }],
+      "tests": { "accept": ["I met my neighbor at the supermarket yesterday.", "Yesterday I ran into my neighbor at the grocery store.", "Yesterday I met my neighbor at the supermarket"], "flag": { "I met yesterday my neighbor at the supermarket": "WO_OBJECT", "I met at the supermarket my neighbor yesterday": "WO_OBJECT", "I yesterday met my neighbor at the supermarket": "WO_TIME", "Yesterday met I my neighbor at the supermarket": "WO_SUBJECT" } }
+    },
+    {
+      "id": "wo-10",
+      "type": "translate",
+      "promptHe": "הוא אף פעם לא מאחר לעבודה.",
+      "accept": ["he(( is|'?s) never| never is) (late|tardy) (for|to|at) (his )?work", "he never (comes|gets|arrives|shows up|goes) (to|at|for) work late", "he never (comes|gets|arrives|shows up|is|runs) late (to|for|at) work", "he( is|'?s) not ever late (for|to) work"],
+      "errors": [
+        { "pattern": "\\b(is|does|do) not never\\b|\\bnever (is|does) not\\b", "tag": "WO_NEVER", "explainHe": "never כבר שלילי, ולכן לא מוסיפים not: He is never late.", "hintHe": "בעברית \"אף פעם לא\", ובאנגלית שלילה אחת מספיקה." },
+        { "pattern": "^he never late\\b", "tag": "WO_ADVERB", "explainHe": "late הוא תואר, ולכן צריך is, ו-never בא אחריו: He is never late.", "hintHe": "האם יש פועל במשפט?" },
+        { "pattern": "^never he( is|'?s)\\b|^he( is|'?s) late never\\b", "tag": "WO_ADVERB", "explainHe": "never בא מיד אחרי is: He is never late.", "hintHe": "איפה המקום של מילת התדירות ביחס לפועל העזר?" }
+      ],
+      "modelAnswer": "He is never late for work.",
+      "alternatives": ["He never gets to work late."],
+      "tests": { "accept": ["He is never late for work.", "He never gets to work late.", "He's never late for work"], "flag": { "He isn't never late for work": "WO_NEVER", "He never isn't late for work": "WO_NEVER", "He never late for work": "WO_ADVERB", "Never he is late for work": "WO_ADVERB", "He is late never for work": "WO_ADVERB" } }
+    },
+    {
+      "id": "wo-11",
+      "type": "translate",
+      "promptHe": "אני אף פעם לא שותה קפה בערב.",
+      "accept": ["i never (ever )?(drink|have) (any )?coffee (in the evenings?|at night|during the evening)", "(in the evenings?|at night) i never (drink|have) (any )?coffee", "i (do not ever|will never) (drink|have) (any )?coffee (in the evenings?|at night)", "never do i (drink|have) coffee in the evenings?"],
+      "errors": [
+        { "pattern": "\\b(do|am|does) not never\\b|\\bnever (do )?not\\b", "tag": "WO_NEVER", "explainHe": "המילה never כבר שלילית, ולכן לא מוסיפים don't: I never drink coffee in the evening.", "hintHe": "כמה מילות שלילה יש במשפט? באנגלית מספיקה אחת." },
+        { "pattern": "\\bi (drink|have) never\\b|^never i (drink|have)\\b", "tag": "WO_ADVERB", "explainHe": "המילה never באה בין הנושא לפועל: I never drink coffee in the evening.", "hintHe": "איפה המקום של מילת התדירות ביחס לפועל?" }
+      ],
+      "modelAnswer": "I never drink coffee in the evening.",
+      "tests": { "accept": ["I never drink coffee in the evening.", "I never have coffee in the evening", "I never drink coffee in the evenings"], "flag": { "I don't never drink coffee in the evening": "WO_NEVER", "I never don't drink coffee in the evening": "WO_NEVER", "I drink never coffee in the evening": "WO_ADVERB", "Never I drink coffee in the evening": "WO_ADVERB" } }
+    }
+  ]
+}

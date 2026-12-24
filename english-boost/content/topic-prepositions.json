@@ -4,9 +4,14 @@
   "titleHe": "מילות יחס",
   "summaryHe": "depend on, interested in, married to, on Monday, in 1990",
   "ruleHe": [
-    "הרבה מילות יחס לא מתורגמות אחת לאחת מעברית. לומדים אותן יחד עם הפועל: depend on (תלוי ב), interested in (מתעניין ב), married to (נשוי ל), wait for (מחכה ל).",
-    "זמן: on ליום ולתאריך (on Monday), in לחודש, לשנה ולעונה (in 1990, in July), at לשעה (at 5).",
-    "arrive at מקום מסוים (arrive at the airport), arrive in עיר או ארץ (arrive in London). לא arrive to. אבל get to זה בסדר."
+    "מילות יחס רבות לא מתורגמות אחת לאחת, ולכן לומדים אותן יחד עם המילה שלפניהן. \"תלוי ב\" זה depend on: It depends on the price",
+    "\"מתעניין ב\" זה interested in, ותמיד עם am, is או are לפניו: I'm interested in design",
+    "\"נשוי ל\" זה married to: She's married to a doctor",
+    "\"מחכה ל\" זה wait for: I'm waiting for the bus",
+    "לפני יום ותאריך בא on, ולפני שעה בא at: The meeting is on Monday at five",
+    "לפני חודש, שנה ועונה בא in: I was born in 1990",
+    "הגעה למקום מסוים היא arrive at, ולעיר או לארץ arrive in. לא אומרים arrive to: We arrived at the airport",
+    "ברחוב אומרים באנגלית אמריקאית on: She lives on a quiet street"
   ],
   "examples": [
     "It depends on the price.",
@@ -18,98 +23,444 @@
     "PREP_VERB": "מילת יחס אחרי פועל/תואר",
     "PREP_TIME": "מילת יחס של זמן",
     "PREP_PLACE": "מילת יחס של מקום",
-    "ADJ_ED_ING": "interesting / interested"
+    "ADJ_ED_ING": "interesting / interested",
+    "PREP_BE": "חסר am/is/are",
+    "LATE_LATELY": "late / lately"
   },
   "exercises": [
     {
       "id": "pr-01",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "It depends ___ the price.",
-      "options": ["on", "of", "from"],
-      "accept": ["on"],
+      "options": [
+        "on",
+        "of",
+        "from"
+      ],
+      "accept": [
+        "on"
+      ],
       "errors": [
-        { "pattern": "^(of|from)$", "tag": "PREP_VERB", "explainHe": "\"תלוי ב\" = depend on." }
+        {
+          "pattern": "^(of|from)$",
+          "tag": "PREP_VERB",
+          "explainHe": "\"תלוי ב\" = depend on."
+        }
       ],
       "modelAnswer": "It depends on the price.",
-      "vocab": [{ "en": "it depends on", "he": "זה תלוי ב..." }],
-      "tests": { "accept": ["on"], "flag": { "of": "PREP_VERB", "from": "PREP_VERB" } }
+      "vocab": [
+        {
+          "en": "it depends on",
+          "he": "זה תלוי ב..."
+        }
+      ],
+      "tests": {
+        "accept": [
+          "on"
+        ],
+        "flag": {
+          "of": "PREP_VERB",
+          "from": "PREP_VERB"
+        }
+      }
     },
     {
       "id": "pr-02",
       "type": "translate",
       "promptHe": "אני מתעניין בעיצוב.",
-      "accept": ["i am (very |really )?interested in (design|designing)"],
+      "accept": [
+        "i am (very |really )?interested in (design|designing)",
+        "i have an interest in design",
+        "i am (really )?into design"
+      ],
       "errors": [
-        { "pattern": "\\binteresting (in|on|at|about|with)\\b", "tag": "ADJ_ED_ING", "explainHe": "interested = מתעניין (מה שאתה מרגיש). interesting = מעניין." },
-        { "pattern": "\\binterested (on|at|about|with|by)\\b", "tag": "PREP_VERB", "explainHe": "\"מתעניין ב\" = interested in." }
+        {
+          "pattern": "\\binteresting (in|on|at|about|with)\\b",
+          "tag": "ADJ_ED_ING",
+          "explainHe": "interested = מתעניין (מה שאתה מרגיש). interesting = מעניין.",
+          "hintHe": "האם צורת התואר מתארת הרגשה של אדם?"
+        },
+        {
+          "pattern": "\\binterested (on|at|about|with|by|of|for|to design)\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "\"מתעניין ב\" = interested in.",
+          "hintHe": "איזו מילת יחס באה אחרי התואר הזה?"
+        },
+        {
+          "pattern": "^i interested\\b",
+          "tag": "PREP_BE",
+          "explainHe": "interested הוא תואר, ולכן צריך am: I'm interested.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bam interest\\b",
+          "tag": "ADJ_ED_ING",
+          "explainHe": "צריך את התואר עם ed: I'm interested.",
+          "hintHe": "צריך כאן תואר. מה חסר בסוף המילה?"
+        },
+        {
+          "pattern": "\\binterested design\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "\"מתעניין ב\" = interested in.",
+          "hintHe": "חסרה מילת יחס אחרי התואר. איזו?"
+        }
       ],
       "modelAnswer": "I'm interested in design.",
-      "tests": { "accept": ["I'm interested in design.", "I am really interested in designing"], "flag": { "I'm interesting in design": "ADJ_ED_ING", "I'm interested on design": "PREP_VERB" } }
+      "tests": {
+        "accept": [
+          "I'm interested in design.",
+          "I am really interested in designing",
+          "I have an interest in design",
+          "I'm into design",
+          "I'm very interested in design"
+        ],
+        "flag": {
+          "I'm interesting in design": "ADJ_ED_ING",
+          "I'm interested on design": "PREP_VERB",
+          "I interested in design": "PREP_BE",
+          "I'm interest in design": "ADJ_ED_ING",
+          "I'm interested design": "PREP_VERB"
+        }
+      }
     },
     {
       "id": "pr-03",
       "type": "choose",
-      "promptHe": "בחר:",
+      "diag": true,
+      "promptHe": "לבחור:",
       "promptEn": "See you ___ Monday!",
-      "options": ["on", "in", "at"],
-      "accept": ["on"],
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "accept": [
+        "on"
+      ],
       "errors": [
-        { "pattern": "^(in|at)$", "tag": "PREP_TIME", "explainHe": "יום בשבוע: on Monday." }
+        {
+          "pattern": "^(in|at)$",
+          "tag": "PREP_TIME",
+          "explainHe": "יום בשבוע: on Monday."
+        }
       ],
       "modelAnswer": "See you on Monday!",
-      "tests": { "accept": ["on"], "flag": { "in": "PREP_TIME", "at": "PREP_TIME" } }
+      "tests": {
+        "accept": [
+          "on"
+        ],
+        "flag": {
+          "in": "PREP_TIME",
+          "at": "PREP_TIME"
+        }
+      }
     },
     {
       "id": "pr-04",
       "type": "translate",
       "promptHe": "הגענו לשדה התעופה מאוחר.",
-      "accept": ["we (arrived at|got to) the airport (late|too late)", "we (arrived|got) late (at|to) the airport"],
+      "accept": [
+        "we (arrived at|got to|reached|made it to) the airport (late|too late)",
+        "we arrived late (at|to) the airport",
+        "we were late (getting )?to the airport"
+      ],
       "errors": [
-        { "pattern": "\\barrived (late )?to\\b", "tag": "PREP_PLACE", "explainHe": "arrive at מקום: arrived at the airport. או got to the airport." },
-        { "pattern": "\\barrived (late )?(the|in the) airport\\b", "tag": "PREP_PLACE", "explainHe": "שדה תעופה הוא מקום מסוים: arrived at the airport." }
+        {
+          "pattern": "\\blately\\b",
+          "tag": "LATE_LATELY",
+          "explainHe": "lately = לאחרונה. \"מאוחר\" = late, גם אחרי פועל.",
+          "hintHe": "האם המילה הזו אומרת \"מאוחר\" או \"לאחרונה\"?"
+        },
+        {
+          "pattern": "\\barrived to\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "arrive at מקום: arrived at the airport. או got to the airport.",
+          "hintHe": "איזו מילת יחס באה אחרי הפועל הזה כשמגיעים למקום?"
+        },
+        {
+          "pattern": "\\barrived (late )?(the|in the|on the) airport\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "שדה תעופה הוא מקום מסוים: arrived at the airport.",
+          "hintHe": "איזו מילת יחס מתאימה לפועל הזה, אם בכלל?"
+        },
+        {
+          "pattern": "\\breached to\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "אחרי reach אין מילת יחס: reached the airport.",
+          "hintHe": "האם הפועל הזה בכלל צריך מילת יחס?"
+        },
+        {
+          "pattern": "\\bgot (late )?(the|at the|in the) airport\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "get + to: got to the airport.",
+          "hintHe": "מה מחבר בין הפועל הזה לבין המקום?"
+        }
       ],
       "modelAnswer": "We arrived at the airport late.",
-      "alternatives": ["We got to the airport late."],
-      "tests": { "accept": ["We arrived at the airport late.", "We got to the airport too late"], "flag": { "We arrived to the airport late": "PREP_PLACE", "We arrived the airport late": "PREP_PLACE" } }
+      "alternatives": [
+        "We got to the airport late."
+      ],
+      "tests": {
+        "accept": [
+          "We arrived at the airport late.",
+          "We got to the airport too late",
+          "We reached the airport late",
+          "We made it to the airport late",
+          "We were late to the airport"
+        ],
+        "flag": {
+          "We arrived to the airport late": "PREP_PLACE",
+          "We arrived the airport late": "PREP_PLACE",
+          "We got late at the airport": "PREP_PLACE",
+          "We arrived lately to the airport": "LATE_LATELY",
+          "We reached to the airport late": "PREP_PLACE"
+        }
+      }
     },
     {
       "id": "pr-05",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "She is married with a doctor.",
-      "accept": ["she('s| is) married to a doctor"],
+      "accept": [
+        "she('s| is) married to a (doctor|physician)"
+      ],
       "errors": [
-        { "pattern": "\\bmarried with\\b", "tag": "PREP_VERB", "explainHe": "\"נשואה ל\" = married to." }
+        {
+          "pattern": "\\bmarried with\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "\"נשואה ל\" = married to.",
+          "hintHe": "מילת היחס לא מתורגמת ישירות מעברית. איזו מתאימה כאן?"
+        },
+        {
+          "pattern": "( is|'s) married (for|a|by|of)\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "\"נשואה ל\" = married to.",
+          "hintHe": "מילת היחס לא מתורגמת ישירות מעברית. איזו מתאימה כאן?"
+        },
+        {
+          "pattern": "^she married to\\b",
+          "tag": "PREP_BE",
+          "explainHe": "married כאן הוא תואר, ולכן צריך is: She's married to a doctor.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        }
       ],
       "modelAnswer": "She's married to a doctor.",
-      "tests": { "accept": ["She's married to a doctor.", "She is married to a doctor"], "flag": { "She is married with a doctor": "PREP_VERB" } }
+      "tests": {
+        "accept": [
+          "She's married to a doctor.",
+          "She is married to a doctor",
+          "She's married to a doctor",
+          "She's married to a physician"
+        ],
+        "flag": {
+          "She is married with a doctor": "PREP_VERB",
+          "She is married for a doctor": "PREP_VERB",
+          "She married to a doctor": "PREP_BE"
+        }
+      }
     },
     {
       "id": "pr-06",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "I was born ___ 1990.",
-      "options": ["in", "on", "at"],
-      "accept": ["in"],
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "accept": [
+        "in"
+      ],
       "errors": [
-        { "pattern": "^(on|at)$", "tag": "PREP_TIME", "explainHe": "שנה: in 1990." }
+        {
+          "pattern": "^(on|at)$",
+          "tag": "PREP_TIME",
+          "explainHe": "שנה: in 1990."
+        }
       ],
       "modelAnswer": "I was born in 1990.",
-      "tests": { "accept": ["in"], "flag": { "on": "PREP_TIME", "at": "PREP_TIME" } }
+      "tests": {
+        "accept": [
+          "in"
+        ],
+        "flag": {
+          "on": "PREP_TIME",
+          "at": "PREP_TIME"
+        }
+      }
     },
     {
       "id": "pr-07",
       "type": "translate",
       "promptHe": "אני מחכה לאוטובוס.",
-      "accept": ["i am waiting for (the|a) bus"],
+      "accept": [
+        "i am waiting for (the|a|my) bus"
+      ],
       "errors": [
-        { "pattern": "\\bwaiting (to|on) (the|a) bus\\b", "tag": "PREP_VERB", "explainHe": "\"מחכה ל\" = waiting for." },
-        { "pattern": "\\bwaiting (the|a) bus\\b", "tag": "PREP_VERB", "explainHe": "אחרי wait צריך for: waiting for the bus." }
+        {
+          "pattern": "\\bwaiting to (the |a )?bus\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "\"מחכה ל\" = waiting for.",
+          "hintHe": "מילת היחס לא מתורגמת ישירות מעברית. איזו מתאימה כאן?"
+        },
+        {
+          "pattern": "\\bwaiting (the |a )?bus\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "אחרי wait צריך for: waiting for the bus.",
+          "hintHe": "מה חסר בין הפועל לבין מה שמחכים לו?"
+        },
+        {
+          "pattern": "\\bwaiting (on|at) (the|a) bus\\b",
+          "tag": "PREP_VERB",
+          "explainHe": "בתקן כותבים waiting for the bus. waiting on נשמע בדיבור בחלק מארצות הברית, אבל אפשר להבין ממנו גם \"מחכה בתוך האוטובוס\".",
+          "hintHe": "מילת היחס לא מתורגמת ישירות מעברית. איזו מתאימה כאן?"
+        },
+        {
+          "pattern": "^i waiting\\b",
+          "tag": "PREP_BE",
+          "explainHe": "בהווה מתמשך צריך am: I'm waiting.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        }
       ],
       "modelAnswer": "I'm waiting for the bus.",
-      "vocab": [{ "en": "wait for", "he": "לחכות ל..." }],
-      "tests": { "accept": ["I'm waiting for the bus."], "flag": { "I'm waiting to the bus": "PREP_VERB", "I'm waiting the bus": "PREP_VERB" } }
+      "vocab": [
+        {
+          "en": "wait for",
+          "he": "לחכות ל..."
+        }
+      ],
+      "tests": {
+        "accept": [
+          "I'm waiting for the bus.",
+          "I am waiting for the bus",
+          "I'm waiting for a bus",
+          "I'm waiting for my bus"
+        ],
+        "flag": {
+          "I'm waiting to the bus": "PREP_VERB",
+          "I'm waiting the bus": "PREP_VERB",
+          "I waiting for the bus": "PREP_BE",
+          "I'm waiting on the bus": "PREP_VERB"
+        }
+      }
+    },
+    {
+      "id": "pr-08",
+      "type": "rewrite",
+      "promptHe": "הכוונה: מי שקורא לא משתעמם. לתקן את המשפט:",
+      "promptEn": "This article is very interested.",
+      "accept": [
+        "(this|the) article is (very |really |so |extremely |quite |super )?interesting",
+        "(this|it)( is|'s) (a|an|such an) (very |really |extremely )?interesting article"
+      ],
+      "errors": [
+        {
+          "pattern": "\\binterested\\b",
+          "tag": "ADJ_ED_ING",
+          "explainHe": "interested = מי שמתעניין. כתבה היא interesting, כי היא מעוררת עניין.",
+          "hintHe": "מי מרגיש כאן עניין, הכתבה או הקורא?"
+        },
+        {
+          "pattern": "\\b(is|very|really) interest\\b",
+          "tag": "ADJ_ED_ING",
+          "explainHe": "interest הוא שם עצם או פועל. צריך כאן תואר: interesting.",
+          "hintHe": "צריך כאן שם תואר. האם זו צורה של תואר?"
+        }
+      ],
+      "modelAnswer": "This article is very interesting.",
+      "tests": {
+        "accept": [
+          "This article is very interesting.",
+          "This article is really interesting",
+          "This article is so interesting",
+          "This is a very interesting article"
+        ],
+        "flag": {
+          "This article is really interested": "ADJ_ED_ING",
+          "This article is very interest": "ADJ_ED_ING"
+        }
+      }
+    },
+    {
+      "id": "pr-09",
+      "type": "translate",
+      "promptHe": "היא גרה ברחוב שקט.",
+      "accept": [
+        "she (lives|resides) on a (very |really |nice |pretty )?(quiet|calm|peaceful)( little| residential)? (street|road)",
+        "she( is|'s) living on a (very |really )?(quiet|calm|peaceful) (street|road)",
+        "her (house|home|apartment|place) is on a (very |really )?quiet street",
+        "the street (that |where )?she lives (on )?is (very |really )?quiet"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(in|at) (a |the )?(very |really )?(quiet|calm|peaceful) (street|road)\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "באנגלית אמריקאית גרים on a street, גם כשבעברית אומרים \"ברחוב\".",
+          "hintHe": "\"ברחוב\" לא מתורגם כאן מילה במילה. איזו מילת יחס מתאימה לרחוב?"
+        },
+        {
+          "pattern": "\\blives? (a |the )?(very )?(quiet|calm) street\\b",
+          "tag": "PREP_PLACE",
+          "explainHe": "בין הפועל לרחוב צריך מילת יחס: She lives on a quiet street.",
+          "hintHe": "מה מחבר בין הפועל לבין המקום?"
+        }
+      ],
+      "modelAnswer": "She lives on a quiet street.",
+      "tests": {
+        "accept": [
+          "She lives on a quiet street.",
+          "She lives on a very quiet street",
+          "She's living on a quiet street",
+          "She lives on a quiet road"
+        ],
+        "flag": {
+          "She lives in a quiet street": "PREP_PLACE",
+          "She lives a quiet street": "PREP_PLACE"
+        }
+      }
+    },
+    {
+      "id": "pr-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "The workshop is in Thursday at 10.",
+      "accept": [
+        "(the|our) workshop( is|'s)( going to be| happening| taking place)?( on)? thursday (at|@) (10|ten)(:00)?( ?a\\.?m\\.?| o'clock| in the morning)?",
+        "(the|our) workshop( is|'s) at (10|ten)(:00)?( ?a\\.?m\\.?| o'clock)?( on)? thursday",
+        "(the|our) workshop (will be|takes place) on thursday at (10|ten)(:00)?( ?a\\.?m\\.?)?",
+        "there( is|'s) a workshop on thursday at (10|ten)",
+        "on thursday at (10|ten) there( is|'s) a workshop"
+      ],
+      "errors": [
+        {
+          "pattern": "\\b(in|at) thursday\\b",
+          "tag": "PREP_TIME",
+          "explainHe": "לפני יום בשבוע בא on: on Thursday.",
+          "hintHe": "איזו מילת יחס באה באנגלית לפני יום בשבוע?"
+        },
+        {
+          "pattern": "\\b(in|on) (10|ten)\\b",
+          "tag": "PREP_TIME",
+          "explainHe": "לפני שעה בא at: at 10.",
+          "hintHe": "איזו מילת יחס באה באנגלית לפני שעה?"
+        }
+      ],
+      "modelAnswer": "The workshop is on Thursday at 10.",
+      "tests": {
+        "accept": [
+          "The workshop is on Thursday at 10.",
+          "The workshop is at 10 on Thursday",
+          "The workshop is on Thursday at ten",
+          "The workshop is Thursday at 10"
+        ],
+        "flag": {
+          "The workshop is at Thursday at 10": "PREP_TIME",
+          "The workshop is on Thursday in 10": "PREP_TIME"
+        }
+      }
     }
   ]
 }

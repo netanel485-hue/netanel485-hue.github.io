@@ -4,9 +4,12 @@
   "titleHe": "ספיר ולא ספיר",
   "summaryHe": "information, advice, furniture, much / many",
   "ruleHe": [
-    "חלק מהמילים שבעברית סופרים, באנגלית לא סופרים: information, advice, furniture, luggage, work, news, equipment.",
-    "למילה לא ספירה אין רבים ואין a: some advice, a piece of advice. לא advices ולא an advice.",
-    "much עם לא ספיר (much money, much time), many עם רבים (many people). במשפט חיובי נוח יותר a lot of לשניהם."
+    "יש מילים שבעברית סופרים ובאנגלית לא: מידע, עצות, רהיטים, מזוודות, עבודה, חדשות. אין להן צורת רבים: Thanks for the information",
+    "לפני מילה לא ספירה לא שמים a או an, אבל אפשר לשים some: He gave me some good advice",
+    "כשרוצים בכל זאת לספור, מוסיפים piece of: She gave me a piece of advice",
+    "עם מילה לא ספירה שואלים how much: How much money do we need?",
+    "עם רבים שואלים how many: How many people are here?",
+    "במשפט חיובי טבעי יותר לומר a lot of, בשני המקרים: I have a lot of work"
   ],
   "examples": [
     "Thanks for the information.",
@@ -17,96 +20,408 @@
   "tags": {
     "UNC_PLURAL": "רבים למילה לא ספירה",
     "UNC_A": "a לפני מילה לא ספירה",
-    "UNC_MUCH_MANY": "much / many"
+    "UNC_MUCH_MANY": "much / many",
+    "ADVICE_SPELL": "advice / advise"
   },
   "exercises": [
     {
       "id": "cu-01",
       "type": "translate",
       "promptHe": "תודה על המידע.",
-      "accept": ["(thank you|thanks) (for|for all) the (information|info)"],
+      "accept": [
+        "(thank you|thanks)( very much| so much| a lot)? for (all )?(the|this|that) (information|info)"
+      ],
       "errors": [
-        { "pattern": "\\binformations\\b", "tag": "UNC_PLURAL", "explainHe": "information לא ספיר, ואין לו רבים." }
+        {
+          "pattern": "\\b(informations|infos)\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "information לא ספיר, ואין לו רבים.",
+          "hintHe": "האם למילה הזו יש באנגלית צורת רבים?"
+        },
+        {
+          "pattern": "\\ban (information|info)\\b",
+          "tag": "UNC_A",
+          "explainHe": "information לא ספיר, ולכן בלי an: the information.",
+          "hintHe": "האם זו מילה שסופרים באנגלית?"
+        }
       ],
       "modelAnswer": "Thanks for the information.",
-      "tests": { "accept": ["Thanks for the information.", "Thank you for the info"], "flag": { "Thanks for the informations": "UNC_PLURAL" } }
+      "tests": {
+        "accept": [
+          "Thanks for the information.",
+          "Thank you for the info",
+          "Thank you very much for the information",
+          "Thanks a lot for the info",
+          "Thanks so much for the information"
+        ],
+        "flag": {
+          "Thanks for the informations": "UNC_PLURAL",
+          "Thanks for an information": "UNC_A"
+        }
+      }
     },
     {
       "id": "cu-02",
       "type": "translate",
       "promptHe": "הוא נתן לי עצה טובה.",
-      "accept": ["he gave me (a (good|great) piece of advice|(some )?(good|great) advice)"],
+      "accept": [
+        "he( has|'s)? (gave|given) me (a (very |really )?(good|great) piece of advice|a piece of (very |really )?(good|great) advice|(some )?(very |really )?(good|great) advice)",
+        "he gave me a (very |really )?(good|great) tip"
+      ],
       "errors": [
-        { "pattern": "\\ban? (good |great )?advice\\b", "tag": "UNC_A", "explainHe": "advice לא ספיר, ולכן בלי a: good advice, או a good piece of advice." },
-        { "pattern": "\\badvices\\b", "tag": "UNC_PLURAL", "explainHe": "advice לא ספיר, ואין לו רבים." }
+        {
+          "pattern": "\\b(an?|one) (very |really )?(good |great )?advice\\b",
+          "tag": "UNC_A",
+          "explainHe": "advice לא ספיר, ולכן בלי a: good advice, או a good piece of advice.",
+          "hintHe": "האם \"עצה\" היא מילה שסופרים באנגלית?"
+        },
+        {
+          "pattern": "\\badvices\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "advice לא ספיר, ואין לו רבים.",
+          "hintHe": "האם למילה הזו יש באנגלית צורת רבים?"
+        },
+        {
+          "pattern": "\\badvises?\\b",
+          "tag": "ADVICE_SPELL",
+          "explainHe": "advice (שם עצם, צליל s) הוא העצה. advise (צליל z) הוא הפועל לייעץ.",
+          "hintHe": "צריך כאן שם עצם, לא פועל. האם הכתיב מתאים?"
+        }
       ],
       "modelAnswer": "He gave me some good advice.",
-      "alternatives": ["He gave me a good piece of advice."],
-      "tests": { "accept": ["He gave me some good advice.", "He gave me good advice"], "flag": { "He gave me a good advice": "UNC_A", "He gave me good advices": "UNC_PLURAL" } }
+      "alternatives": [
+        "He gave me a good piece of advice."
+      ],
+      "tests": {
+        "accept": [
+          "He gave me some good advice.",
+          "He gave me good advice",
+          "He gave me really good advice",
+          "He gave me a piece of good advice",
+          "He gave me some very good advice"
+        ],
+        "flag": {
+          "He gave me a good advice": "UNC_A",
+          "He gave me good advices": "UNC_PLURAL",
+          "He gave me good advise": "ADVICE_SPELL"
+        }
+      }
     },
     {
       "id": "cu-03",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "How ___ money do we need?",
-      "options": ["much", "many"],
-      "accept": ["much"],
+      "options": [
+        "much",
+        "many"
+      ],
+      "accept": [
+        "much"
+      ],
       "errors": [
-        { "pattern": "^many$", "tag": "UNC_MUCH_MANY", "explainHe": "money לא ספיר, ולכן much." }
+        {
+          "pattern": "^many$",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "money לא ספיר, ולכן much."
+        }
       ],
       "modelAnswer": "How much money do we need?",
-      "tests": { "accept": ["much"], "flag": { "many": "UNC_MUCH_MANY" } }
+      "tests": {
+        "accept": [
+          "much"
+        ],
+        "flag": {
+          "many": "UNC_MUCH_MANY"
+        }
+      }
     },
     {
       "id": "cu-04",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "There aren't ___ people here today.",
-      "options": ["many", "much"],
-      "accept": ["many"],
+      "options": [
+        "many",
+        "much"
+      ],
+      "accept": [
+        "many"
+      ],
       "errors": [
-        { "pattern": "^much$", "tag": "UNC_MUCH_MANY", "explainHe": "people ספיר וברבים, ולכן many." }
+        {
+          "pattern": "^much$",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "people ספיר וברבים, ולכן many."
+        }
       ],
       "modelAnswer": "There aren't many people here today.",
-      "tests": { "accept": ["many"], "flag": { "much": "UNC_MUCH_MANY" } }
+      "tests": {
+        "accept": [
+          "many"
+        ],
+        "flag": {
+          "much": "UNC_MUCH_MANY"
+        }
+      }
     },
     {
       "id": "cu-05",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "We bought new furnitures for the office.",
-      "accept": ["we bought (some )?new furniture for the office"],
+      "accept": [
+        "we( have)? bought (some )?new furniture for (the|our) office",
+        "we( have)? bought (some )?new pieces of furniture for (the|our) office"
+      ],
       "errors": [
-        { "pattern": "\\bfurnitures\\b", "tag": "UNC_PLURAL", "explainHe": "furniture לא ספיר, ואין לו רבים." }
+        {
+          "pattern": "\\bfurnitures\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "furniture לא ספיר, ואין לו רבים.",
+          "hintHe": "האם למילה הזו יש באנגלית צורת רבים?"
+        },
+        {
+          "pattern": "\\ba (new )?furniture\\b",
+          "tag": "UNC_A",
+          "explainHe": "furniture לא ספיר, ולכן בלי a: new furniture.",
+          "hintHe": "האם זו מילה שסופרים באנגלית?"
+        }
       ],
       "modelAnswer": "We bought new furniture for the office.",
-      "tests": { "accept": ["We bought new furniture for the office."], "flag": { "We bought new furnitures for the office": "UNC_PLURAL" } }
+      "tests": {
+        "accept": [
+          "We bought new furniture for the office.",
+          "We bought some new furniture for the office",
+          "We've bought new furniture for the office",
+          "We bought new pieces of furniture for the office"
+        ],
+        "flag": {
+          "We bought new furnitures for the office": "UNC_PLURAL",
+          "We bought a new furniture for the office": "UNC_A"
+        }
+      }
     },
     {
       "id": "cu-06",
       "type": "translate",
       "promptHe": "יש לי הרבה עבודה השבוע.",
-      "accept": ["i have (got )?(a lot of|lots of|so much|too much|plenty of) work this week", "this week i have (a lot of|lots of|so much) work"],
+      "accept": [
+        "i have (got )?(a lot of|lots of|so much|plenty of|a ton of|tons of) work( to do)? this week",
+        "this week i have (got )?(a lot of|lots of|so much|plenty of|a ton of|tons of) work( to do)?",
+        "there('s| is) (a lot of|lots of) work this week"
+      ],
       "errors": [
-        { "pattern": "\\bworks\\b", "tag": "UNC_PLURAL", "explainHe": "work במובן עבודה לא ספיר: a lot of work." },
-        { "pattern": "\\bmany work\\b", "tag": "UNC_MUCH_MANY", "explainHe": "work לא ספיר, ולכן לא many. הכי טבעי: a lot of work." }
+        {
+          "pattern": "\\bworks\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "work במובן עבודה לא ספיר: a lot of work.",
+          "hintHe": "במובן של עבודה, האם סופרים את המילה הזו?"
+        },
+        {
+          "pattern": "\\bmany work\\b",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "work לא ספיר, ולכן לא many. הכי טבעי: a lot of work.",
+          "hintHe": "האם מילת הכמות מתאימה לשם העצם הזה?"
+        },
+        {
+          "pattern": "\\bhave (got )?(very )?much work\\b",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "במשפט חיובי much לבד נשמע לא טבעי: a lot of work.",
+          "hintHe": "במשפט חיובי מילת הכמות הזו לא טבעית. מה מתאים?"
+        },
+        {
+          "pattern": "\\balot\\b|\\ba lot work\\b",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "כותבים a lot of, שלוש מילים: a lot of work.",
+          "hintHe": "ביטוי הכמות לא שלם או לא כתוב נכון. מה חסר?"
+        }
       ],
       "modelAnswer": "I have a lot of work this week.",
-      "tests": { "accept": ["I have a lot of work this week.", "I've got so much work this week"], "flag": { "I have a lot of works this week": "UNC_PLURAL", "I have many work this week": "UNC_MUCH_MANY" } }
+      "tests": {
+        "accept": [
+          "I have a lot of work this week.",
+          "I've got so much work this week",
+          "I have a lot of work to do this week",
+          "This week I've got a lot of work",
+          "I have lots of work this week"
+        ],
+        "flag": {
+          "I have a lot of works this week": "UNC_PLURAL",
+          "I have many work this week": "UNC_MUCH_MANY",
+          "I have much work this week": "UNC_MUCH_MANY",
+          "I have a lot work this week": "UNC_MUCH_MANY"
+        }
+      }
     },
     {
       "id": "cu-07",
       "type": "translate",
       "promptHe": "המזוודות שלי כבדות.",
-      "accept": ["my (luggage|baggage) is (very |really |so )?heavy", "my (bags|suitcases) are (very |really |so )?heavy"],
+      "accept": [
+        "my (luggage|baggage) is (very |really |so |pretty )?heavy",
+        "my (bags|suitcases) are (very |really |so |pretty )?heavy"
+      ],
       "errors": [
-        { "pattern": "\\bluggages\\b", "tag": "UNC_PLURAL", "explainHe": "luggage לא ספיר: my luggage is heavy. או בספיר: my suitcases are heavy." },
-        { "pattern": "\\bluggage are\\b", "tag": "UNC_PLURAL", "explainHe": "luggage לא ספיר, ולכן is." }
+        {
+          "pattern": "\\b(luggages|baggages)\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "luggage לא ספיר: my luggage is heavy. או בספיר: my suitcases are heavy.",
+          "hintHe": "האם למילה הזו יש באנגלית צורת רבים?"
+        },
+        {
+          "pattern": "\\b(luggage|baggage) are\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "luggage לא ספיר, ולכן is.",
+          "hintHe": "המילה לא ספירה. איזה פועל מתאים לה?"
+        }
       ],
       "modelAnswer": "My luggage is heavy.",
-      "alternatives": ["My suitcases are heavy."],
-      "vocab": [{ "en": "luggage", "he": "מזוודות, כבודה" }],
-      "tests": { "accept": ["My luggage is heavy.", "My bags are really heavy", "My baggage is heavy"], "flag": { "My luggages are heavy": "UNC_PLURAL", "My luggage are heavy": "UNC_PLURAL" } }
+      "alternatives": [
+        "My suitcases are heavy."
+      ],
+      "vocab": [
+        {
+          "en": "luggage",
+          "he": "מזוודות, כבודה"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "My luggage is heavy.",
+          "My bags are really heavy",
+          "My baggage is heavy",
+          "My suitcases are heavy",
+          "My bags are very heavy",
+          "My luggage is so heavy"
+        ],
+        "flag": {
+          "My luggages are heavy": "UNC_PLURAL",
+          "My luggage are heavy": "UNC_PLURAL"
+        }
+      }
+    },
+    {
+      "id": "cu-08",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "I need ___ about the course.",
+      "options": [
+        "an information",
+        "some information",
+        "some informations"
+      ],
+      "accept": [
+        "some information"
+      ],
+      "errors": [
+        {
+          "pattern": "^an information$",
+          "tag": "UNC_A",
+          "explainHe": "information לא ספיר, ולכן בלי an: some information."
+        },
+        {
+          "pattern": "^some informations$",
+          "tag": "UNC_PLURAL",
+          "explainHe": "information לא ספיר, ואין לו רבים: some information."
+        }
+      ],
+      "modelAnswer": "I need some information about the course.",
+      "tests": {
+        "accept": [
+          "some information"
+        ],
+        "flag": {
+          "an information": "UNC_A",
+          "some informations": "UNC_PLURAL"
+        }
+      }
+    },
+    {
+      "id": "cu-09",
+      "type": "translate",
+      "promptHe": "כמה זמן פנוי יש לך היום?",
+      "accept": [
+        "how much (free|spare) time (do you have|have you got)( available)?( for)? today",
+        "(so )?today how much (free|spare) time do you have",
+        "how much time do you have (free|available) today"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bhow many\\b.*\\btimes?\\b",
+          "tag": "UNC_MUCH_MANY",
+          "explainHe": "time במובן של זמן לא ספיר, ולכן how much. how many times פירושו כמה פעמים.",
+          "hintHe": "האם זמן הוא משהו שסופרים באנגלית?"
+        },
+        {
+          "pattern": "\\bhow much (free |spare )?times\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "time במובן של זמן לא ספיר, ואין לו רבים: how much time.",
+          "hintHe": "האם למילה הלא ספירה הזו יש צורת רבים?"
+        }
+      ],
+      "modelAnswer": "How much free time do you have today?",
+      "tests": {
+        "accept": [
+          "How much free time do you have today?",
+          "How much spare time do you have today?",
+          "How much free time have you got today?",
+          "How much time do you have free today?"
+        ],
+        "flag": {
+          "How many free time do you have today?": "UNC_MUCH_MANY",
+          "How much free times do you have today?": "UNC_PLURAL"
+        }
+      }
+    },
+    {
+      "id": "cu-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "She gave me a useful tip and a helpful feedback.",
+      "accept": [
+        "she gave me (a|one) (useful|helpful) tip and (some )?(very |really )?(helpful|useful) feedback",
+        "she gave me (some )?(helpful|useful) feedback and a (useful|helpful) tip",
+        "she gave me a (useful|helpful) tip and a (helpful|useful) (piece|bit) of feedback",
+        "she gave me a (useful|helpful) tip and a (piece|bit) of (helpful|useful) feedback"
+      ],
+      "errors": [
+        {
+          "pattern": "\\ba (very |really )?(helpful |useful )?feedbacks?\\b",
+          "tag": "UNC_A",
+          "explainHe": "tip ספיר ומקבל a, אבל feedback לא ספיר: some helpful feedback.",
+          "hintHe": "אחת משתי המילים לא ספירה. איזו מהן?"
+        },
+        {
+          "pattern": "\\bfeedbacks\\b",
+          "tag": "UNC_PLURAL",
+          "explainHe": "feedback לא ספיר, ואין לו רבים: helpful feedback.",
+          "hintHe": "האם למילה הזו יש באנגלית צורת רבים?"
+        }
+      ],
+      "modelAnswer": "She gave me a useful tip and some helpful feedback.",
+      "alternatives": [
+        "She gave me a useful tip and helpful feedback."
+      ],
+      "vocab": [
+        {
+          "en": "feedback",
+          "he": "משוב"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "She gave me a useful tip and some helpful feedback.",
+          "She gave me a useful tip and helpful feedback",
+          "She gave me some helpful feedback and a useful tip",
+          "She gave me a useful tip and a helpful piece of feedback"
+        ],
+        "flag": {
+          "She gave me a useful tip and a helpful feedback": "UNC_A",
+          "She gave me a useful tip and helpful feedbacks": "UNC_PLURAL"
+        }
+      }
     }
   ]
 }

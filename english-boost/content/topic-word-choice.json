@@ -1,0 +1,167 @@
+{
+  "id": "word-choice",
+  "order": 19,
+  "titleHe": "מילים מבלבלות: say / tell, make / do",
+  "summaryHe": "מתי אומרים tell ולא say, make ולא do, remind ולא remember",
+  "ruleHe": [
+    "\"להגיד למישהו\" הוא tell, והאדם בא מיד אחריו בלי to. בלי אדם אומרים say: She told me the truth.",
+    "make בא עם תוצאה, כמו החלטה או טעות. do בא עם משימה, כמו כביסה או שיעורי בית: I made a decision.",
+    "remember הוא לזכור בעצמך. remind הוא להזכיר למישהו אחר: Remind me to call her.",
+    "learn הוא ללמוד. teach הוא ללמד מישהו: She taught me how to drive.",
+    "win הוא לנצח או לזכות. earn הוא להרוויח כסף מעבודה: She earns a good salary."
+  ],
+  "examples": [
+    "She told me that the store was closed.",
+    "I need to make a decision.",
+    "This song reminds me of my childhood.",
+    "She taught me how to drive.",
+    "We won the game."
+  ],
+  "tags": {
+    "WC_SAY_TELL": "say / tell",
+    "WC_MAKE_DO": "make / do",
+    "WC_REMIND": "remember / remind",
+    "WC_LEARN": "learn / teach",
+    "WC_WIN": "win / earn"
+  },
+  "exercises": [
+    {
+      "id": "wc-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "She ___ me that the store was closed.",
+      "options": ["said", "told", "talked"],
+      "accept": ["told"],
+      "errors": [
+        { "pattern": "^said$", "tag": "WC_SAY_TELL", "explainHe": "כשהאדם בא מיד אחרי הפועל אומרים tell ולא say: She told me." },
+        { "pattern": "^talked$", "tag": "WC_SAY_TELL", "explainHe": "talk הוא לדבר, וכדי למסור למישהו מידע אומרים tell: She told me." }
+      ],
+      "modelAnswer": "She told me that the store was closed.",
+      "tests": { "accept": ["told"], "flag": { "said": "WC_SAY_TELL", "talked": "WC_SAY_TELL" } }
+    },
+    {
+      "id": "wc-02",
+      "type": "translate",
+      "promptHe": "תזכיר לי להתקשר אליה.",
+      "accept": ["(please )?remind me (to|that i (need|have) to) (call|phone|ring) her( please)?", "(please )?remind me to give her a (call|ring)( please)?", "(can|could|will|would) you (please )?remind me to (call|phone) her( please)?"],
+      "errors": [
+        { "pattern": "\\bremember (to )?me\\b", "tag": "WC_REMIND", "explainHe": "remember הוא לזכור בעצמך, ולהזכיר למישהו אחר הוא remind: Remind me to call her.", "hintHe": "לזכור ולהזכיר הם שני פעלים שונים." },
+        { "pattern": "\\bremind to me\\b", "tag": "WC_REMIND", "explainHe": "אחרי remind האדם בא בלי to: Remind me.", "hintHe": "יש מילה קטנה מיותרת לפני האדם." }
+      ],
+      "modelAnswer": "Remind me to call her.",
+      "tests": { "accept": ["Remind me to call her.", "Please remind me to call her", "Remind me to give her a call"], "flag": { "Remember me to call her": "WC_REMIND", "Remember to me to call her": "WC_REMIND", "Remind to me to call her": "WC_REMIND" } }
+    },
+    {
+      "id": "wc-03",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "My neighbor is going to ___ me how to play the guitar.",
+      "options": ["teach", "learn", "study"],
+      "accept": ["teach"],
+      "errors": [
+        { "pattern": "^learn$", "tag": "WC_LEARN", "explainHe": "learn הוא ללמוד בעצמך, וללמד מישהו אחר הוא teach: teach me how to play." },
+        { "pattern": "^study$", "tag": "WC_LEARN", "explainHe": "study הוא ללמוד או להתכונן, וללמד מישהו אחר הוא teach: teach me how to play." }
+      ],
+      "modelAnswer": "My neighbor is going to teach me how to play the guitar.",
+      "tests": { "accept": ["teach"], "flag": { "learn": "WC_LEARN", "study": "WC_LEARN" } }
+    },
+    {
+      "id": "wc-04",
+      "type": "translate",
+      "promptHe": "אמרתי לו את האמת.",
+      "accept": ["(yesterday )?i (told|have told) him the (whole |entire )?truth", "i told the truth to him", "i did tell him the truth"],
+      "errors": [
+        { "pattern": "\\bi said (to )?him\\b", "tag": "WC_SAY_TELL", "explainHe": "כשאומרים משהו למישהו משתמשים ב-tell, והאדם בא מיד אחריו: I told him the truth.", "hintHe": "הפועל כאן הוא \"להגיד למישהו\"." },
+        { "pattern": "\\bsaid the truth\\b", "tag": "WC_SAY_TELL", "explainHe": "עם truth אומרים תמיד tell ולא say: tell the truth.", "hintHe": "איזה פועל הולך עם \"אמת\"?" },
+        { "pattern": "\\btold to him\\b", "tag": "WC_SAY_TELL", "explainHe": "אחרי tell האדם בא בלי to: I told him.", "hintHe": "יש מילה קטנה מיותרת לפני האדם." }
+      ],
+      "modelAnswer": "I told him the truth.",
+      "vocab": [{ "en": "tell the truth", "he": "להגיד את האמת" }],
+      "tests": { "accept": ["I told him the truth.", "I told the truth to him", "I told him the truth!"], "flag": { "I said him the truth": "WC_SAY_TELL", "I said to him the truth": "WC_SAY_TELL", "I said the truth to him": "WC_SAY_TELL", "I told to him the truth": "WC_SAY_TELL" } }
+    },
+    {
+      "id": "wc-05",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "She learned me how to drive.",
+      "accept": ["she( taught| has taught|'s taught) me (how )?to drive( a car)?", "i learned (how )?to drive from her", "she taught me driving", "she gave me driving lessons", "she showed me how to drive"],
+      "errors": [
+        { "pattern": "\\blearn(s|ed|t)? me\\b", "tag": "WC_LEARN", "explainHe": "learn הוא ללמוד, וללמד מישהו הוא teach, בעבר taught: She taught me how to drive.", "hintHe": "מי הלומד כאן ומי המלמד?" },
+        { "pattern": "\\bteached\\b", "tag": "WC_LEARN", "explainHe": "העבר של teach הוא יוצא דופן: She taught me.", "hintHe": "הפועל נכון, אבל העבר שלו יוצא דופן." }
+      ],
+      "modelAnswer": "She taught me how to drive.",
+      "alternatives": ["I learned how to drive from her."],
+      "tests": { "accept": ["She taught me how to drive.", "I learned how to drive from her.", "She taught me to drive"], "flag": { "She learned me how to drive": "WC_LEARN", "She learnt me to drive": "WC_LEARN", "She teached me how to drive": "WC_LEARN" } }
+    },
+    {
+      "id": "wc-06",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "She ___ a good salary at her new job.",
+      "options": ["wins", "earns", "gains"],
+      "accept": ["earns"],
+      "errors": [
+        { "pattern": "^wins$", "tag": "WC_WIN", "explainHe": "win הוא לזכות או לנצח, וכסף מעבודה הוא earn: She earns a good salary." },
+        { "pattern": "^gains$", "tag": "WC_WIN", "explainHe": "gain הוא להשיג או לצבור, ועל שכר אומרים earn: She earns a good salary." }
+      ],
+      "modelAnswer": "She earns a good salary at her new job.",
+      "tests": { "accept": ["earns"], "flag": { "wins": "WC_WIN", "gains": "WC_WIN" } }
+    },
+    {
+      "id": "wc-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "We need to do a decision today.",
+      "accept": ["we (need to|have to|must|should|have got to|got to) (make|reach|come to) (a|the|our) decision (today|by today)", "today we (need to|have to|must) (make|reach) a decision", "we (need to|have to|must|should) decide today", "a decision (needs to|has to|must) be made today"],
+      "errors": [
+        { "pattern": "\\bdo(ing)? (a|the) decision\\b", "tag": "WC_MAKE_DO", "explainHe": "החלטה היא תוצאה שיוצרים, ולכן אומרים make: make a decision.", "hintHe": "בעברית \"עושים\" הכול. עם איזה פועל הולך decision?" }
+      ],
+      "modelAnswer": "We need to make a decision today.",
+      "alternatives": ["We need to decide today."],
+      "vocab": [{ "en": "make a decision", "he": "לקבל החלטה" }],
+      "tests": { "accept": ["We need to make a decision today.", "We need to decide today.", "Today we need to make a decision"], "flag": { "We need to do a decision today": "WC_MAKE_DO" } }
+    },
+    {
+      "id": "wc-08",
+      "type": "translate",
+      "promptHe": "אני צריך לעשות כביסה היום.",
+      "accept": ["i (need to|have to|must|should|have got to|got to|gotta) do (the |some |my |a load of )?(laundry|wash|washing) today", "today i (need to|have to|must|should|have got to) do (the |some |my |a load of )?(laundry|wash)", "i (need to|have to|must|should|have got to) (wash|launder) (the |my |some )?(clothes|laundry) today", "i am supposed to do (the )?laundry today"],
+      "errors": [
+        { "pattern": "\\bmake (a |the |some |my )?(laundry|wash|washing)\\b", "tag": "WC_MAKE_DO", "explainHe": "כביסה היא משימה, ועם מטלות הבית אומרים do: do the laundry.", "hintHe": "עם מטלות הבית לא משתמשים ב-make." }
+      ],
+      "modelAnswer": "I need to do the laundry today.",
+      "alternatives": ["I have to do laundry today."],
+      "vocab": [{ "en": "do the laundry", "he": "לעשות כביסה" }],
+      "tests": { "accept": ["I need to do the laundry today.", "I have to do laundry today.", "I need to do laundry today"], "flag": { "I need to make laundry today": "WC_MAKE_DO", "I have to make the laundry today": "WC_MAKE_DO" } }
+    },
+    {
+      "id": "wc-09",
+      "type": "translate",
+      "promptHe": "ניצחנו במשחק אתמול.",
+      "accept": ["we won (the|our|yesterday's) (game|match)( yesterday)?", "yesterday we won (the|our) (game|match)", "we won yesterday's (game|match)", "we (were the winners of|were victorious in) the game yesterday"],
+      "errors": [
+        { "pattern": "\\bwon (in|at) (the|our) (game|match)\\b", "tag": "WC_WIN", "explainHe": "בעברית מנצחים \"ב\" משחק, אבל אחרי win אין מילת יחס: We won the game.", "hintHe": "בעברית יש כאן מילת יחס. האם צריך אותה באנגלית?" },
+        { "pattern": "\\bwe (earned|gained|profited)\\b", "tag": "WC_WIN", "explainHe": "earn הוא להרוויח כסף מעבודה, ולנצח הוא win: We won the game.", "hintHe": "הפועל הזה מתאים לכסף. ומה מתאים למשחק?" },
+        { "pattern": "\\bwinned\\b", "tag": "WC_WIN", "explainHe": "העבר של win הוא יוצא דופן: We won.", "hintHe": "הפועל נכון, אבל העבר שלו יוצא דופן." }
+      ],
+      "modelAnswer": "We won the game yesterday.",
+      "tests": { "accept": ["We won the game yesterday.", "Yesterday we won the game", "We won our game yesterday"], "flag": { "We won in the game yesterday": "WC_WIN", "We earned the game yesterday": "WC_WIN", "We winned the game yesterday": "WC_WIN" } }
+    },
+    {
+      "id": "wc-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "This song remembers me of my childhood.",
+      "accept": ["this song (always )?(reminds|is reminding) me of (my childhood|being a (kid|child)|when i was (a kid|a child|little|young))", "i (am|feel) reminded of my childhood by this song", "this song (makes me (think of|remember)|brings back memories of|takes me back to) my childhood", "i remember my childhood when i hear this song", "(when|whenever) i hear this song i (remember|think of) my childhood"],
+      "errors": [
+        { "pattern": "\\bremembers? me\\b", "tag": "WC_REMIND", "explainHe": "remember הוא לזכור בעצמך, ומשהו שמזכיר לך הוא remind: This song reminds me of my childhood.", "hintHe": "השיר לא זוכר, הוא מזכיר." },
+        { "pattern": "\\breminds? (to )?me my childhood\\b|\\breminds? me (about|from|in) my childhood\\b", "tag": "WC_REMIND", "explainHe": "כשמשהו מזכיר לך משהו אחר צריך of: It reminds me of my childhood.", "hintHe": "איזו מילת יחס באה לפני הדבר שנזכרים בו?" },
+        { "pattern": "\\bremind me of\\b", "tag": "WC_REMIND", "explainHe": "השיר הוא יחיד, ולכן מוסיפים s לפועל: This song reminds me.", "hintHe": "הנושא הוא יחיד. האם הפועל מתאים לו?" }
+      ],
+      "modelAnswer": "This song reminds me of my childhood.",
+      "vocab": [{ "en": "remind me of", "he": "להזכיר לי את" }],
+      "tests": { "accept": ["This song reminds me of my childhood.", "This song always reminds me of my childhood", "This song makes me think of my childhood"], "flag": { "This song remembers me of my childhood": "WC_REMIND", "This song remembers me my childhood": "WC_REMIND", "This song reminds me my childhood": "WC_REMIND", "This song reminds me from my childhood": "WC_REMIND", "This song remind me of my childhood": "WC_REMIND" } }
+    }
+  ]
+}

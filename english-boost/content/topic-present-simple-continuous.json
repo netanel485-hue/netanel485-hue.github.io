@@ -4,10 +4,12 @@
   "titleHe": "הווה: Present simple מול Present continuous",
   "summaryHe": "הרגל קבוע מול משהו שקורה עכשיו",
   "ruleHe": [
-    "Present simple = הרגל, עובדה, משהו קבוע: I start work at eight. בגוף שלישי יחיד מוסיפים ‎-s: she works.",
-    "Present continuous = am/is/are + ‎-ing, למשהו שקורה עכשיו או בתקופה הזו: I'm working from home today.",
-    "פעלי מצב (know, understand, want, like, agree, need) כמעט אף פעם לא מקבלים ‎-ing: I understand, לא I'm understanding.",
-    "לא מחברים am/is/are עם פועל בסיסי: I agree, לא I am agree."
+    "הרגל, עובדה או משהו קבוע באים בהווה פשוט: I start work at eight",
+    "בגוף שלישי יחיד מוסיפים s לפועל: She works from home",
+    "משהו שקורה עכשיו או בתקופה הזו בא עם am, is או are ופועל בצורת ing: I'm working from home today",
+    "פעלי מצב, כמו להבין, לרצות, להסכים ולהזדקק, כמעט אף פעם לא מקבלים ing: I understand you",
+    "לא שמים am, is או are לפני פועל בסיסי. לא נכון: I am agree",
+    "באמצע משפט אין do או does, והסדר רגיל: I don't know what he wants"
   ],
   "examples": [
     "I usually start work at eight.",
@@ -20,91 +22,455 @@
     "STATIVE_CONTINUOUS": "פועל מצב ב-‎-ing",
     "PRESENT_FOR_NOW": "הווה פשוט על משהו שקורה עכשיו",
     "CONTINUOUS_FOR_HABIT": "‎-ing על הרגל קבוע",
-    "AGREEMENT_S": "חסר ‎-s בגוף שלישי"
+    "AGREEMENT_S": "חסר ‎-s בגוף שלישי",
+    "BE_MISSING": "חסר am/is/are",
+    "PRES_FORM": "צורת הפועל בהווה",
+    "IQ_DO": "do/does באמצע משפט"
   },
   "exercises": [
     {
       "id": "pres-01",
       "type": "choose",
-      "promptHe": "בחר:",
+      "diag": true,
+      "promptHe": "לבחור:",
       "promptEn": "I ___ with you. That's a good idea.",
-      "options": ["agree", "am agree", "am agreeing"],
-      "accept": ["agree"],
+      "options": [
+        "agree",
+        "am agree",
+        "am agreeing"
+      ],
+      "accept": [
+        "agree"
+      ],
       "errors": [
-        { "pattern": "^am agree$", "tag": "BE_PLUS_VERB", "explainHe": "agree הוא פועל. לא שמים לפניו am: I agree." },
-        { "pattern": "^am agreeing$", "tag": "STATIVE_CONTINUOUS", "explainHe": "agree הוא פועל מצב, ולכן בלי ‎-ing: I agree." }
+        {
+          "pattern": "^am agree$",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "agree הוא פועל. לא שמים לפניו am: I agree."
+        },
+        {
+          "pattern": "^am agreeing$",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "agree הוא פועל מצב, ולכן בלי ‎-ing: I agree."
+        }
       ],
       "modelAnswer": "I agree with you. That's a good idea.",
-      "tests": { "accept": ["agree"], "flag": { "am agree": "BE_PLUS_VERB", "am agreeing": "STATIVE_CONTINUOUS" } }
+      "tests": {
+        "accept": [
+          "agree"
+        ],
+        "flag": {
+          "am agree": "BE_PLUS_VERB",
+          "am agreeing": "STATIVE_CONTINUOUS"
+        }
+      }
     },
     {
       "id": "pres-02",
       "type": "translate",
       "promptHe": "אני עובד מהבית היום.",
-      "accept": ["i am working (from|at) home today", "today i am working (from|at) home"],
+      "accept": [
+        "i am working (from|at) home today",
+        "today i am working (from|at) home",
+        "i (will be|am going to be) working from home today",
+        "i am working remotely today"
+      ],
       "errors": [
-        { "pattern": "^(today )?i work (from|at) home", "tag": "PRESENT_FOR_NOW",
-          "explainHe": "\"היום\" = מצב זמני, לא הרגל. לכן I'm working." }
+        {
+          "pattern": "\\bi work\\b",
+          "tag": "PRESENT_FOR_NOW",
+          "explainHe": "\"היום\" = מצב זמני, לא הרגל. לכן I'm working.",
+          "hintHe": "זה הרגל, או מצב זמני של היום?"
+        },
+        {
+          "pattern": "\\bi am work\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "אחרי am צריך ing: I'm working.",
+          "hintHe": "הצורה של הפועל אחרי am לא מתאימה. מה חסר?"
+        },
+        {
+          "pattern": "\\bi working\\b",
+          "tag": "BE_MISSING",
+          "explainHe": "בהווה מתמשך צריך am: I'm working.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        }
       ],
       "modelAnswer": "I'm working from home today.",
-      "vocab": [{ "en": "work from home", "he": "לעבוד מהבית" }],
-      "tests": { "accept": ["I'm working from home today."], "flag": { "I work from home today": "PRESENT_FOR_NOW" } }
+      "vocab": [
+        {
+          "en": "work from home",
+          "he": "לעבוד מהבית"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "I'm working from home today.",
+          "I'll be working from home today",
+          "I'm working remotely today",
+          "Today, I'm working from home"
+        ],
+        "flag": {
+          "I work from home today": "PRESENT_FOR_NOW",
+          "I'm work from home today": "BE_PLUS_VERB",
+          "I working from home today": "BE_MISSING"
+        }
+      }
     },
     {
       "id": "pres-03",
       "type": "translate",
       "promptHe": "בדרך כלל אני מתחיל לעבוד בשמונה.",
-      "accept": ["(usually )?i (usually|normally|typically)? ?start (work|working) at (8|eight)( am| o'clock)?( usually)?"],
+      "accept": [
+        "((usually|normally|typically|generally) )?i ((usually|normally|typically|generally) )?(start|begin)( work| working| to work| my workday)? at (8|eight|8:00)( ?a\\.?m\\.?| o'clock| in the morning)?( usually)?"
+      ],
       "errors": [
-        { "pattern": "^(usually )?i am (usually )?starting", "tag": "CONTINUOUS_FOR_HABIT",
-          "explainHe": "\"בדרך כלל\" = הרגל, ולכן present simple: I usually start." }
+        {
+          "pattern": "\\bi (am (usually |normally )?|(usually|normally) am )starting\\b",
+          "tag": "CONTINUOUS_FOR_HABIT",
+          "explainHe": "\"בדרך כלל\" = הרגל, ולכן present simple: I usually start.",
+          "hintHe": "זה קורה עכשיו, או שוב ושוב?"
+        },
+        {
+          "pattern": "\\bi am (usually )?start\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "לא מחברים am עם פועל בסיסי: I usually start.",
+          "hintHe": "זה הרגל. איזו מילה מיותרת לפני הפועל?"
+        },
+        {
+          "pattern": "\\bi (usually )?(starts|starting)\\b",
+          "tag": "PRES_FORM",
+          "explainHe": "עם I הפועל בצורת הבסיס: I usually start.",
+          "hintHe": "האם צורת הפועל מתאימה לנושא?"
+        }
       ],
       "modelAnswer": "I usually start work at eight.",
-      "tests": { "accept": ["I usually start work at 8.", "Usually I start working at eight"], "flag": { "I am usually starting work at 8": "CONTINUOUS_FOR_HABIT" } }
+      "tests": {
+        "accept": [
+          "I usually start work at 8.",
+          "Usually I start working at eight",
+          "Normally I start work at eight",
+          "I usually start at eight",
+          "I usually begin work at 8"
+        ],
+        "flag": {
+          "I am usually starting work at 8": "CONTINUOUS_FOR_HABIT",
+          "I usually starting work at 8": "PRES_FORM",
+          "I am usually start work at 8": "BE_PLUS_VERB"
+        }
+      }
     },
     {
       "id": "pres-04",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "Right now she ___ a call with a client.",
-      "options": ["has", "is having", "have"],
-      "accept": ["is having"],
+      "options": [
+        "has",
+        "is having",
+        "have"
+      ],
+      "accept": [
+        "is having"
+      ],
       "errors": [
-        { "pattern": "^has$", "tag": "PRESENT_FOR_NOW", "explainHe": "Right now = קורה ממש עכשיו, ולכן is having." },
-        { "pattern": "^have$", "tag": "AGREEMENT_S", "explainHe": "she היא גוף שלישי יחיד, ולכן לא have. וכאן גם right now, ולכן is having." }
+        {
+          "pattern": "^has$",
+          "tag": "PRESENT_FOR_NOW",
+          "explainHe": "Right now = קורה ממש עכשיו, ולכן is having."
+        },
+        {
+          "pattern": "^have$",
+          "tag": "AGREEMENT_S",
+          "explainHe": "she היא גוף שלישי יחיד, ולכן לא have. וכאן גם right now, ולכן is having."
+        }
       ],
       "modelAnswer": "Right now she's having a call with a client.",
-      "tests": { "accept": ["is having"], "flag": { "has": "PRESENT_FOR_NOW", "have": "AGREEMENT_S" } }
+      "tests": {
+        "accept": [
+          "is having"
+        ],
+        "flag": {
+          "has": "PRESENT_FOR_NOW",
+          "have": "AGREEMENT_S"
+        }
+      }
     },
     {
       "id": "pres-05",
       "type": "translate",
       "promptHe": "אני לא מבין מה הוא רוצה.",
-      "accept": ["i do not understand what he wants"],
+      "accept": [
+        "i (do not|cannot) (really )?(understand|get) what he wants( from me)?",
+        "i (do not|cannot) (really )?(understand|get) what he is after"
+      ],
       "errors": [
-        { "pattern": "am not understanding", "tag": "STATIVE_CONTINUOUS", "explainHe": "understand הוא פועל מצב, ולכן I don't understand." },
-        { "pattern": "^i am not understand\\b", "tag": "BE_PLUS_VERB", "explainHe": "שלילה של פועל רגיל: don't + פועל. I don't understand." },
-        { "pattern": "what he want$", "tag": "AGREEMENT_S", "explainHe": "he = גוף שלישי יחיד, ולכן wants." }
+        {
+          "pattern": "\\bwhat (does|do|is) he want",
+          "tag": "IQ_DO",
+          "explainHe": "באמצע משפט הסדר כמו במשפט רגיל, בלי does: what he wants.",
+          "hintHe": "זו כבר לא שאלה ישירה. מה מיותר באמצע?"
+        },
+        {
+          "pattern": "am not understanding",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "understand הוא פועל מצב, ולכן I don't understand.",
+          "hintHe": "זה מצב או פעולה? מה זה אומר על צורת הפועל?"
+        },
+        {
+          "pattern": "^i am not understand\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "שלילה של פועל רגיל: don't + פועל. I don't understand.",
+          "hintHe": "איך שוללים באנגלית פועל רגיל?"
+        },
+        {
+          "pattern": "\\bwhat he want\\b",
+          "tag": "AGREEMENT_S",
+          "explainHe": "he = גוף שלישי יחיד, ולכן wants.",
+          "hintHe": "מה מוסיפים לפועל בגוף שלישי יחיד?"
+        },
+        {
+          "pattern": "\\bwhat he is want\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "לא מחברים is עם פועל בסיסי: what he wants.",
+          "hintHe": "יש כאן שני פעלים צמודים. מי מהם מיותר?"
+        },
+        {
+          "pattern": "\\bwhat he is wanting\\b",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "want הוא פועל מצב: what he wants.",
+          "hintHe": "זה מצב או פעולה? מה זה אומר על צורת הפועל?"
+        },
+        {
+          "pattern": "^i (not|no) understand\\b|^i does not\\b",
+          "tag": "PRES_FORM",
+          "explainHe": "שלילה עם I: I don't understand.",
+          "hintHe": "איזה פועל עזר בא בשלילה עם הנושא הזה?"
+        }
       ],
       "modelAnswer": "I don't understand what he wants.",
       "tests": {
-        "accept": ["I don't understand what he wants."],
-        "flag": { "I am not understanding what he wants": "STATIVE_CONTINUOUS", "I don't understand what he want": "AGREEMENT_S" }
+        "accept": [
+          "I don't understand what he wants.",
+          "I don't get what he wants",
+          "I can't understand what he wants",
+          "I don't really understand what he wants"
+        ],
+        "flag": {
+          "I am not understanding what he wants": "STATIVE_CONTINUOUS",
+          "I don't understand what he want": "AGREEMENT_S",
+          "I don't understand what does he want": "IQ_DO",
+          "I not understand what he wants": "PRES_FORM",
+          "I don't understand what he is want": "BE_PLUS_VERB",
+          "I am not understand what he wants": "BE_PLUS_VERB",
+          "I don't understand what he is wanting": "STATIVE_CONTINUOUS"
+        }
       }
     },
     {
       "id": "pres-06",
       "type": "write",
-      "promptHe": "כתוב משפט אחד באנגלית שמשלב הרגל קבוע (usually / every…) ומשהו שאתה עושה השבוע (this week).",
-      "accept": [".*\\b(usually|every|always|often|normally)\\b.*\\b(am|is|are) [a-z]+ing\\b.*", ".*\\b(am|is|are) [a-z]+ing\\b.*\\b(usually|every|always|often|normally)\\b.*"],
+      "promptHe": "לכתוב משפט אחד באנגלית שמשלב הרגל קבוע (usually / every…) ומשהו שקורה אצלך השבוע (this week).",
+      "accept": [
+        "(?!.*\\b(am|is|are) (usually |always |often |normally )?(go|work|start|like|want|need|know|agree|understand|eat|drink|run|study|learn|play|read|write|cook)\\b)(?!.*\\bi (usually |always |often |normally )?(goes|works|starts|going|working|starting)\\b)(?=.*\\bthis week\\b)(?=.*\\b(usually|every|everyday|always|often|normally|on [a-z]+days)\\b).*\\b(am|is|are) (not |only |just |still |also |mostly |actually )?[a-z]{2,}ing\\b.*"
+      ],
       "errors": [
-        { "pattern": "\\b(i am|he is|she is|we are|they are) (go|work|start|like|want|need|know|agree|understand)\\b", "tag": "BE_PLUS_VERB",
-          "explainHe": "am/is/are לא מגיעים עם פועל בסיסי. או I work (הרגל), או I'm working (עכשיו)." }
+        {
+          "pattern": "\\b(i am|he is|she is|we are|they are) (usually |always |often |normally )?(go|work|start|want|need|know|agree|understand|eat|drink|run|study|learn|play|read|write|cook)\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "am/is/are לא מגיעים עם פועל בסיסי. או I work (הרגל), או I'm working (עכשיו).",
+          "hintHe": "שני פעלים צמודים כאן לא מסתדרים. מה צריך לשנות?"
+        },
+        {
+          "pattern": "\\bi (usually |always |often |normally )?(goes|works|starts|going|working|starting)\\b",
+          "tag": "PRES_FORM",
+          "explainHe": "עם I הפועל בצורת הבסיס: I usually go.",
+          "hintHe": "האם צורת הפועל מתאימה לנושא?"
+        }
       ],
       "modelAnswer": "I usually work from the office, but this week I'm working from home.",
       "tests": {
-        "accept": ["I usually go to the gym, but this week I'm resting."],
-        "flag": { "I usually go to the office, but this week I am work from home": "BE_PLUS_VERB" }
+        "accept": [
+          "I usually go to the gym, but this week I'm resting.",
+          "I run every day, but this week I'm not running",
+          "I usually drive, but this week I'm only walking",
+          "On Mondays I swim, but this week I'm resting"
+        ],
+        "flag": {
+          "I usually go to the office, but this week I am work from home": "BE_PLUS_VERB",
+          "I usually goes to the gym, but this week I'm resting": "PRES_FORM"
+        }
+      }
+    },
+    {
+      "id": "pres-07",
+      "type": "rewrite",
+      "promptHe": "זה הרגל שלו. לתקן את המשפט:",
+      "promptEn": "He is usually reading the news on his phone.",
+      "accept": [
+        "he (usually|normally|typically|generally|often) reads the news on his (phone|cell ?phone|smartphone)",
+        "(usually|normally|typically|generally) he reads the news on his (phone|cell ?phone|smartphone)",
+        "he reads the news on his phone (usually|every day|most of the time)"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bis (usually |normally )?reading\\b|\\b's (usually |normally )?reading\\b",
+          "tag": "CONTINUOUS_FOR_HABIT",
+          "explainHe": "usually מראה שזה הרגל, ולכן הווה פשוט: He usually reads.",
+          "hintHe": "זה קורה ברגע זה, או שוב ושוב?"
+        },
+        {
+          "pattern": "\\b(is|'s) (usually |normally )?(read|reads)\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "לא מחברים is עם פועל בסיסי: He usually reads.",
+          "hintHe": "יש כאן שני פעלים צמודים. מי מהם מיותר?"
+        },
+        {
+          "pattern": "\\bhe (usually |normally )?read\\b|\\busually he read\\b",
+          "tag": "AGREEMENT_S",
+          "explainHe": "he הוא גוף שלישי יחיד, ולכן reads.",
+          "hintHe": "מה מוסיפים לפועל בגוף שלישי יחיד?"
+        }
+      ],
+      "modelAnswer": "He usually reads the news on his phone.",
+      "tests": {
+        "accept": [
+          "He usually reads the news on his phone.",
+          "Usually he reads the news on his phone",
+          "He normally reads the news on his phone",
+          "He typically reads the news on his phone"
+        ],
+        "flag": {
+          "He's usually reading the news on his phone": "CONTINUOUS_FOR_HABIT",
+          "He is usually read the news on his phone": "BE_PLUS_VERB",
+          "He usually read the news on his phone": "AGREEMENT_S"
+        }
+      }
+    },
+    {
+      "id": "pres-08",
+      "type": "translate",
+      "promptHe": "אני מחפש עכשיו את המפתחות שלי.",
+      "accept": [
+        "(right now |now |at the moment |currently )?i am (just )?(currently |now )?(looking for|searching for|trying to find) my keys( right now| now| at the moment)?"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bi (look|search)\\b",
+          "tag": "PRESENT_FOR_NOW",
+          "explainHe": "זה קורה ברגע זה, ולכן I'm looking for.",
+          "hintHe": "זה הרגל, או משהו שקורה ברגע זה?"
+        },
+        {
+          "pattern": "\\bi (now )?(looking|searching)\\b",
+          "tag": "BE_MISSING",
+          "explainHe": "לפני צורת ing צריך am: I'm looking for.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bi am (look|search)\\b",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "אחרי am צריך צורת ing: I'm looking for.",
+          "hintHe": "הצורה של הפועל אחרי am לא מתאימה. מה חסר לו?"
+        }
+      ],
+      "modelAnswer": "I'm looking for my keys right now.",
+      "alternatives": [
+        "I'm looking for my keys."
+      ],
+      "tests": {
+        "accept": [
+          "I'm looking for my keys right now.",
+          "I'm looking for my keys",
+          "Right now I'm looking for my keys",
+          "I'm searching for my keys right now"
+        ],
+        "flag": {
+          "I look for my keys now": "PRESENT_FOR_NOW",
+          "I looking for my keys now": "BE_MISSING",
+          "I am look for my keys now": "BE_PLUS_VERB"
+        }
+      }
+    },
+    {
+      "id": "pres-09",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I don't remember where does she live.",
+      "accept": [
+        "i (do not|cannot) remember where she (lives|( is|'s) living)( now| these days)?",
+        "i (do not|cannot) remember where she( is|'s) living( now| these days)?",
+        "i (do not|cannot) (recall|remember) (where she lives|where her (house|home|place) is|her address)",
+        "i (have forgotten|forgot|forget) where she lives"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bwhere (does|do|is) she\\b",
+          "tag": "IQ_DO",
+          "explainHe": "באמצע משפט אין do או does, והסדר רגיל: where she lives.",
+          "hintHe": "זו כבר לא שאלה ישירה. מה מיותר באמצע?"
+        },
+        {
+          "pattern": "\\bwhere she live\\b",
+          "tag": "AGREEMENT_S",
+          "explainHe": "she היא גוף שלישי יחיד, ולכן lives.",
+          "hintHe": "מה מוסיפים לפועל בגוף שלישי יחיד?"
+        },
+        {
+          "pattern": "\\bi am not (remember|remembering)\\b",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "remember הוא פועל מצב, והשלילה שלו היא don't: I don't remember.",
+          "hintHe": "איך שוללים באנגלית פועל שמתאר זיכרון או ידיעה?"
+        }
+      ],
+      "modelAnswer": "I don't remember where she lives.",
+      "tests": {
+        "accept": [
+          "I don't remember where she lives.",
+          "I do not remember where she lives",
+          "I can't remember where she lives",
+          "I don't recall where she lives"
+        ],
+        "flag": {
+          "I don't remember where does she live": "IQ_DO",
+          "I don't remember where she live": "AGREEMENT_S",
+          "I'm not remembering where she lives": "STATIVE_CONTINUOUS"
+        }
+      }
+    },
+    {
+      "id": "pres-10",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "We ___ more time to decide.",
+      "options": [
+        "are needing",
+        "are need",
+        "need"
+      ],
+      "accept": [
+        "need"
+      ],
+      "errors": [
+        {
+          "pattern": "^are needing$",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "need הוא פועל מצב, ולכן בלי ing: We need."
+        },
+        {
+          "pattern": "^are need$",
+          "tag": "BE_PLUS_VERB",
+          "explainHe": "need הוא פועל, ולא שמים לפניו are: We need."
+        }
+      ],
+      "modelAnswer": "We need more time to decide.",
+      "tests": {
+        "accept": [
+          "need"
+        ],
+        "flag": {
+          "are needing": "STATIVE_CONTINUOUS",
+          "are need": "BE_PLUS_VERB"
+        }
       }
     }
   ]

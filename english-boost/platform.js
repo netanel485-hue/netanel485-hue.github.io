@@ -44,6 +44,8 @@
         return true;
       } catch (e) { return false; }
     },
+    /* false רק כשידוע שיש קולות במכשיר ואף אחד מהם לא באנגלית (ב-iOS הרשימה לפעמים נטענת מאוחר) */
+    hasEnglish: function () { try { return speech.available && (!synth.getVoices().length || !!voice); } catch (e) { return false; } },
     stop: function () { try { synth && synth.cancel(); } catch (e) {} }
   };
 

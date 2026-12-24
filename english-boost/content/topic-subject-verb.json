@@ -4,10 +4,12 @@
   "titleHe": "התאמת נושא-פועל ואיות: s / es / ies",
   "summaryHe": "he works, she watches, everyone likes, the news is",
   "ruleHe": [
-    "בהווה פשוט, עם he/she/it וכל נושא ביחיד, מוסיפים s לפועל: She works from home.",
-    "איות: אחרי ch, sh, s, x, o מוסיפים es (watches, goes). עיצור + y הופך ל-ies (worries), אבל play → plays.",
-    "בשלילה ובשאלה ה-s עוברת ל-does, והפועל חוזר לבסיס: He doesn't speak Hebrew.",
-    "everyone, everybody, nobody ביחיד (Everyone likes). people ברבים (People are). news ביחיד (The news is good)."
+    "בהווה פשוט, עם he, she, it וכל שם עצם ביחיד, מוסיפים s לפועל: She works from home",
+    "אחרי ch, sh, s, x, z או o מוסיפים es: My son watches TV",
+    "עיצור ואחריו y הופך ל-ies, אבל תנועה ואחריה y מקבלת רק s: She studies English",
+    "בשלילה ובשאלה ה-s עוברת ל-does, והפועל חוזר לבסיס: He doesn't speak Hebrew",
+    "\"כולם\" ו\"החדשות\" נחשבים יחיד באנגלית: Everyone in my family likes coffee",
+    "\"אנשים\" ו\"ילדים\" הם רבים, גם כשיש ביניהם לבין הפועל מילים ביחיד: The people in this office are friendly"
   ],
   "examples": [
     "She works from home on Mondays.",
@@ -19,98 +21,414 @@
     "SV_MISSING_S": "חסר s בגוף שלישי",
     "SV_SPELL_ES": "איות -es / -ies",
     "SV_PLURAL_VERB": "פועל לא מתאים ליחיד/רבים",
-    "SV_DOES": "do/does בשלילה"
+    "SV_DOES": "do/does בשלילה",
+    "SV_DAY_PLURAL": "on Mondays",
+    "SV_SPEAK_TALK": "speak / talk"
   },
   "exercises": [
     {
       "id": "sv-01",
       "type": "translate",
       "promptHe": "היא עובדת מהבית בימי שני.",
-      "accept": ["she works (from|at) home on mondays", "on mondays she works (from|at) home"],
+      "accept": [
+        "she works (from|at) home (on )?mondays",
+        "on mondays she works (from|at) home",
+        "she works (from|at) home every monday",
+        "every monday she works (from|at) home"
+      ],
       "errors": [
-        { "pattern": "\\bshe work (from|at)\\b", "tag": "SV_MISSING_S", "explainHe": "she + הווה פשוט = works." }
+        {
+          "pattern": "\\bshe work\\b",
+          "tag": "SV_MISSING_S",
+          "explainHe": "she + הווה פשוט = works.",
+          "hintHe": "מי הנושא, ומה זה עושה לסוף הפועל?"
+        },
+        {
+          "pattern": "\\b(on|in|at) monday$|^(on|in|at) monday\\b",
+          "tag": "SV_DAY_PLURAL",
+          "explainHe": "\"בימי שני\" = כל יום שני, ולכן on Mondays עם s.",
+          "hintHe": "זה קורה כל שבוע. איך מראים את זה ביום?"
+        },
+        {
+          "pattern": "\\b(in|at) mondays\\b",
+          "tag": "SV_DAY_PLURAL",
+          "explainHe": "לפני יום בשבוע בא on: on Mondays.",
+          "hintHe": "איזו מילת יחס באה באנגלית לפני יום בשבוע?"
+        },
+        {
+          "pattern": "\\bshe is work\\b",
+          "tag": "SV_MISSING_S",
+          "explainHe": "הרגל קבוע: She works, בלי is.",
+          "hintHe": "זה הרגל. איזו מילה מיותרת לפני הפועל?"
+        }
       ],
       "modelAnswer": "She works from home on Mondays.",
-      "tests": { "accept": ["She works from home on Mondays."], "flag": { "She work from home on Mondays": "SV_MISSING_S" } }
+      "tests": {
+        "accept": [
+          "She works from home on Mondays.",
+          "She works from home every Monday",
+          "Every Monday she works from home",
+          "She works from home Mondays"
+        ],
+        "flag": {
+          "She work from home on Mondays": "SV_MISSING_S",
+          "She works from home on Monday": "SV_DAY_PLURAL",
+          "She works from home in Mondays": "SV_DAY_PLURAL",
+          "She is work from home on Mondays": "SV_MISSING_S"
+        }
+      }
     },
     {
       "id": "sv-02",
       "type": "choose",
-      "promptHe": "בחר:",
+      "diag": true,
+      "promptHe": "לבחור:",
       "promptEn": "My son ___ TV every evening.",
-      "options": ["watches", "watchs", "watch"],
-      "accept": ["watches"],
+      "options": [
+        "watches",
+        "watchs",
+        "watch"
+      ],
+      "accept": [
+        "watches"
+      ],
       "errors": [
-        { "pattern": "^watchs$", "tag": "SV_SPELL_ES", "explainHe": "אחרי ch מוסיפים es: watches." },
-        { "pattern": "^watch$", "tag": "SV_MISSING_S", "explainHe": "my son הוא he, ולכן watches." }
+        {
+          "pattern": "^watchs$",
+          "tag": "SV_SPELL_ES",
+          "explainHe": "אחרי ch מוסיפים es: watches."
+        },
+        {
+          "pattern": "^watch$",
+          "tag": "SV_MISSING_S",
+          "explainHe": "my son הוא he, ולכן watches."
+        }
       ],
       "modelAnswer": "My son watches TV every evening.",
-      "tests": { "accept": ["watches"], "flag": { "watchs": "SV_SPELL_ES", "watch": "SV_MISSING_S" } }
+      "tests": {
+        "accept": [
+          "watches"
+        ],
+        "flag": {
+          "watchs": "SV_SPELL_ES",
+          "watch": "SV_MISSING_S"
+        }
+      }
     },
     {
       "id": "sv-03",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "Everyone in my family like coffee.",
-      "accept": ["everyone in my family likes coffee", "everybody in my family likes coffee"],
+      "accept": [
+        "everyone in my family likes coffee",
+        "everybody in my family likes coffee"
+      ],
       "errors": [
-        { "pattern": "^every(one|body) in my family like\\b", "tag": "SV_MISSING_S", "explainHe": "everyone הוא יחיד באנגלית, ולכן likes." }
+        {
+          "pattern": "^every(one|body) in my family like\\b",
+          "tag": "SV_MISSING_S",
+          "explainHe": "everyone הוא יחיד באנגלית, ולכן likes.",
+          "hintHe": "\"כולם\" באנגלית: יחיד או רבים?"
+        }
       ],
       "modelAnswer": "Everyone in my family likes coffee.",
-      "tests": { "accept": ["Everyone in my family likes coffee."], "flag": { "Everyone in my family like coffee": "SV_MISSING_S" } }
+      "tests": {
+        "accept": [
+          "Everyone in my family likes coffee.",
+          "Everybody in my family likes coffee",
+          "Everyone in my family likes coffee",
+          "everyone in my family likes coffee."
+        ],
+        "flag": {
+          "Everyone in my family like coffee": "SV_MISSING_S"
+        }
+      }
     },
     {
       "id": "sv-04",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "The people in this office ___ very friendly.",
-      "options": ["are", "is"],
-      "accept": ["are"],
+      "options": [
+        "are",
+        "is"
+      ],
+      "accept": [
+        "are"
+      ],
       "errors": [
-        { "pattern": "^is$", "tag": "SV_PLURAL_VERB", "explainHe": "people הוא רבים, ולכן are." }
+        {
+          "pattern": "^is$",
+          "tag": "SV_PLURAL_VERB",
+          "explainHe": "people הוא רבים, ולכן are."
+        }
       ],
       "modelAnswer": "The people in this office are very friendly.",
-      "tests": { "accept": ["are"], "flag": { "is": "SV_PLURAL_VERB" } }
+      "tests": {
+        "accept": [
+          "are"
+        ],
+        "flag": {
+          "is": "SV_PLURAL_VERB"
+        }
+      }
     },
     {
       "id": "sv-05",
       "type": "translate",
       "promptHe": "הוא לא מדבר עברית.",
-      "accept": ["he does not speak hebrew"],
+      "accept": [
+        "he does not (speak|know)( any)? hebrew",
+        "he cannot speak( any)? hebrew",
+        "he speaks no hebrew"
+      ],
       "errors": [
-        { "pattern": "^he do not\\b", "tag": "SV_DOES", "explainHe": "עם he בשלילה: doesn't." },
-        { "pattern": "^he does not speaks\\b", "tag": "SV_DOES", "explainHe": "ה-s עוברת ל-does, והפועל נשאר speak." },
-        { "pattern": "^he not speak", "tag": "SV_DOES", "explainHe": "שלילה בהווה פשוט צריכה doesn't: He doesn't speak." }
+        {
+          "pattern": "^he do not\\b",
+          "tag": "SV_DOES",
+          "explainHe": "עם he בשלילה: doesn't.",
+          "hintHe": "האם פועל העזר מתאים לנושא?"
+        },
+        {
+          "pattern": "^he does not speaks\\b",
+          "tag": "SV_DOES",
+          "explainHe": "ה-s עוברת ל-does, והפועל נשאר speak.",
+          "hintHe": "הסימן של גוף שלישי כבר מופיע. מה מיותר בפועל?"
+        },
+        {
+          "pattern": "^he (not|no|is not) speak",
+          "tag": "SV_DOES",
+          "explainHe": "שלילה בהווה פשוט צריכה doesn't: He doesn't speak.",
+          "hintHe": "איזה פועל עזר דרוש כאן לשלילה?"
+        },
+        {
+          "pattern": "\\b(talk|talks)\\b",
+          "tag": "SV_SPEAK_TALK",
+          "explainHe": "על שפה אומרים speak: He doesn't speak Hebrew.",
+          "hintHe": "איזה פועל באנגלית הולך עם שפות?"
+        }
       ],
       "modelAnswer": "He doesn't speak Hebrew.",
-      "tests": { "accept": ["He doesn't speak Hebrew."], "flag": { "He don't speak Hebrew": "SV_DOES", "He doesn't speaks Hebrew": "SV_DOES", "He not speak Hebrew": "SV_DOES" } }
+      "tests": {
+        "accept": [
+          "He doesn't speak Hebrew.",
+          "He can't speak Hebrew",
+          "He doesn't speak any Hebrew",
+          "He speaks no Hebrew"
+        ],
+        "flag": {
+          "He don't speak Hebrew": "SV_DOES",
+          "He doesn't speaks Hebrew": "SV_DOES",
+          "He not speak Hebrew": "SV_DOES",
+          "He doesn't talk Hebrew": "SV_SPEAK_TALK"
+        }
+      }
     },
     {
       "id": "sv-06",
       "type": "choose",
-      "promptHe": "בחר:",
+      "promptHe": "לבחור:",
       "promptEn": "She ___ a lot about her job.",
-      "options": ["worries", "worrys", "worry"],
-      "accept": ["worries"],
+      "options": [
+        "worries",
+        "worrys",
+        "worry"
+      ],
+      "accept": [
+        "worries"
+      ],
       "errors": [
-        { "pattern": "^worrys$", "tag": "SV_SPELL_ES", "explainHe": "עיצור + y הופך ל-ies: worries." },
-        { "pattern": "^worry$", "tag": "SV_MISSING_S", "explainHe": "she + הווה פשוט: worries." }
+        {
+          "pattern": "^worrys$",
+          "tag": "SV_SPELL_ES",
+          "explainHe": "עיצור + y הופך ל-ies: worries."
+        },
+        {
+          "pattern": "^worry$",
+          "tag": "SV_MISSING_S",
+          "explainHe": "she + הווה פשוט: worries."
+        }
       ],
       "modelAnswer": "She worries a lot about her job.",
-      "tests": { "accept": ["worries"], "flag": { "worrys": "SV_SPELL_ES", "worry": "SV_MISSING_S" } }
+      "tests": {
+        "accept": [
+          "worries"
+        ],
+        "flag": {
+          "worrys": "SV_SPELL_ES",
+          "worry": "SV_MISSING_S"
+        }
+      }
     },
     {
       "id": "sv-07",
       "type": "translate",
       "promptHe": "החדשות טובות.",
-      "accept": ["the news is (good|great)", "(it|that)('s| is) (good|great) news"],
+      "accept": [
+        "the news is (good|great)",
+        "(it|that|this)('s| is) (good|great) news"
+      ],
       "errors": [
-        { "pattern": "\\bnews are\\b", "tag": "SV_PLURAL_VERB", "explainHe": "news הוא יחיד באנגלית, למרות ה-s: The news is good." },
-        { "pattern": "\\ba (good |great )?news\\b", "tag": "SV_PLURAL_VERB", "explainHe": "news לא ספיר, ולכן בלי a: That's good news." }
+        {
+          "pattern": "\\bnews (are|were)\\b|\\b(these|those|they) are (good|great) news\\b",
+          "tag": "SV_PLURAL_VERB",
+          "explainHe": "news הוא יחיד באנגלית, למרות ה-s: The news is good.",
+          "hintHe": "בעברית זה רבים. האם גם באנגלית?"
+        },
+        {
+          "pattern": "\\ba (good |great )?news\\b",
+          "tag": "SV_PLURAL_VERB",
+          "explainHe": "news לא ספיר, ולכן בלי a: That's good news.",
+          "hintHe": "האם זו מילה שסופרים באנגלית?"
+        }
       ],
       "modelAnswer": "The news is good.",
-      "alternatives": ["That's good news."],
-      "tests": { "accept": ["The news is good.", "That's great news!"], "flag": { "The news are good": "SV_PLURAL_VERB", "It's a good news": "SV_PLURAL_VERB" } }
+      "alternatives": [
+        "That's good news."
+      ],
+      "tests": {
+        "accept": [
+          "The news is good.",
+          "That's great news!",
+          "This is good news",
+          "It's good news",
+          "That is good news"
+        ],
+        "flag": {
+          "The news are good": "SV_PLURAL_VERB",
+          "It's a good news": "SV_PLURAL_VERB"
+        }
+      }
+    },
+    {
+      "id": "sv-08",
+      "type": "translate",
+      "promptHe": "היא לומדת אנגלית כל ערב.",
+      "accept": [
+        "she (studies|learns|practices) english (every|each) (evening|night)",
+        "(every|each) (evening|night) she (studies|learns|practices) english"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bstud(ys|yes|ie|is)\\b",
+          "tag": "SV_SPELL_ES",
+          "explainHe": "עיצור ואחריו y הופך ל-ies: studies.",
+          "hintHe": "הצליל נכון. מה קורה בכתיב לאות האחרונה של הפועל?"
+        },
+        {
+          "pattern": "\\bshe (study|learn|practice)\\b",
+          "tag": "SV_MISSING_S",
+          "explainHe": "she היא גוף שלישי יחיד, ולכן studies או learns.",
+          "hintHe": "מה קורה לסוף הפועל בגוף שלישי יחיד?"
+        },
+        {
+          "pattern": "\\bshe( is|'s) (study|learn|practice)\\b",
+          "tag": "SV_MISSING_S",
+          "explainHe": "הרגל קבוע הוא הווה פשוט בלי is: She studies.",
+          "hintHe": "זה הרגל. האם צריך כאן שני פעלים?"
+        }
+      ],
+      "modelAnswer": "She studies English every evening.",
+      "alternatives": [
+        "Every evening she studies English."
+      ],
+      "tests": {
+        "accept": [
+          "She studies English every evening.",
+          "She learns English every evening",
+          "She studies English every night",
+          "Every evening, she studies English"
+        ],
+        "flag": {
+          "She studys English every evening": "SV_SPELL_ES",
+          "She study English every evening": "SV_MISSING_S",
+          "She is learn English every evening": "SV_MISSING_S"
+        }
+      }
+    },
+    {
+      "id": "sv-09",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "My car don't have a spare tire.",
+      "accept": [
+        "my car does not (have|come with|carry) (a|any) spare( tire)?",
+        "my car (has|has got) no spare( tire)?",
+        "there( is|'s) (no|not a) spare( tire)? in my car",
+        "there is not a spare( tire)? in my car"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bcar do not\\b",
+          "tag": "SV_DOES",
+          "explainHe": "my car = it, ולכן doesn't: My car doesn't have.",
+          "hintHe": "הנושא הוא יחיד. האם פועל העזר מתאים לו?"
+        },
+        {
+          "pattern": "\\bdoes not (has|having)\\b",
+          "tag": "SV_DOES",
+          "explainHe": "ה-s כבר נמצאת ב-does, והפועל נשאר have.",
+          "hintHe": "הסימן של גוף שלישי כבר מופיע. מה קורה לפועל הראשי?"
+        },
+        {
+          "pattern": "\\bcar (not|no) (have|has)\\b|\\bcar has not (a |any )",
+          "tag": "SV_DOES",
+          "explainHe": "שלילה בהווה פשוט צריכה doesn't: My car doesn't have.",
+          "hintHe": "איזה פועל עזר דרוש כאן לשלילה?"
+        }
+      ],
+      "modelAnswer": "My car doesn't have a spare tire.",
+      "vocab": [
+        {
+          "en": "spare tire",
+          "he": "גלגל חלופי"
+        }
+      ],
+      "tests": {
+        "accept": [
+          "My car doesn't have a spare tire.",
+          "My car does not have a spare tire",
+          "My car has no spare tire",
+          "My car doesn't have a spare"
+        ],
+        "flag": {
+          "My car don't have a spare tire": "SV_DOES",
+          "My car doesn't has a spare tire": "SV_DOES",
+          "My car not have a spare tire": "SV_DOES"
+        }
+      }
+    },
+    {
+      "id": "sv-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "The kids in my building is very noisy.",
+      "accept": [
+        "(the |all the )?(kids|children) in my (building|apartment building) are (all )?(very |really |so |too |extremely |pretty )?(noisy|loud)",
+        "(the )?(kids|children) in my building make (a lot of|so much|too much|lots of) noise"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bbuilding is\\b|\\b(kids|children) is\\b",
+          "tag": "SV_PLURAL_VERB",
+          "explainHe": "הנושא הוא the kids ולא building, ולכן are.",
+          "hintHe": "מי כאן רועש? הפועל צריך להתאים אליו."
+        }
+      ],
+      "modelAnswer": "The kids in my building are very noisy.",
+      "tests": {
+        "accept": [
+          "The kids in my building are very noisy.",
+          "The children in my building are very noisy",
+          "The kids in my building are very loud",
+          "The kids in my building are really noisy"
+        ],
+        "flag": {
+          "The kids in my building is very noisy": "SV_PLURAL_VERB",
+          "The children in my building is noisy": "SV_PLURAL_VERB"
+        }
+      }
     }
   ]
 }
