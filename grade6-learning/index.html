@@ -3097,12 +3097,13 @@ function makeOptions(correct, wrongs){
 function uniqWrongs(ans,cands){const out=[],seen=new Set([ans]);for(const w of cands){if(!seen.has(w)){seen.add(w);out.push(w);}}return out;}
 // BIDI FIX: isolate every math fragment LTR so "2 ÷ 3" never renders as "3 ÷ 2" inside RTL Hebrew.
 // Applied at render time only — logic strings stay plain so answer comparison is unaffected.
-const _NUM='(?:\\d+(?:\\.\\d+)?|___)';
+const _NUM='(?:\\d+(?:[.:]\\d+)?(?:[²³%]|<sup>\\d+<\\/sup>)?|___)';
 const _ATOM='\\u0001\\d+\\u0002';
 const _NUMA='(?:'+_NUM+'|'+_ATOM+')';
 const _OP='[÷×+\\-*/=\\u2013]';
-const _MIX='(?:'+_NUM+'\\s+'+_ATOM+'|(?:'+_NUM+'\\s+)?'+_NUM+'\\/'+_NUM+'|'+_NUMA+')';
-const MATH_RE=new RegExp('('+_MIX+'(?:\\s*'+_OP+'\\s*'+_MIX+')*)','g');
+const _MIX='-?(?:'+_NUM+'\\s+'+_ATOM+'|(?:'+_NUM+'\\s+)?'+_NUM+'\\/'+_NUM+'|'+_NUMA+')';
+const _TERM='(?:\\('+_MIX+'\\)|'+_MIX+')(?:\\s*\\(='+_MIX+'\\))?';
+const MATH_RE=new RegExp('('+_TERM+'(?:\\s*'+_OP+'\\s*'+_TERM+')*)','g');
 // BIDI FIX 2: stacked-fraction markup (<span class="frac">) is first swapped for
 // placeholder atoms, so a mixed number and its whole expression land in ONE LTR
 // isolate instead of rendering reversed ("1 3/4 x 4" showed as "4 x 3/4 1").
@@ -3120,8 +3121,8 @@ function tDivAsFrac(cfg,kind){
   const b=pick(cfg.den),a=coprimeA(b);
   let text;
   if(kind==='word')text=pick([
-    tr(`${a} פיצות חולקו שווה בשווה בין ${b} ילדים. איזה חלק פיצה קיבל כל ילד?`,`${a} pizzas were shared equally among ${b} kids. What part of a pizza did each kid get?`),
-    tr(`מזגו ${a} ליטר מיץ שווה בשווה ל־${b} בקבוקים. כמה ליטר יש בכל בקבוק?`,`${a} liters of juice were poured equally into ${b} bottles. How many liters are in each bottle?`),
+    tr(`${a===1?'פיצה אחת חולקה':a+' פיצות חולקו'} שווה בשווה בין ${b} ילדים. איזה חלק פיצה קיבל כל ילד?`,`${a===1?'One pizza was':a+' pizzas were'} shared equally among ${b} kids. What part of a pizza did each kid get?`),
+    tr(`מזגו ${a} ליטר מיץ שווה בשווה ל־${b} בקבוקים. כמה ליטר יש בכל בקבוק?`,`${a===1?'1 liter of juice was':a+' liters of juice were'} poured equally into ${b} bottles. How many liters are in each bottle?`),
     a===1?tr(`חפיסת שוקולד אחת חולקה שווה בשווה בין ${b} חברים. איזה חלק חפיסה קיבל כל אחד?`,`One chocolate bar was shared equally among ${b} friends. What part of a bar did each friend get?`)
          :tr(`${a} חפיסות שוקולד חולקו שווה בשווה בין ${b} חברים. איזה חלק חפיסה קיבל כל אחד?`,`${a} chocolate bars were shared equally among ${b} friends. What part of a bar did each friend get?`),
     tr(`חילקו ${a} ק״ג קמח שווה בשווה ל־${b} שקיות. כמה ק״ג יש בכל שקית?`,`${a} kg of flour was split equally into ${b} bags. How many kg are in each bag?`)]);
@@ -3202,7 +3203,7 @@ function tFindTotal(cfg,kind){
   else text=tr(`ידוע ש־${frac(a,b)} מכמות מסוימת שווים ל־${part}. מהי הכמות הכוללת?`,`We know that ${frac(a,b)} of some amount equals ${part}. What is the whole amount?`);
   const ans=String(total);
   return{text,options:makeOptions(ans,uniqWrongs(ans,[String(part+unit),String(part*b),String(unit),String(total+unit),String(total-unit),String(part+a)])),
-    answer:ans,explain:tr(`אם ${a}/${b} שווים ל־${part}, אז 1/${b} שווה ל־${part} ÷ ${a} = ${unit}. הכמות הכוללת: ${unit} × ${b} = ${total}.`,`If ${a}/${b} equals ${part}, then 1/${b} equals ${part} ÷ ${a} = ${unit}. The whole amount: ${unit} × ${b} = ${total}.`)};
+    answer:ans,explain:a===1?tr(`1/${b} מהכמות הוא ${part}, לכן השלם גדול פי ${b}: ${part} × ${b} = ${total}.`,`1/${b} of the amount is ${part}, so the whole is ${b} times that: ${part} × ${b} = ${total}.`):tr(`אם ${a}/${b} שווים ל־${part}, אז 1/${b} שווה ל־${part} ÷ ${a} = ${unit}. הכמות הכוללת: ${unit} × ${b} = ${total}.`,`If ${a}/${b} equals ${part}, then 1/${b} equals ${part} ÷ ${a} = ${unit}. The whole amount: ${unit} × ${b} = ${total}.`)};
 }
 // --- topic 7: חלק כמצומצם שבר ---
 function tPartAsFraction(cfg,kind){
@@ -3227,7 +3228,7 @@ function tDivMatch(cfg,kind){
   if(kind==='word')text=pick([
     a===1?tr(`נועם חילק פיצה אחת שווה בשווה בין ${b} חברים. איזה תרגיל חילוק נותן את החלק של כל חבר?`,`Noam shared one pizza equally among ${b} friends. Which division gives each friend's share?`)
          :tr(`נועם חילק ${a} פיצות שווה בשווה בין ${b} חברים. איזה תרגיל חילוק נותן את החלק של כל חבר?`,`Noam shared ${a} pizzas equally among ${b} friends. Which division gives each friend's share?`),
-    tr(`ב־${b} בקבוקים מזגו שווה בשווה ${a} ליטר מיץ. איזה תרגיל חילוק נותן את כמות המיץ בכל בקבוק?`,`${a} liters of juice were poured equally into ${b} bottles. Which division gives the amount of juice in each bottle?`),
+    tr(`ב־${b} בקבוקים מזגו שווה בשווה ${a} ליטר מיץ. איזה תרגיל חילוק נותן את כמות המיץ בכל בקבוק?`,`${a===1?'1 liter of juice was':a+' liters of juice were'} poured equally into ${b} bottles. Which division gives the amount of juice in each bottle?`),
     a===1?tr(`חילקו חפיסת שוקולד אחת בין ${b} ילדים שווה בשווה. איזה תרגיל מתאר כמה קיבל כל ילד?`,`One chocolate bar was shared equally among ${b} kids. Which division shows how much each kid got?`)
          :tr(`חילקו ${a} חפיסות שוקולד בין ${b} ילדים שווה בשווה. איזה תרגיל מתאר כמה קיבל כל ילד?`,`${a} chocolate bars were shared equally among ${b} kids. Which division shows how much each kid got?`)]);
   else text=pick([tr(`איזה תרגיל חילוק שווה לשבר ${frac(a,b)}?`,`Which division equals the fraction ${frac(a,b)}?`),tr(`לאיזה תרגיל חילוק שווה השבר ${frac(a,b)}?`,`The fraction ${frac(a,b)} equals which division?`)]);
@@ -3244,11 +3245,11 @@ function tMissingValue(cfg,kind){
     if(Math.random()<0.5){
       text=tr(`נועם חילק ___ פיצות שווה בשווה בין ${b} חברים. כל חבר קיבל ${frac(a,b)} פיצה. כמה פיצות חילק נועם?`,`Noam shared ___ pizzas equally among ${b} friends. Each friend got ${frac(a,b)} of a pizza. How many pizzas did Noam share?`);
       ans=String(a);wrongPool=[b,a+1,Math.max(1,a-1),b+1,a+b];
-      explain=tr(`כל חבר קיבל ${a}/${b} פיצה, ויש ${b} חברים — לכן סך הכל חולקו ${a} פיצות. התרגיל: ___ ÷ ${b} = ${a}/${b}, והמונה הוא המחולק.`,`Each friend got ${a}/${b} of a pizza, and there are ${b} friends — so ${a} pizzas were shared in all. The problem: ___ ÷ ${b} = ${a}/${b}, and the numerator is the dividend.`);
+      explain=tr(`כל חבר קיבל ${a}/${b} פיצה, ויש ${b} חברים — לכן סך הכל ${a===1?'חולקה פיצה אחת':'חולקו '+a+' פיצות'}. התרגיל: ___ ÷ ${b} = ${a}/${b}, והמונה הוא המחולק.`,`Each friend got ${a}/${b} of a pizza, and there are ${b} friends — so ${a===1?'one pizza was':a+' pizzas were'} shared in all. The problem: ___ ÷ ${b} = ${a}/${b}, and the numerator is the dividend.`);
     }else{
-      text=tr(`מורה מזגה ${a} ליטר מיץ שווה בשווה בין ___ בקבוקים. בכל בקבוק יש ${frac(a,b)} ליטר. לכמה בקבוקים מזגה המורה?`,`A teacher poured ${a} liters of juice equally into ___ bottles. Each bottle has ${frac(a,b)} liter. How many bottles did the teacher fill?`);
+      text=tr(`מורה מזגה ${a} ליטר מיץ שווה בשווה בין ___ בקבוקים. בכל בקבוק יש ${frac(a,b)} ליטר. לכמה בקבוקים מזגה המורה?`,`A teacher poured ${a} ${a===1?'liter':'liters'} of juice equally into ___ bottles. Each bottle has ${frac(a,b)} liter. How many bottles did the teacher fill?`);
       ans=String(b);wrongPool=[a,b+1,Math.max(1,b-1),a+1,a+b];
-      explain=tr(`${a} ליטר חולקו למנות של ${a}/${b} ליטר — לכן מספר הבקבוקים הוא ${b}. התרגיל: ${a} ÷ ___ = ${a}/${b}, והמכנה הוא המחלק.`,`${a} liters were split into servings of ${a}/${b} liter — so the number of bottles is ${b}. The problem: ${a} ÷ ___ = ${a}/${b}, and the denominator is the divisor.`);
+      explain=tr(`${a} ליטר חולקו למנות של ${a}/${b} ליטר — לכן מספר הבקבוקים הוא ${b}. התרגיל: ${a} ÷ ___ = ${a}/${b}, והמכנה הוא המחלק.`,`${a===1?'1 liter was':a+' liters were'} split into servings of ${a}/${b} liter — so the number of bottles is ${b}. The problem: ${a} ÷ ___ = ${a}/${b}, and the denominator is the divisor.`);
     }
   }else{
     if(Math.random()<0.5){
@@ -3322,7 +3323,7 @@ function pWhatPercent(cfg,kind){
   else text=tr(`איזה אחוז שווה לשבר ${frac(a,b)}?`,`What percent equals the fraction ${frac(a,b)}?`);
   const A=p+'%';
   return{text,options:makeOptions(A,uniqWrongs(A,[String(p+10)+'%',String((p-10>0?p-10:p+20))+'%',String(p+5)+'%',String(100-p)+'%'])),answer:A,
-    explain:tr(`${part} מתוך ${N} הם ${a}/${b}, ו־${a}/${b} = ${p}%.`,`${part} out of ${N} is ${a}/${b}, and ${a}/${b} = ${p}%.`)};
+    explain:kind==='word'?tr(`${part} מתוך ${N} הם ${a}/${b}, ו־${a}/${b} = ${p}%.`,`${part} out of ${N} is ${a}/${b}, and ${a}/${b} = ${p}%.`):tr(`${a}/${b} = ${p}/100 = ${p}%.`,`${a}/${b} = ${p}/100 = ${p}%.`)};
 }
 function pFindWhole(cfg,kind){
   const f=pick([[1,10],[1,5],[1,4],[1,2]]),a=f[0],b=f[1],p=a*100/b;
@@ -3335,7 +3336,7 @@ function pFindWhole(cfg,kind){
   else text=tr(`${p}% מכמות מסוימת שווים ל־${part}. מהי הכמות הכוללת?`,`${p}% of some amount equals ${part}. What is the whole amount?`);
   const A=String(N);
   return{text,options:makeOptions(A,uniqWrongs(A,[String(N+mult),String(N-mult),String(part+mult),String(N+1),String(N+2)])),answer:A,
-    explain:tr(`אם ${p}% (שהם ${a}/${b}) שווים ל־${part}, אז 1/${b} שווה ל־${part} ÷ ${a} = ${mult}. הכמות הכוללת: ${mult} × ${b} = ${N}.`,`If ${p}% (which is ${a}/${b}) equals ${part}, then 1/${b} equals ${part} ÷ ${a} = ${mult}. The whole amount: ${mult} × ${b} = ${N}.`)};
+    explain:tr(`${p}% הם 1/${b} מהכמות, והם שווים ל־${part}. לכן השלם גדול פי ${b}: ${part} × ${b} = ${N}.`,`${p}% is 1/${b} of the amount, and it equals ${part}. So the whole is ${b} times that: ${part} × ${b} = ${N}.`)};
 }
 // ---- topic: המבנה העשרוני ----
 function dPlaceValue(cfg,kind){
@@ -3418,7 +3419,7 @@ function aSub(cfg,kind){
   if(kind==='word')text=tr(`לדנה היו ${a} שקלים. היא קנתה משחק ב־${b} שקלים. כמה שקלים נשארו לה?`,`Dana had ${a} shekels. She bought a game for ${b} shekels. How many shekels does she have left?`);
   else text=tr(`חשבו: ${a} - ${b} = ?`,`Calculate: ${a} - ${b} = ?`);
   const A=String(ans);
-  return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+10),String(ans-10),String(ans+100),String(ans-100>0?ans-100:ans+200)])),answer:A,
+  return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+10),String(ans-10),String(ans+100),String(ans-100>0?ans-100:ans+200)].filter(w=>w[0]!=='-'))),answer:A,
     explain:`${a} - ${b} = ${ans}.`};
 }
 function aAddDec(cfg,kind){
@@ -3437,7 +3438,7 @@ function aSubDec(cfg,kind){
   let text;
   if(kind==='word')text=tr(`אורך החבל ${_f2(a)} מטר. חתכו ממנו ${_f2(b)} מטר. כמה מטר נשאר?`,`A rope is ${_f2(a)} meters long. ${_f2(b)} meters were cut off. How many meters are left?`);
   else text=tr(`חשבו: ${_f2(a)} - ${_f2(b)} = ?`,`Calculate: ${_f2(a)} - ${_f2(b)} = ?`);
-  return{text,options:makeOptions(ans,uniqWrongs(ans,[_f2(av+0.1),_f2(av-0.1),_f2(av+1),_f2(av-1),_f2(av+0.01)])),answer:ans,
+  return{text,options:makeOptions(ans,uniqWrongs(ans,[_f2(av+0.1),_f2(av-0.1),_f2(av+1),_f2(av-1),_f2(av+0.01)].filter(w=>w[0]!=='-'))),answer:ans,
     explain:tr(`מחסרים עשיריות מעשיריות ומאיות ממאיות: ${_f2(a)} - ${_f2(b)} = ${ans}.`,`Subtract tenths from tenths and hundredths from hundredths: ${_f2(a)} - ${_f2(b)} = ${ans}.`)};
 }
 // ================= topics of booklet 16 =================
@@ -3521,7 +3522,7 @@ function nlBetween(cfg,kind){
   const st=cfg.s<=3?100:10; // step in thousandths: 0.1 or 0.01
   const A=rnd(10,240)*st,B=A+6*st,mid=A+3*st,ans=fmtT(mid);
   let text;
-  if(kind==='word')text=tr(`בבוקר נמדדו ${fmtT(A)} מעלות, ובערב נמדדו ${fmtT(B)} מעלות. איזו טמפרטורה יכלה להימדד בצהריים?`,`In the morning it was ${fmtT(A)} degrees, and in the evening it was ${fmtT(B)} degrees. Which temperature could have been measured at noon?`);
+  if(kind==='word')text=tr(`בבוקר נמדדו ${fmtT(A)==='1'?'מעלה אחת':fmtT(A)+' מעלות'}, ובערב נמדדו ${fmtT(B)==='1'?'מעלה אחת':fmtT(B)+' מעלות'}. הטמפרטורה עלתה בהדרגה מהבוקר עד הערב. איזו טמפרטורה יכלה להימדד בצהריים?`,`In the morning it was ${fmtT(A)} ${fmtT(A)==='1'?'degree':'degrees'}, and in the evening it was ${fmtT(B)} ${fmtT(B)==='1'?'degree':'degrees'}. The temperature rose steadily from morning to evening. Which temperature could have been measured at noon?`);
   else text=tr(`איזה מספר נמצא בין ${fmtT(A)} ל־${fmtT(B)} על ישר המספרים?`,`Which number is between ${fmtT(A)} and ${fmtT(B)} on the number line?`);
   return{text,options:makeOptions(ans,uniqWrongs(ans,[fmtT(A-2*st),fmtT(B+st),fmtT(A),fmtT(B+3*st)])),
     answer:ans,explain:tr(`${ans} גדול מ־${fmtT(A)} וקטן מ־${fmtT(B)} — לכן הוא נמצא ביניהם על ישר המספרים. שאר המספרים שווים לקצה או נמצאים מחוץ לקטע.`,`${ans} is greater than ${fmtT(A)} and less than ${fmtT(B)} — so it is between them on the number line. The other numbers equal an endpoint or are outside the range.`)};
@@ -3591,7 +3592,8 @@ function dmWhole(cfg,kind){ // A in hundredths, c whole
     explain:tr(`כופלים כמו במספרים שלמים וממקמים את הנקודה: ${fmtT(A*10)} × ${c} = ${ans}.`,`Multiply as with whole numbers, then place the decimal point: ${fmtT(A*10)} × ${c} = ${ans}.`)};
 }
 function dmDec(cfg,kind){ // tenths x tenths -> hundredths
-  const A=rnd(2,12+cfg.s*2),B=rnd(2,9),ansH=A*B,ans=fmtT(ansH*10);
+  let A,B;do{A=rnd(3,12+cfg.s*2);B=rnd(2,9);}while(A<=B||A%10===0||A*B%10===0);
+  const ansH=A*B,ans=fmtT(ansH*10);
   let text;
   if(kind==='word')text=tr(`אורך מלבן ${fmtT(A*100)} מטר ורוחבו ${fmtT(B*100)} מטר. מה שטח המלבן (במ״ר)?`,`A rectangle is ${fmtT(A*100)} meters long and ${fmtT(B*100)} meters wide. What is the area of the rectangle (in square meters)?`);
   else text=tr(`חשבו: ${fmtT(A*100)} × ${fmtT(B*100)} = ?`,`Calculate: ${fmtT(A*100)} × ${fmtT(B*100)} = ?`);
@@ -3619,9 +3621,10 @@ function ddWhole(cfg,kind){ // values in hundredths
     explain:tr(`מחלקים כמו במספרים שלמים וממקמים את הנקודה: ${fmtT(Dvd*10)} ÷ ${d} = ${ans}. בדיקה: ${ans} × ${d} = ${fmtT(Dvd*10)}.`,`Divide as with whole numbers, then place the decimal point: ${fmtT(Dvd*10)} ÷ ${d} = ${ans}. Check: ${ans} × ${d} = ${fmtT(Dvd*10)}.`)};
 }
 function ddInt(cfg,kind){
-  const b=pick([2,4,5,8,10,20,25,40,50]),a=rnd(3,60+cfg.s*10),th=a*1000/b,ans=fmtT(th);
+  const b=pick([2,4,5,8,10,20,25,40,50]);let a;do{a=rnd(3,60+cfg.s*10);}while(a%b===0);
+  const th=a*1000/b,ans=fmtT(th);
   let text;
-  if(kind==='word')text=tr(`${a} ליטר מיץ מזגו שווה בשווה ל־${b} בקבוקים. כמה ליטר יש בכל בקבוק?`,`${a} liters of juice were poured equally into ${b} bottles. How many liters are in each bottle?`);
+  if(kind==='word')text=tr(`${a} ליטר מיץ מזגו שווה בשווה ל־${b} בקבוקים. כמה ליטר יש בכל בקבוק?`,`${a===1?'1 liter of juice was':a+' liters of juice were'} poured equally into ${b} bottles. How many liters are in each bottle?`);
   else text=tr(`חשבו: ${a} ÷ ${b} = ? (התוצאה היא מספר עשרוני)`,`Calculate: ${a} ÷ ${b} = ? (the result is a decimal)`);
   return{text,options:makeOptions(ans,uniqWrongs(ans,[fmtT(th+100),fmtT(th-100>0?th-100:th+200),fmtT(th+10),fmtT(th+1000),fmtT(th*10)])),answer:ans,
     explain:tr(`ממשיכים את החילוק גם אחרי הנקודה: ${a} ÷ ${b} = ${ans}. בדיקה: ${ans} × ${b} = ${a}.`,`Keep dividing past the decimal point: ${a} ÷ ${b} = ${ans}. Check: ${ans} × ${b} = ${a}.`)};
@@ -3668,7 +3671,7 @@ function fdFrac(cfg,kind){
     explain:tr(`בחילוק שברים הופכים את השבר השני וכופלים: ${a1}/${b1} × ${b2}/${a2} = ${valStr(num,den)}.`,`To divide fractions, flip the second fraction and multiply: ${a1}/${b1} × ${b2}/${a2} = ${valStr(num,den)}.`)};
 }
 function fdWhole(cfg,kind){
-  const b=pick(cfg.den),a=coprimeA(b),n=rnd(2,cfg.wMax);
+  const b=pick(cfg.den),a=coprimeA(b);let n=rnd(2,cfg.wMax);if(kind==='word'&&a>1)n=a*rnd(1,2); // whole number of pieces
   const num=n*b,ans=optLabel(num,a);
   let text;
   if(kind==='word')text=tr(`סרט באורך ${n} מטר נחתך לחתיכות של ${frac(a,b)} מטר כל אחת. כמה חתיכות התקבלו?`,`A ribbon ${n} meters long was cut into pieces of ${frac(a,b)} meter each. How many pieces were made?`);
@@ -3761,37 +3764,42 @@ function _fmtDist(cm){
   return cm+tr(' ס״מ',' cm');
 }
 function _scalePool(s){return s<=2?[10,50,100,200]:s<=4?[100,500,1000,5000,10000]:[1000,5000,10000,50000,100000];}
+// word contexts [min real cm, max real cm, text]: only realistic sizes; null -> plain map question
+function _scCtx(cm,list){const ok=list.filter(x=>cm>=x[0]&&cm<=x[1]);return ok.length?pick(ok)[2]:null;}
 function scReal(cfg,kind){
   const scale=pick(_scalePool(cfg.s)),m=rnd(2,12+cfg.s*2),realCm=m*scale,ans=_fmtDist(realCm);
-  let text;
-  if(kind==='word')text=pick([
-    tr(`במפה של העיר, המרחק בין בית הספר לספרייה הוא ${m} ס״מ. קנה המידה של המפה הוא 1:${scale}. מה המרחק האמיתי?`,`On a city map, the distance between the school and the library is ${m} cm. The map scale is 1:${scale}. What is the real distance?`),
-    tr(`במפת שבילי טיול, אורך השביל מהחניון למפל הוא ${m} ס״מ. קנה המידה של המפה הוא 1:${scale}. מה אורך השביל האמיתי?`,`On a hiking trail map, the trail from the parking lot to the waterfall is ${m} cm long. The map scale is 1:${scale}. How long is the real trail?`),
-    tr(`בתוכנית של חצר בית הספר, המרחק בין שני עצים הוא ${m} ס״מ. קנה המידה של התוכנית הוא 1:${scale}. מה המרחק האמיתי בין העצים?`,`On a plan of the schoolyard, the distance between two trees is ${m} cm. The plan's scale is 1:${scale}. What is the real distance between the trees?`)]);
-  else text=tr(`במפה בקנה מידה 1:${scale} נמדד מרחק של ${m} ס״מ. מה המרחק האמיתי?`,`On a map with a scale of 1:${scale}, a distance of ${m} cm was measured. What is the real distance?`);
+  let text=null;
+  if(kind==='word')text=_scCtx(realCm,[
+    [10000,1000000,tr(`במפה של העיר, המרחק בין בית הספר לספרייה הוא ${m} ס״מ. קנה המידה של המפה הוא 1:${scale}. מה המרחק האמיתי?`,`On a city map, the distance between the school and the library is ${m} cm. The map scale is 1:${scale}. What is the real distance?`)],
+    [30000,3000000,tr(`במפת שבילי טיול, אורך השביל מהחניון למפל הוא ${m} ס״מ. קנה המידה של המפה הוא 1:${scale}. מה אורך השביל האמיתי?`,`On a hiking trail map, the trail from the parking lot to the waterfall is ${m} cm long. The map scale is 1:${scale}. How long is the real trail?`)],
+    [200,10000,tr(`בתוכנית של חצר בית הספר, המרחק בין שני עצים הוא ${m} ס״מ. קנה המידה של התוכנית הוא 1:${scale}. מה המרחק האמיתי בין העצים?`,`On a plan of the schoolyard, the distance between two trees is ${m} cm. The plan's scale is 1:${scale}. What is the real distance between the trees?`)]]);
+  if(!text)text=tr(`במפה בקנה מידה 1:${scale} נמדד מרחק של ${m} ס״מ. מה המרחק האמיתי?`,`On a map with a scale of 1:${scale}, a distance of ${m} cm was measured. What is the real distance?`);
   const wrongs=[_fmtDist(m*(scale*10)),_fmtDist((m+1)*scale),_fmtDist(Math.max(1,m-1)*scale)];
   if(scale>=100&&(m*(scale/10))%1===0)wrongs.push(_fmtDist(m*(scale/10)));
   return{text,options:makeOptions(ans,uniqWrongs(ans,wrongs)),answer:ans,
-    explain:tr(`כל סנטימטר במפה שווה ל־${scale} ס״מ במציאות. ${m} × ${scale} = ${realCm} ס״מ, שהם ${ans}.`,`Each centimeter on the map equals ${scale} cm in real life. ${m} × ${scale} = ${realCm} cm, which is ${ans}.`)};
+    explain:tr(`כל סנטימטר במפה שווה ל־${scale} ס״מ במציאות. ${m} × ${scale} = ${realCm} ס״מ${realCm%100===0?`, שהם ${ans}`:''}.`,`Each centimeter on the map equals ${scale} cm in real life. ${m} × ${scale} = ${realCm} cm${realCm%100===0?`, which is ${ans}`:''}.`)};
 }
 function scMap(cfg,kind){
   const scale=pick(_scalePool(cfg.s)),c=rnd(2,12+cfg.s*2),realCm=c*scale,realStr=_fmtDist(realCm),ans=c+tr(' ס״מ',' cm');
-  let text;
-  if(kind==='word')text=pick([
-    tr(`המרחק האמיתי בין שני כפרים הוא ${realStr}. מה יהיה המרחק ביניהם במפה בקנה מידה 1:${scale}?`,`The real distance between two villages is ${realStr}. What will the distance between them be on a map with a scale of 1:${scale}?`),
-    tr(`אורך מגרש כדורגל אמיתי הוא ${realStr}. מה יהיה אורכו בשרטוט בקנה מידה 1:${scale}?`,`A real soccer field is ${realStr} long. How long will it be in a drawing with a scale of 1:${scale}?`),
-    tr(`גובהו האמיתי של בניין הוא ${realStr}. מה יהיה גובהו בדגם בקנה מידה 1:${scale}?`,`A building is really ${realStr} tall. How tall will it be in a model with a scale of 1:${scale}?`)]);
-  else text=tr(`מרחק אמיתי של ${realStr} מיוצג במפה בקנה מידה 1:${scale}. מה אורך הקטע במפה?`,`A real distance of ${realStr} is shown on a map with a scale of 1:${scale}. How long is the segment on the map?`);
+  let text=null;
+  if(kind==='word')text=_scCtx(realCm,[
+    [100000,4000000,tr(`המרחק האמיתי בין שני כפרים הוא ${realStr}. מה יהיה המרחק ביניהם במפה בקנה מידה 1:${scale}?`,`The real distance between two villages is ${realStr}. What will the distance between them be on a map with a scale of 1:${scale}?`)],
+    [9000,12000,tr(`אורך מגרש כדורגל אמיתי הוא ${realStr}. מה יהיה אורכו בשרטוט בקנה מידה 1:${scale}?`,`A real soccer field is ${realStr} long. How long will it be in a drawing with a scale of 1:${scale}?`)],
+    [500,10000,tr(`גובהו האמיתי של בניין הוא ${realStr}. מה יהיה גובהו בדגם בקנה מידה 1:${scale}?`,`A building is really ${realStr} tall. How tall will it be in a model with a scale of 1:${scale}?`)],
+    [200,1200,tr(`אורך חדר אמיתי הוא ${realStr}. מה יהיה אורכו בתוכנית בקנה מידה 1:${scale}?`,`A real room is ${realStr} long. How long will it be on a plan with a scale of 1:${scale}?`)],
+    [10000,300000,tr(`אורך רחוב אמיתי הוא ${realStr}. מה יהיה אורכו במפה בקנה מידה 1:${scale}?`,`A real street is ${realStr} long. How long will it be on a map with a scale of 1:${scale}?`)]]);
+  if(!text)text=tr(`מרחק אמיתי של ${realStr} מיוצג במפה בקנה מידה 1:${scale}. מה אורך הקטע במפה?`,`A real distance of ${realStr} is shown on a map with a scale of 1:${scale}. How long is the segment on the map?`);
   return{text,options:makeOptions(ans,uniqWrongs(ans,[(c+1)+tr(' ס״מ',' cm'),(c+2)+tr(' ס״מ',' cm'),Math.max(1,c-1)+tr(' ס״מ',' cm'),Math.max(1,c-2)+tr(' ס״מ',' cm'),(c*2)+tr(' ס״מ',' cm')])),answer:ans,
     explain:tr(`מחלקים את המרחק האמיתי בקנה המידה: ${realCm} ÷ ${scale} = ${c} ס״מ במפה.`,`Divide the real distance by the scale: ${realCm} ÷ ${scale} = ${c} cm on the map.`)};
 }
 function scScale(cfg,kind){
   const scale=pick(_scalePool(cfg.s)),m=rnd(2,9+cfg.s),realCm=m*scale,realStr=_fmtDist(realCm),ans='1:'+scale;
-  let text;
-  if(kind==='word')text=pick([
-    tr(`בדגם של בניין, גובה של ${m} ס״מ בדגם מייצג גובה אמיתי של ${realStr}. מה קנה המידה של הדגם?`,`In a model of a building, a height of ${m} cm in the model stands for a real height of ${realStr}. What is the scale of the model?`),
-    tr(`בדגם של מכונית, אורך של ${m} ס״מ בדגם מייצג אורך אמיתי של ${realStr}. מה קנה המידה של הדגם?`,`In a model of a car, a length of ${m} cm in the model stands for a real length of ${realStr}. What is the scale of the model?`)]);
-  else text=tr(`במפה, קטע של ${m} ס״מ מייצג ${realStr} במציאות. מה קנה המידה של המפה?`,`On a map, a segment of ${m} cm stands for ${realStr} in real life. What is the scale of the map?`);
+  let text=null;
+  if(kind==='word')text=_scCtx(realCm,[
+    [500,10000,tr(`בדגם של בניין, גובה של ${m} ס״מ בדגם מייצג גובה אמיתי של ${realStr}. מה קנה המידה של הדגם?`,`In a model of a building, a height of ${m} cm in the model stands for a real height of ${realStr}. What is the scale of the model?`)],
+    [300,500,tr(`בדגם של מכונית, אורך של ${m} ס״מ בדגם מייצג אורך אמיתי של ${realStr}. מה קנה המידה של הדגם?`,`In a model of a car, a length of ${m} cm in the model stands for a real length of ${realStr}. What is the scale of the model?`)],
+    [200,1200,tr(`בתוכנית של חדר, אורך של ${m} ס״מ בתוכנית מייצג אורך אמיתי של ${realStr}. מה קנה המידה של התוכנית?`,`On a plan of a room, a length of ${m} cm on the plan stands for a real length of ${realStr}. What is the scale of the plan?`)]]);
+  if(!text)text=tr(`במפה, קטע של ${m} ס״מ מייצג ${realStr} במציאות. מה קנה המידה של המפה?`,`On a map, a segment of ${m} cm stands for ${realStr} in real life. What is the scale of the map?`);
   const others=_scalePool(cfg.s).concat([scale*10,scale/10]).filter(v=>v!==scale&&v>=10);
   return{text,options:makeOptions(ans,uniqWrongs(ans,others.map(v=>'1:'+v))),answer:ans,
     explain:tr(`המרחק האמיתי בסנטימטרים הוא ${realCm}. ${realCm} ÷ ${m} = ${scale} — כלומר כל ס״מ אחד מייצג ${scale} ס״מ: קנה המידה הוא ${ans}.`,`The real distance in centimeters is ${realCm}. ${realCm} ÷ ${m} = ${scale} — so each 1 cm stands for ${scale} cm: the scale is ${ans}.`)};
@@ -3832,7 +3840,7 @@ function iOpp(cfg,kind){
     else text=tr(`מה המרחק של המספר ${n} מאפס?`,`What is the distance of the number ${n} from zero?`);
     A=String(Math.abs(n));
     wrongs=[String(n),String(Math.abs(n)+1),String(Math.abs(n)+2),String(Math.abs(n)-1>0?Math.abs(n)-1:Math.abs(n)+3)];
-    explain=tr(`המרחק מאפס תמיד חיובי: המרחק של ${n} מאפס הוא ${A}.`,`Distance from zero is always positive: the distance of ${n} from zero is ${A}.`);
+    explain=tr(`המרחק מאפס תמיד חיובי: המרחק של ${kind==='word'?mm:n} מאפס הוא ${A}.`,`Distance from zero is always positive: the distance of ${kind==='word'?mm:n} from zero is ${A}.`);
   }
   return{text,options:makeOptions(A,uniqWrongs(A,wrongs)),answer:A,explain};
 }
@@ -3846,22 +3854,22 @@ function iAddSub(cfg,kind){
     if(!sub){
       const start=rnd(-8,10),chg=rnd(2,15),a2=start,b2=chg;
       const r=a2+b2;
-      text=tr(`בבוקר הייתה הטמפרטורה ${a2} מעלות. במהלך היום היא עלתה ב־${b2} מעלות. מה הטמפרטורה עכשיו?`,`In the morning the temperature was ${a2} ${a2===1||a2===-1?'degree':'degrees'}. During the day it rose by ${b2} degrees. What is the temperature now?`);
+      text=tr(`בבוקר הייתה הטמפרטורה ${a2===1?'מעלה אחת':a2+' מעלות'}. במהלך היום היא עלתה ב־${b2} מעלות. מה הטמפרטורה עכשיו?`,`In the morning the temperature was ${a2} ${a2===1||a2===-1?'degree':'degrees'}. During the day it rose by ${b2} degrees. What is the temperature now?`);
       const A2=String(r);
       return{text,options:makeOptions(A2,uniqWrongs(A2,[String(r+1),String(r-1),String(r+2),String(a2-b2)])),answer:A2,
         explain:tr(`עלייה פירושה חיבור: ${a2} + ${b2} = ${r}.`,`Rising means adding: ${a2} + ${b2} = ${r}.`)};
     }
     const start=rnd(0,12),drop=rnd(3,16),r=start-drop;
-    text=tr(`בערב הייתה הטמפרטורה ${start} מעלות. בלילה היא ירדה ב־${drop} מעלות. מה הטמפרטורה עכשיו? (מספר שלילי פירושו מתחת לאפס)`,`In the evening the temperature was ${start} ${start===1?'degree':'degrees'}. At night it dropped by ${drop} degrees. What is the temperature now? (a negative number means below zero)`);
+    text=tr(`בערב הייתה הטמפרטורה ${start===1?'מעלה אחת':start+' מעלות'}. בלילה היא ירדה ב־${drop} מעלות. מה הטמפרטורה עכשיו? (מספר שלילי פירושו מתחת לאפס)`,`In the evening the temperature was ${start} ${start===1?'degree':'degrees'}. At night it dropped by ${drop} degrees. What is the temperature now? (a negative number means below zero)`);
     const A2=String(r);
     return{text,options:makeOptions(A2,uniqWrongs(A2,[String(r+1),String(r-1),String(r+2),String(-r)])),answer:A2,
-      explain:tr(`ירידה פירושה חיסור: ${start} - ${drop} = ${r}${r<0?' — כלומר '+Math.abs(r)+' מעלות מתחת לאפס':''}.`,`Dropping means subtracting: ${start} - ${drop} = ${r}${r<0?' — that is, '+Math.abs(r)+' degrees below zero':''}.`)};
+      explain:tr(`ירידה פירושה חיסור: ${start} - ${drop} = ${r}${r<0?' — כלומר '+(r===-1?'מעלה אחת':-r+' מעלות')+' מתחת לאפס':''}.`,`Dropping means subtracting: ${start} - ${drop} = ${r}${r<0?' — that is, '+(r===-1?'1 degree':-r+' degrees')+' below zero':''}.`)};
   }
   text=tr(`חשבו: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)}</bdi> = ?`,`Calculate: <bdi class="m">${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)}</bdi> = ?`);
   const other=sub?a+b:a-b;
   const A=String(ans);
   return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+1),String(ans-1),String(ans+2),String(other),String(-ans)])),answer:A,
-    explain:tr(`נעים על ישר המספרים: מתחילים ב־${a} וזזים ${sub?(b<0?'ימינה (חיסור של שלילי)':'שמאלה'):(b<0?'שמאלה':'ימינה')} ${Math.abs(b)} צעדים — מגיעים ל־${A}. בדיקה: ${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ${A}.`,`Move along the number line: start at ${a} and move ${sub?(b<0?'right (subtracting a negative)':'left'):(b<0?'left':'right')} ${Math.abs(b)} ${Math.abs(b)===1?'step':'steps'} — you reach ${A}. Check: ${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ${A}.`)};
+    explain:tr(`נעים על ישר המספרים: מתחילים ב־${a} וזזים ${sub?(b<0?'ימינה (חיסור של שלילי)':'שמאלה'):(b<0?'שמאלה':'ימינה')} ${Math.abs(b)===1?'צעד אחד':Math.abs(b)+' צעדים'} — מגיעים ל־${A}. בדיקה: ${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ${A}.`,`Move along the number line: start at ${a} and move ${sub?(b<0?'right (subtracting a negative)':'left'):(b<0?'left':'right')} ${Math.abs(b)} ${Math.abs(b)===1?'step':'steps'} — you reach ${A}. Check: ${_sgOp(a)} ${sub?'-':'+'} ${_sgOp(b)} = ${A}.`)};
 }
 // ---- topic: חזקות ושורשים ----
 function pwCalc(cfg,kind){
@@ -3915,7 +3923,7 @@ function pwMix(cfg,kind){
   if(kind==='word')text=tr(`בחנות חישבו את הביטוי ${expr}. מה ערכו?`,`At a store, someone worked out the expression ${expr}. What is its value?`);
   else text=tr(`חשבו: ${expr} = ?`,`Calculate: ${expr} = ?`);
   const A=String(ans);
-  return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+2),String(ans-2),String(ans+10),String(b*b),String(ans+b)])),answer:A,
+  return{text,options:makeOptions(A,uniqWrongs(A,[String(ans+2),String(ans-2),String(ans+10),String(b*b),String(ans+b)].filter(w=>w[0]!=='-'))),answer:A,
     explain:tr(`קודם מחשבים את החזקה: ${form===2?b+'³ = '+b**3:b+'² = '+b*b}. אחר כך: ${expr} = ${ans}.`,`First work out the power: ${form===2?b+'³ = '+b**3:b+'² = '+b*b}. Then: ${expr} = ${ans}.`)};
 }
 // ---- topic: ממוצע ----
@@ -3999,7 +4007,7 @@ function pbClass(cfg,kind){
   while(wrongs.length<3){const w=pick(wrongPool);if(!seen.has(w)){seen.add(w);wrongs.push(w);}}
   const text=tr(`איזה אירוע הוא ${cat}?`,`Which event is ${cat}?`);
   return{text,options:makeOptions(right,wrongs),answer:right,
-    explain:tr(`האירוע "${right}" הוא ${cat}: ${cat==='ודאי'?'הוא יקרה תמיד, בכל ניסיון':cat==='בלתי אפשרי'?'הוא לא יכול לקרות אף פעם':'הוא יכול לקרות, אבל לא חייב לקרות'}.`,`The event "${right}" is ${cat}: ${cat==='certain'?'it will always happen, every time you try':cat==='impossible'?'it can never happen':'it can happen, but it does not have to'}.`)};
+    explain:tr(`האירוע "${right}" הוא ${cat}: ${ci===0?'הוא יקרה תמיד, בכל ניסיון':ci===1?'הוא לא יכול לקרות אף פעם':'הוא יכול לקרות, אבל לא חייב לקרות'}.`,`The event "${right}" is ${cat}: ${ci===0?'it will always happen, every time you try':ci===1?'it can never happen':'it can happen, but it does not have to'}.`)};
 }
 function pbFrac(cfg,kind){
   const t=rnd(4,10+cfg.s),f=rnd(1,t-1),g=gcd(f,t),ans=tr(`${f/g} מתוך ${t/g}`,`${f/g} out of ${t/g}`);
@@ -4058,11 +4066,11 @@ function mxShop(cfg,kind){
     wrongs=[String(pay),String(d+5),String(d-5>0?d-5:d+10),String(p),String(P)];
     explain=tr(`החיסכון הוא ההנחה עצמה: ${p}% מתוך ${P} הם ${d} שקלים. (המחיר אחרי ההנחה הוא ${pay}.)`,`The savings is the discount itself: ${p}% of ${P} is ${d} shekels. (The price after the discount is ${pay}.)`);
   }
-  return{text,options:makeOptions(A,uniqWrongs(A,wrongs)),answer:A,explain};
+  return{text,options:makeOptions(A,uniqWrongs(A,wrongs.filter(w=>w[0]!=='-'))),answer:A,explain};
 }
 function mxPart(cfg,kind){
   const b=pick([2,3,4,5,6,8]),a=coprimeA(b),u=rnd(3,8+cfg.s),N=b*u,part=a*u;
-  const e=rnd(1,Math.max(2,part-1)),left=N-part-e,A=String(left);
+  const e=rnd(2,N-part-1),left=N-part-e,A=String(left);
   let text;
   if(kind==='word')text=pick([
     tr(`בשקית היו ${N} סוכריות. נועם אכל ${frac(a,b)} מהסוכריות, ואחר כך נתן לחבר עוד ${e} סוכריות. כמה סוכריות נשארו בשקית?`,`A bag had ${N} candies. Noam ate ${frac(a,b)} of the candies, and then gave a friend ${e} more ${e===1?'candy':'candies'}. How many candies are left in the bag?`),
@@ -4083,10 +4091,10 @@ function mxDec(cfg,kind){
     explain:tr(`שלב 1 — סכום הקנייה: ${_f2(x/100)} + ${_f2(y/100)} = ${_f2(total/100)}. שלב 2 — עודף: ${_f2(note/100)} - ${_f2(total/100)} = ${A}.`,`Step 1 — total cost: ${_f2(x/100)} + ${_f2(y/100)} = ${_f2(total/100)}. Step 2 — change: ${_f2(note/100)} - ${_f2(total/100)} = ${A}.`)};
 }
 function mxTrip(cfg,kind){
-  const T=rnd(12,30+cfg.s)*10,v=rnd(4,8)*10,h=rnd(1,3),d1=v*h,left=T-d1;
+  const v=rnd(4,8)*10,h=rnd(1,3),d1=v*h,T=rnd(Math.max(12,d1/10+2),30+cfg.s)*10,left=T-d1;
   let text;
-  if(kind==='word')text=tr(`משפחה נוסעת לטיול במרחק ${T} ק״מ. היא נסעה ${h} שעות במהירות ${v} קמ״ש. כמה קילומטרים נשארו לה לנסוע?`,`A family is driving to a place ${T} km away. They drove for ${h} ${h===1?'hour':'hours'} at ${v} km/h. How many kilometers do they have left to drive?`);
-  else text=tr(`מסלול של ${T} ק״מ. רכב נסע ${h} שעות במהירות ${v} קמ״ש. כמה ק״מ נשארו לו?`,`A route is ${T} km long. A car drove for ${h} ${h===1?'hour':'hours'} at ${v} km/h. How many km does it have left?`);
+  if(kind==='word')text=tr(`משפחה נוסעת לטיול במרחק ${T} ק״מ. היא נסעה ${h===1?'שעה אחת':h+' שעות'} במהירות ${v} קמ״ש. כמה קילומטרים נשארו לה לנסוע?`,`A family is driving to a place ${T} km away. They drove for ${h} ${h===1?'hour':'hours'} at ${v} km/h. How many kilometers do they have left to drive?`);
+  else text=tr(`מסלול של ${T} ק״מ. רכב נסע ${h===1?'שעה אחת':h+' שעות'} במהירות ${v} קמ״ש. כמה ק״מ נשארו לו?`,`A route is ${T} km long. A car drove for ${h} ${h===1?'hour':'hours'} at ${v} km/h. How many km does it have left?`);
   const A=String(left);
   return{text,options:makeOptions(A,uniqWrongs(A,[String(d1),String(left+10),String(left-10>0?left-10:left+20),String(T)])),answer:A,
     explain:tr(`שלב 1 — המרחק שעברו: ${v} × ${h} = ${d1} ק״מ. שלב 2 — נשאר: ${T} - ${d1} = ${left} ק״מ.`,`Step 1 — distance driven: ${v} × ${h} = ${d1} km. Step 2 — distance left: ${T} - ${d1} = ${left} km.`)};
@@ -4369,10 +4377,10 @@ divfrac:tr(`<ul>
 <li>When the result is greater than 1, also write it as a mixed number: <bdi class="m">7 ÷ 2 = 7/2 = 3 1/2</bdi>.</li></ul>`),
 muldiv:tr(`<ul>
 <li><b>שבר × שלם:</b> כופלים רק את המונה: <bdi class="m">2/5 × 3 = 6/5 = 1 ו־1/5</bdi>. טעות נפוצה: לכפול גם את המכנה.</li>
-<li><b>שבר ÷ שלם:</b> כופלים את המכנה: <bdi class="m">3/4 ÷ 2 = 3/8</bdi>. טעות נפוצה: לחלק את המונה.</li>
+<li><b>שבר ÷ שלם:</b> כופלים את המכנה: <bdi class="m">3/4 ÷ 2 = 3/8</bdi>. טעות נפוצה: לכפול את המונה במקום את המכנה.</li>
 <li><b>מספר מעורב × שלם:</b> הופכים לשבר מדומה ואז כופלים את המונה.</li></ul>`,`<ul>
 <li><b>Fraction × whole number:</b> multiply only the numerator: <bdi class="m">2/5 × 3 = 6/5 = 1 1/5</bdi>. A common mistake: multiplying the denominator too.</li>
-<li><b>Fraction ÷ whole number:</b> multiply the denominator: <bdi class="m">3/4 ÷ 2 = 3/8</bdi>. A common mistake: dividing the numerator.</li>
+<li><b>Fraction ÷ whole number:</b> multiply the denominator: <bdi class="m">3/4 ÷ 2 = 3/8</bdi>. A common mistake: multiplying the numerator instead of the denominator.</li>
 <li><b>Mixed number × whole number:</b> change it to an improper fraction, then multiply the numerator.</li></ul>`),
 partof:tr(`<ul>
 <li><b>חלק מכמות:</b> כדי למצוא <bdi class="m">3/4</bdi> מתוך 28: מחלקים ב־4 (7) וכופלים ב־3 (21).</li>
@@ -4384,7 +4392,7 @@ partof:tr(`<ul>
 percent:tr(`<ul>
 <li><b>אחוז → שבר:</b> <bdi class="m">25% = 1/4</bdi>, <bdi class="m">50% = 1/2</bdi>, <bdi class="m">75% = 3/4</bdi>, <bdi class="m">10% = 1/10</bdi>, <bdi class="m">20% = 1/5</bdi>.</li>
 <li><b>אחוז מכמות:</b> <bdi class="m">25%</bdi> מתוך 80 = רבע מתוך 80 = 20.</li>
-<li><b>מציאת השלם:</b> אם <bdi class="m">25%</b> הם 20, אז השלם הוא 80.</li></ul>`,`<ul>
+<li><b>מציאת השלם:</b> אם <bdi class="m">25%</bdi> הם 20, אז השלם הוא 80.</li></ul>`,`<ul>
 <li><b>Percent → fraction:</b> <bdi class="m">25% = 1/4</bdi>, <bdi class="m">50% = 1/2</bdi>, <bdi class="m">75% = 3/4</bdi>, <bdi class="m">10% = 1/10</bdi>, <bdi class="m">20% = 1/5</bdi>.</li>
 <li><b>Percent of an amount:</b> <bdi class="m">25%</bdi> of 80 = a quarter of 80 = 20.</li>
 <li><b>Finding the whole:</b> if <bdi class="m">25%</bdi> is 20, then the whole is 80.</li></ul>`),
@@ -4470,7 +4478,7 @@ s18int:tr(`<ul>
 <li><b>Opposite number:</b> the same distance from zero, on the other side: the opposite of 5 is -5.</li>
 <li>A temperature rise = adding, a drop = subtracting. Floors below the entrance are negative numbers.</li></ul>`),
 s18pow:tr(`<ul>
-<li><b>חזקה:</b> <bdi class="m">4<sup>2</sup> = 4 × 4 = 16</bdi> (לא 4 × 2!). המספר הקטן למעלה אומר כמה פעמים כופלים את המספר בעצמו.</li>
+<li><b>חזקה:</b> <bdi class="m">4<sup>2</sup> = 4 × 4 = 16</bdi> (לא 4 × 2!). המספר הקטן למעלה אומר כמה פעמים המספר מופיע בכפל.</li>
 <li><b>שורש ריבועי</b> הוא הפעולה ההפוכה: אם <bdi class="m">7 × 7 = 49</bdi> אז השורש של 49 הוא 7.</li>
 <li>שטח ריבוע = צלע בחזקת 2; נפח קובייה = צלע בחזקת 3.</li></ul>`,`<ul>
 <li><b>Power:</b> <bdi class="m">4<sup>2</sup> = 4 × 4 = 16</bdi> (not 4 × 2!). The small raised number tells how many times the number appears in the multiplication.</li>
@@ -4635,7 +4643,7 @@ function nextTrainQ(){
   const box=document.getElementById('tQ'),L=LEVELS[S.level];
   box.innerHTML=tr(`<div class="card"><div class="qnum">${L.e} רמה ${S.level+1}: ${L.n} · שאלה ${lvlCount[S.level]} ברמה</div>`,`<div class="card"><div class="qnum">${L.e} Level ${S.level+1}: ${L.n} · Question ${lvlCount[S.level]} in this level</div>`)+
     `<div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}`+
-    `<div class="opts">${q.options.map(o=>`<button type="button" class="opt">${mathHtml(o)}</button>`).join('')}</div>`+
+    `<div class="opts">${q.options.map(o=>`<button type="button" class="opt"><span class="optx">${mathHtml(o)}</span></button>`).join('')}</div>`+
     `<div class="explain" id="tExp"></div></div>`;
   const btns=box.querySelectorAll('.opt');
   btns.forEach(b=>b.addEventListener('click',()=>onTrainAnswer(b)));
@@ -4775,9 +4783,9 @@ function newTest(){
   questions.forEach((q,i)=>{
     const card=document.createElement('div'); card.className='card';
     card.innerHTML=tr(`<div class="qnum">שאלה ${i+1} מתוך ${questions.length}</div><div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}
-      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}">${mathHtml(o)}</div>`).join('')}</div>
+      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}"><span class="optx">${mathHtml(o)}</span></div>`).join('')}</div>
       <div class="explain" id="exp${i}"></div>`,`<div class="qnum">Question ${i+1} of ${questions.length}</div><div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}
-      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}">${mathHtml(o)}</div>`).join('')}</div>
+      <div class="opts">${q.options.map(o=>`<div class="opt" data-q="${i}" data-v="${o}"><span class="optx">${mathHtml(o)}</span></div>`).join('')}</div>
       <div class="explain" id="exp${i}"></div>`);
     box.appendChild(card);
   });
@@ -5195,6 +5203,6 @@ try{(function(){
   if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
 })();
 </script>
-<script id="hub-lang-init">if(window.LH){LH.init({"vocab":{"history":"vocab/history.json?v=2c0ef476","math":"vocab/math.json?v=a2250a4f","science":"vocab/science.json?v=25c14fa7"},"data":{"science":{"he":"data/data_science.json?v=8f2ea568","en":"data/en/data_science.json?v=d3608f45"},"history":{"he":"data/data_history.json?v=7908bfc2","en":"data/en/data_history.json?v=d49b735c"}}});[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>
+<script id="hub-lang-init">if(window.LH){LH.init({"vocab":{"history":"vocab/history.json?v=2c0ef476","math":"vocab/math.json?v=fa38263a","science":"vocab/science.json?v=25c14fa7"},"data":{"science":{"he":"data/data_science.json?v=8f2ea568","en":"data/en/data_science.json?v=d3608f45"},"history":{"he":"data/data_history.json?v=7908bfc2","en":"data/en/data_history.json?v=d49b735c"}}});[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>
 </body>
 </html>

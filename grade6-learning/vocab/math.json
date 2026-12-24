@@ -528,7 +528,7 @@
     "he": "מספרים טבעיים",
     "tr": "misparim tiv'iyim",
     "en": "whole numbers",
-    "def": "The counting numbers 1, 2, 3, … (no fractions).",
+    "def": "The numbers 0, 1, 2, 3, … (no fractions, no negatives).",
     "ex_he": "84 ו־7 הם מספרים טבעיים.",
     "ex_en": "84 and 7 are whole numbers."
    },
@@ -618,7 +618,7 @@
     "he": "מספרים טבעיים",
     "tr": "misparim tiv'iyim",
     "en": "whole numbers",
-    "def": "The counting numbers 1, 2, 3, … (no fractions).",
+    "def": "The numbers 0, 1, 2, 3, … (no fractions, no negatives).",
     "ex_he": "250 + 130 = 380",
     "ex_en": "250 + 130 = 380"
    },
