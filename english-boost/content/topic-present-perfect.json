@@ -4,10 +4,12 @@
   "titleHe": "Present perfect עם since / for",
   "summaryHe": "משהו שהתחיל בעבר ועדיין נמשך",
   "ruleHe": [
-    "כשמשהו התחיל בעבר ועדיין נמשך היום, באנגלית לא משתמשים בהווה פשוט אלא ב-have/has + צורה שלישית (V3), או ב-have/has been + ‎-ing.",
-    "since = מאז נקודה בזמן (since 2019, since Monday, since the meeting).",
-    "for = משך זמן (for five years, for an hour).",
-    "בעברית אומרים \"אני עובד פה מאז 2019\" בהווה. באנגלית זו הטעות הנפוצה ביותר: I work here since 2019 ✗"
+    "משהו התחיל בעבר ועדיין נמשך? בעברית אומרים אותו בהווה, ולכן קל לטעות. לא נכון: I work here since 2019",
+    "באנגלית צריך have או has וצורה שלישית: I've worked here since 2019",
+    "אפשר גם עם have been וצורת ing: We've been waiting for an hour",
+    "המילה since אומרת ממתי זה התחיל, והמילה for אומרת כמה זמן זה נמשך: I've known him for five years",
+    "גם בשאלה על משך זמן צריך have: How long have you lived here?",
+    "פעלי מצב, כמו להכיר או \"יש לי\", לא מקבלים צורת ing: I've had this car for years"
   ],
   "examples": [
     "I've worked here since 2019.",
@@ -19,143 +21,503 @@
     "PP_SINCE_TENSE": "זמן לא נכון עם since/for",
     "SINCE_FOR": "בלבול בין since ל-for",
     "STATIVE_CONTINUOUS": "פועל מצב ב-‎-ing",
-    "PP_HOW_LONG": "How long בהווה פשוט"
+    "PP_HOW_LONG": "How long בהווה פשוט",
+    "HEAR_FROM": "hear from / hear of"
   },
   "exercises": [
     {
       "id": "pp-since-01",
       "type": "translate",
       "promptHe": "אני עובד בחברה הזו מאז 2019.",
-      "accept": ["i have (worked|been working) (at|for|in|with) this company since 2019"],
+      "accept": [
+        "i have (worked|been working|been employed) (at|for|in|with) this company since 2019",
+        "i have (worked|been working) here since 2019",
+        "i have been (at|with) this company since 2019",
+        "since 2019 i have (worked|been working) (at|for|in|with) this company"
+      ],
       "errors": [
-        { "pattern": "^i (work|am working) .*since", "tag": "PP_SINCE_TENSE",
-          "explainHe": "since מצביע על התחלה בעבר שנמשכת עד היום, ולכן צריך have worked ולא work." },
-        { "pattern": "^i worked .*since", "tag": "PP_SINCE_TENSE",
-          "explainHe": "worked אומר שזה נגמר. כאן אתה עדיין עובד שם, ולכן have worked." },
-        { "pattern": "\\bfor 2019\\b", "tag": "SINCE_FOR",
-          "explainHe": "2019 היא נקודה בזמן, ולכן since ולא for." }
+        {
+          "pattern": "\\bi (work|am working|am work)\\b.*\\bsince\\b|\\bsince\\b.*\\bi (work|am working|am work)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "זה התחיל בעבר ונמשך עד היום, ולכן צריך have: I've worked here since 2019.",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        },
+        {
+          "pattern": "\\bi (worked|was working)\\b.*\\bsince\\b|\\bsince\\b.*\\bi (worked|was working)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "worked אומר שזה נגמר. כאן אתה עדיין עובד שם, ולכן have worked.",
+          "hintHe": "הזמן הזה אומר שזה נגמר. האם זה נכון כאן?"
+        },
+        {
+          "pattern": "\\b(for|from) 2019\\b",
+          "tag": "SINCE_FOR",
+          "explainHe": "2019 היא נקודה בזמן, ולכן since ולא for.",
+          "hintHe": "זו נקודת התחלה או משך זמן?"
+        },
+        {
+          "pattern": "\\bhave (been )?work\\b|\\bhave working\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "אחרי have באה הצורה השלישית: I have worked here.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        }
       ],
       "modelAnswer": "I've worked at this company since 2019.",
-      "alternatives": ["I've been working for this company since 2019."],
-      "vocab": [{ "en": "since 2019", "he": "מאז 2019" }],
+      "alternatives": [
+        "I've been working for this company since 2019."
+      ],
+      "vocab": [
+        {
+          "en": "since 2019",
+          "he": "מאז 2019"
+        }
+      ],
       "tests": {
-        "accept": ["I've worked at this company since 2019.", "I have been working for this company since 2019"],
-        "flag": { "I work in this company since 2019": "PP_SINCE_TENSE", "I have worked here for 2019": "SINCE_FOR" }
+        "accept": [
+          "I've worked at this company since 2019.",
+          "I have been working for this company since 2019",
+          "I've been with this company since 2019",
+          "Since 2019, I've worked at this company",
+          "I've been at this company since 2019"
+        ],
+        "flag": {
+          "I work in this company since 2019": "PP_SINCE_TENSE",
+          "I have worked here for 2019": "SINCE_FOR",
+          "I have work at this company since 2019": "PP_SINCE_TENSE",
+          "I was working at this company since 2019": "PP_SINCE_TENSE"
+        }
       }
     },
     {
       "id": "pp-since-02",
       "type": "choose",
-      "promptHe": "בחר את הצורה הנכונה:",
+      "diag": true,
+      "promptHe": "לבחור את הצורה הנכונה:",
       "promptEn": "She ___ in Haifa since 2015.",
-      "options": ["lives", "has lived", "lived", "is living"],
-      "accept": ["has lived"],
+      "options": [
+        "lives",
+        "has lived",
+        "lived",
+        "is living"
+      ],
+      "accept": [
+        "has lived"
+      ],
       "errors": [
-        { "pattern": "^(lives|is living)$", "tag": "PP_SINCE_TENSE",
-          "explainHe": "עם since על משהו שעדיין נמשך משתמשים ב-has lived, לא בהווה." },
-        { "pattern": "^lived$", "tag": "PP_SINCE_TENSE",
-          "explainHe": "lived אומר שזה נגמר. היא עדיין גרה שם, ולכן has lived." }
+        {
+          "pattern": "^(lives|is living)$",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "עם since על משהו שעדיין נמשך משתמשים ב-has lived, לא בהווה."
+        },
+        {
+          "pattern": "^lived$",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "lived אומר שזה נגמר. היא עדיין גרה שם, ולכן has lived."
+        }
       ],
       "modelAnswer": "She has lived in Haifa since 2015.",
-      "tests": { "accept": ["has lived"], "flag": { "lives": "PP_SINCE_TENSE", "lived": "PP_SINCE_TENSE" } }
+      "tests": {
+        "accept": [
+          "has lived"
+        ],
+        "flag": {
+          "lives": "PP_SINCE_TENSE",
+          "lived": "PP_SINCE_TENSE"
+        }
+      }
     },
     {
       "id": "pp-since-03",
       "type": "choose",
-      "promptHe": "בחר את המילה הנכונה:",
+      "promptHe": "לבחור את המילה הנכונה:",
       "promptEn": "We've been waiting ___ an hour.",
-      "options": ["for", "since", "from"],
-      "accept": ["for"],
+      "options": [
+        "for",
+        "since",
+        "from"
+      ],
+      "accept": [
+        "for"
+      ],
       "errors": [
-        { "pattern": "^since$", "tag": "SINCE_FOR", "explainHe": "an hour הוא משך זמן, ולכן for." },
-        { "pattern": "^from$", "tag": "SINCE_FOR", "explainHe": "למשך זמן משתמשים ב-for. from מגיע בדרך כלל עם to (from 9 to 5)." }
+        {
+          "pattern": "^since$",
+          "tag": "SINCE_FOR",
+          "explainHe": "an hour הוא משך זמן, ולכן for."
+        },
+        {
+          "pattern": "^from$",
+          "tag": "SINCE_FOR",
+          "explainHe": "למשך זמן אומרים for, ו-from בא בדרך כלל יחד עם to: for five years."
+        }
       ],
       "modelAnswer": "We've been waiting for an hour.",
-      "tests": { "accept": ["for"], "flag": { "since": "SINCE_FOR" } }
+      "tests": {
+        "accept": [
+          "for"
+        ],
+        "flag": {
+          "since": "SINCE_FOR",
+          "from": "SINCE_FOR"
+        }
+      }
     },
     {
       "id": "pp-since-04",
       "type": "translate",
       "promptHe": "אני מכיר אותו כבר חמש שנים.",
-      "accept": ["i have known him for (five|5) years( now)?", "i have known him for the (past|last) (five|5) years"],
+      "accept": [
+        "i have known him (for )?(about |almost |over )?(five|5) years( now| already)?",
+        "i have known him for the (past|last) (five|5) years",
+        "for (five|5) years i have known him"
+      ],
       "errors": [
-        { "pattern": "^i (know|am knowing) him", "tag": "PP_SINCE_TENSE",
-          "explainHe": "\"כבר חמש שנים\" = התחיל בעבר ונמשך עד היום, ולכן have known." },
-        { "pattern": "have been knowing", "tag": "STATIVE_CONTINUOUS",
-          "explainHe": "know הוא פועל מצב ולא מקבל ‎-ing. אומרים I have known." },
-        { "pattern": "since (five|5) years", "tag": "SINCE_FOR",
-          "explainHe": "five years הוא משך זמן, ולכן for." }
+        {
+          "pattern": "^i (already )?(know|am knowing|knew) him",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "\"כבר חמש שנים\" = התחיל בעבר ונמשך עד היום, ולכן have known.",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        },
+        {
+          "pattern": "have been knowing",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "להכיר מישהו זה מצב ולא פעולה, ולכן בלי ing: I have known him for years.",
+          "hintHe": "זה מצב או פעולה? מה זה אומר על צורת הפועל?"
+        },
+        {
+          "pattern": "\\b(since|from) (five|5) years\\b",
+          "tag": "SINCE_FOR",
+          "explainHe": "five years הוא משך זמן, ולכן for.",
+          "hintHe": "זו נקודת התחלה או משך זמן?"
+        },
+        {
+          "pattern": "\\bhave (know|knew|knowing)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "הצורה השלישית של know היא known: I have known.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        }
       ],
       "modelAnswer": "I've known him for five years.",
       "tests": {
-        "accept": ["I've known him for five years.", "I have known him for 5 years now"],
-        "flag": { "I know him for five years": "PP_SINCE_TENSE", "I have been knowing him for five years": "STATIVE_CONTINUOUS" }
+        "accept": [
+          "I've known him for five years.",
+          "I have known him for 5 years now",
+          "I've known him for about five years",
+          "For five years I've known him",
+          "I've known him for five years already"
+        ],
+        "flag": {
+          "I know him for five years": "PP_SINCE_TENSE",
+          "I have been knowing him for five years": "STATIVE_CONTINUOUS",
+          "I have know him for five years": "PP_SINCE_TENSE",
+          "I've known him from five years": "SINCE_FOR"
+        }
       }
     },
     {
       "id": "pp-since-05",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "I am here since Monday.",
-      "accept": ["i have been here since monday"],
+      "accept": [
+        "i have been here since monday",
+        "since monday i have been here"
+      ],
       "errors": [
-        { "pattern": "^i am here since", "tag": "PP_SINCE_TENSE", "explainHe": "am הוא הווה. עם since צריך have been." },
-        { "pattern": "^i was here since", "tag": "PP_SINCE_TENSE", "explainHe": "was אומר שזה נגמר. אתה עדיין כאן, ולכן have been." },
-        { "pattern": "for monday", "tag": "SINCE_FOR", "explainHe": "Monday היא נקודה בזמן, ולכן since." }
+        {
+          "pattern": "\\bi am here\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "עם since המצב נמשך מהעבר עד היום, ולכן לא am אלא have been: I have been here since Monday.",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        },
+        {
+          "pattern": "\\bi was here\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "was אומר שזה נגמר. אתה עדיין כאן, ולכן have been.",
+          "hintHe": "הזמן הזה אומר שזה נגמר. האם זה נכון כאן?"
+        },
+        {
+          "pattern": "\\b(for|from) monday\\b",
+          "tag": "SINCE_FOR",
+          "explainHe": "Monday היא נקודה בזמן, ולכן since.",
+          "hintHe": "זו נקודת התחלה או משך זמן?"
+        },
+        {
+          "pattern": "\\bi (am been|have being|have be|been|have) here\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "הצורה המלאה: I have been here.",
+          "hintHe": "הצורה מורכבת משני חלקים. האם שניהם נכונים?"
+        }
       ],
       "modelAnswer": "I've been here since Monday.",
-      "tests": { "accept": ["I've been here since Monday."], "flag": { "I was here since Monday": "PP_SINCE_TENSE" } }
+      "tests": {
+        "accept": [
+          "I've been here since Monday.",
+          "I have been here since Monday",
+          "Since Monday, I've been here",
+          "I've been here since Monday"
+        ],
+        "flag": {
+          "I was here since Monday": "PP_SINCE_TENSE",
+          "Since Monday I am here": "PP_SINCE_TENSE",
+          "I have being here since Monday": "PP_SINCE_TENSE",
+          "I've been here from Monday": "SINCE_FOR"
+        }
+      }
     },
     {
       "id": "pp-since-06",
       "type": "translate",
       "promptHe": "לא שמעתי ממנו מאז הפגישה.",
-      "accept": ["i have not heard( anything)? (back )?from him since the meeting"],
+      "accept": [
+        "i have not heard( anything| a word)? (back )?from him since (the|our) meeting",
+        "since (the|our) meeting i have not heard( anything)? (back )?from him",
+        "i have heard nothing from him since (the|our) meeting"
+      ],
       "errors": [
-        { "pattern": "^i did not hear .*since", "tag": "PP_SINCE_TENSE",
-          "explainHe": "since מחבר את העבר להיום, ולכן haven't heard ולא didn't hear." },
-        { "pattern": "^i (do not|am not) hear", "tag": "PP_SINCE_TENSE",
-          "explainHe": "עם since צריך haven't heard." }
+        {
+          "pattern": "\\bi did not (hear|heard)\\b.*\\bsince\\b|\\bsince\\b.*\\bi did not (hear|heard)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "המילה since מחברת את העבר להיום, ולכן לא didn't אלא haven't: I haven't heard from him since the meeting.",
+          "hintHe": "השתיקה נמשכת עד היום. האם עבר פשוט מתאים?"
+        },
+        {
+          "pattern": "\\bi (do not|am not) (hear|hearing)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "עם since צריך haven't heard.",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        },
+        {
+          "pattern": "\\bhave not (hear|hearing)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "אחרי haven't באה צורה שלישית: heard.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        },
+        {
+          "pattern": "\\bheard of him\\b",
+          "tag": "HEAR_FROM",
+          "explainHe": "hear from = לקבל ממנו הודעה. hear of = לדעת שהוא קיים.",
+          "hintHe": "לקבל הודעה ממישהו: איזו מילת יחס מתאימה?"
+        }
       ],
       "modelAnswer": "I haven't heard from him since the meeting.",
-      "alternatives": ["I haven't heard back from him since the meeting."],
-      "vocab": [{ "en": "hear back from someone", "he": "לקבל תשובה ממישהו" }],
+      "alternatives": [
+        "I haven't heard back from him since the meeting."
+      ],
+      "vocab": [
+        {
+          "en": "hear back from someone",
+          "he": "לקבל תשובה ממישהו"
+        }
+      ],
       "tests": {
-        "accept": ["I haven't heard from him since the meeting.", "I have not heard back from him since the meeting"],
-        "flag": { "I didn't hear from him since the meeting": "PP_SINCE_TENSE" }
+        "accept": [
+          "I haven't heard from him since the meeting.",
+          "I have not heard back from him since the meeting",
+          "Since the meeting, I haven't heard from him",
+          "I've heard nothing from him since the meeting",
+          "I haven't heard a word from him since the meeting"
+        ],
+        "flag": {
+          "I didn't hear from him since the meeting": "PP_SINCE_TENSE",
+          "I haven't hear from him since the meeting": "PP_SINCE_TENSE",
+          "I haven't heard of him since the meeting": "HEAR_FROM",
+          "I don't hear from him since the meeting": "PP_SINCE_TENSE"
+        }
       }
     },
     {
       "id": "pp-since-07",
       "type": "translate",
       "promptHe": "כמה זמן אתה גר בתל אביב?",
-      "accept": ["how long have you (lived|been living) in tel aviv"],
+      "accept": [
+        "(for )?how long have you (lived|been living|been) in tel[ -]aviv",
+        "how many years have you (lived|been living) in tel[ -]aviv"
+      ],
       "errors": [
-        { "pattern": "^how long (do you live|are you living)", "tag": "PP_HOW_LONG",
-          "explainHe": "How long על משהו שנמשך עד היום מקבל have you lived, לא do you live." },
-        { "pattern": "^how much time", "tag": "PP_HOW_LONG",
-          "explainHe": "על משך של מצב שואלים How long, לא How much time." }
+        {
+          "pattern": "^how long (do you live|are you living|you live|you are living|did you live)",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "שואלים על משהו שנמשך עד היום, ולכן have ולא do: How long have you lived there?",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן בשאלה מתאים?"
+        },
+        {
+          "pattern": "^how (much|many) time",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "על משך של מצב שואלים How long, לא How much time.",
+          "hintHe": "איך שואלים באנגלית על משך זמן?"
+        },
+        {
+          "pattern": "^how long you have\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "בשאלה have בא לפני you: How long have you lived?",
+          "hintHe": "מה סדר המילים בשאלה?"
+        },
+        {
+          "pattern": "^how long have you live\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "אחרי have באה צורה שלישית: lived.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        },
+        {
+          "pattern": "^since when (do|are) you\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "על משך שואלים How long have you lived?",
+          "hintHe": "איך שואלים על משך זמן, ולא על נקודת התחלה?"
+        }
       ],
       "modelAnswer": "How long have you lived in Tel Aviv?",
-      "alternatives": ["How long have you been living in Tel Aviv?"],
+      "alternatives": [
+        "How long have you been living in Tel Aviv?"
+      ],
       "tests": {
-        "accept": ["How long have you lived in Tel Aviv?"],
-        "flag": { "How long do you live in Tel Aviv?": "PP_HOW_LONG" }
+        "accept": [
+          "How long have you lived in Tel Aviv?",
+          "For how long have you lived in Tel Aviv?",
+          "How long have you been living in Tel-Aviv?",
+          "How long have you been in Tel Aviv?"
+        ],
+        "flag": {
+          "How long do you live in Tel Aviv?": "PP_HOW_LONG",
+          "How long you have lived in Tel Aviv?": "PP_HOW_LONG",
+          "How long have you live in Tel Aviv?": "PP_HOW_LONG",
+          "Since when do you live in Tel Aviv?": "PP_HOW_LONG",
+          "How many time do you live in Tel Aviv?": "PP_HOW_LONG"
+        }
       }
     },
     {
       "id": "pp-since-08",
       "type": "write",
-      "promptHe": "כתוב משפט אחד באנגלית על משהו שאתה עושה כבר הרבה זמן, עם since.",
-      "accept": ["(i|we|my [a-z]+) (have|has) (been )?[a-z]+\\b.*\\bsince\\b.*"],
+      "promptHe": "לכתוב משפט אחד באנגלית על משהו שנמשך אצלך כבר הרבה זמן, עם since.",
+      "accept": [
+        "(?!.*(\\b(have|has) (not |always |also )?(been )?(work|live|play|study|learn|know|teach|write|drive|love|like|want|use|speak|go|eat|drink|swim|train|collect|cook|listen|watch|paint|sing|ride)\\b|\\bbeen (run|read)\\b)).*\\b((have|has) (not |always |also |never |really )?(been [a-z]+|[a-z]+ed|had|known|done|gone|taught|written|read|run|driven|eaten|drunk|spoken|worn|kept|felt|made|taken|sung|swum|ridden|grown|built|held)|(he|she)'s been [a-z]+)\\b.*\\bsince\\b.*",
+        "(?!.*(\\b(have|has) (not |always |also )?(been )?(work|live|play|study|learn|know|teach|write|drive|love|like|want|use|speak|go|eat|drink|swim|train|collect|cook|listen|watch|paint|sing|ride)\\b|\\bbeen (run|read)\\b))(ever )?since .+ (i|we) have (not |always )?(been [a-z]+|[a-z]+ed|had|known|taught|written|read|run)\\b.*"
+      ],
       "errors": [
-        { "pattern": "^(i|we) (?!have\\b|has\\b)[a-z]+\\b.*\\bsince\\b", "tag": "PP_SINCE_TENSE",
-          "explainHe": "משהו שנמשך עד היום, עם since, מקבל have + V3 (I have played…, I have been playing…)." }
+        {
+          "pattern": "\\b(have|has) (not |always |also )?(been )?(work|live|play|study|learn|know|teach|write|drive|love|like|want|use|speak|go|eat|drink|swim|train|collect|cook|listen|watch|paint|sing|ride)\\b|\\bbeen (run|read)\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "אחרי have באה הצורה השלישית: I have worked here since 2019.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?"
+        },
+        {
+          "pattern": "^(i|we) have (a|an|the|my|our|[0-9]+|two|three)\\b.*\\bsince\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "have כאן הוא הפועל עצמו, ולכן צריך have had: I've had a dog since 2019.",
+          "hintHe": "הבעלות התחילה בעבר ונמשכת. האם הווה מספיק?"
+        },
+        {
+          "pattern": "^(i|we|my [a-z]+) (?!.*\\b(have|has)\\b)[a-z]+\\b.*\\bsince\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "משהו שנמשך עד היום, עם since, צריך have וצורה שלישית: I have played since I was twelve.",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        }
       ],
       "modelAnswer": "I've played the guitar since I was twelve.",
       "tests": {
-        "accept": ["I have been running every morning since January."],
-        "flag": { "I play guitar since I was twelve": "PP_SINCE_TENSE" }
+        "accept": [
+          "I have been running every morning since January.",
+          "Since 2010 I've played guitar",
+          "I moved here in 2010 and have lived here since",
+          "I love tennis and have played it since I was ten"
+        ],
+        "flag": {
+          "I play guitar since I was twelve": "PP_SINCE_TENSE",
+          "I have work here since 2019": "PP_SINCE_TENSE",
+          "I have a dog since 2019": "PP_SINCE_TENSE"
+        }
+      }
+    },
+    {
+      "id": "pp-since-09",
+      "type": "rewrite",
+      "promptHe": "הם עדיין נשואים. לתקן את השאלה:",
+      "promptEn": "How long are they married?",
+      "accept": [
+        "(so )?(for )?how long have they been (married|husband and wife)( for| now| to each other)?",
+        "how many years have they been married( for| now)?",
+        "how long has it been since they got married"
+      ],
+      "errors": [
+        {
+          "pattern": "^(for )?how long (are|do) they\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "הם עדיין נשואים, ולכן צריך have: How long have they been married?",
+          "hintHe": "זה התחיל בעבר ועדיין נמשך. האם הזמן מתאים?"
+        },
+        {
+          "pattern": "^(for )?how long they\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "בשאלה have בא לפני they: How long have they been married?",
+          "hintHe": "מה סדר המילים בשאלה?"
+        },
+        {
+          "pattern": "\\bhave they (are|be|being|married|were)\\b",
+          "tag": "PP_HOW_LONG",
+          "explainHe": "אחרי have צריך been: How long have they been married?",
+          "hintHe": "מה חסר בין פועל העזר לבין התואר?"
+        }
+      ],
+      "modelAnswer": "How long have they been married?",
+      "tests": {
+        "accept": [
+          "How long have they been married?",
+          "For how long have they been married?",
+          "How long have they been married for?",
+          "How many years have they been married?"
+        ],
+        "flag": {
+          "How long are they married?": "PP_HOW_LONG",
+          "How long they have been married?": "PP_HOW_LONG",
+          "How long have they married?": "PP_HOW_LONG"
+        }
+      }
+    },
+    {
+      "id": "pp-since-10",
+      "type": "translate",
+      "promptHe": "יש לי את המכונית הזאת כבר עשר שנים.",
+      "accept": [
+        "i have (had|owned) this car (for )?(about |almost |over )?(ten|10) years( now| already)?",
+        "i have (had|owned) this car for (the (past|last) (ten|10) years|a decade)( now)?",
+        "for (ten|10) years i have (had|owned) this car"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bhave been (having|owning)\\b|\\bi am having\\b",
+          "tag": "STATIVE_CONTINUOUS",
+          "explainHe": "have במובן של \"יש לי\" הוא פועל מצב, ולכן בלי ing: I've had.",
+          "hintHe": "האם פועל שמתאר בעלות מקבל צורת פעולה נמשכת?"
+        },
+        {
+          "pattern": "\\b(since|from) (ten|10) years\\b",
+          "tag": "SINCE_FOR",
+          "explainHe": "ten years הוא משך זמן ולא נקודת התחלה, ולכן for.",
+          "hintHe": "עשר שנים: זו נקודת התחלה או משך זמן?"
+        },
+        {
+          "pattern": "\\bi (already )?(have|have got|own) this car\\b",
+          "tag": "PP_SINCE_TENSE",
+          "explainHe": "זה התחיל לפני עשר שנים ונמשך עד היום, ולכן I've had ולא I have.",
+          "hintHe": "זה התחיל בעבר ונמשך עד היום. האם הווה פשוט מתאים?"
+        }
+      ],
+      "modelAnswer": "I've had this car for ten years.",
+      "alternatives": [
+        "I've owned this car for ten years."
+      ],
+      "tests": {
+        "accept": [
+          "I've had this car for ten years.",
+          "I have had this car for 10 years",
+          "I've owned this car for ten years",
+          "I've had this car for ten years now"
+        ],
+        "flag": {
+          "I have been having this car for ten years": "STATIVE_CONTINUOUS",
+          "I've had this car since ten years": "SINCE_FOR",
+          "I have this car for ten years": "PP_SINCE_TENSE"
+        }
       }
     }
   ]

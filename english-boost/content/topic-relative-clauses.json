@@ -1,0 +1,172 @@
+{
+  "id": "relative-clauses",
+  "order": 16,
+  "titleHe": "משפטי זיקה: who / that / which / where",
+  "summaryHe": "איך אומרים \"הספר שקניתי\", ולמה לא \"the book that I bought it\"",
+  "ruleHe": [
+    "בעברית \"ש\" מתאימה לכולם. באנגלית אומרים על אנשים who או that: The woman who lives next door is a doctor.",
+    "על דברים אומרים that או which: This is the bag that I want.",
+    "לא חוזרים על מה שכבר הוזכר, ולכן אין it בסוף: This is the book that I bought.",
+    "כשאחרי \"ש\" בא נושא חדש, כמו \"אני\", אפשר להשמיט את that: This is the book I bought.",
+    "על מקום שעושים בו משהו אומרים where: The office where I work is closed."
+  ],
+  "examples": [
+    "The woman who lives next door is a doctor.",
+    "This is the book I bought yesterday.",
+    "The email that you sent me was very helpful.",
+    "The restaurant where we ate was expensive."
+  ],
+  "tags": {
+    "RC_RESUMPTIVE": "כינוי מיותר (it / her / they)",
+    "RC_WHO_WHICH": "who לאנשים, which לדברים",
+    "RC_MISSING": "חסר who / that",
+    "RC_WHAT": "what במקום that",
+    "RC_WHERE": "where / which למקום",
+    "RC_PREP": "חסרה מילת יחס"
+  },
+  "exercises": [
+    {
+      "id": "rc-01",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "The woman ___ lives next door is a doctor.",
+      "options": ["which", "who", "she"],
+      "accept": ["who"],
+      "errors": [
+        { "pattern": "^which$", "tag": "RC_WHO_WHICH", "explainHe": "which מתאים לדברים, ועל אנשים אומרים who: the woman who lives next door." },
+        { "pattern": "^she$", "tag": "RC_MISSING", "explainHe": "כדי לחבר שני חלקים למשפט אחד צריך who במקום she: the woman who lives next door." }
+      ],
+      "modelAnswer": "The woman who lives next door is a doctor.",
+      "vocab": [{ "en": "next door", "he": "בבית הסמוך, בדלת ליד" }],
+      "tests": { "accept": ["who"], "flag": { "which": "RC_WHO_WHICH", "she": "RC_MISSING" } }
+    },
+    {
+      "id": "rc-02",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "This is the phone ___ last week.",
+      "options": ["that I bought it", "that I bought", "what I bought"],
+      "accept": ["that i bought"],
+      "errors": [
+        { "pattern": "^that i bought it$", "tag": "RC_RESUMPTIVE", "explainHe": "המילה that כבר מייצגת את הטלפון, ולכן לא מוסיפים it: the phone that I bought." },
+        { "pattern": "^what i bought$", "tag": "RC_WHAT", "explainHe": "\"ש\" אחרי שם עצם היא that ולא what: the phone that I bought." }
+      ],
+      "modelAnswer": "This is the phone that I bought last week.",
+      "tests": { "accept": ["that I bought"], "flag": { "that I bought it": "RC_RESUMPTIVE", "what I bought": "RC_WHAT" } }
+    },
+    {
+      "id": "rc-03",
+      "type": "translate",
+      "promptHe": "זה הספר שקניתי אתמול.",
+      "accept": ["(this is|that( is|'?s)|it( is|'?s)|here( is|'?s)) the book (that |which )?i (bought|purchased|got|picked up) yesterday"],
+      "errors": [
+        { "pattern": "\\bbook (that |which |what )?i (bought|purchased|got) it\\b", "tag": "RC_RESUMPTIVE", "explainHe": "הספר כבר הוזכר, ולכן לא מוסיפים it אחרי הפועל: the book that I bought.", "hintHe": "יש במשפט מילה אחת מיותרת." },
+        { "pattern": "\\bbook what\\b", "tag": "RC_WHAT", "explainHe": "\"ש\" אחרי שם עצם היא that ולא what: the book that I bought.", "hintHe": "המילה אחרי \"הספר\" היא לא תרגום של \"מה\"." },
+        { "pattern": "\\bbook who\\b", "tag": "RC_WHO_WHICH", "explainHe": "who מתאים רק לאנשים, ועל ספר אומרים that או which: the book that I bought.", "hintHe": "ספר הוא אדם או דבר?" }
+      ],
+      "modelAnswer": "This is the book that I bought yesterday.",
+      "alternatives": ["This is the book I bought yesterday."],
+      "tests": { "accept": ["This is the book that I bought yesterday.", "This is the book I bought yesterday.", "This is the book which I bought yesterday"], "flag": { "This is the book that I bought it yesterday": "RC_RESUMPTIVE", "This is the book I bought it yesterday": "RC_RESUMPTIVE", "This is the book what I bought yesterday": "RC_WHAT", "This is the book who I bought yesterday": "RC_WHO_WHICH" } }
+    },
+    {
+      "id": "rc-04",
+      "type": "translate",
+      "promptHe": "יש לי חבר שגר בקנדה.",
+      "accept": ["i (have|have got|got) a (friend|buddy) (who|that) (lives|is living|resides) in canada", "i (have|have got) a (friend|buddy) (who's )?living in canada", "(a friend of mine|one of my friends|my friend) (lives|is living) in canada"],
+      "errors": [
+        { "pattern": "\\bfriend (who |that )(he|she) lives?\\b", "tag": "RC_RESUMPTIVE", "explainHe": "who כבר מחליף את he, ולכן לא אומרים את שניהם: a friend who lives in Canada.", "hintHe": "החבר הוזכר פעמיים ברצף. האם צריך את שתי המילים?" },
+        { "pattern": "^i (have|have got) a friend (he |she )?lives?\\b", "tag": "RC_MISSING", "explainHe": "בעברית יש \"ש\", וגם באנגלית חייבים כאן מילה מחברת: a friend who lives in Canada.", "hintHe": "איך אומרים \"ש\" כשמדברים על אדם?" },
+        { "pattern": "\\bfriend which\\b", "tag": "RC_WHO_WHICH", "explainHe": "which מתאים לדברים, ועל אנשים אומרים who: a friend who lives in Canada.", "hintHe": "חבר הוא אדם או דבר?" }
+      ],
+      "modelAnswer": "I have a friend who lives in Canada.",
+      "alternatives": ["A friend of mine lives in Canada."],
+      "vocab": [{ "en": "a friend of mine", "he": "חבר שלי, אחד החברים שלי" }],
+      "tests": { "accept": ["I have a friend who lives in Canada.", "A friend of mine lives in Canada.", "I have a friend that lives in Canada"], "flag": { "I have a friend that he lives in Canada": "RC_RESUMPTIVE", "I have a friend lives in Canada": "RC_MISSING", "I have a friend he lives in Canada": "RC_MISSING", "I have a friend which lives in Canada": "RC_WHO_WHICH" } }
+    },
+    {
+      "id": "rc-05",
+      "type": "translate",
+      "promptHe": "האנשים שעובדים כאן מאוד נחמדים.",
+      "accept": ["the (people|folks) (who |that )(work|are working) (here|in here|at this place) are (very|really|so|extremely) (nice|kind|friendly|pleasant)", "the (people|folks) working here are (very|really|so|extremely) (nice|kind|friendly|pleasant)"],
+      "errors": [
+        { "pattern": "\\bpeople (who |that )they\\b", "tag": "RC_RESUMPTIVE", "explainHe": "who כבר מחליף את they, ולכן לא אומרים את שניהם: the people who work here.", "hintHe": "האנשים הוזכרו פעמיים ברצף. האם צריך את שתי המילים?" },
+        { "pattern": "\\bpeople which\\b", "tag": "RC_WHO_WHICH", "explainHe": "which מתאים לדברים, ועל אנשים אומרים who: the people who work here.", "hintHe": "אנשים או דברים? לכל אחד מילה מחברת אחרת." },
+        { "pattern": "^the people works? here (is|are)\\b", "tag": "RC_MISSING", "explainHe": "אי אפשר להשמיט את who כשמיד אחריו בא פועל: the people who work here.", "hintHe": "חסרה מילה בין \"האנשים\" לבין \"עובדים\"." }
+      ],
+      "modelAnswer": "The people who work here are very nice.",
+      "tests": { "accept": ["The people who work here are very nice.", "The people that work here are very nice", "The people working here are very nice"], "flag": { "The people who they work here are very nice": "RC_RESUMPTIVE", "The people which work here are very nice": "RC_WHO_WHICH", "The people work here are very nice": "RC_MISSING" } }
+    },
+    {
+      "id": "rc-06",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "The email that you sent it to me was very helpful.",
+      "accept": ["the e-?mail (that |which )?you (sent|have sent)( to me| me)? was (very|really|so|extremely) (helpful|useful)", "you sent me an e-?mail (that|which) was (very|really) helpful", "your e-?mail( to me)? was (very|really) helpful"],
+      "errors": [
+        { "pattern": "\\be-?mail (that |which |what )?you sent (it|me it)\\b", "tag": "RC_RESUMPTIVE", "explainHe": "that כבר מייצגת את המייל, ולכן אין צורך ב-it: the email that you sent me.", "hintHe": "יש במשפט מילה אחת מיותרת." },
+        { "pattern": "\\be-?mail what\\b", "tag": "RC_WHAT", "explainHe": "\"ש\" אחרי שם עצם היא that ולא what: the email that you sent me.", "hintHe": "המילה אחרי \"המייל\" היא לא תרגום של \"מה\"." }
+      ],
+      "modelAnswer": "The email that you sent me was very helpful.",
+      "alternatives": ["The email you sent me was very helpful."],
+      "tests": { "accept": ["The email that you sent me was very helpful.", "The email you sent me was very helpful.", "The email that you sent to me was very helpful"], "flag": { "The email that you sent it to me was very helpful": "RC_RESUMPTIVE", "The email you sent me it was very helpful": "RC_RESUMPTIVE", "The email what you sent me was very helpful": "RC_WHAT" } }
+    },
+    {
+      "id": "rc-07",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "The restaurant ___ we ate last night was very expensive.",
+      "options": ["where", "which", "what"],
+      "accept": ["where"],
+      "errors": [
+        { "pattern": "^which$", "tag": "RC_WHERE", "explainHe": "אכלנו במסעדה ולא את המסעדה, ולכן צריך מילה של מקום: the restaurant where we ate." },
+        { "pattern": "^what$", "tag": "RC_WHAT", "explainHe": "what לא מחברת שם עצם להמשך המשפט, ועל מקום אומרים where: the restaurant where we ate." }
+      ],
+      "modelAnswer": "The restaurant where we ate last night was very expensive.",
+      "tests": { "accept": ["where"], "flag": { "which": "RC_WHERE", "what": "RC_WHAT" } }
+    },
+    {
+      "id": "rc-08",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Everything what you told me was true.",
+      "accept": ["everything (that |which )?you (told me|have told me|said|said to me) was true", "all (that )?you told me was true", "what you told me was (all )?true"],
+      "errors": [
+        { "pattern": "\\beverything (that |what )?you told me it\\b", "tag": "RC_RESUMPTIVE", "explainHe": "הנושא של המשפט כבר הוזכר, ולכן לא מוסיפים it: Everything you told me was true.", "hintHe": "יש מילה מיותרת ממש לפני הפועל האחרון." },
+        { "pattern": "\\b(everything|all) what\\b", "tag": "RC_WHAT", "explainHe": "בעברית אומרים \"כל מה ש\", אבל באנגלית אומרים that ולא what: everything that you told me.", "hintHe": "מה בא אחרי everything? לא תרגום מילה במילה של \"מה\"." }
+      ],
+      "modelAnswer": "Everything that you told me was true.",
+      "alternatives": ["Everything you told me was true."],
+      "tests": { "accept": ["Everything that you told me was true.", "Everything you told me was true.", "Everything which you told me was true"], "flag": { "Everything that you told me it was true": "RC_RESUMPTIVE", "Everything what you told me was true": "RC_WHAT", "All what you told me was true": "RC_WHAT" } }
+    },
+    {
+      "id": "rc-09",
+      "type": "translate",
+      "promptHe": "האישה שדיברתי איתה אתמול היא המנהלת החדשה שלי.",
+      "accept": ["the (woman|lady) (who |that |whom )?i (spoke|talked|was speaking|was talking|chatted) (to|with) yesterday( is|'?s) my new (manager|boss|supervisor)", "the (woman|lady) (to|with) whom i (spoke|talked) yesterday is my new (manager|boss|supervisor)", "my new (manager|boss|supervisor) is the (woman|lady) (who |that |whom )?i (spoke|talked) (to|with) yesterday", "yesterday i (spoke|talked) (to|with) the woman who is my new (manager|boss)"],
+      "errors": [
+        { "pattern": "\\b(woman|lady) (who |that |which |whom )?i (spoke|talked) (to|with) her\\b", "tag": "RC_RESUMPTIVE", "explainHe": "בעברית אומרים \"שדיברתי איתה\", אבל באנגלית אחרי מילת היחס לא מוסיפים her: the woman I spoke to.", "hintHe": "\"איתה\" בעברית היא שתי מילים באנגלית, וכאן צריך רק אחת מהן." },
+        { "pattern": "\\b(woman|lady) which\\b", "tag": "RC_WHO_WHICH", "explainHe": "which מתאים לדברים, ועל אנשים אומרים who: the woman who I spoke to.", "hintHe": "אישה היא אדם או דבר?" },
+        { "pattern": "\\b(woman|lady) (who |that |whom )?i (spoke|talked) yesterday\\b", "tag": "RC_PREP", "explainHe": "מדברים \"עם\" מישהו, ולכן מילת היחס נשארת גם כאן: the woman I spoke to yesterday.", "hintHe": "מדברים \"עם\" מישהו. איפה זה מופיע במשפט?" }
+      ],
+      "modelAnswer": "The woman I spoke to yesterday is my new manager.",
+      "alternatives": ["The woman who I talked to yesterday is my new boss."],
+      "tests": { "accept": ["The woman I spoke to yesterday is my new manager.", "The woman who I talked to yesterday is my new boss.", "The woman that I spoke with yesterday is my new manager"], "flag": { "The woman that I spoke with her yesterday is my new manager": "RC_RESUMPTIVE", "The woman I talked to her yesterday is my new boss": "RC_RESUMPTIVE", "The woman which I spoke to yesterday is my new manager": "RC_WHO_WHICH", "The woman I spoke yesterday is my new manager": "RC_PREP" } }
+    },
+    {
+      "id": "rc-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Is this the house that you live in it?",
+      "accept": ["is (this|that) the (house|home) (that |which )?you (live|are living) in", "is (this|that) the (house|home) (where|in which) you (live|are living)", "is (this|that) (where you live|the house you live in|your house)"],
+      "errors": [
+        { "pattern": "\\byou live in (it|there)\\b", "tag": "RC_RESUMPTIVE", "explainHe": "הבית כבר הוזכר, ולכן in נשארת לבד בסוף: the house that you live in.", "hintHe": "מילת היחס יכולה להישאר לבד בסוף." },
+        { "pattern": "\\bwhere you live in$", "tag": "RC_WHERE", "explainHe": "where כבר אומרת \"שבו\", ולכן לא צריך גם in: the house where you live.", "hintHe": "יש כאן שתי מילים שאומרות \"שבו\". אחת מהן מיותרת." },
+        { "pattern": "\\bhouse (that |which )?you live$", "tag": "RC_PREP", "explainHe": "גרים \"ב\" בית, ולכן in נשארת בסוף: the house that you live in.", "hintHe": "גרים \"ב\" בית. איפה זה מופיע במשפט?" }
+      ],
+      "modelAnswer": "Is this the house that you live in?",
+      "alternatives": ["Is this the house where you live?"],
+      "tests": { "accept": ["Is this the house that you live in?", "Is this the house where you live?", "Is this the house you live in?"], "flag": { "Is this the house that you live in it?": "RC_RESUMPTIVE", "Is this the house you live in it?": "RC_RESUMPTIVE", "Is this the house where you live in?": "RC_WHERE", "Is this the house that you live?": "RC_PREP" } }
+    }
+  ]
+}

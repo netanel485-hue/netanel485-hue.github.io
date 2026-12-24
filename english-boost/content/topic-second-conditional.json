@@ -1,0 +1,173 @@
+{
+  "id": "second-conditional",
+  "order": 15,
+  "titleHe": "מצב דמיוני: If I had..., I would...",
+  "summaryHe": "איך אומרים \"אם היה לי, הייתי\", ולמה לא \"if I would have\"",
+  "ruleHe": [
+    "כשמדמיינים מצב לא אמיתי, אחרי if בא פועל בעבר, גם אם מדברים על עכשיו: If I had a car, I'd drive to work.",
+    "בחלק שבלי if בא would ואחריו פועל בסיס: She would help us if she had time.",
+    "בעברית \"היה\" או \"הייתי\" מופיעים בשני החלקים. באנגלית would בא רק בחלק שבלי if: If I lived closer, I'd walk.",
+    "עם הפועל be נהוג were בכל הגופים, ובדיבור אומרים גם was: If I were rich, I'd travel more.",
+    "\"הלוואי\" הוא I wish, וגם אחריו בא פועל בעבר: I wish I had more time."
+  ],
+  "examples": [
+    "If I had a car, I'd drive to work.",
+    "She would help us if she had time.",
+    "If I were rich, I'd travel more.",
+    "I wish I had more time."
+  ],
+  "tags": {
+    "SC_WOULD_IF": "would אחרי if",
+    "SC_IF_TENSE": "זמן הפועל אחרי if",
+    "SC_NO_WOULD": "חסר would בחלק שבלי if",
+    "SC_WOULD_FORM": "המבנה עם would",
+    "SC_WISH": "זמן הפועל אחרי wish"
+  },
+  "exercises": [
+    {
+      "id": "sc-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "If I ___ a car, I would drive to work.",
+      "options": ["would have", "had", "have"],
+      "accept": ["had"],
+      "errors": [
+        { "pattern": "^would have$", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if בא פועל בעבר: If I had a car.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "^have$", "tag": "SC_IF_TENSE", "explainHe": "אין לי מכונית, זה דמיוני. לכן אחרי if בא פועל בעבר: If I had a car.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" }
+      ],
+      "modelAnswer": "If I had a car, I would drive to work.",
+      "tests": { "accept": ["had"], "flag": { "would have": "SC_WOULD_IF", "have": "SC_IF_TENSE" } }
+    },
+    {
+      "id": "sc-02",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "If I would know the answer, I would tell you.",
+      "accept": ["if i( only| just)? knew (the answer|it) i( would|'d) (tell|let) you( know| the answer)?", "i( would|'d) (tell|let) you( know)? if i( only)? knew (the answer|it)", "if i( only| just)? knew i( would|'d) tell you( the answer)?", "i( would|'d) tell you( the answer)? if i knew( it)?"],
+      "errors": [
+        { "pattern": "\\bif i( would|'d) (know|knew)\\b", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if בא פועל בעבר: If I knew the answer.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "\\bif i (know|will know)\\b.*( would|'d) tell|( would|'d) tell you if i (know|will know)\\b", "tag": "SC_IF_TENSE", "explainHe": "זה מצב דמיוני, ולכן אחרי if בא פועל בעבר: If I knew the answer.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "\\bif i knew the answer i (will|tell|told|can)\\b|\\bi (will|tell) (tell )?you if i knew\\b", "tag": "SC_NO_WOULD", "explainHe": "במצב דמיוני, בחלק שבלי if בא would: I'd tell you.", "hintHe": "האם החלק שבלי if מראה שהמצב דמיוני?" },
+        { "pattern": "( would|'d) (to tell|told|telling)\\b", "tag": "SC_WOULD_FORM", "explainHe": "אחרי would בא פועל בסיס בלי to: I'd tell you.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "If I knew the answer, I'd tell you.",
+      "tests": { "accept": ["If I knew the answer, I'd tell you.", "I would tell you if I knew the answer"], "flag": { "If I would know the answer, I would tell you": "SC_WOULD_IF", "If I know the answer, I would tell you": "SC_IF_TENSE", "If I knew the answer, I will tell you": "SC_NO_WOULD", "If I knew the answer, I would told you": "SC_WOULD_FORM" } }
+    },
+    {
+      "id": "sc-03",
+      "type": "translate",
+      "promptHe": "אם היה לי כסף עכשיו, הייתי קונה דירה.",
+      "accept": ["if i( just| only)? had( the| some| enough| more| any)? money( now| right now| today| at the moment)? i( would|'d)( now)? (buy|get|purchase|buy myself|get myself) (an apartment|a condo|a place|a flat)( now| right now| today)?", "if i( now|) had( the| some| enough)? money i( would|'d) (buy|get|purchase|buy myself|get myself) (an apartment|a condo|a place|a flat)", "i( would|'d) (buy|get|purchase|buy myself|get myself) (an apartment|a condo|a place|a flat)( now| right now| today)? if i( just| only)? had( the| some| enough| more| any)? money( now| right now| today| at the moment)?", "if (now|right now) i had( the| some| enough)? money i( would|'d) (buy|get|purchase|buy myself|get myself) (an apartment|a condo|a place|a flat)", "(now |right now )if i had( the| some| enough)? money i( would|'d) (buy|get|purchase|buy myself|get myself) (an apartment|a condo|a place|a flat)"],
+      "errors": [
+        { "pattern": "\\bif i( would|'d) have\\b", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if בא פועל בעבר: If I had money.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "\\bif i (have|will have)\\b.*\\bi( would|'d) |\\bi( would|'d) .*\\bif i (have|will have)\\b", "tag": "SC_IF_TENSE", "explainHe": "אין לי כסף עכשיו, זה דמיוני. לכן אחרי if בא פועל בעבר: If I had money.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "\\bif i had\\b.*\\bi (will|bought|buy|was buying|was buy)\\b|\\bi (will buy|bought|was buying)\\b.*\\bif i had\\b", "tag": "SC_NO_WOULD", "explainHe": "\"הייתי קונה\" במצב דמיוני הוא would: I'd buy an apartment.", "hintHe": "איך אומרים \"הייתי קונה\" במצב דמיוני?" },
+        { "pattern": "( would|'d) (to buy|bought|buying)\\b", "tag": "SC_WOULD_FORM", "explainHe": "אחרי would בא פועל בסיס בלי to: I'd buy.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "If I had money now, I'd buy an apartment.",
+      "alternatives": ["I'd buy an apartment if I had the money now."],
+      "tests": { "accept": ["If I had money now, I'd buy an apartment.", "I would buy an apartment if I had money now"], "flag": { "If I would have money now, I would buy an apartment": "SC_WOULD_IF", "If I have money now, I would buy an apartment": "SC_IF_TENSE", "If I had money now, I bought an apartment": "SC_NO_WOULD", "If I had money now, I would to buy an apartment": "SC_WOULD_FORM" } }
+    },
+    {
+      "id": "sc-04",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "If she had more free time, she ___ a course.",
+      "options": ["would take", "will take", "took"],
+      "accept": ["would take"],
+      "errors": [
+        { "pattern": "^will take$", "tag": "SC_NO_WOULD", "explainHe": "if she had מתאר מצב דמיוני, ולכן בחלק שבלי if would: She would take a course.", "hintHe": "כדאי לשים לב לזמן של הפועל אחרי if." },
+        { "pattern": "^took$", "tag": "SC_NO_WOULD", "explainHe": "העבר בא רק אחרי if. בחלק שבלי if בא would: She would take a course.", "hintHe": "הקורס לא קרה באמת." }
+      ],
+      "modelAnswer": "If she had more free time, she would take a course.",
+      "vocab": [{ "en": "take a course", "he": "לעשות קורס" }],
+      "tests": { "accept": ["would take"], "flag": { "will take": "SC_NO_WOULD", "took": "SC_NO_WOULD" } }
+    },
+    {
+      "id": "sc-05",
+      "type": "translate",
+      "promptHe": "במקומך, לא הייתי חותם על החוזה.",
+      "accept": ["(if i (were|was) (you|in your (place|shoes|position))|in your (place|shoes|position)|if it (were|was) me|were i you) i( would not|'d not|'d never| would never) (sign|be signing|have signed) (the|that|this) (contract|agreement)", "i( would not|'d not|'d never| would never) (sign|have signed) (the|that|this) (contract|agreement) (if i (were|was) (you|in your (place|shoes|position))|in your (place|shoes|position)|if it (were|was) me)"],
+      "errors": [
+        { "pattern": "\\bif i( would|'d) (be|have been|been)\\b", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if אומרים were: If I were you.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "\\bif i (am|will be|be)\\b", "tag": "SC_IF_TENSE", "explainHe": "אני לא באמת במקומך, זה דמיוני. לכן אחרי if אומרים were: If I were you.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "\\bi (will not|did not|do not|was not) sign", "tag": "SC_NO_WOULD", "explainHe": "\"לא הייתי חותם\" במצב דמיוני הוא wouldn't: I wouldn't sign.", "hintHe": "האם החלק שבלי if מראה שהמצב דמיוני?" },
+        { "pattern": "\\bwould not (to sign|signed|signing)\\b", "tag": "SC_WOULD_FORM", "explainHe": "אחרי wouldn't בא פועל בסיס בלי to: I wouldn't sign.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "If I were you, I wouldn't sign the contract.",
+      "alternatives": ["I wouldn't sign the contract if I were you."],
+      "vocab": [{ "en": "if I were in your shoes", "he": "אילו הייתי במקומך" }],
+      "tests": { "accept": ["If I were you, I wouldn't sign the contract.", "If I was you, I wouldn't sign the contract"], "flag": { "If I would be you, I wouldn't sign the contract": "SC_WOULD_IF", "If I am you, I wouldn't sign the contract": "SC_IF_TENSE", "If I were you, I won't sign the contract": "SC_NO_WOULD", "If I were you, I wouldn't to sign the contract": "SC_WOULD_FORM" } }
+    },
+    {
+      "id": "sc-06",
+      "type": "rewrite",
+      "promptHe": "המטבח שלנו קטן, והמשפט מתאר מצב דמיוני. לתקן אותו:",
+      "promptEn": "If we had a bigger kitchen, we will cook at home more.",
+      "accept": ["if we( only)? had a (bigger|larger) kitchen we( would|'d) (cook|be cooking) (at home more( often)?|more( often)? at home|more( often)?|at home a lot more)", "we( would|'d) (cook|be cooking) (at home more( often)?|more( often)? at home|more( often)?) if we( only)? had a (bigger|larger) kitchen", "if our kitchen (were|was) (bigger|larger) we( would|'d) cook (at home more( often)?|more( often)? at home)"],
+      "errors": [
+        { "pattern": "\\bif we( would|'d) have\\b", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if בא פועל בעבר: If we had a bigger kitchen.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "\\bif we (have|will have)\\b.*\\bwe( would|'d) |\\bwe( would|'d) .*\\bif we (have|will have)\\b", "tag": "SC_IF_TENSE", "explainHe": "זה מצב דמיוני, ולכן אחרי if בא פועל בעבר: If we had a bigger kitchen.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "\\bif we had\\b.*\\bwe (will|cooked|cook)\\b|\\bwe (will|cooked|cook)\\b.*\\bif we had\\b", "tag": "SC_NO_WOULD", "explainHe": "if we had מתאר מצב דמיוני, ולכן בחלק שבלי if would: We'd cook at home more.", "hintHe": "כדאי לבדוק את החלק שבלי if." },
+        { "pattern": "\\bwe( would|'d) (to cook|cooked|cooking)\\b", "tag": "SC_WOULD_FORM", "explainHe": "אחרי would בא פועל בסיס בלי to: We'd cook.", "hintHe": "באיזו צורה בא הפועל אחרי פועל העזר?" }
+      ],
+      "modelAnswer": "If we had a bigger kitchen, we'd cook at home more.",
+      "tests": { "accept": ["If we had a bigger kitchen, we'd cook at home more.", "We would cook at home more if we had a bigger kitchen"], "flag": { "If we would have a bigger kitchen, we would cook at home more": "SC_WOULD_IF", "If we have a bigger kitchen, we would cook at home more": "SC_IF_TENSE", "If we had a bigger kitchen, we will cook at home more": "SC_NO_WOULD", "If we had a bigger kitchen, we would to cook at home more": "SC_WOULD_FORM" } }
+    },
+    {
+      "id": "sc-07",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "I would call him if I ___ his number.",
+      "options": ["know", "would know", "knew"],
+      "accept": ["knew"],
+      "errors": [
+        { "pattern": "^know$", "tag": "SC_IF_TENSE", "explainHe": "אני לא יודע את המספר, זה דמיוני. לכן אחרי if בא פועל בעבר: if I knew.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "^would know$", "tag": "SC_WOULD_IF", "explainHe": "would כבר מופיע בחלק שבלי if. אחרי if בא פועל בעבר: if I knew.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" }
+      ],
+      "modelAnswer": "I would call him if I knew his number.",
+      "tests": { "accept": ["knew"], "flag": { "know": "SC_IF_TENSE", "would know": "SC_WOULD_IF" } }
+    },
+    {
+      "id": "sc-08",
+      "type": "translate",
+      "promptHe": "מה היית עושה אם היית זוכה בלוטו?",
+      "accept": ["what would you do if you( ever| suddenly)? (won|were to win|hit) (the|a) (lottery|lotto|lottery jackpot|jackpot)", "if you( ever| suddenly)? (won|were to win|hit) (the|a) (lottery|lotto|jackpot) what would you do", "what would you have done if you( had|'d) won the (lottery|lotto)", "if you( had|'d) won the (lottery|lotto) what would you have done"],
+      "errors": [
+        { "pattern": "\\bif you( would|'d) win\\b|\\bif you would won\\b", "tag": "SC_WOULD_IF", "explainHe": "would בא רק בחלק שבלי if. אחרי if בא פועל בעבר: if you won the lottery.", "hintHe": "האם פועל העזר נמצא בחלק הנכון של המשפט?" },
+        { "pattern": "\\bwhat would you do if you (win|will win|winning|are winning)\\b|\\bif you (win|will win)\\b.*\\bwhat would\\b", "tag": "SC_IF_TENSE", "explainHe": "הזכייה דמיונית, ולכן אחרי if בא פועל בעבר: if you won the lottery.", "hintHe": "המצב דמיוני. מה זה משנה בזמן של הפועל?" },
+        { "pattern": "\\bwhat (will|did|do|were) you (do|doing) if you won\\b|\\bif you won\\b.*\\bwhat (will|did|do|were) you\\b", "tag": "SC_NO_WOULD", "explainHe": "\"היית עושה\" במצב דמיוני הוא would: What would you do?", "hintHe": "איך אומרים \"היית עושה\" במצב דמיוני?" },
+        { "pattern": "\\bwhat you would\\b|\\bwould you (to do|did|doing)\\b", "tag": "SC_WOULD_FORM", "explainHe": "בשאלה would בא לפני you, והפועל אחריו בצורת הבסיס: What would you do?", "hintHe": "כדאי לבדוק את סדר המילים ואת צורת הפועל." }
+      ],
+      "modelAnswer": "What would you do if you won the lottery?",
+      "vocab": [{ "en": "win the lottery", "he": "לזכות בלוטו" }],
+      "tests": { "accept": ["What would you do if you won the lottery?", "If you won the lottery, what would you do?"], "flag": { "What would you do if you would win the lottery": "SC_WOULD_IF", "What would you do if you win the lottery": "SC_IF_TENSE", "What did you do if you won the lottery": "SC_NO_WOULD", "What you would do if you won the lottery": "SC_WOULD_FORM" } }
+    },
+    {
+      "id": "sc-09",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I wish I have a bigger apartment.",
+      "accept": ["(i( really| just)? wish (that )?|if only )(i|we)( could have| had) a (bigger|larger) (apartment|place|condo)", "(i( really| just)? wish (that )?|if only )(my|our) (apartment|place) (was|were) (bigger|larger)", "(i( really| just)? wish (that )?|if only )i lived in a (bigger|larger) apartment"],
+      "errors": [
+        { "pattern": "\\bwish (that )?(i|we)( have|( will| would|'d) have) a\\b", "tag": "SC_WISH", "explainHe": "אחרי I wish בא פועל בעבר, גם אם מדברים על עכשיו: I wish I had a bigger apartment.", "hintHe": "גם \"הלוואי\" מתאר מצב לא אמיתי." }
+      ],
+      "modelAnswer": "I wish I had a bigger apartment.",
+      "tests": { "accept": ["I wish I had a bigger apartment.", "I wish that I had a bigger apartment"], "flag": { "I wish I have a bigger apartment": "SC_WISH" } }
+    },
+    {
+      "id": "sc-10",
+      "type": "translate",
+      "promptHe": "הלוואי שידעתי לבשל.",
+      "accept": ["(i( really| just)? wish (that )?|if only )i( only)? (knew how to|could|was able to|were able to) cook"],
+      "errors": [
+        { "pattern": "\\bwish (that )?i( will| would|'d)? (know|can)\\b|\\bif only i (know|can)\\b", "tag": "SC_WISH", "explainHe": "אחרי I wish בא פועל בעבר, גם אם מדברים על עכשיו: I wish I knew how to cook.", "hintHe": "גם \"הלוואי\" מתאר מצב לא אמיתי." }
+      ],
+      "modelAnswer": "I wish I knew how to cook.",
+      "alternatives": ["I wish I could cook."],
+      "vocab": [{ "en": "know how to", "he": "לדעת לעשות משהו" }],
+      "tests": { "accept": ["I wish I knew how to cook.", "I wish I could cook"], "flag": { "I wish I know how to cook": "SC_WISH" } }
+    }
+  ]
+}

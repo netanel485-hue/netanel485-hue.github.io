@@ -20,7 +20,7 @@ const EXS = fs.readdirSync(CONTENT).filter(f => /^topic-.*\.json$/.test(f))
 function step(name) { console.log('▶ ' + name); }
 async function waitServer() {
   for (let i = 0; i < 50; i++) {
-    try { const r = await fetch(URL); if (r.ok) return; } catch (e) {}
+    try { const r = await fetch(URL); await r.text(); if (r.ok) return; } catch (e) {}
     await new Promise(r => setTimeout(r, 100));
   }
   throw new Error('server did not start');
@@ -48,6 +48,7 @@ async function answer(page, ex, text) {
     // בלי רשת חיצונית: הסנכרון בענן נכשל בשקט, והערכה ממשיכה לעבוד במכשיר
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     const page = await ctx.newPage();
+    await page.addInitScript(() => { try { speechSynthesis.speak = u => { window.__said = u.text; }; } catch (e) {} });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     page.on('dialog', d => d.accept());
@@ -60,6 +61,25 @@ async function answer(page, ex, text) {
     assert.equal(await page.locator('#nextTask').count(), 1, 'exactly one primary next step');
     assert.equal(await page.locator('.pick[open]').count(), 0, 'topic list collapsed');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal scroll at 375px');
+
+    step('בדיקת פתיחה: שאלה לכל נושא, ונושא שנענה "לא יודע" הוא השיעור הראשון');
+    await page.click('#nextTask');
+    await page.click('#ago');
+    for (let i = 0; i < files; i++) {
+      await page.getByText(`שאלה ${i + 1} מתוך ${files}`).waitFor();
+      const ex = await currentExercise(page);
+      assert.equal(await page.locator('#live').textContent(), '', 'no feedback during placement');
+      if (i === 4) await page.click('[data-k="-1"]');
+      else await page.locator('[data-k]', { hasText: new RegExp('^\\s*' + ex.tests.accept[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).click();
+    }
+    await page.getByText('מצאנו מאיפה להתחיל').waitFor();
+    assert.equal(await page.locator('.first-topics li').count(), 1);
+    const weakest = (await page.locator('.first-topics li').textContent()).trim();
+    await page.click('#cont');
+    assert.equal((await page.locator('h1').textContent()).trim(), weakest);
+    assert.equal(await page.locator('.kit-hero').isVisible(), false, 'lesson is not covered by the site header');
+    assert.equal(await page.evaluate(() => { const r = document.getElementById('pl-root'); return !r || getComputedStyle(r).display === 'none'; }), true, 'mascot hidden while practicing');
+    await page.click('#exit');
 
     step('כלי פיתוח מוסתרים, גיבוי מוצג');
     await page.click('[data-tab="progress"]');
@@ -86,6 +106,7 @@ async function answer(page, ex, text) {
           assert.ok(await page.locator('.fb.warn .diff .hint, .fb.warn .diff .gap').count() > 0, 'hint marks the problem');
           assert.equal(await page.locator('.fb.warn .diff .ins').count(), 0, 'hint does not reveal the answer');
         }
+        assert.equal(await page.locator('#pl-modal').count(), 0);
         first = false;
       }
       await answer(page, ex, ex.tests.accept[0]);
@@ -154,6 +175,45 @@ async function answer(page, ex, text) {
     await page.click('[data-tab="mistakes"]');
     await page.locator('.mist.st-proving').waitFor();
     assert.match(await page.locator('.mist.st-proving .pill').textContent(), /1\/3/);
+    await page.evaluate(() => localStorage.removeItem('eb.dayOffset'));
+
+    step('העט האדום אצלך: מוצאים, מתקנים, שאלת הבנה, סיכום');
+    const noX = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    await page.evaluate(() => localStorage.setItem('eb.dayOffset', '1')); await page.reload();
+    await page.locator('summary', { hasText: 'לבחור נושא אחר' }).click();
+    await page.click('[data-skill="editor"]');
+    const P1 = JSON.parse(fs.readFileSync(path.join(CONTENT, 'editor.json'), 'utf8')).passages[0];
+    await page.locator('.w[data-w="0"]').first().click();
+    await page.getByText('תקין כאן').waitFor();
+    for (const f of P1.fixes) {
+      if (f.n === 3) await page.click('#ehelp'); else await page.click(`.w[data-w="${f.n}"]`);
+      if (f.n === 1) { await page.click('#echeck'); await page.getByText('עוד לא').waitFor(); }
+      await page.fill('#efix', f.right); await page.click('#echeck');
+    }
+    assert.ok(await noX(), 'editor: no horizontal scroll');
+    await page.click('#eq');
+    await page.click(`[data-o="${P1.answer}"]`); await page.click('#equest');
+    await page.getByText(`${P1.fixes.length - 1} מתוך ${P1.fixes.length} טעויות`).waitFor();
+    await page.click('#done');
+
+    step('הכתבה: ניסיון שגוי מסמן איפה, תיקון מתקבל');
+    await page.locator('summary', { hasText: 'לבחור נושא אחר' }).click();
+    await page.click('[data-skill="dict"]');
+    const models = EXS.map(e => e.modelAnswer);
+    const spoken = () => page.evaluate(() => window.__said);
+    for (let i = 0; i < 4; i++) {
+      const m = await spoken(); assert.ok(models.includes(m), 'spoken sentence is a model answer: ' + m);
+      if (i === 0) {
+        await page.fill('#dans', 'xx ' + m.split(' ').slice(1).join(' ')); await page.click('#dcheck');
+        await page.locator('.fb.warn .hint').waitFor(); assert.equal(await page.locator('.fb.warn .ins').count(), 0);
+      }
+      await page.fill('#dans', m.toLowerCase().replace(/[.?!]$/, '')); await page.click('#dcheck');
+      await page.locator('.fb.ok').waitFor(); await page.click('#dnext');
+    }
+    await page.getByText('4 מתוך 4 משפטים').waitFor();
+    await page.click('#done');
+    const ex2 = JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).extra;
+    assert.deepEqual(ex2.map(x => [x.kind, x.correct, x.total]), [['editor', P1.fixes.length - 1, P1.fixes.length], ['dict', 4, 4]]);
     await page.evaluate(() => localStorage.removeItem('eb.dayOffset'));
 
     step('נתונים מגרסה חדשה יותר לא נדרסים');

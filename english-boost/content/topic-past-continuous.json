@@ -1,0 +1,168 @@
+{
+  "id": "past-continuous",
+  "order": 11,
+  "titleHe": "עבר מתמשך ו-used to",
+  "summaryHe": "מה היה באמצע, מה קטע אותו, ואיך אומרים \"הייתי הולך\"",
+  "ruleHe": [
+    "בעברית \"ישנתי\" מתאר גם פעולה שנגמרה וגם פעולה שהייתה באמצע. באנגלית, למה שהיה באמצע משתמשים ב-was או were עם ‎-ing: I was sleeping.",
+    "פעולה קצרה שקרתה באמצע באה בעבר פשוט, הרבה פעמים אחרי when: I was sleeping when you called.",
+    "לפני הפעולה הארוכה אפשר לשים while, כלומר \"בזמן ש...\": While I was driving, it started to rain.",
+    "\"הייתי הולך\" כהרגל שנגמר הוא לא was אלא used to עם פועל בסיס: I used to walk to work.",
+    "בשלילה didn't כבר מסמן עבר, ולכן כותבים use בלי d: I didn't use to like coffee."
+  ],
+  "examples": [
+    "I was sleeping when you called.",
+    "While I was driving, it started to rain.",
+    "I used to walk to work.",
+    "She didn't use to like coffee."
+  ],
+  "tags": {
+    "PC_SIMPLE": "עבר פשוט לפעולה שהייתה באמצע",
+    "PC_FORM": "מבנה העבר המתמשך",
+    "PC_WAS_WERE": "בחירה בין was ל-were",
+    "PC_SHORT_ACTION": "עבר מתמשך לפעולה קצרה",
+    "USED_TO_WAS": "was להרגל מהעבר",
+    "USED_TO_FORM": "הצורה של used to"
+  },
+  "exercises": [
+    {
+      "id": "pc-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "Sorry I didn't answer. I ___ when you called.",
+      "options": ["drove", "was driving", "was drive"],
+      "accept": ["was driving"],
+      "errors": [
+        { "pattern": "^drove$", "tag": "PC_SIMPLE", "explainHe": "הנהיגה הייתה באמצע כשהטלפון צלצל, ולכן עבר מתמשך: I was driving.", "hintHe": "הנהיגה כבר התחילה ועוד לא נגמרה כשהתקשרו." },
+        { "pattern": "^was drive$", "tag": "PC_FORM", "explainHe": "אחרי was הפועל מקבל ‎-ing: I was driving.", "hintHe": "פעולה באמצע בנויה משני חלקים. האם שניהם כאן, ובצורה הנכונה?" }
+      ],
+      "modelAnswer": "Sorry I didn't answer. I was driving when you called.",
+      "tests": { "accept": ["was driving"], "flag": { "drove": "PC_SIMPLE", "was drive": "PC_FORM" } }
+    },
+    {
+      "id": "pc-02",
+      "type": "translate",
+      "promptHe": "ישנתי כשהתקשרת.",
+      "accept": ["i was (still |already |just )?(sleeping|asleep|fast asleep|sound asleep|napping|taking a nap) (when|at the time|the moment) you (called|phoned|rang)( me)?", "when you (called|phoned|rang)( me)? i was (still |already |just )?(sleeping|asleep|fast asleep|sound asleep|napping|taking a nap)", "you (called|phoned)( me)? (while|when) i was (sleeping|asleep)"],
+      "errors": [
+        { "pattern": "\\bi slept\\b", "tag": "PC_SIMPLE", "explainHe": "השינה הייתה באמצע כשהטלפון צלצל, ולכן עבר מתמשך: I was sleeping.", "hintHe": "מה כבר קרה באותו רגע, ועוד לא נגמר?" },
+        { "pattern": "\\bi (was|were) (sleep|slept)\\b|\\bi sleeping\\b", "tag": "PC_FORM", "explainHe": "צריך גם was וגם ‎-ing: I was sleeping.", "hintHe": "פעולה באמצע בנויה משני חלקים. האם שניהם כאן, ובצורה הנכונה?" },
+        { "pattern": "\\bi were\\b", "tag": "PC_WAS_WERE", "explainHe": "עם I אומרים was: I was sleeping.", "hintHe": "האם פועל העזר מתאים לנושא המשפט?" }
+      ],
+      "modelAnswer": "I was sleeping when you called.",
+      "alternatives": ["I was asleep when you called."],
+      "vocab": [{ "en": "fast asleep", "he": "ישן שינה עמוקה" }],
+      "tests": { "accept": ["I was sleeping when you called.", "When you called me, I was asleep"], "flag": { "I slept when you called": "PC_SIMPLE", "I was sleep when you called": "PC_FORM", "I were sleeping when you called": "PC_WAS_WERE" } }
+    },
+    {
+      "id": "pc-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "While we was waiting for the train, it started to snow.",
+      "accept": ["(while|when|as) we (were waiting|waited) for the train it (started|began) (to snow|snowing)", "it (started|began) (to snow|snowing) (while|when|as) we (were waiting|waited) for the train", "we were waiting for the train when it (started|began) (to snow|snowing)", "while waiting for the train it (started|began) (to snow|snowing)"],
+      "errors": [
+        { "pattern": "\\bwe was\\b", "tag": "PC_WAS_WERE", "explainHe": "עם we, you ו-they אומרים were: We were waiting.", "hintHe": "כדאי לבדוק אם הפועל מתאים ל-we." },
+        { "pattern": "\\bwe (were )?wait\\b|\\bwe waiting\\b", "tag": "PC_FORM", "explainHe": "צריך גם were וגם ‎-ing: We were waiting.", "hintHe": "פעולה באמצע בנויה משני חלקים. האם שניהם כאן, ובצורה הנכונה?" }
+      ],
+      "modelAnswer": "While we were waiting for the train, it started to snow.",
+      "tests": { "accept": ["While we were waiting for the train, it started to snow.", "It started snowing while we were waiting for the train"], "flag": { "While we was waiting for the train, it started to snow": "PC_WAS_WERE", "While we were wait for the train, it started to snow": "PC_FORM" } }
+    },
+    {
+      "id": "pc-04",
+      "type": "translate",
+      "promptHe": "הם עדיין עבדו כשיצאתי מהמשרד.",
+      "accept": ["they (were still|still were) (working|at work) (when|as|by the time|at the time|the moment) i (left|was leaving|walked out of|went out of|got out of|came out of|stepped out of|exited) (the|my) office", "(when|as|by the time|at the time|the moment) i (left|was leaving|walked out of|went out of|got out of|came out of|stepped out of|exited) (the|my) office they (were still|still were) (working|at work)", "i left the office while they were still working"],
+      "errors": [
+        { "pattern": "\\bthey was\\b", "tag": "PC_WAS_WERE", "explainHe": "עם they אומרים were: They were still working.", "hintHe": "האם פועל העזר מתאים לנושא המשפט?" },
+        { "pattern": "\\bthey still worked\\b|\\bthey worked( still)? when\\b", "tag": "PC_SIMPLE", "explainHe": "העבודה עוד הייתה באמצע, ולכן עבר מתמשך: They were still working.", "hintHe": "\"עדיין\" אומר שהפעולה הייתה באמצע." },
+        { "pattern": "\\bwere (still )?(work|worked)\\b|\\bthey still (working|were work)\\b", "tag": "PC_FORM", "explainHe": "צריך גם were וגם ‎-ing: They were still working.", "hintHe": "פעולה באמצע בנויה משני חלקים. האם שניהם כאן, ובצורה הנכונה?" }
+      ],
+      "modelAnswer": "They were still working when I left the office.",
+      "tests": { "accept": ["They were still working when I left the office.", "When I left the office, they were still working"], "flag": { "They was still working when I left the office": "PC_WAS_WERE", "They still worked when I left the office": "PC_SIMPLE", "They still working when I left the office": "PC_FORM" } }
+    },
+    {
+      "id": "pc-05",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "We were watching a movie when the power ___ out.",
+      "options": ["went", "was going", "was went"],
+      "accept": ["went"],
+      "errors": [
+        { "pattern": "^was going$", "tag": "PC_SHORT_ACTION", "explainHe": "הפסקת החשמל קרתה ברגע אחד באמצע הסרט, ולכן עבר פשוט: The power went out.", "hintHe": "מה היה ארוך, ומה קרה ברגע אחד?" },
+        { "pattern": "^was went$", "tag": "PC_FORM", "explainHe": "went כבר בעבר, ולכן לא מוסיפים לפניו was: The power went out.", "hintHe": "מספיק לסמן עבר פעם אחת." }
+      ],
+      "modelAnswer": "We were watching a movie when the power went out.",
+      "vocab": [{ "en": "the power went out", "he": "הייתה הפסקת חשמל" }],
+      "tests": { "accept": ["went"], "flag": { "was going": "PC_SHORT_ACTION", "was went": "PC_FORM" } }
+    },
+    {
+      "id": "pc-06",
+      "type": "translate",
+      "promptHe": "פעם הייתי הולך לעבודה ברגל.",
+      "accept": ["((in the past|back then|at one time|once|years ago|before) )?i used to (always )?(walk|go on foot|go by foot|go walking) to (work|the office|my job)( in the past| back then| before| by foot| on foot)?", "((in the past|back then|at one time|once|years ago) )?i used to (go|get) to work (on foot|by foot|by walking)( in the past| back then)?", "(in the past|back then) i (would walk|walked|would always walk|always walked) to work", "i would walk to work (in the past|back then)"],
+      "errors": [
+        { "pattern": "\\bi was (walk|walking|go|going)\\b|\\bi was used to (walk|go)\\b", "tag": "USED_TO_WAS", "explainHe": "זה הרגל שנגמר, לא פעולה שהייתה באמצע, ולכן used to: I used to walk to work.", "hintHe": "כאן \"הייתי\" מתאר הרגל, לא פעולה באמצע." },
+        { "pattern": "\\bi use to\\b|\\bi used to (walking|going|walked|went)\\b|\\bi used (walk|go)\\b", "tag": "USED_TO_FORM", "explainHe": "המבנה הוא used to ואחריו פועל בסיס: I used to walk.", "hintHe": "הרעיון נכון. כדאי לבדוק את הכתיב ואת הפועל שאחריו." }
+      ],
+      "modelAnswer": "I used to walk to work.",
+      "alternatives": ["I used to go to work on foot."],
+      "vocab": [{ "en": "on foot", "he": "ברגל" }],
+      "tests": { "accept": ["I used to walk to work.", "In the past, I used to go to work on foot"], "flag": { "In the past I was walking to work": "USED_TO_WAS", "I use to walk to work": "USED_TO_FORM" } }
+    },
+    {
+      "id": "pc-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "When I was a kid, I was playing outside every day.",
+      "accept": ["(when i was (a kid|a child|little|young|a little kid)|as a (kid|child)) (i (used to play|played|would play|always played|used to always play) (outside|outdoors) every ?day|every day i (used to play|played|would play) (outside|outdoors))", "i (used to play|played|would play|always played) (outside|outdoors) every ?day (when i was (a kid|a child|little|young)|as a (kid|child))"],
+      "errors": [
+        { "pattern": "\\bi was (playing|play)\\b|\\bi was used to play\\b", "tag": "USED_TO_WAS", "explainHe": "every day מראה שזה הרגל, ולא פעולה שהייתה באמצע: I used to play outside.", "hintHe": "every day מתאר הרגל." },
+        { "pattern": "\\bi use to\\b|\\bi used to (playing|played)\\b|\\bi used play\\b", "tag": "USED_TO_FORM", "explainHe": "המבנה הוא used to ואחריו פועל בסיס: I used to play.", "hintHe": "הרעיון נכון. כדאי לבדוק את הכתיב ואת הפועל שאחריו." }
+      ],
+      "modelAnswer": "When I was a kid, I used to play outside every day.",
+      "alternatives": ["When I was a kid, I played outside every day."],
+      "tests": { "accept": ["When I was a kid, I used to play outside every day.", "When I was a kid I played outside every day"], "flag": { "When I was a kid, I was playing outside every day": "USED_TO_WAS", "When I was a kid, I used to playing outside every day": "USED_TO_FORM" } }
+    },
+    {
+      "id": "pc-08",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "I was cutting my finger while I was making a salad.",
+      "accept": ["i( accidentally)? cut my finger( accidentally)? ((while|when|as) i (was making|was preparing|made)|while making|while preparing|making|preparing) (a|the|some) salad", "((while|when|as) i was (making|preparing)|while (making|preparing)) (a|the|some) salad i( accidentally)? cut my finger", "i was (making|preparing) (a|the|some) salad when i( accidentally)? cut my finger", "i was (making|preparing) (a|the|some) salad and( i)?( accidentally)? cut my finger"],
+      "errors": [
+        { "pattern": "\\bwas (accidentally )?cutting my finger\\b", "tag": "PC_SHORT_ACTION", "explainHe": "החתך קרה ברגע אחד באמצע הכנת הסלט, ולכן עבר פשוט: I cut my finger.", "hintHe": "מה היה ארוך, ומה קרה ברגע אחד?" },
+        { "pattern": "\\bwas (make|made)\\b|\\bi making\\b", "tag": "PC_FORM", "explainHe": "צריך גם was וגם ‎-ing: I was making a salad.", "hintHe": "פעולה באמצע בנויה משני חלקים. האם שניהם כאן, ובצורה הנכונה?" }
+      ],
+      "modelAnswer": "I cut my finger while I was making a salad.",
+      "tests": { "accept": ["I cut my finger while I was making a salad.", "I was making a salad when I cut my finger"], "flag": { "I was cutting my finger while I was making a salad": "PC_SHORT_ACTION", "I cut my finger while I was make a salad": "PC_FORM" } }
+    },
+    {
+      "id": "pc-09",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "My sister ___ smoke, but she quit last year.",
+      "options": ["was", "use to", "used to"],
+      "accept": ["used to"],
+      "errors": [
+        { "pattern": "^was$", "tag": "USED_TO_WAS", "explainHe": "זה הרגל שנגמר, ולכן used to ולא was: She used to smoke.", "hintHe": "זה הרגל שהיה ונגמר." },
+        { "pattern": "^use to$", "tag": "USED_TO_FORM", "explainHe": "במשפט חיובי כותבים used עם d: She used to smoke.", "hintHe": "כדאי לשים לב לכתיב." }
+      ],
+      "modelAnswer": "My sister used to smoke, but she quit last year.",
+      "tests": { "accept": ["used to"], "flag": { "was": "USED_TO_WAS", "use to": "USED_TO_FORM" } }
+    },
+    {
+      "id": "pc-10",
+      "type": "translate",
+      "promptHe": "פעם היא לא הייתה שותה קפה.",
+      "accept": ["((in the past|back then|once|at one time|before) )?she (did not use to|never used to|used to not|used not to) (drink|have) (any )?coffee( in the past| back then| before)?", "(in the past|back then|before) she ((did not|would not|would never) drink|never drank) (any )?coffee", "she (did not drink|never drank|would not drink|would never drink) (any )?coffee (in the past|back then|before)"],
+      "errors": [
+        { "pattern": "\\b(was|were) not (drink|drinking)\\b|\\bwas not used to drink\\b|\\bwas never drinking\\b", "tag": "USED_TO_WAS", "explainHe": "זה הרגל מהעבר, ולכן צריך did ולא was: She didn't use to drink coffee.", "hintHe": "כאן \"הייתה\" מתאר הרגל, לא פעולה באמצע." },
+        { "pattern": "\\bdid not used\\b|\\bdid not use (drink|to (drinking|drank))\\b|\\bused to do not\\b|\\bdo(es)? not used? to\\b", "tag": "USED_TO_FORM", "explainHe": "didn't כבר מסמן עבר, ולכן כותבים use בלי d: She didn't use to drink coffee.", "hintHe": "סימן העבר צריך להופיע רק פעם אחת." }
+      ],
+      "modelAnswer": "She didn't use to drink coffee.",
+      "alternatives": ["She never used to drink coffee."],
+      "tests": { "accept": ["She didn't use to drink coffee.", "She never used to drink coffee"], "flag": { "In the past she wasn't drinking coffee": "USED_TO_WAS", "She didn't used to drink coffee": "USED_TO_FORM" } }
+    }
+  ]
+}

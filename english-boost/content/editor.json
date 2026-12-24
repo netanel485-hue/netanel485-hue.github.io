@@ -1,0 +1,901 @@
+{
+ "passages": [
+  {
+   "id": "ed-01",
+   "titleHe": "מייל למנהלת",
+   "introHe": "נועה רוצה להתייעץ עם מאיה לגבי הצעד הבא בעבודה.",
+   "level": 1,
+   "text": "Hi Maya,\nI [[1]] on the support team since 2019, and I still enjoy it. Now I'm interested in training new employees. You used to do that job, so I'd love [[2]] from you. Could we meet for half an hour? I'm free [[3]] after lunch.\nThanks,\nNoa",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "am working",
+     "right": "have worked",
+     "accept": [
+      "have (worked|been working|been)"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "PP_SINCE_TENSE",
+     "explainHe": "פעולה שהתחילה ב-2019 ונמשכת עד היום מקבלת present perfect, לא הווה: I have worked here since 2019."
+    },
+    {
+     "n": 2,
+     "wrong": "some advices",
+     "right": "some advice",
+     "accept": [
+      "(to (get|hear|have) )?(some |a little |a bit of |a little bit of |a lot of )?(more )?(good |helpful |honest |practical )?advice",
+      "(a piece|a few pieces|some pieces|a word|a few words|some words) of advice"
+     ],
+     "topic": "countable-uncountable",
+     "tag": "UNC_PLURAL",
+     "explainHe": "המילה advice לא ספירה באנגלית, ולכן אין לה צורת רבים: some advice."
+    },
+    {
+     "n": 3,
+     "wrong": "in Tuesday",
+     "right": "on Tuesday",
+     "accept": [
+      "(on |this |next |on this )?tuesday"
+     ],
+     "topic": "prepositions",
+     "tag": "PREP_TIME",
+     "explainHe": "לפני יום בשבוע בא on, ובשפה יומיומית אפשר גם בלי מילת יחס: on Tuesday."
+    }
+   ],
+   "questionHe": "למה נועה פונה דווקא למאיה?",
+   "options": [
+    "מאיה עשתה בעבר את התפקיד שמעניין את נועה",
+    "מאיה מחפשת עובדים חדשים לצוות התמיכה",
+    "מאיה ביקשה מנועה להיפגש אחרי הצהריים"
+   ],
+   "answer": 0,
+   "questionWhyHe": "נועה כותבת על תפקיד ההדרכה: You used to do that job."
+  },
+  {
+   "id": "ed-02",
+   "titleHe": "הודעה לדן",
+   "introHe": "הודעה קצרה לפני ארוחת ערב בבית.",
+   "level": 1,
+   "text": "Hey Dan! We're out of milk and bread, and the stores close early tonight. Don't worry, [[1]] some on my way home. Please start cooking the pasta [[2]] the office. It's a twenty-minute drive. My sister is joining us for dinner, but she might be late, so let's not [[3]].",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "I buy",
+     "right": "I'll buy",
+     "accept": [
+      "i (will|am going to|am gonna|can) (buy|get|grab|pick up)",
+      "i am (buying|getting|grabbing|picking up)"
+     ],
+     "topic": "future",
+     "tag": "FUT_PRESENT_FOR_FUTURE",
+     "explainHe": "החלטה או הבטחה לגבי העתיד באה עם will, לא בהווה פשוט: I'll buy some."
+    },
+    {
+     "n": 2,
+     "wrong": "when I will leave",
+     "right": "when I leave",
+     "accept": [
+      "(right |just )?(when|once|as soon as|after|as|before) i (leave|have left|am leaving)"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "CLAUSE_WILL",
+     "explainHe": "אחרי when באים בהווה גם כשמדובר בעתיד: when I leave."
+    },
+    {
+     "n": 3,
+     "wrong": "wait to her",
+     "right": "wait for her",
+     "accept": [
+      "wait (up )?for her"
+     ],
+     "topic": "prepositions",
+     "tag": "PREP_VERB",
+     "explainHe": "בעברית מחכים \"ל\", אבל באנגלית הפועל wait בא עם for: wait for her."
+    }
+   ],
+   "questionHe": "מה דן מתבקש לעשות?",
+   "options": [
+    "לקנות לחם וחלב לפני שהחנויות נסגרות",
+    "להתחיל לבשל פסטה עוד לפני שכולם מגיעים",
+    "לחכות לאחות ורק אז להתחיל לאכול"
+   ],
+   "answer": 1,
+   "questionWhyHe": "הבקשה אליו היא Please start cooking the pasta, ואת הקניות יעשה מי ששלח את ההודעה."
+  },
+  {
+   "id": "ed-03",
+   "titleHe": "ביקורת על מסעדה",
+   "introHe": "ביקורת באינטרנט אחרי ארוחת יום הולדת.",
+   "level": 1,
+   "text": "We [[1]] here last Friday for my husband's birthday. Every dish [[2]] with a small salad, and the portions were huge. The waiter was kind and patient with our kids. However, we waited [[3]] for a table, even though we had a reservation. The food was worth it, but next time we'll choose a quieter evening.",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "have eaten",
+     "right": "ate",
+     "accept": [
+      "ate( dinner| lunch)?",
+      "had (dinner|lunch|a meal)",
+      "dined",
+      "came",
+      "were"
+     ],
+     "topic": "past-vs-present-perfect",
+     "tag": "PAST_WITH_PP_TIME",
+     "explainHe": "עם זמן מוגדר בעבר כמו last Friday משתמשים ב-past simple: We ate here last Friday."
+    },
+    {
+     "n": 2,
+     "wrong": "come",
+     "right": "comes",
+     "accept": [
+      "(always )?(comes|came)",
+      "(is|was) served"
+     ],
+     "topic": "subject-verb",
+     "tag": "SV_MISSING_S",
+     "explainHe": "אחרי every הנושא הוא יחיד, ולכן הפועל מקבל s: Every dish comes."
+    },
+    {
+     "n": 3,
+     "wrong": "a hour",
+     "right": "an hour",
+     "accept": [
+      "(for )?((about|almost|nearly|around|over|at least|more than) )?(an|one)( whole| entire| full)? hour",
+      "(for )?(a|one) (whole|full) hour"
+     ],
+     "topic": "articles",
+     "tag": "ART_A_AN",
+     "explainHe": "האות h במילה hour לא נשמעת, ולכן המילה מתחילה בצליל של תנועה ומקבלת an: an hour."
+    }
+   ],
+   "questionHe": "מה לא היה בסדר בביקור?",
+   "options": [
+    "המנות היו קטנות מדי",
+    "למלצר לא הייתה סבלנות לילדים",
+    "ההזמנה מראש לא חסכה את ההמתנה"
+   ],
+   "answer": 2,
+   "questionWhyHe": "הם חיכו לשולחן למרות ההזמנה: even though we had a reservation."
+  },
+  {
+   "id": "ed-04",
+   "titleHe": "הודעה לשכנה",
+   "introHe": "רון מדירה 6 כותב בשעה מאוחרת.",
+   "level": 1,
+   "text": "Hi, it's Ron from apartment 6. Sorry to bother you so late, but water [[1]] through our bathroom ceiling right now. I think it's from your washing machine. Could you please turn it off? Also, do you know where [[2]]? So far there isn't [[3]], but I'm worried about the wooden floor in the hallway.",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "comes",
+     "right": "is coming",
+     "accept": [
+      "(is|'s) (now |actually )?(coming|leaking|dripping|running|pouring|flowing)( in| down)?"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "PRESENT_FOR_NOW",
+     "explainHe": "משהו שקורה ברגע זה מקבל present continuous: Water is coming through."
+    },
+    {
+     "n": 2,
+     "wrong": "is the main valve",
+     "right": "the main valve is",
+     "accept": [
+      "the main (water |shutoff |shut-off )?valve is( located)?"
+     ],
+     "topic": "questions",
+     "tag": "IQ_ORDER",
+     "explainHe": "בשאלה עקיפה, אחרי do you know where, הסדר הוא כמו במשפט רגיל: where the main valve is."
+    },
+    {
+     "n": 3,
+     "wrong": "many damage",
+     "right": "much damage",
+     "accept": [
+      "((too|that|very|so) )?much damage",
+      "(a lot of|lots of|any|any real|any serious|a great deal of) damage"
+     ],
+     "topic": "countable-uncountable",
+     "tag": "UNC_MUCH_MANY",
+     "explainHe": "המילה damage לא ספירה, ולכן אומרים much ולא many: much damage."
+    }
+   ],
+   "questionHe": "איפה כנראה גרה השכנה?",
+   "options": [
+    "בקומה שמתחת לרון",
+    "בקומה שמעל רון",
+    "בדירה שממול לרון"
+   ],
+   "answer": 1,
+   "questionWhyHe": "המים מגיעים דרך התקרה, כנראה ממכונת הכביסה שלה: through our bathroom ceiling."
+  },
+  {
+   "id": "ed-05",
+   "titleHe": "פתק למי ששומר על הכלבה",
+   "introHe": "הוראות קצרות לסוף שבוע עם קוקו.",
+   "level": 1,
+   "text": "Thank you for looking after Coco this weekend! Her meals are at 7 a.m. and 6 p.m. every day. She [[1]] dry food, so please mix it with some chicken. She also needs [[2]] each evening before dinner. If she [[3]] at night, don't open the door. It's only for attention, and it never lasts long.",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "don't like",
+     "right": "doesn't like",
+     "accept": [
+      "does not (really |usually )?(like|eat|enjoy|love|want)",
+      "(hates|dislikes)",
+      "(will not (eat|touch)|cannot (eat|have|stand))"
+     ],
+     "topic": "subject-verb",
+     "tag": "SV_DOES",
+     "explainHe": "בגוף שלישי יחיד השלילה היא doesn't ולא don't: She doesn't like it."
+    },
+    {
+     "n": 2,
+     "wrong": "long walk",
+     "right": "a long walk",
+     "accept": [
+      "(a|one)( nice| good)? long walk",
+      "(some )?long walks",
+      "to (take|go on|go for|have|get) a long walk"
+     ],
+     "topic": "articles",
+     "tag": "ART_MISSING_A",
+     "explainHe": "לפני שם עצם ספיר ביחיד צריך a, גם כשיש תואר באמצע: a long walk."
+    },
+    {
+     "n": 3,
+     "wrong": "will bark",
+     "right": "barks",
+     "accept": [
+      "(barks|is barking|'s barking)",
+      "(starts|begins) (barking|to bark)",
+      "should (start to )?bark"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "CLAUSE_WILL",
+     "explainHe": "אחרי if באים בהווה גם כשמדובר בעתיד: If she barks."
+    }
+   ],
+   "questionHe": "מה לעשות אם קוקו נובחת בלילה?",
+   "options": [
+    "לצאת איתה לטיול קצר",
+    "לתת לה קצת עוף",
+    "לא להגיב, זה יעבור מהר"
+   ],
+   "answer": 2,
+   "questionWhyHe": "הבקשה היא לא לפתוח את הדלת, כי הנביחות נפסקות מהר: it never lasts long."
+  },
+  {
+   "id": "ed-06",
+   "titleHe": "מכתב פנייה למשרה",
+   "introHe": "תמר מגישה מועמדות לניהול משרד במרפאה.",
+   "level": 2,
+   "text": "Dear Ms. Carter,\nI am writing to apply for the office manager position at your clinic. I have managed a busy dental office [[1]]. The people on my team [[2]] from five different countries, so I know how to explain things clearly. Last year, I [[3]] a new scheduling system, and our average waiting time dropped by a third. I am especially [[4]] in your plan to open a second location.\nSincerely,\nTamar Levi",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "since six years",
+     "right": "for six years",
+     "accept": [
+      "for (about |over |almost |nearly |more than |around |(the |these )?(past |last ))?six years( now)?",
+      "(over|during|in) the (past|last) six years"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "SINCE_FOR",
+     "explainHe": "לפני משך זמן בא for, ואילו since בא לפני נקודת התחלה: for six years."
+    },
+    {
+     "n": 2,
+     "wrong": "is",
+     "right": "are",
+     "accept": [
+      "(all )?(are|come)( all| originally)?",
+      "(were|came)"
+     ],
+     "topic": "subject-verb",
+     "tag": "SV_PLURAL_VERB",
+     "explainHe": "הנושא הוא people, וזו מילה ברבים באנגלית: The people on my team are."
+    },
+    {
+     "n": 3,
+     "wrong": "have introduced",
+     "right": "introduced",
+     "accept": [
+      "(also |successfully )?(introduced|launched|implemented|created|started|set up|brought in|installed|built|developed|designed)",
+      "helped (to )?(introduce|launch|implement|create|set up|build|develop|design)"
+     ],
+     "topic": "past-vs-present-perfect",
+     "tag": "PAST_WITH_PP_TIME",
+     "explainHe": "כשמציינים מתי זה קרה, כמו last year, משתמשים ב-past simple: Last year, I introduced it."
+    },
+    {
+     "n": 4,
+     "wrong": "interesting",
+     "right": "interested",
+     "accept": [
+      "interested"
+     ],
+     "topic": "prepositions",
+     "tag": "ADJ_ED_ING",
+     "explainHe": "מי שמרגיש עניין הוא interested, והדבר שמעורר עניין הוא interesting: I am interested in your plan."
+    }
+   ],
+   "questionHe": "מה אפשר להבין על המרפאה של גברת קרטר?",
+   "options": [
+    "היא מעסיקה אנשים מחמש מדינות",
+    "היא מתכננת להתרחב",
+    "היא קיצרה את זמני ההמתנה שלה"
+   ],
+   "answer": 1,
+   "questionWhyHe": "במכתב מוזכרת תוכנית לפתוח סניף נוסף: your plan to open a second location."
+  },
+  {
+   "id": "ed-07",
+   "titleHe": "מייל מהחופשה",
+   "introHe": "יעל כותבת להורים מהלילה הראשון בחוץ לארץ.",
+   "level": 2,
+   "text": "Hi Mom and Dad,\nOur flight left three hours late, so when we [[1]] the hotel, it was almost midnight. The woman at the front desk was very kind, and she even made us sandwiches! Our room is tiny but clean, and the hotel is right next to [[2]]. Tomorrow we [[3]] explore the old part of the city with a local guide. Dad, how [[4]] feeling after your surgery? Give the cat a hug from us.\nLove,\nYael",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "arrived to",
+     "right": "arrived at",
+     "accept": [
+      "(finally )?(arrived at|got to|reached|came to|made it to|(checked|got) (into|in to))"
+     ],
+     "topic": "prepositions",
+     "tag": "PREP_PLACE",
+     "explainHe": "הפועל arrive לא בא עם to. למקום מסוים כמו מלון אומרים arrive at: We arrived at the hotel."
+    },
+    {
+     "n": 2,
+     "wrong": "train station",
+     "right": "the train station",
+     "accept": [
+      "(the|a)( main| central| local| city's main| big| busy| small)? train station",
+      "the station"
+     ],
+     "topic": "articles",
+     "tag": "ART_MISSING_THE",
+     "explainHe": "שם עצם ספיר ביחיד לא יכול לעמוד לבד, וכאן מדובר בתחנה מסוימת: next to the train station."
+    },
+    {
+     "n": 3,
+     "wrong": "going to",
+     "right": "are going to",
+     "accept": [
+      "are (also |finally )?going to",
+      "will",
+      "(plan|want|hope) to",
+      "are (planning|hoping) to"
+     ],
+     "topic": "future",
+     "tag": "FUT_GOING_FORM",
+     "explainHe": "לפני going to חייבים לשים am, is או are: We are going to explore."
+    },
+    {
+     "n": 4,
+     "wrong": "you are",
+     "right": "are you",
+     "accept": [
+      "are you( now)?",
+      "have you been"
+     ],
+     "topic": "questions",
+     "tag": "Q_ORDER",
+     "explainHe": "בשאלה פועל העזר בא לפני הנושא: How are you feeling?"
+    }
+   ],
+   "questionHe": "איך התייחסה אליהם פקידת הקבלה?",
+   "options": [
+    "היא עזרה להם מעבר למה שנדרש ממנה",
+    "היא התלוננה שהם הגיעו מאוחר",
+    "היא הציעה להם חדר גדול יותר"
+   ],
+   "answer": 0,
+   "questionWhyHe": "היא הייתה אדיבה והכינה להם אוכל בשעה מאוחרת: she even made us sandwiches."
+  },
+  {
+   "id": "ed-08",
+   "titleHe": "הארנק שנשאר באוטובוס",
+   "introHe": "סיפור קצר על אבדה ומציאה.",
+   "level": 2,
+   "text": "Somebody left a wallet on the bus [[1]], and I picked it up. There was no phone number inside, only some cash and a library card. I [[2]] what to do, so I went to the library. The librarian looked at the card and asked me where [[3]]. Then she smiled and called her grandfather. The wallet was his! He came right away and bought me lunch. Now we're friends, and we usually [[4]] coffee together on Fridays.",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "two months before",
+     "right": "two months ago",
+     "accept": [
+      "(about |around |almost |just |over )?(two|a couple of|a couple) months ago",
+      "two months back"
+     ],
+     "topic": "past-vs-present-perfect",
+     "tag": "AGO_BEFORE",
+     "explainHe": "כשסופרים זמן אחורה מהיום אומרים ago ולא before: two months ago."
+    },
+    {
+     "n": 2,
+     "wrong": "didn't knew",
+     "right": "didn't know",
+     "accept": [
+      "(really )?did not (really |quite |exactly )?know( exactly)?",
+      "(was not|was not really) sure( about)?",
+      "had no idea"
+     ],
+     "topic": "past-vs-present-perfect",
+     "tag": "PAST_FORM",
+     "explainHe": "אחרי didn't הפועל חוזר לצורת הבסיס, כי העבר כבר נמצא ב-did: I didn't know."
+    },
+    {
+     "n": 3,
+     "wrong": "did I find it",
+     "right": "I found it",
+     "accept": [
+      "i( had|'d)? found (it|the wallet)"
+     ],
+     "topic": "questions",
+     "tag": "IQ_ORDER",
+     "explainHe": "בשאלה עקיפה אין did ואין היפוך סדר: She asked me where I found it."
+    },
+    {
+     "n": 4,
+     "wrong": "are having",
+     "right": "have",
+     "accept": [
+      "(have|drink|get|grab|meet for|go for|go out for|enjoy)( a| some)?"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "CONTINUOUS_FOR_HABIT",
+     "explainHe": "הרגל קבוע, במיוחד עם usually, מקבל present simple: We usually have coffee."
+    }
+   ],
+   "questionHe": "למה הספרנית חייכה?",
+   "options": [
+    "היא שמחה שהיה כסף בארנק",
+    "היא הכירה את הכותב מביקור קודם",
+    "היא הבינה שהארנק שייך לסבא שלה"
+   ],
+   "answer": 2,
+   "questionWhyHe": "אחרי שהסתכלה בכרטיס היא התקשרה לסבא שלה, והארנק היה שלו: The wallet was his!"
+  },
+  {
+   "id": "ed-09",
+   "titleHe": "עדכון לצוות",
+   "introHe": "מייל על אתר חדש שעומד לעלות לאוויר.",
+   "level": 2,
+   "text": "Hi team,\nHere's a quick update on the new website. The client [[1]] the design, especially the photos, so we're not changing anything there. However, we're still missing [[2]] about shipping costs. [[3]] it, I'll update the page the same day. Does anyone [[4]] a phone number for the delivery company? The email address on their website isn't working. With a little luck, we can launch the site on Monday.\nThanks,\nOmer",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "is liking",
+     "right": "likes",
+     "accept": [
+      "(really |already )?(likes|loves|liked|loved|approved|has approved)",
+      "(is|was) (very |really )?(happy|pleased) with"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "STATIVE_CONTINUOUS",
+     "explainHe": "הפועל like מתאר מצב ולא פעולה, ולכן הוא לא בא עם ing כאן: The client likes the design."
+    },
+    {
+     "n": 2,
+     "wrong": "some informations",
+     "right": "some information",
+     "accept": [
+      "(some |the |a little |a bit of |a lot of |a piece of )?(more |important )?(information|info)"
+     ],
+     "topic": "countable-uncountable",
+     "tag": "UNC_PLURAL",
+     "explainHe": "המילה information לא ספירה באנגלית, ולכן אין לה צורת רבים: some information."
+    },
+    {
+     "n": 3,
+     "wrong": "When I'll get",
+     "right": "When I get",
+     "accept": [
+      "(when|once|as soon as|after|if|the minute|the moment) (i|we) (finally )?(get|receive|have|have received|have gotten|have got)"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "CLAUSE_WILL",
+     "explainHe": "אחרי when באים בהווה, וה-will נשאר רק בחלק השני של המשפט: When I get it."
+    },
+    {
+     "n": 4,
+     "wrong": "has",
+     "right": "have",
+     "accept": [
+      "(happen to |still |already )?have"
+     ],
+     "topic": "questions",
+     "tag": "Q_AUX_VERB",
+     "explainHe": "אחרי does הפועל נשאר בצורת הבסיס, כי ה-s כבר נמצא ב-does: Does anyone have it?"
+    }
+   ],
+   "questionHe": "מה עוד צריך כדי להשלים את האתר?",
+   "options": [
+    "פרטים על מחירי המשלוח",
+    "תמונות חדשות שהלקוח יאהב",
+    "אישור של הלקוח לעיצוב"
+   ],
+   "answer": 0,
+   "questionWhyHe": "העיצוב כבר סגור, ומה שחסר הוא מידע על עלויות המשלוח: shipping costs."
+  },
+  {
+   "id": "ed-10",
+   "titleHe": "ברכה לחברה",
+   "introHe": "הודעה לליאור אחרי שהתפרסמו תמונות האירוסין.",
+   "level": 2,
+   "text": "Hi Lior!\n[[1]] your engagement! I saw the photos, and you both look so happy. How long [[2]] each other? All I remember is that you met at a cooking class. Of course we [[3]] come to the wedding, even if we have to sell the car to pay for the flights! By the way, my sister [[4]] photography and is looking for couples to practice on. She's talented, and her prices are low. Should I give her your number?",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "Congratulations for",
+     "right": "Congratulations on",
+     "accept": [
+      "(huge |many |big |warm |our |my )?(congratulations|congrats|mazel tov)( to you| to you both| to both of you| to you two)? on"
+     ],
+     "topic": "prepositions",
+     "tag": "PREP_VERB",
+     "explainHe": "מברכים על משהו עם on ולא עם for: Congratulations on your engagement!"
+    },
+    {
+     "n": 2,
+     "wrong": "do you know",
+     "right": "have you known",
+     "accept": [
+      "have you( two| guys| both| and [a-z]+)? (known|been (seeing|dating))"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "PP_HOW_LONG",
+     "explainHe": "השאלה How long על מצב שנמשך עד היום באה עם present perfect: How long have you known each other?"
+    },
+    {
+     "n": 3,
+     "wrong": "will to",
+     "right": "will",
+     "accept": [
+      "will( definitely| certainly| all| absolutely| gladly| both| surely)?",
+      "(definitely |certainly )?will",
+      "are( definitely| all)? going to",
+      "will be (happy|glad|able) to",
+      "would love to",
+      "want to",
+      "plan to"
+     ],
+     "topic": "future",
+     "tag": "FUT_WILL_TO",
+     "explainHe": "אחרי will בא פועל בסיסי בלי to: We will come."
+    },
+    {
+     "n": 4,
+     "wrong": "studys",
+     "right": "studies",
+     "accept": [
+      "(studies|is studying|'s studying|(has|'s) (studied|been studying)|studied)"
+     ],
+     "topic": "subject-verb",
+     "tag": "SV_SPELL_ES",
+     "explainHe": "כשפועל נגמר ב-y אחרי עיצור, ה-y הופכת ל-ies: She studies."
+    }
+   ],
+   "questionHe": "מה מוצע לליאור בסוף ההודעה?",
+   "options": [
+    "עזרה במימון הטיסות",
+    "מקום בקורס בישול",
+    "צלמת במחיר נמוך"
+   ],
+   "answer": 2,
+   "questionWhyHe": "האחות מחפשת זוגות לצלם, והמחירים שלה נמוכים: her prices are low."
+  },
+  {
+   "id": "ed-11",
+   "titleHe": "בקשה לעבוד מהבית",
+   "introHe": "אמיר כותב לקארן אחרי שיחה על לוח הזמנים שלו.",
+   "level": 3,
+   "text": "Hi Karen,\nThank you for talking with me. I [[1]] the same schedule for almost two years, and the work itself is going well. The hard part is the drive, which takes ninety minutes each way. If I [[2]] from home two days a week, I'd save six hours on the road. I know you're worried that the team will feel less connected, and I agree that [[3]] is the basis of good teamwork. I've done [[4]] on this, and several companies like ours are happy with similar arrangements. I haven't written a detailed plan yet, but [[5]] you one tomorrow morning.\nBest,\nAmir",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "have been having",
+     "right": "have had",
+     "accept": [
+      "have (now )?(had|been on|kept|followed|been following|worked|been working|been keeping)"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "STATIVE_CONTINUOUS",
+     "explainHe": "הפועל have במשמעות של \"יש לי\" מתאר מצב, ולכן הוא לא בא עם ing: I have had it for two years."
+    },
+    {
+     "n": 2,
+     "wrong": "would work",
+     "right": "worked",
+     "accept": [
+      "(only )?(worked|could work|were working|was working|were to work)",
+      "(were|was) (able|allowed) to work"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "COND2_WOULD",
+     "explainHe": "לא שמים would אחרי if. בתנאי לא מציאותי בא שם עבר: If I worked from home."
+    },
+    {
+     "n": 3,
+     "wrong": "the trust",
+     "right": "trust",
+     "accept": [
+      "(mutual |real |strong |building |having )?trust"
+     ],
+     "topic": "articles",
+     "tag": "ART_GENERAL_THE",
+     "explainHe": "כשמדברים על מושג כללי באנגלית לא מוסיפים the, בניגוד לעברית: Trust is important."
+    },
+    {
+     "n": 4,
+     "wrong": "a research",
+     "right": "some research",
+     "accept": [
+      "(some |a little |a bit of |a little bit of |a lot of |lots of |plenty of |my own |a fair amount of |extensive |my )?(online |basic )?research"
+     ],
+     "topic": "countable-uncountable",
+     "tag": "UNC_A",
+     "explainHe": "המילה research לא ספירה, ולכן לא שמים לפניה a: some research."
+    },
+    {
+     "n": 5,
+     "wrong": "I send",
+     "right": "I'll send",
+     "accept": [
+      "i (will|can|am going to|am gonna|should be able to|plan to|promise to)( definitely| also)? (send|email|give|get|bring|show)",
+      "i (will be|am) (sending|emailing|giving|bringing)"
+     ],
+     "topic": "future",
+     "tag": "FUT_PRESENT_FOR_FUTURE",
+     "explainHe": "הבטחה לגבי מחר באה עם will ולא בהווה פשוט: I'll send you one tomorrow."
+    }
+   ],
+   "questionHe": "מה מטריד את קארן?",
+   "options": [
+    "שאמיר לא עומד בקצב העבודה",
+    "שהקשר בין אנשי הצוות ייחלש",
+    "שהנסיעות של אמיר מתארכות"
+   ],
+   "answer": 1,
+   "questionWhyHe": "אמיר מתייחס לחשש שלה: the team will feel less connected."
+  },
+  {
+   "id": "ed-12",
+   "titleHe": "סבתא והטלפון",
+   "introHe": "סיפור משפחתי על סבתא שלא מוותרת על שום דבר.",
+   "level": 3,
+   "text": "My grandmother is eighty-four, and she [[1]] her phone more than I do. It all started when my cousin gave her a quick lesson at a family dinner. Now everyone on our street [[2]] a voice message from her at least once a week, including the mailman! So far this year, she [[3]] three online courses: drawing, Italian, and chess. In our family group chat, she's [[4]] member by far, and the last word is usually hers. My mother keeps telling her to rest more. Grandma just laughs and says she'll slow down [[5]] ninety. We all know she won't.",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "is use",
+     "right": "uses",
+     "accept": [
+      "(uses|is using|'s using|is on|'s on|(has|'s) been using)"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "BE_PLUS_VERB",
+     "explainHe": "לא מחברים is עם פועל בסיסי. להרגל קבוע מספיק הפועל עם s: She uses her phone."
+    },
+    {
+     "n": 2,
+     "wrong": "get",
+     "right": "gets",
+     "accept": [
+      "(gets|receives|has)",
+      "(is|has been) (getting|receiving)"
+     ],
+     "topic": "subject-verb",
+     "tag": "SV_PLURAL_VERB",
+     "explainHe": "המילה everyone נחשבת יחיד באנגלית, למרות שהיא מתארת הרבה אנשים: Everyone gets a message."
+    },
+    {
+     "n": 3,
+     "wrong": "takes",
+     "right": "has taken",
+     "accept": [
+      "(has|'s) (already )?(taken|completed|finished|done|started|tried)"
+     ],
+     "topic": "past-vs-present-perfect",
+     "tag": "PP_EXPERIENCE",
+     "explainHe": "הביטוי so far מחבר את העבר לעכשיו, ולכן בא present perfect: So far, she has taken three courses."
+    },
+    {
+     "n": 4,
+     "wrong": "most active",
+     "right": "the most active",
+     "accept": [
+      "(easily |definitely |probably )?(the|our)( single)? most active"
+     ],
+     "topic": "articles",
+     "tag": "ART_MISSING_THE",
+     "explainHe": "כשאומרים \"הכי\" לפני שם עצם באנגלית, חייבים להוסיף the: the most active member."
+    },
+    {
+     "n": 5,
+     "wrong": "when she'll turn",
+     "right": "when she turns",
+     "accept": [
+      "(only )?(when|once|as soon as|after|if) she (turns|is|reaches|hits|gets to|has turned)"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "CLAUSE_WILL",
+     "explainHe": "אחרי when באים בהווה גם כשמדובר בעתיד: when she turns ninety."
+    }
+   ],
+   "questionHe": "מה המשפחה חושבת על ההבטחה של סבתא?",
+   "options": [
+    "שהיא תקיים אותה בקרוב",
+    "שהיא תקיים אותה רק אם אמא תבקש",
+    "שהיא לא באמת תאט את הקצב"
+   ],
+   "answer": 2,
+   "questionWhyHe": "המשפט האחרון אומר שכולם יודעים שזה לא יקרה: We all know she won't."
+  },
+  {
+   "id": "ed-13",
+   "titleHe": "תלונה לחברת תעופה",
+   "introHe": "טום כותב לשירות הלקוחות כמה ימים אחרי הטיסה.",
+   "level": 3,
+   "text": "Dear Customer Service,\nOn Monday I flew with you from Chicago to Boston, but [[1]] never arrived. The agent was polite, but all she gave me was a form and a phone number. I [[2]] for an answer since then, and nobody picks up the phone. This week I [[3]] at a friend's house, so please use the address on the attached form. Could you tell me when [[4]]? My suit is inside, and I need it by Saturday because I [[5]] a speech at my brother's wedding. I also expect a refund for the clothes I had to buy.\nRegards,\nTom Baker",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "my luggages",
+     "right": "my luggage",
+     "accept": [
+      "(all (of )?)?my (luggage|baggage|bags?|suitcases?)",
+      "(a|one) piece of (my )?luggage",
+      "one of my (bags|suitcases)"
+     ],
+     "topic": "countable-uncountable",
+     "tag": "UNC_PLURAL",
+     "explainHe": "המילה luggage לא ספירה ואין לה צורת רבים, גם כשיש כמה מזוודות: my luggage."
+    },
+    {
+     "n": 2,
+     "wrong": "am waiting",
+     "right": "have been waiting",
+     "accept": [
+      "have (been waiting|waited|been (patiently )?waiting)"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "PP_SINCE_TENSE",
+     "explainHe": "המתנה שהתחילה בעבר ועדיין נמשכת, עם since, מקבלת present perfect: I have been waiting since then."
+    },
+    {
+     "n": 3,
+     "wrong": "stay",
+     "right": "am staying",
+     "accept": [
+      "am( temporarily)? (staying|living)",
+      "will (stay|be staying|be)",
+      "am"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "PRESENT_FOR_NOW",
+     "explainHe": "מצב זמני שנכון לשבוע הזה מקבל present continuous: This week I am staying with a friend."
+    },
+    {
+     "n": 4,
+     "wrong": "will it arrive",
+     "right": "it will arrive",
+     "accept": [
+      "(it|they|my (luggage|baggage|bags|suitcases|suitcase|bag)) (will|should|might|would|can|is going to|are going to|is supposed to|are supposed to|is expected to|are expected to) (finally )?(arrive|come|get here|be here|be delivered|get to me|reach me)",
+      "it's (going to|supposed to|expected to) (arrive|come|get here|be here|be delivered)",
+      "(it is|it's|they are) (arriving|coming)",
+      "i (will|can|should|am going to|can expect to) (finally )?(get|have|receive|expect) (it|them)( back)?",
+      "to expect (it|them)"
+     ],
+     "topic": "questions",
+     "tag": "IQ_ORDER",
+     "explainHe": "אחרי tell me when הסדר הוא כמו במשפט רגיל, נושא ואז פועל: when it will arrive."
+    },
+    {
+     "n": 5,
+     "wrong": "give",
+     "right": "am giving",
+     "accept": [
+      "am (giving|making|delivering)",
+      "am (going|supposed|planning) to (give|make|deliver)",
+      "will (give|be giving|make|be making|deliver|be delivering)",
+      "(have|need) to (give|make|deliver)"
+     ],
+     "topic": "future",
+     "tag": "FUT_PRESENT_FOR_FUTURE",
+     "explainHe": "תוכנית קבועה לעתיד באה עם present continuous או עם going to, לא בהווה פשוט: I am giving a speech on Saturday."
+    }
+   ],
+   "questionHe": "למה הפנייה של טום דחופה?",
+   "options": [
+    "הוא צריך את החליפה לחתונה של אחיו",
+    "הוא טס בחזרה הביתה בשבת",
+    "הוא חייב להחזיר את הבגדים שקנה"
+   ],
+   "answer": 0,
+   "questionWhyHe": "החליפה נמצאת במזוודה והאירוע בשבת: My suit is inside, and I need it by Saturday."
+  },
+  {
+   "id": "ed-14",
+   "titleHe": "מכתב מהכפר",
+   "introHe": "רייצ'ל מספרת לחברה על החיים אחרי המעבר מהעיר.",
+   "level": 3,
+   "text": "Hi Jen,\nSorry for the slow reply. Life in the country is busier than I expected! We [[1]] chickens since April, and every morning my son [[2]] the eggs before breakfast. Mark is much calmer now that he's working as [[3]] at the local school. My big news is that next month I [[4]] a small bakery in town. I'm excited and terrified at the same time. If we [[5]] in the city, I'd probably be stuck in an office right now, dreaming about bread. The only thing missing here is you. Come visit us soon, and bring an empty stomach!\nHugs,\nRachel",
+   "fixes": [
+    {
+     "n": 1,
+     "wrong": "have",
+     "right": "have had",
+     "accept": [
+      "have (had|kept|owned|raised|been (raising|keeping))"
+     ],
+     "topic": "present-perfect-since-for",
+     "tag": "PP_SINCE_TENSE",
+     "explainHe": "בעברית אומרים \"יש לנו מאז אפריל\", אבל עם since צריך present perfect: We have had chickens since April."
+    },
+    {
+     "n": 2,
+     "wrong": "is collecting",
+     "right": "collects",
+     "accept": [
+      "(happily |proudly )?(collects|gathers|gets|picks up|brings in|brings us|fetches|takes)",
+      "goes (out )?(to|and) (collect|gather|get)s?"
+     ],
+     "topic": "present-simple-continuous",
+     "tag": "CONTINUOUS_FOR_HABIT",
+     "explainHe": "הרגל שחוזר כל בוקר מקבל present simple: Every morning he collects the eggs."
+    },
+    {
+     "n": 3,
+     "wrong": "teacher",
+     "right": "a teacher",
+     "accept": [
+      "a teacher",
+      "(a|the) (math|science|music|history|substitute|gym|full-time|part-time) teacher",
+      "(an|the) (art|english) teacher"
+     ],
+     "topic": "articles",
+     "tag": "ART_MISSING_A",
+     "explainHe": "לפני מקצוע ביחיד צריך a, בניגוד לעברית: He works as a teacher."
+    },
+    {
+     "n": 4,
+     "wrong": "will going to open",
+     "right": "am going to open",
+     "accept": [
+      "am (finally |actually )?(going to open|opening|planning to open|hoping to open)",
+      "will (finally )?(open|be opening)",
+      "(plan|hope) to open"
+     ],
+     "topic": "future",
+     "tag": "FUT_WILL_GOING",
+     "explainHe": "בוחרים או will או going to, ולא מחברים ביניהם: I am going to open a bakery."
+    },
+    {
+     "n": 5,
+     "wrong": "still live",
+     "right": "still lived",
+     "accept": [
+      "(still )?(lived|were living|were)",
+      "were still( living)?",
+      "(had )?stayed"
+     ],
+     "topic": "time-conditional-clauses",
+     "tag": "CLAUSE_TENSE",
+     "explainHe": "זה מצב דמיוני, כי הם כבר לא גרים בעיר, ולכן אחרי if בא עבר: If we still lived there."
+    }
+   ],
+   "questionHe": "איך רייצ'ל מרגישה לגבי המאפייה?",
+   "options": [
+    "נרגשת וגם חוששת",
+    "רגועה ובטוחה בהצלחה",
+    "מתגעגעת לעבודה במשרד"
+   ],
+   "answer": 0,
+   "questionWhyHe": "היא מתארת שני רגשות יחד: I'm excited and terrified at the same time."
+  }
+ ]
+}

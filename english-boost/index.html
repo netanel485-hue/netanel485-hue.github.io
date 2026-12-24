@@ -109,7 +109,6 @@ textarea:disabled{background:#F4F4F0}
 <link id="kit-theme" rel="stylesheet" href="../shared/kit-theme.css">
 <style id="kit-match-css">
 /* KIT-MATCH — english-boost: כותרת בסגנון דף הבית (17/11/2026). להסרה: למחוק את הבלוק, את link#kit-theme ואת div.kit-hero */
-body{--c:#1D4ED8}
 .kit-hero{margin-bottom:6px!important}
 </style>
 <style id="eb-bidi-css">
@@ -198,20 +197,79 @@ textarea{font-size:19px}
   .kit-hero{box-shadow:none!important}
 }
 </style>
+<style id="eb-polish-css">
+/* EB-POLISH — דף מחברת אמיתי, עט אדום שמצייר את עצמו, ונגישות (24/12/2026). להסרה: למחוק את הבלוק. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root{--c:#1D4ED8;--rule-line:rgba(30,58,138,.09);--field:#7F9387}
+.tabs button .ti{height:24px}.tabs button .badge{background:#B42318}
+.tabs button{border-color:transparent;background:transparent}
+.fb.ok h3{color:var(--st-proof)}
+.say{width:44px;height:44px;color:var(--c)}.vitem .del,.x{min-width:44px;min-height:44px}
+.opt,textarea{border-color:var(--field)}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);flex:0 0 auto;transition:transform .15s;margin-inline-end:2px}
+details.card{padding-block:4px}details.card[open]{padding-bottom:16px}
+details[open]>summary::before{transform:rotate(-45deg)}
+:is(.btn,.tabs button,.task,.opt,.say,.x,.del,summary,a):focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+/* בזמן תרגול: בלי כותרת הערכה ובלי הדמות, רק התרגיל */
+body.eb-busy .kit-hero,body.eb-busy #pl-root{display:none!important}
+body.eb-busy main{padding-top:env(safe-area-inset-top);padding-bottom:32px}
+/* דף שורות עם קו שוליים אדום אחד */
+.card,html .kit-themed .card{box-shadow:0 1px 2px rgba(30,70,50,.08)!important;border-width:1px!important}
+.eb-busy main>.card:not(.quietcard){position:relative;padding-inline-start:30px;
+  background-image:linear-gradient(var(--margin-line),var(--margin-line)),repeating-linear-gradient(transparent 0 31px,var(--rule-line) 31px 32px)!important;
+  background-size:1.5px 100%,100% 100%!important;background-position:right 16px top 0,0 0!important;background-repeat:no-repeat!important}
+.eb-busy .card .opt,.eb-busy .card textarea{background-color:var(--card)}
+.opt.right{border-color:var(--st-proof);background:var(--st-proof-bg)!important;color:var(--st-proof)}
+.opt.wrong{border-color:var(--st-open);color:var(--st-open);text-decoration:line-through}
+.opt.wrong:disabled,.opt.right:disabled{opacity:1}
+.stick{position:sticky;bottom:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:var(--card);z-index:2}
+/* העט: קודם המחיקה, אחר כך התיקון */
+.fb .diff:not(.soft) .del,.passage .fresh .del{text-decoration:none;background:linear-gradient(currentColor,currentColor) left 55%/100% 2px no-repeat;animation:penStrike .35s ease-out both}
+.fb .diff:not(.soft) .ins,.passage .fresh .ins{animation:penWrite .35s .3s ease-out both}
+@keyframes penStrike{from{background-size:0 2px}}
+@keyframes penWrite{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fb .diff .del,.fb .diff .ins,.passage .fresh *{animation:none!important}summary::before{transition:none}}
+.ex-line{display:block;direction:ltr;text-align:left;font-family:var(--serif);font-weight:600;color:var(--c);margin-top:2px;font-size:18px}
+.ex-line.no{color:var(--st-open);text-decoration:line-through}
+.rule p{margin-bottom:14px}
+/* טקסט מוגדל */
+.kv{flex-wrap:wrap}.week{grid-template-columns:repeat(auto-fit,minmax(5em,1fr))}.kv>span:first-child{flex:1 1 9em;min-width:0}
+@media (prefers-color-scheme:dark){:root{--c:#7EA2FF;--rule-line:rgba(157,183,255,.07);--field:#6E8076}.tabs button .badge{background:#F28B82;color:#1C2420}.tabs button{background:transparent}}
+</style>
+<style id="eb-activities-css">
+/* EB-ACTIVITIES — בדיקת פתיחה, הכתבה ותיקון טקסט (24/12/2026). */
+.passage{font-family:var(--serif);font-size:19px;line-height:2.1;text-align:left;unicode-bidi:isolate}
+.passage.plain{line-height:1.7}
+.passage .w{cursor:pointer;border-radius:5px;padding:4px 1px;-webkit-tap-highlight-color:rgba(180,35,24,.15)}
+.passage .w:focus-visible{outline:3px solid #F59E0B}
+.passage .w.sel{background:var(--st-open-bg);color:var(--st-open);text-decoration:underline wavy;text-underline-offset:4px}
+.passage .del{color:var(--st-open);text-decoration:line-through;text-decoration-thickness:2px}
+.passage .ins{color:var(--st-proof);font-weight:700;border-bottom:2px solid currentColor}
+.en-in{font-family:var(--serif);font-weight:700}
+.listen{display:flex;gap:10px;margin:0 0 14px}.listen .btn{flex:2}.listen .btn.sec{flex:1}
+.opt.he{direction:rtl;text-align:right;font-family:inherit;font-size:17px}
+.first-topics{margin:0 0 10px;padding-inline-start:24px}.first-topics li{margin:6px 0;font-weight:700}
+.top h1:focus{outline:none}
+</style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
 <script id="play-js" src="../shared/play.js?v=90b46a96" defer data-lift="72"></script>
 </head>
 <body class="kit-themed">
-<div class="kit-hero" role="banner" style="--c:#1D4ED8"><span class="kh-pal" aria-hidden="true">🗽</span><div class="kh-t"><div class="kh-title">English Boost</div><div class="kh-sub">חיזוק דקדוק באנגלית · 10 דקות ביום</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
-<main id="app" aria-live="polite"><p class="muted">טוען…</p></main>
+<div class="kit-hero" role="banner" style="--c:#1D4ED8"><span class="kh-pal" aria-hidden="true">🗽</span><div class="kh-t"><div class="kh-title">English Boost</div><div class="kh-sub">10 דקות ביום</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<main id="app"><p class="muted">טוען…</p></main>
 <nav class="tabs" id="tabs" aria-label="מסכים">
-  <button type="button" data-tab="today"><span class="ti" aria-hidden="true">📅</span>היום</button>
-  <button type="button" data-tab="mistakes"><span class="ti" aria-hidden="true">📝</span>מחברת</button>
-  <button type="button" data-tab="progress"><span class="ti" aria-hidden="true">📈</span>התקדמות</button>
-  <button type="button" data-tab="vocab"><span class="ti" aria-hidden="true">📒</span>מילים</button>
+  <button type="button" data-tab="today"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></span>היום</button>
+  <button type="button" data-tab="mistakes"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM10 3v18M13 8h3M13 12h3"/></svg></span>מחברת</button>
+  <button type="button" data-tab="progress"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 5-7"/></svg></span>התקדמות</button>
+  <button type="button" data-tab="vocab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6M17 11v8M14 15h6"/></svg></span>מילים</button>
 </nav>
-<script src="platform.js"></script>
-<script src="engine.js"></script>
+<script src="platform.js?v=20261224"></script>
+<script src="engine.js?v=20261224"></script>
+<script src="activities.js?v=20261224"></script>
 <script>
 /* English Boost — הממשק (17–18/11/2026). המנוע והכללים ב-engine.js, כל מה שתלוי במכשיר ב-platform.js.
    הנתונים נשמרים במפתח אחד (eb.data) דרך Platform.storage, ו-shared/cloud.js מגבה אותו לענן כמו בשאר האתר. */
@@ -227,19 +285,42 @@ textarea{font-size:19px}
     'topic-questions.json',
     'topic-subject-verb.json',
     'topic-countable-uncountable.json',
-    'topic-prepositions.json'
+    'topic-prepositions.json',
+    'topic-past-continuous.json',
+    'topic-comparatives.json',
+    'topic-gerund-infinitive.json',
+    'topic-modals.json',
+    'topic-second-conditional.json',
+    'topic-relative-clauses.json',
+    'topic-passive.json',
+    'topic-word-order.json',
+    'topic-word-choice.json',
+    'topic-there-is.json'
   ];
   var KEY = 'eb.data', OFFSET_KEY = 'eb.dayOffset', SAFE_KEY = 'eb.data.before';
   var DEV = /[?&]dev\b/.test(location.search);
   var P = window.Platform;
   var app = document.getElementById('app'), tabsEl = document.getElementById('tabs');
-  var topics = [], loadError = null, EX = {};
+  var topics = [], loadError = null, EX = {}, passages = [];
   /* readOnly, dataNote ו-backupMsg מוגדרים לפני load(), שמשנה אותם בזמן הטעינה */
   var dataNote = null, saveFailed = false, readOnly = false, backupMsg = null;
   var S = load();
   var view = { tab: 'today' };
   var L = null; // שיעור או חזרה פעילים
   var R = null; // חזרה על אוצר מילים
+  /* בדיקת פתיחה, הכתבה ותיקון טקסט (activities.js). אם הקובץ חסר או נכשל: null, והשאר עובד כרגיל. */
+  var ACT = null;
+  try {
+    if (!EB.skillOfDay) throw new Error('old engine.js'); // עותק ישן מהמטמון: עובדים בלי הפעילויות
+    ACT = window.EBActivities({
+      app: app, esc: esc, bidi: bidi, ruleLine: ruleLine, en: en, now: now, save: save, draw: draw, render: render, tagName: tagName,
+      topics: function () { return topics; }, passages: function () { return passages; }, state: function () { return S; },
+      hasNext: function () { return todayQueue().length > 0; }, next: nextTask,
+      done: function () { draw(); window.scrollTo(0, 0); },
+      announce: announce, sayBtn: sayBtn,
+      feedback: function (ok, first) { P.haptics.tap(ok ? 'ok' : 'error'); spark(ok, first); }
+    });
+  } catch (e) { ACT = null; }
 
   // ---------- שמירה ----------
   function emptyData() { return EB.emptyData(); }
@@ -268,7 +349,7 @@ textarea{font-size:19px}
   // ---------- עזר לתצוגה ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // עברית עם אנגלית באמצע: כל רצף לטיני עטוף ב-bdi, כדי שהפיסוק לא יתהפך ("?Where do you work").
-  var LATIN_RUN = /[A-Za-z][A-Za-z0-9\s':,.?!\/\u2019\u2026-]*[A-Za-z0-9?!]|[A-Za-z]/g;
+  var LATIN_RUN = /(?:\u200e-)?(?:[A-Za-z][A-Za-z0-9\s':,.?!\/\u2019\u2026-]*[A-Za-z0-9?!]|[A-Za-z])/g;
   function bidi(s) {
     s = String(s == null ? '' : s);
     var out = '', last = 0;
@@ -277,14 +358,25 @@ textarea{font-size:19px}
       return out + esc(s.slice(last));
     } catch (e) { return esc(s); }
   }
+  /* "הסבר בעברית: English example" → העברית בשורה, והדוגמה בשורה משלה משמאל לימין. כך שום דבר לא מתבלבל בשבירת שורה. */
+  function ruleLine(s) {
+    var m = /^([\s\S]*[\u05D0-\u05EA][^:]*):\s+([A-Za-z][^\u05D0-\u05EA]*)$/.exec(String(s == null ? '' : s));
+    if (!m || m[2].length < 4) return bidi(s);
+    var no = /(^|\s)לא נכון$/.test(m[1]);
+    return bidi(m[1].replace(/[,.]?\s*לדוגמה$/, '')) + '<span class="ex-line' + (no ? ' no' : '') + '" dir="ltr" lang="en">' + esc(m[2]) + '</span>';
+  }
   function en(s, tag) { tag = tag || 'div'; return '<' + tag + ' class="en" dir="ltr" lang="en">' + esc(s) + '</' + tag + '>'; }
-  function sayBtn(s) { return P.speech.available ? '<button type="button" class="say" data-say="' + esc(s) + '" aria-label="השמעה">🔊</button>' : ''; }
+  var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+  function sayBtn(s) { return P.speech.available ? '<button type="button" class="say" data-say="' + esc(s) + '" aria-label="השמעה">' + SPK + '</button>' : ''; }
   /* שורת אנגלית עם כפתור השמעה */
   function enS(s, cls) { return '<div class="sl' + (cls ? ' ' + cls : '') + '">' + en(s) + sayBtn(s) + '</div>'; }
   /* עט אדום: full = מה למחוק ומה להוסיף; hint = רק איפה הבעיה (בלי לגלות את התשובה); soft = הבדלים מניסוח לדוגמה */
   function diffHtml(answer, ex, mode) {
     try {
-      var d = EB.wordDiff(answer, [ex.modelAnswer].concat(ex.alternatives || []), function (x) { return EB.check(x, ex).kind === 'correct'; });
+      // משפט חופשי: הניסוח לדוגמה הוא על דבר אחר, ולכן משווים רק כשהוא כמעט זהה
+      var free = ex.type === 'write';
+      var d = EB.wordDiff(answer, [ex.modelAnswer].concat(ex.alternatives || []), free ? null : function (x) { return EB.check(x, ex).kind === 'correct'; });
+      if (free && d.changes > 3) return '';
       if (!d.ops.length || !d.changes) return '';
       var parts = d.ops.map(function (o) {
         if (o.op === 'same') return esc(o.text);
@@ -294,9 +386,11 @@ textarea{font-size:19px}
       return '<div class="diff' + (mode === 'soft' ? ' soft' : '') + '" dir="ltr" lang="en">' + parts.join(' ') + '</div>';
     } catch (e) { return ''; }
   }
+  function titled(t, html) { return html ? '<p class="diff-t">' + t + '</p>' + html : ''; }
   function statePill(st) { return '<span class="pill st-' + esc(st) + '">' + EB.STATE_HE[st] + '</span>'; }
   function pct(x) { return Math.round(x * 100) + '%'; }
   function daysText(d) { return d <= 0 ? 'היום' : d === 1 ? 'מחר' : 'בעוד ' + d + ' ימים'; }
+  var lastScreen = null;
   function render(html) { app.innerHTML = html; }
   /* המחברת: כרטיסי טעויות (EB.mistakeCards) ומה אפשר לתרגל מהם עכשיו (EB.mistakePractice) */
   function notebook() {
@@ -322,8 +416,31 @@ textarea{font-size:19px}
     var left = EB.PROOFS_NEEDED - c.proofs;
     return 'הצעד הבא: משפט חדש עם אותו כלל. עוד ' + left + (left === 1 ? ' הוכחה' : ' הוכחות') + ' בימים שונים.';
   }
+  function busy() { return !!(L || R || (ACT && ACT.active())); }
+  /* קורא מסך: רק התוצאה, לא כל הדף */
+  function announce(t) { var el = document.getElementById('live'); if (el) { el.textContent = ''; setTimeout(function () { el.textContent = t; }, 60); } }
+  /* מסך חדש: המיקוד עובר לכותרת, כדי שמקלדת וקורא מסך לא יחזרו לתחילת הדף */
+  function focusTitle() {
+    var h = app.querySelector('h1,h2'); if (!h || (document.activeElement && app.contains(document.activeElement))) return;
+    h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* שכבת הניצוצות מדווחת רק אחרי השיעור: בזמן תרגול היא מוסתרת, כדי שלא תכסה רמזים וכפתורים */
+  var sparks = [], sparkT = null;
+  function spark(ok, first) { sparks.push([ok, first]); }
+  function flushSparks() {
+    if (sparkT || busy() || !sparks.length || !window.Play) return;
+    sparkT = setTimeout(function () {
+      sparkT = null; if (busy()) return;
+      var x = sparks.shift(); try { Play.answer(x[0], x[1]); } catch (e) {}
+      flushSparks();
+    }, 450);
+  }
+  // סוגרים את הדף באמצע? הניצוצות שעוד לא דווחו נשמרים
+  window.addEventListener('pagehide', function () { while (sparks.length && window.Play) { var x = sparks.shift(); try { Play.answer(x[0], x[1]); } catch (e) { return; } } });
   function setTabs() {
-    tabsEl.classList.toggle('hide', !!(L || R));
+    document.body.classList.toggle('eb-busy', busy());
+    flushSparks();
+    tabsEl.classList.toggle('hide', busy());
     var open = openMistakes().length;
     Array.prototype.forEach.call(tabsEl.querySelectorAll('button'), function (b) {
       if (b.dataset.tab === view.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -334,10 +451,17 @@ textarea{font-size:19px}
       }
     });
   }
+  function screenKey() { return L ? 'L' + L.phase.replace(/answering|error|correct|unknown|revealed/, 'ex') + L.i : R ? 'R' : ACT && ACT.active() ? 'A' : view.tab; }
   function draw() {
+    drawScreen();
+    var k = screenKey(); if (lastScreen !== null && k !== lastScreen && !document.querySelector('.pl-modal')) focusTitle();
+    lastScreen = k;
+  }
+  function drawScreen() {
     setTabs();
     if (L) return drawLesson();
     if (R) return drawReview();
+    if (ACT && ACT.active()) return ACT.draw();
     if (view.tab === 'progress') return drawProgress();
     if (view.tab === 'vocab') return drawVocab();
     if (view.tab === 'mistakes') return drawMistakes();
@@ -365,10 +489,18 @@ textarea{font-size:19px}
   }
   /* תור אחד להיום, לפי סדר קבוע: טעות חוזרת → המחברת → חזרות → נושא חדש → חזרה מעורבת → מילים.
      כל משימה שהושלמה יוצאת מהתור לבד (מועד החזרה זז, המחברת מתרוקנת וכו'). */
+  function nextTask() { var q = todayQueue(); L = null; view.tab = 'today'; if (q.length) q[0].start(); else draw(); }
+  function ordered() { return EB.orderTopics ? EB.orderTopics(topics, S.placement) : topics; }
+  function needsPlacement() { return !!ACT && !S.attempts.length && !S.placement && topics.length > 1; }
+  var SKILLS = {
+    editor: { title: 'העט האדום אצלך', reason: 'טקסט קצר עם טעויות. הפעם אתה המורה: למצוא ולתקן.', ic: '🖍️', cls: 'k0', start: function () { ACT.startEditor(); } },
+    dict: { title: 'הכתבה', reason: 'לשמוע משפטים שכבר תרגלת, ולכתוב אותם.', ic: '🎧', cls: 'k1', start: function () { ACT.startDict(); } }
+  };
   function todayQueue() {
     var t = now(), q = [];
-    var plan = EB.todayPlan(topics, S.progress, S.attempts, t);
-    var nbq = notebook().queue;
+    if (needsPlacement()) return [{ title: 'מאיפה מתחילים?', reason: 'כמה שאלות קצרות, כדי שהאימון יתאים לך.', ic: '🧭', cls: 'kx', placement: true, start: function () { ACT.startPlacement(); } }];
+    var plan = EB.todayPlan(ordered(), S.progress, S.attempts, t);
+    var nbq = S.nbDay === EB.dayKey(t) ? [] : notebook().queue; // המחברת נכנסת לתור פעם ביום, כדי ש"המשך" לא יחזור לאותו משפט
     var mixed = S.mixedDay === EB.dayKey(t) ? [] : EB.mixedReview(topics, S.progress, S.attempts, t);
     var due = S.vocab.filter(function (v) { return v.nextDue <= t; });
     function planItem(it) {
@@ -380,10 +512,12 @@ textarea{font-size:19px}
     plan.filter(function (it) { return it.kind === 1; }).forEach(function (it) { q.push(planItem(it)); });
     plan.filter(function (it) { return it.kind === 2; }).forEach(function (it) { q.push(planItem(it)); });
     if (mixed.length) q.push({ title: 'חזרה מעורבת', reason: mixed.length + ' תרגילים מכמה נושאים, בלי לדעת מראש איזה כלל.', ic: '🔀', cls: 'kx', start: function () { startMixed(mixed, 'mixed'); } });
+    var sk = ACT ? EB.skillOfDay(ACT.can(), S.attempts, S.extra, t) : null;
+    if (sk) q.push(SKILLS[sk]);
     if (due.length) q.push({ title: 'מילים לחזרה', reason: due.length + (due.length === 1 ? ' ביטוי' : ' ביטויים') + ': רואים בעברית, כותבים באנגלית.', ic: '📒', cls: 'k1', start: startReview });
     return q;
   }
-  function practicedToday() { var k = EB.dayKey(now()); return S.attempts.some(function (a) { return a.day === k; }); }
+  function practicedToday() { var k = EB.dayKey(now()); return S.attempts.concat(S.extra).some(function (a) { return a.day === k; }); }
   function drawToday() {
     var t = now(), q = todayQueue();
     var h = '';
@@ -395,8 +529,9 @@ textarea{font-size:19px}
       var it = q[0];
       h += '<div class="card next ' + it.cls + '"><div class="small muted">' + (q.length > 1 ? 'נשארו ' + q.length + ' משימות להיום' : practicedToday() ? 'משימה אחרונה להיום' : 'המשימה של היום') + '</div>'
         + '<div class="next-t"><span class="ic" aria-hidden="true">' + it.ic + '</span><b>' + bidi(it.title) + '</b></div>'
-        + '<p class="muted" style="margin:4px 0 12px">' + esc(it.reason) + '</p>'
-        + '<button type="button" class="btn" id="nextTask">' + (practicedToday() ? 'המשך' : 'להתחיל') + ' ←</button></div>';
+        + '<p class="muted" style="margin:4px 0 12px">' + bidi(it.reason) + '</p>'
+        + '<button type="button" class="btn" id="nextTask">' + (practicedToday() ? 'המשך' : 'להתחיל') + ' ←</button>'
+        + (it.placement ? '<button type="button" class="btn quiet" id="skipPlace" style="margin-top:10px">לדלג ולהתחיל ללמוד</button>' : '') + '</div>';
       if (q.length > 1) h += '<p class="small muted then">אחר כך: עוד ' + (q.length - 1 === 1 ? 'משימה אחת' : (q.length - 1) + ' משימות') + '. לוחצים "המשך" וממשיכים.</p>';
       if (!S.attempts.length) h += '<p class="small muted then">כל יום יחכה כאן אימון קצר. הטעויות שלך נשמרות במחברת וחוזרות עד שהן נסגרות.</p>';
     } else if (!loadError) {
@@ -404,15 +539,21 @@ textarea{font-size:19px}
         + '<p class="muted" style="margin:4px 0 0">מחר יחכו כאן חזרות ומשפטים חדשים. רוצה עוד? אפשר לבחור נושא למטה.</p></div>';
     }
     h += '<details class="card pick"><summary><b>לבחור נושא אחר</b></summary>';
+    var can = ACT ? ACT.can() : {};
+    ['editor', 'dict'].forEach(function (k) {
+      if (can[k]) h += '<div class="kv"><span>' + SKILLS[k].ic + ' ' + SKILLS[k].title + '</span><button type="button" class="btn sec" style="width:auto;min-height:44px;padding:4px 14px" data-skill="' + k + '">תרגול</button></div>';
+    });
     topics.forEach(function (tp) {
       var p = S.progress[tp.id];
       h += '<div class="kv"><span>' + bidi(tp.titleHe) + ' ' + statePill(p ? p.state : 'new') + '</span>'
-        + '<button type="button" class="btn sec" style="width:auto;min-height:40px;padding:4px 14px" data-free="' + esc(tp.id) + '">תרגול</button></div>';
+        + '<button type="button" class="btn sec" style="width:auto;min-height:44px;padding:4px 14px" data-free="' + esc(tp.id) + '">תרגול</button></div>';
     });
-    h += '</details>' + installCard();
+    h += '</details>' + (S.attempts.length ? installCard() : '');
     if (dayOffset()) h += '<p class="devnote">מצב פיתוח: התאריך מוזז ב-' + dayOffset() + ' ימים</p>';
     render(h);
     var nt = document.getElementById('nextTask'); if (nt) nt.onclick = function () { q[0].start(); };
+    var sp = document.getElementById('skipPlace'); if (sp) sp.onclick = function () { S.placement = { date: now(), results: null, skipped: true }; save(); nextTask(); };
+    app.querySelectorAll('[data-skill]').forEach(function (b) { b.onclick = function () { SKILLS[b.dataset.skill].start(); }; });
     app.querySelectorAll('[data-free]').forEach(function (b) { b.onclick = function () { startLesson(topicById(b.dataset.free), null); }; });
     var ib = document.getElementById('installBtn'); if (ib) ib.onclick = function () { P.install.prompt().then(draw); };
   }
@@ -440,7 +581,7 @@ textarea{font-size:19px}
     var seen = {};
     S.attempts.forEach(function (a) { seen[a.ex] = 1; });
     return { kind: kind, items: items, topic: null, focusTag: null, seen: seen,
-      i: 0, answer: '', tries: 0, phase: 'answering', fb: null, attempt: null, results: [], summary: null };
+      i: 0, answer: '', wrongOpts: [], tries: 0, phase: 'answering', fb: null, attempt: null, results: [], summary: null };
   }
   function cur() { return L.items[L.i]; }
   function lessonTitle() { return L.kind === 'mixed' ? 'חזרה מעורבת' : L.kind === 'mistakes' ? 'המחברת שלי' : L.topic.titleHe; }
@@ -451,8 +592,8 @@ textarea{font-size:19px}
     var h = '<div class="top"><h1>' + bidi(lessonTitle()) + '</h1><button type="button" class="x" id="exit" aria-label="יציאה">✕</button></div>';
     if (L.phase === 'rule') {
       var t = L.topic;
-      if (L.focusTag) h += '<p><span class="pill">היום מתמקדים ב: ' + esc(t.tags[L.focusTag] || L.focusTag) + '</span></p>';
-      h += '<div class="card rule"><h2 style="margin-top:0">הכלל</h2>' + t.ruleHe.map(function (l) { return '<p>' + bidi(l) + '</p>'; }).join('')
+      if (L.focusTag) h += '<p><span class="pill">היום מתמקדים ב: ' + bidi(t.tags[L.focusTag] || L.focusTag) + '</span></p>';
+      h += '<div class="card rule"><h2 style="margin-top:0">הכלל</h2>' + t.ruleHe.map(function (l) { return '<p>' + ruleLine(l) + '</p>'; }).join('')
         + '<h2>דוגמאות</h2><div class="examples">' + t.examples.map(function (x) { return enS(x); }).join('') + '</div>'
         + '<button type="button" class="btn" id="go">להתחיל (' + L.items.length + ' תרגילים) ←</button></div>';
     } else if (L.phase === 'summary') {
@@ -462,7 +603,7 @@ textarea{font-size:19px}
         h += '<p class="big">' + s.correct + ' מתוך ' + s.total + ' נכון בניסיון הראשון</p>';
         if (s.state) {
           h += '<p class="muted" style="margin:0">' + statePill(s.state) + ' · חזרה על הנושא ' + daysText(EB.daysBetween(now(), s.nextDue)) + '</p>';
-          if (s.repeatedTag) h += '<div class="fb warn">שים לב: ' + esc(L.topic.tags[s.repeatedTag] || s.repeatedTag) + ' חזרה כמה פעמים. נחזור אליה מחר במשפטים חדשים.</div>';
+          if (s.repeatedTag) h += '<div class="fb warn">שים לב: ' + bidi(L.topic.tags[s.repeatedTag] || s.repeatedTag) + ' חזרה כמה פעמים. נחזור אליה מחר במשפטים חדשים.</div>';
         } else {
           if (L.kind === 'mistakes') h += '<p class="muted" style="margin:0">ההתקדמות של כל טעות מופיעה במחברת.</p>';
         }
@@ -476,10 +617,11 @@ textarea{font-size:19px}
       var it = cur(), ex = it.ex;
       h += '<div class="muted small">תרגיל ' + (L.i + 1) + ' מתוך ' + L.items.length + '</div>'
         + '<div class="progressbar" aria-hidden="true"><i style="width:' + Math.round(100 * L.i / L.items.length) + '%"></i></div>'
-        + '<div class="card"><p class="prompt">' + esc(ex.promptHe) + '</p>' + (ex.promptEn ? '<p class="prompt-en en" dir="ltr" lang="en">' + esc(ex.promptEn) + '</p>' : '');
+        + '<div class="card"><p class="prompt">' + bidi(ex.promptHe) + '</p>' + (ex.promptEn ? '<p class="prompt-en en" dir="ltr" lang="en">' + esc(ex.promptEn) + '</p>' : '');
       if (ex.type === 'choose') {
         (ex.options || []).forEach(function (o, k) {
-          h += '<button type="button" class="opt' + (L.answer === o && L.phase !== 'answering' ? ' picked' : '') + '" data-opt="' + k + '" lang="en"' + (canAnswer() ? '' : ' disabled') + '>' + esc(o) + '</button>';
+          var bad = L.wrongOpts.indexOf(o) >= 0, good = !canAnswer() && EB.check(o, ex).kind === 'correct';
+          h += '<button type="button" class="opt' + (good ? ' right' : bad ? ' wrong' : '') + '" data-opt="' + k + '" lang="en"' + (canAnswer() && !bad ? '' : ' disabled') + '>' + (good ? '✓ ' : bad ? '✗ ' : '') + esc(o) + '</button>';
         });
       } else {
         h += '<label class="small muted" for="ans">התשובה שלך באנגלית</label>'
@@ -497,7 +639,7 @@ textarea{font-size:19px}
     };
     var go = document.getElementById('go'); if (go) go.onclick = function () { L.phase = L.items.length ? 'answering' : 'summary'; draw(); focusAns(); };
     var done = document.getElementById('done'); if (done) done.onclick = exitLesson;
-    var cont = document.getElementById('cont'); if (cont) cont.onclick = function () { var nq = todayQueue(); L = null; view.tab = 'today'; if (nq.length) nq[0].start(); else draw(); };
+    var cont = document.getElementById('cont'); if (cont) cont.onclick = nextTask;
     app.querySelectorAll('[data-opt]').forEach(function (b) {
       b.onclick = function () { L.answer = cur().ex.options[+b.dataset.opt]; doCheck(); };
     });
@@ -528,7 +670,7 @@ textarea{font-size:19px}
     }).join('');
   }
   function topicNote(it) { return L.kind === 'topic' ? '' : '<p class="small muted" style="margin:6px 0 0">הנושא: ' + bidi((topicById(it.topicId) || {}).titleHe || '') + '</p>'; }
-  function nextBtn() { return '<div class="row"><button type="button" class="btn" id="next">' + (L.i + 1 < L.items.length ? 'המשך ←' : 'לסיכום ←') + '</button></div>'; }
+  function nextBtn() { return '<div class="row stick"><button type="button" class="btn" id="next">' + (L.i + 1 < L.items.length ? 'המשך ←' : 'לסיכום ←') + '</button></div>'; }
   function feedback(it) {
     var ex = it.ex, f = L.fb;
     switch (L.phase) {
@@ -537,15 +679,15 @@ textarea{font-size:19px}
       case 'error':
         var prod = ex.type !== 'choose';
         return '<div class="fb warn"><h3>לא בדיוק</h3>'
-          + (prod && L.tries < 2 ? '<p class="diff-t">איפה הבעיה:</p>' + diffHtml(L.answer, ex, 'hint') : '')
-          + (prod && L.tries >= 2 ? '<p class="diff-t">התיקון:</p>' + diffHtml(L.answer, ex, 'full') : '')
-          + (L.tries < 2 ? '<p style="margin:0"><b>רמז:</b> ' + bidi(f.hintHe) + '</p>' : '<p style="margin:0">' + bidi(f.explainHe) + '</p>')
-          + (f.isRepeat && L.kind !== 'mistakes' ? '<p class="small muted">זו טעות שחוזרת. הנושא יחזור מחר בתרגילים אחרים.</p>' : '')
-          + (L.tries < 2 ? '<p class="small muted">' + (ex.type === 'choose' ? 'נסה לבחור תשובה אחרת.' : 'תקן את התשובה ולחץ "בדיקה".') + '</p></div>'
+          + (prod && L.tries < 2 ? titled('איפה הבעיה:', diffHtml(L.answer, ex, 'hint')) : '')
+          + (prod && L.tries >= 2 ? titled('התיקון:', diffHtml(L.answer, ex, 'full')) : '')
+          + (L.tries < 2 ? '<p style="margin:0"><b>' + (f.isHint ? 'רמז:' : 'סוג הטעות:') + '</b> ' + bidi(f.hintHe) + '</p>' : '<p style="margin:0">' + ruleLine(f.explainHe) + '</p>')
+          + (f.isRepeat && L.tries >= 2 && L.kind !== 'mistakes' ? '<p class="small muted">זו טעות שחוזרת. הנושא יחזור מחר בתרגילים אחרים.</p>' : '')
+          + (L.tries < 2 ? '<p class="small muted">' + (ex.type === 'choose' ? 'אפשר לבחור תשובה אחרת.' : 'מתקנים את התשובה ולוחצים "בדיקה".') + '</p></div>'
             : modelBlock(ex, 'התשובה הנכונה') + vocabButtons(ex) + topicNote(it) + '</div>' + nextBtn());
       case 'unknown':
         return '<div class="fb info"><h3>לא זיהיתי את התשובה אוטומטית</h3><p style="margin:0">השווה לניסוח הזה. ייתכן שגם הניסוח שלך נכון.</p>' + modelBlock(ex, 'ניסוח לדוגמה')
-          + (ex.type !== 'choose' ? '<p class="diff-t">ההבדלים מהניסוח לדוגמה:</p>' + diffHtml(L.answer, ex, 'soft') : '')
+          + (ex.type !== 'choose' ? titled('ההבדלים מהניסוח לדוגמה:', diffHtml(L.answer, ex, 'soft')) : '')
           + '<p style="margin:8px 0 0">התשובה שלך נכונה?</p><div class="row"><button type="button" class="btn" id="selfYes">כן, נכונה</button>'
           + '<button type="button" class="btn sec" id="selfNo">לא, טעיתי</button></div></div>';
       case 'revealed':
@@ -566,20 +708,23 @@ textarea{font-size:19px}
       var t = now(), mine = L.attempt;
       var isRepeat = S.attempts.some(function (a) { return a !== mine && a.topic === it.topicId && a.tag === r.tag && EB.daysBetween(a.date, t) < 7; });
       if (L.tries === 1) record(it, 'error', r.tag);
-      L.fb = { explainHe: r.explainHe, hintHe: r.hintHe || tagName(it.topicId, r.tag), isRepeat: isRepeat };
-      L.phase = 'error'; P.haptics.tap('error');
+      L.fb = { explainHe: r.explainHe, hintHe: r.hintHe || tagName(it.topicId, r.tag), isHint: !!r.hintHe, isRepeat: isRepeat };
+      L.wrongOpts.push(L.answer); L.phase = 'error'; P.haptics.tap('error');
     } else {
       L.phase = L.tries === 1 ? 'unknown' : 'revealed';
     }
     draw();
-    if (L.phase === 'error') focusAns(); else { var nx = document.getElementById('next') || document.getElementById('selfYes'); if (nx) try { nx.focus({ preventScroll: true }); } catch (e) {} }
+    var fbEl = app.querySelector('.fb'); if (fbEl) announce(fbEl.textContent);
+    if (L.phase === 'error' && L.tries < 2) focusAns(); else focusNext();
   }
-  function selfAssess(ok) { record(cur(), ok ? 'selfCorrect' : 'selfWrong', null); L.phase = 'revealed'; draw(); }
+  function selfAssess(ok) { record(cur(), ok ? 'selfCorrect' : 'selfWrong', null); L.phase = 'revealed'; draw(); focusNext(); }
+  function focusNext() { var nx = document.getElementById('next') || document.getElementById('selfYes'); if (nx) try { nx.focus(); } catch (e) {} }
   function record(it, outcome, tag) {
     var t = now(), ex = it.ex;
     var a = { ex: ex.id, topic: it.topicId, answer: String(L.answer).slice(0, 300), outcome: outcome, tag: tag, date: t, day: EB.dayKey(t),
       prod: ex.type !== 'choose', isNew: !L.seen[ex.id] };
-    S.attempts.push(a); L.attempt = a; L.results.push(EB.isCorrect(a)); save(); if(window.Play)Play.answer(EB.isCorrect(a), true);
+    S.attempts.push(a); L.attempt = a; L.results.push(EB.isCorrect(a)); save();
+    if (outcome !== 'selfCorrect') spark(outcome === 'correct', true); // הערכה עצמית לא מזכה בניצוצות
   }
   function saveVocab(k) {
     var it = cur(), ex = it.ex, v = (ex.vocab || [])[k];
@@ -588,7 +733,7 @@ textarea{font-size:19px}
     save(); draw();
   }
   function nextEx() {
-    if (L.i + 1 < L.items.length) { L.i++; L.answer = ''; L.tries = 0; L.attempt = null; L.fb = null; L.phase = 'answering'; draw(); window.scrollTo(0, 0); focusAns(); }
+    if (L.i + 1 < L.items.length) { L.i++; L.wrongOpts = []; L.answer = ''; L.tries = 0; L.attempt = null; L.fb = null; L.phase = 'answering'; draw(); window.scrollTo(0, 0); focusAns(); }
     else finishLesson(false);
   }
   function finishLesson(andExit) {
@@ -599,6 +744,7 @@ textarea{font-size:19px}
     } else {
       // חזרה מעורבת ותרגול טעויות לא משנים את לוח החזרות; התשובות נשמרות ונספרות בדיוק ובמחברת.
       if (L.kind === 'mixed') S.mixedDay = EB.dayKey(now());
+      if (L.kind === 'mistakes') S.nbDay = EB.dayKey(now());
       var by = {}, answered = L.items.slice(0, L.results.length);
       answered.forEach(function (it, k) {
         var b = by[it.topicId] || (by[it.topicId] = { title: (topicById(it.topicId) || {}).titleHe || it.topicId, correct: 0, total: 0 });
@@ -620,11 +766,12 @@ textarea{font-size:19px}
       return render(h);
     }
     h += nb.queue.length
-      ? '<button type="button" class="btn" id="practice">תרגול ' + nb.queue.length + ' משפטים</button>'
+      ? '<button type="button" class="btn" id="practice">תרגול ' + (nb.queue.length === 1 ? 'משפט אחד' : nb.queue.length + ' משפטים') + ' ←</button>'
       : '<div class="card"><b>אין מה לתרגל כרגע</b><p class="small muted" style="margin:4px 0 0">הוכחה נספרת רק ביום אחר מהטעות, כדי לבדוק שזה נשאר. נתראה מחר.</p></div>';
     h += '<details class="small muted nb-how"><summary>איך זה עובד</summary><p>אדום = טעות פתוחה. כתום = תיקנת את המשפט. ירוק = הוכחת את הכלל במשפט חדש ביום אחר. '
       + 'כחול-דיו = ' + EB.PROOFS_NEEDED + ' הוכחות בימים שונים, והטעות סגורה. טעות חדשה מאותו סוג מחזירה את הכרטיס לאדום.</p></details>';
     var groups = [['open', 'פתוחות'], ['fixing', 'בתיקון'], ['proving', 'בהוכחה'], ['ink', 'בדיו']];
+    var firstG = (groups.filter(function (g) { return cards.some(function (c) { return c.state === g[0]; }); })[0] || [])[0];
     groups.forEach(function (g) {
       var list = cards.filter(function (c) { return c.state === g[0]; });
       if (!list.length) return;
@@ -632,9 +779,9 @@ textarea{font-size:19px}
       list.forEach(function (c) {
         var a = c.last, ex = EX[a.ex].ex;
         var why = c.tag ? tagName(c.topicId, c.tag) : 'סימנת "טעיתי" בהשוואה';
-        inner += '<div class="mist st-' + c.state + '"><div class="head"><div><b>' + esc(why) + '</b><div class="small muted">' + bidi((topicById(c.topicId) || {}).titleHe || '')
+        inner += '<div class="mist st-' + c.state + '"><div class="head"><div><b>' + bidi(why) + '</b><div class="small muted">' + bidi((topicById(c.topicId) || {}).titleHe || '')
           + (c.wrongCount > 1 ? ' · ' + c.wrongCount + ' פעמים' : '') + '</div></div>' + cardPill(c) + '</div>'
-          + (c.state === 'ink' ? '' : '<div class="small muted">' + esc(ex.promptHe) + (ex.promptEn ? ' ' + en(ex.promptEn, 'span') : '') + '</div>'
+          + (c.state === 'ink' ? '' : '<div class="small muted">' + bidi(ex.promptHe) + (ex.promptEn ? ' ' + en(ex.promptEn, 'span') : '') + '</div>'
             // טעות פתוחה: רק איפה הבעיה, והתשובה מוסתרת, כדי שהתרגול יהיה שליפה ולא העתקה
             + (c.state === 'open'
               ? (ex.type !== 'choose' && a.answer ? diffHtml(a.answer, ex, 'hint') || '<div class="yours">' + en(a.answer) + '</div>' : '<div class="yours">' + en(a.answer || '—') + '</div>')
@@ -643,8 +790,8 @@ textarea{font-size:19px}
                 + '<div class="right">' + enS(ex.modelAnswer) + '</div>'))
           + '<div class="nb-next">' + proofDots(c) + '<span class="small">' + esc(cardNext(c)) + '</span></div></div>';
       });
-      h += g[0] === 'ink'
-        ? '<details class="card"><summary><b>' + g[1] + ' (' + list.length + ')</b></summary>' + inner + '</details>'
+      h += g[0] !== 'open'
+        ? '<details class="card"' + (g[0] === firstG ? ' open' : '') + '><summary><b>' + g[1] + ' (' + list.length + ')</b></summary>' + inner + '</details>'
         : '<h3 class="nb-h">' + g[1] + ' (' + list.length + ')</h3><div class="card">' + inner + '</div>';
     });
     render(h);
@@ -655,18 +802,24 @@ textarea{font-size:19px}
   function drawProgress() {
     var t = now(), h = '';
     try {
-      var w = EB.weekSummary(S.attempts, notebook().cards, t);
+      var w = EB.weekSummary(S.attempts, notebook().cards, t, S.extra);
       var cell = function (v, l) { return '<div><b>' + v + '</b><span>' + l + '</span></div>'; };
       h += '<h2>השבוע שלי</h2><div class="card"><div class="week">'
         + cell(w.days + '/7', 'ימי תרגול') + cell(w.answers, 'תשובות') + cell(w.inked, 'טעויות שנסגרו') + '</div></div>';
     } catch (e) {}
-    h += '<h2>הנושאים</h2><div class="card">';
-    topics.forEach(function (tp) {
+    var isStarted = function (tp) { return !!S.progress[tp.id] && S.progress[tp.id].state !== 'new'; };
+    var started = topics.filter(isStarted), rest = ordered().filter(function (tp) { return !isStarted(tp); });
+    var master = started.filter(function (tp) { return S.progress[tp.id].state === 'mastered'; }).length;
+    h += '<h2>הנושאים</h2><p class="small muted" style="margin:0 0 8px">' + master + ' מתוך ' + topics.length + ' בשליטה · ' + started.length + ' התחילו</p><div class="card">';
+    if (!started.length) h += '<p class="muted" style="margin:0">הנושאים שתתרגל יופיעו כאן.</p>';
+    started.forEach(function (tp) {
       var p = S.progress[tp.id], st = p ? p.state : 'new', note = '';
       if (p && st !== 'new') { var dd = EB.daysBetween(t, p.nextDue); note = dd <= 0 ? 'חזרה היום' : 'חזרה ' + daysText(dd); }
       h += '<div class="kv"><span>' + bidi(tp.titleHe) + '</span><span class="v">' + statePill(st) + (note ? '<div class="small muted">' + note + '</div>' : '') + '</span></div>';
     });
-    h += '</div><p class="small muted">כרגע נבדקים כאן דקדוק ואיות בכתיבה. קריאה, שמיעה ודיבור עוד לא נבדקים.</p>';
+    h += '</div>';
+    if (rest.length) h += '<details class="card"><summary><b>עוד לא התחילו (' + rest.length + ')</b></summary>' + rest.map(function (tp) { return '<div class="kv"><span>' + bidi(tp.titleHe) + '</span></div>'; }).join('') + '</details>';
+    h += '<p class="small muted">נבדקים כאן דקדוק ואיות בכתיבה, ובנוסף תרגול של קריאה והכתבה. דיבור עוד לא נבדק.</p>';
     h += '<details class="card bk"' + (backupMsg ? ' open' : '') + '><summary><b>גיבוי</b></summary><p class="small muted" style="margin:8px 0">ההתקדמות נשמרת במכשיר ומגובה בענן של האתר. '
       + 'כדאי לשמור גם קובץ גיבוי מדי פעם, למשל לפני החלפת טלפון.</p>'
       + '<div class="row"><button type="button" class="btn sec" id="bkSave">שמירת קובץ גיבוי</button>'
@@ -720,7 +873,7 @@ textarea{font-size:19px}
   function drawVocab() {
     var t = now(), due = S.vocab.filter(function (v) { return v.nextDue <= t; }).length;
     var h = '';
-    if (due) h += '<div style="margin-top:16px"><button type="button" class="btn" id="rev">חזרה על ' + due + ' ביטויים</button></div>';
+    if (due) h += '<div style="margin-top:16px"><button type="button" class="btn" id="rev">חזרה על ' + (due === 1 ? 'ביטוי אחד' : due + ' ביטויים') + '</button></div>';
     h += '<h2>ביטויים שמורים</h2><div class="card">';
     if (!S.vocab.length) h += '<p class="muted" style="margin:0">עוד לא שמרת ביטויים. אפשר לשמור אותם מתוך השיעורים.</p>';
     S.vocab.slice().sort(function (a, b) { return b.created - a.created; }).forEach(function (v) {
@@ -786,13 +939,16 @@ textarea{font-size:19px}
     var b = e.target.closest('button[data-tab]'); if (!b) return;
     view.tab = b.dataset.tab; draw(); window.scrollTo(0, 0);
   });
-  P.install.onChange(function () { if (!L && !R && view.tab === 'today') draw(); });
+  P.install.onChange(function () { if (!L && !R && !(ACT && ACT.active()) && view.tab === 'today') draw(); });
   Promise.all(TOPIC_FILES.map(function (f) {
     return fetch('content/' + f).then(function (r) { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); })
       .catch(function (e) { throw new Error(f + ': ' + (e && e.message || e)); });
   })).then(function (list) {
     topics = list.sort(function (a, b) { return a.order - b.order; });
     topics.forEach(function (t) { t.exercises.forEach(function (e) { EX[e.id] = { ex: e, topicId: t.id }; }); });
+    // הטקסטים לתיקון הם תוספת: אם הקובץ לא נטען, האימון הרגיל ממשיך
+    return fetch('content/editor.json').then(function (r) { return r.ok ? r.json() : { passages: [] }; })
+      .then(function (d) { passages = d.passages || []; }).catch(function () { passages = []; });
   }).catch(function (e) {
     loadError = 'לא הצלחתי לטעון את התרגילים. בדוק את החיבור לאינטרנט ונסה שוב.\n' + (e && e.message || e);
   }).then(draw);

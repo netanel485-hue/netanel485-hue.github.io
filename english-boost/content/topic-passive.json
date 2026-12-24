@@ -1,0 +1,182 @@
+{
+  "id": "passive",
+  "order": 17,
+  "titleHe": "סביל: is done / was done / has been done",
+  "summaryHe": "איך אומרים \"הפגישה בוטלה\", ולמה לא \"the meeting canceled\"",
+  "ruleHe": [
+    "בעברית מספיק לשנות את הפועל: \"ביטלו\" הופך ל\"בוטלה\". באנגלית צריך פועל עזר ואחריו הצורה השלישית של הפועל: The meeting was canceled.",
+    "פועל העזר קובע את הזמן. כשמשהו חוזר בקביעות: The office is cleaned every day.",
+    "פעולה שקרתה בעבר, בזמן ידוע: My car was stolen last night.",
+    "פעולה שכבר הושלמה, בלי לציין מתי: The bill has been paid.",
+    "\"על ידי\" הוא by, ומוסיפים אותו רק כשחשוב מי עשה: This house was built by my grandfather."
+  ],
+  "examples": [
+    "English is spoken in many countries.",
+    "The meeting was canceled.",
+    "The bill has already been paid.",
+    "This house was built by my grandfather."
+  ],
+  "tags": {
+    "PAS_NO_BE": "חסר be בסביל",
+    "PAS_V3": "הצורה השלישית של הפועל",
+    "PAS_ACTIVE": "פעיל במקום סביל",
+    "PAS_TENSE": "זמן לא נכון של be",
+    "PAS_BY": "מילת יחס אחרת במקום by",
+    "PAS_HAPPEN": "was לפני happen"
+  },
+  "exercises": [
+    {
+      "id": "pas-01",
+      "type": "choose",
+      "diag": true,
+      "promptHe": "לבחור:",
+      "promptEn": "English ___ in many countries.",
+      "options": ["speaks", "is spoken", "is speaking"],
+      "accept": ["is spoken"],
+      "errors": [
+        { "pattern": "^speaks$", "tag": "PAS_ACTIVE", "explainHe": "השפה לא מדברת בעצמה, מדברים אותה, ולכן צריך סביל: English is spoken." },
+        { "pattern": "^is speaking$", "tag": "PAS_ACTIVE", "explainHe": "is speaking אומר שהשפה עצמה מדברת עכשיו, וכאן צריך סביל: English is spoken." }
+      ],
+      "modelAnswer": "English is spoken in many countries.",
+      "tests": { "accept": ["is spoken"], "flag": { "speaks": "PAS_ACTIVE", "is speaking": "PAS_ACTIVE" } }
+    },
+    {
+      "id": "pas-02",
+      "type": "translate",
+      "promptHe": "הפגישה בוטלה.",
+      "accept": ["the (meeting|appointment)( was| has been|'s been|'s| got| is| had been) (just )?(cancell?ed|called off)"],
+      "errors": [
+        { "pattern": "^the (meeting|appointment) (cancell?ed|called off)\\b", "tag": "PAS_NO_BE", "explainHe": "הפגישה לא ביטלה, ביטלו אותה, ולכן צריך was לפני הפועל: The meeting was canceled.", "hintHe": "מי ביטל? לא הפגישה עצמה." },
+        { "pattern": "\\b(was|has been|is) cancel$", "tag": "PAS_V3", "explainHe": "אחרי was צריך את הצורה השלישית, וכאן היא מסתיימת ב-ed: The meeting was canceled.", "hintHe": "באיזו צורה של הפועל משתמשים בסביל?" }
+      ],
+      "modelAnswer": "The meeting was canceled.",
+      "alternatives": ["The meeting has been canceled."],
+      "vocab": [{ "en": "call off", "he": "לבטל אירוע או פגישה" }],
+      "tests": { "accept": ["The meeting was canceled.", "The meeting has been canceled.", "The meeting was cancelled"], "flag": { "The meeting canceled": "PAS_NO_BE", "The meeting called off": "PAS_NO_BE", "The meeting was cancel": "PAS_V3" } }
+    },
+    {
+      "id": "pas-03",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "My car stolen last night.",
+      "accept": ["my car (was|got) stolen (sometime )?last night", "last night my car (was|got) stolen", "i had my car stolen last night"],
+      "errors": [
+        { "pattern": "^(last night )?my car stolen\\b", "tag": "PAS_NO_BE", "explainHe": "הצורה stolen לא יכולה לעמוד לבד, ולכן צריך was לפניה: My car was stolen.", "hintHe": "חסרה מילה קטנה לפני stolen." },
+        { "pattern": "\\bmy car (was|got) (stole|stealed|steal|stoled)\\b", "tag": "PAS_V3", "explainHe": "הצורה השלישית של steal היא stolen: My car was stolen.", "hintHe": "לפועל הזה יש שלוש צורות. באיזו מהן משתמשים בסביל?" },
+        { "pattern": "\\bmy car (is|has been) stolen last night\\b", "tag": "PAS_TENSE", "explainHe": "last night הוא זמן בעבר שהסתיים, ולכן צריך was: My car was stolen last night.", "hintHe": "מתי זה קרה? האם פועל העזר מתאים לזמן הזה?" }
+      ],
+      "modelAnswer": "My car was stolen last night.",
+      "tests": { "accept": ["My car was stolen last night.", "Last night my car was stolen", "My car got stolen last night"], "flag": { "My car stolen last night": "PAS_NO_BE", "Last night my car stolen": "PAS_NO_BE", "My car was stole last night": "PAS_V3", "My car was stealed last night": "PAS_V3", "My car is stolen last night": "PAS_TENSE", "My car has been stolen last night": "PAS_TENSE" } }
+    },
+    {
+      "id": "pas-04",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "This song was ___ by a friend of mine.",
+      "options": ["written", "wrote", "write"],
+      "accept": ["written"],
+      "errors": [
+        { "pattern": "^wrote$", "tag": "PAS_V3", "explainHe": "wrote הוא עבר רגיל, ואחרי was צריך את הצורה השלישית: was written." },
+        { "pattern": "^write$", "tag": "PAS_V3", "explainHe": "אחרי was צריך את הצורה השלישית ולא את צורת הבסיס: was written." }
+      ],
+      "modelAnswer": "This song was written by a friend of mine.",
+      "tests": { "accept": ["written"], "flag": { "wrote": "PAS_V3", "write": "PAS_V3" } }
+    },
+    {
+      "id": "pas-05",
+      "type": "translate",
+      "promptHe": "המשרד מנוקה כל יום.",
+      "accept": ["the office (is|gets|is being) cleaned (every day|everyday|daily|each day)", "(every|each) day the office (is|gets) cleaned"],
+      "errors": [
+        { "pattern": "\\bthe office cleaned\\b", "tag": "PAS_NO_BE", "explainHe": "המשרד לא מנקה, מנקים אותו, ולכן צריך is לפני הפועל: The office is cleaned.", "hintHe": "חסרה מילה קטנה לפני הפועל." },
+        { "pattern": "\\bthe office (cleans|is cleaning)\\b", "tag": "PAS_ACTIVE", "explainHe": "כך יוצא שהמשרד הוא זה שמנקה, ולכן צריך סביל: The office is cleaned.", "hintHe": "האם המשרד הוא זה שמנקה?" }
+      ],
+      "modelAnswer": "The office is cleaned every day.",
+      "tests": { "accept": ["The office is cleaned every day.", "The office gets cleaned every day", "Every day the office is cleaned"], "flag": { "The office cleaned every day": "PAS_NO_BE", "The office cleans every day": "PAS_ACTIVE", "The office is cleaning every day": "PAS_ACTIVE" } }
+    },
+    {
+      "id": "pas-06",
+      "type": "translate",
+      "promptHe": "הבית הזה נבנה על ידי סבא שלי.",
+      "accept": ["this (house|home) was built by my (grandfather|grandpa|granddad|grandad)"],
+      "errors": [
+        { "pattern": "\\bthis (house|home) built\\b", "tag": "PAS_NO_BE", "explainHe": "הבית לא בנה, בנו אותו, ולכן צריך was לפני הפועל: This house was built.", "hintHe": "חסרה מילה קטנה לפני הפועל." },
+        { "pattern": "\\b(was|is) (build|builded|buildt)\\b", "tag": "PAS_V3", "explainHe": "הצורה השלישית של build היא built: This house was built.", "hintHe": "באיזו צורה של הפועל משתמשים בסביל?" },
+        { "pattern": "\\bbuilt (from|of|through|with) my (grandfather|grandpa|granddad|father)$", "tag": "PAS_BY", "explainHe": "\"על ידי\" באנגלית הוא by: built by my grandfather.", "hintHe": "איך אומרים \"על ידי\"? לא לתרגם את \"מ\" או \"של\"." }
+      ],
+      "modelAnswer": "This house was built by my grandfather.",
+      "tests": { "accept": ["This house was built by my grandfather.", "This house was built by my grandpa", "This home was built by my grandfather"], "flag": { "This house built by my grandfather": "PAS_NO_BE", "This house was build by my grandfather": "PAS_V3", "This house was builded by my grandfather": "PAS_V3", "This house was built from my grandfather": "PAS_BY" } }
+    },
+    {
+      "id": "pas-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "The accident was happened on the highway.",
+      "accept": ["the accident (happened|occurred|took place) on the (highway|freeway)", "there was an accident on the (highway|freeway)", "(an|this|that) accident (happened|occurred) on the highway", "it happened on the highway"],
+      "errors": [
+        { "pattern": "\\b(was|is|were|been|got) happened\\b", "tag": "PAS_HAPPEN", "explainHe": "תאונה פשוט קורה, אף אחד לא \"קורה אותה\", ולכן לא מוסיפים was: The accident happened.", "hintHe": "האם מישהו עשה את הפעולה הזו למשהו?" },
+        { "pattern": "\\bwas happen\\b", "tag": "PAS_HAPPEN", "explainHe": "לפני happen לא מוסיפים was, ובעבר אומרים happened: The accident happened.", "hintHe": "איך אומרים את הפועל הזה בעבר, במילה אחת?" }
+      ],
+      "modelAnswer": "The accident happened on the highway.",
+      "alternatives": ["There was an accident on the highway."],
+      "tests": { "accept": ["The accident happened on the highway.", "There was an accident on the highway.", "The accident occurred on the highway"], "flag": { "The accident was happened on the highway": "PAS_HAPPEN", "The accident is happened on the highway": "PAS_HAPPEN", "The accident was happen on the highway": "PAS_HAPPEN" } }
+    },
+    {
+      "id": "pas-08",
+      "type": "choose",
+      "promptHe": "לבחור:",
+      "promptEn": "The package ___ yesterday.",
+      "options": ["delivered", "has been delivered", "was delivered"],
+      "accept": ["was delivered"],
+      "errors": [
+        { "pattern": "^delivered$", "tag": "PAS_NO_BE", "explainHe": "החבילה לא מסרה, מסרו אותה, ולכן צריך was: The package was delivered." },
+        { "pattern": "^has been delivered$", "tag": "PAS_TENSE", "explainHe": "yesterday הוא זמן בעבר שהסתיים, ולכן צריך was ולא has been: It was delivered yesterday." }
+      ],
+      "modelAnswer": "The package was delivered yesterday.",
+      "tests": { "accept": ["was delivered"], "flag": { "delivered": "PAS_NO_BE", "has been delivered": "PAS_TENSE" } }
+    },
+    {
+      "id": "pas-09",
+      "type": "translate",
+      "promptHe": "החשבון כבר שולם.",
+      "accept": ["the (bill|check|tab|invoice|account)( has|'s) (already been|been) (paid|settled|taken care of)( already)?", "the (bill|check|tab|invoice)( was| is|'s) (already )?(paid|settled)( already)?", "the (bill|check|tab|invoice) already (got|was|has been) paid"],
+      "errors": [
+        { "pattern": "\\bpayed\\b", "tag": "PAS_V3", "explainHe": "הצורה השלישית של pay נכתבת paid: The bill has been paid.", "hintHe": "המשפט בנוי נכון. כדאי לבדוק את האיות של הפועל." },
+        { "pattern": "^the (bill|check|invoice) (has )?(already )?paid\\b", "tag": "PAS_NO_BE", "explainHe": "החשבון לא שילם, שילמו אותו, ולכן צריך been לפני הפועל: The bill has already been paid.", "hintHe": "מי שילם? לא החשבון עצמו." },
+        { "pattern": "\\bbeen (already )?(pay|pays|paying)\\b", "tag": "PAS_V3", "explainHe": "אחרי been צריך את הצורה השלישית, paid: The bill has been paid.", "hintHe": "באיזו צורה של הפועל משתמשים בסביל?" }
+      ],
+      "modelAnswer": "The bill has already been paid.",
+      "alternatives": ["The bill was already paid."],
+      "tests": { "accept": ["The bill has already been paid.", "The bill was already paid.", "The bill has been paid already"], "flag": { "The bill has already been payed": "PAS_V3", "The bill has already paid": "PAS_NO_BE", "The bill already paid": "PAS_NO_BE", "The bill has already been pay": "PAS_V3" } }
+    },
+    {
+      "id": "pas-10",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "The documents should signed by both of you.",
+      "accept": ["(the|these) documents (should|must|need to|have to|ought to) be signed by (both of you|you both)", "the documents should both be signed by you"],
+      "errors": [
+        { "pattern": "\\bshould signed\\b", "tag": "PAS_NO_BE", "explainHe": "חותמים על המסמכים, ולכן אחרי should צריך גם be: The documents should be signed.", "hintHe": "חסרה מילה קטנה אחרי should." },
+        { "pattern": "\\bshould be sign\\b", "tag": "PAS_V3", "explainHe": "אחרי be צריך את הצורה השלישית, וכאן היא מסתיימת ב-ed: should be signed.", "hintHe": "באיזו צורה של הפועל משתמשים בסביל?" },
+        { "pattern": "\\bdocuments should sign\\b", "tag": "PAS_ACTIVE", "explainHe": "המסמכים לא חותמים, חותמים עליהם, ולכן צריך סביל: The documents should be signed.", "hintHe": "האם המסמכים הם אלה שחותמים?" },
+        { "pattern": "\\bbe signed (from|of) \\b", "tag": "PAS_BY", "explainHe": "\"על ידי\" באנגלית הוא by: signed by both of you.", "hintHe": "איך אומרים \"על ידי\" באנגלית?" }
+      ],
+      "modelAnswer": "The documents should be signed by both of you.",
+      "tests": { "accept": ["The documents should be signed by both of you.", "The documents must be signed by both of you", "The documents should be signed by you both"], "flag": { "The documents should signed by both of you": "PAS_NO_BE", "The documents should be sign by both of you": "PAS_V3", "The documents should sign by both of you": "PAS_ACTIVE", "The documents should be signed from both of you": "PAS_BY" } }
+    },
+    {
+      "id": "pas-11",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "Something strange was happened at work yesterday.",
+      "accept": ["something (strange|weird|odd|unusual) (happened|occurred|took place) (at work|at the office|in the office) (yesterday)", "yesterday something (strange|weird|odd|unusual) (happened|occurred) (at work|at the office)", "something (strange|weird|odd) happened yesterday at (work|the office)", "a (strange|weird|odd) thing happened (at work yesterday|yesterday at work)", "yesterday a (strange|weird|odd) thing happened at work"],
+      "errors": [
+        { "pattern": "\\b(was|is|were|been|got) happened\\b", "tag": "PAS_HAPPEN", "explainHe": "דברים קורים מעצמם, ולכן לא מוסיפים was לפני הפועל: Something strange happened.", "hintHe": "יש במשפט מילה אחת מיותרת. מישהו \"קרה\" את הדבר?" },
+        { "pattern": "\\bwas happen\\b", "tag": "PAS_HAPPEN", "explainHe": "לפני happen לא מוסיפים was, ובעבר אומרים happened: Something strange happened.", "hintHe": "איך אומרים את הפועל הזה בעבר, במילה אחת?" }
+      ],
+      "modelAnswer": "Something strange happened at work yesterday.",
+      "alternatives": ["Yesterday something strange happened at work."],
+      "tests": { "accept": ["Something strange happened at work yesterday.", "Yesterday something strange happened at work.", "Something weird happened at work yesterday"], "flag": { "Something strange was happened at work yesterday": "PAS_HAPPEN", "Something strange was happen at work yesterday": "PAS_HAPPEN" } }
+    }
+  ]
+}

@@ -19,7 +19,12 @@
   /* נרמול: אותיות קטנות, גרש מעוגל → רגיל, קיצורים נפתחים, בלי פסיקים, רווח אחד, בלי פיסוק בסוף. */
   function normalize(s) {
     var t = String(s || '').toLowerCase();
-    t = t.replace(/’/g, "'").replace(/‘/g, "'");
+    t = t.replace(/[’‘`´׳]/g, "'");
+    // הקלדה בטלפון: גרש חסר, מירכאות מסביב, מקף או נקודה-פסיק באמצע. אלה לא טעויות דקדוק (24/12/2026, רק באתר)
+    t = t.replace(/["“”״]/g, '').replace(/(\w)(?:\s+[-–—]+\s+|\s*[;–—]\s*)(?=\w)/g, '$1 ').replace(/[\u2600-\u27BF\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g, ' ');
+    t = t.replace(/\b(do|does|did|is|are|was|were|have|has|had|wo|ca|could|should|would|must)nt\b/g, "$1n't")
+      .replace(/\bim\b/g, "i'm").replace(/\bive\b/g, "i've").replace(/\b(you|we|they)(re|ve)\b/g, function (m, a, b) { return m === 'were' ? m : a + "'" + b; })
+      .replace(/\bcan not\b/g, 'cannot');
     t = t.split("won't").join('will not').split("can't").join('cannot');
     t = t.split("n't").join(' not');
     t = t.split("'ve").join(' have').split("'m").join(' am').split("'re").join(' are').split("'ll").join(' will');
@@ -252,12 +257,13 @@
     return out;
   }
   /* השבוע שלי: 7 הימים האחרונים כולל היום. מספרים אמיתיים בלבד (לא מודדים דקות). */
-  function weekSummary(attempts, cards, now) {
+  function weekSummary(attempts, cards, now, extra) {
     var from = addDays(-6, now), days = {}, n = 0, ok = 0, newM = {}, proofs = 0, inked = 0;
     attempts.forEach(function (a) {
       if (a.date < from) return;
       days[dayKey(a.date)] = 1; n++; if (isCorrect(a)) ok++;
     });
+    (extra || []).forEach(function (x) { if (x.date >= from) { days[dayKey(x.date)] = 1; n += x.total || 0; ok += x.correct || 0; } });
     cards.forEach(function (c) {
       if (c.firstDate >= from) newM[c.key] = 1;
       c.history.forEach(function (h) { if (h.date >= from) { if (h.type === 'proof') proofs++; if (h.type === 'ink') inked++; } });
@@ -407,11 +413,104 @@
     return out;
   }
 
+  // ---------- בדיקת פתיחה: מאיפה מתחילים (24/12/2026) ----------
+  /* שאלת בחירה אחת לכל נושא (diag:true, ואם אין: הראשונה מסוג choose). בלי משוב תוך כדי. */
+  function diagExercise(topic) {
+    var ch = topic.exercises.filter(function (e) { return e.type === 'choose'; });
+    return ch.filter(function (e) { return e.diag; })[0] || ch[0] || null;
+  }
+  function placementItems(topics) {
+    return topics.map(function (t) { return { ex: diagExercise(t), topicId: t.id }; }).filter(function (x) { return x.ex; });
+  }
+  /* results: { topicId: true/false }. נושא שנענה לא נכון (או "לא יודע") מגיע קודם, ובתוך כל קבוצה הסדר הרגיל.
+     זו רק עדיפות ללימוד: שאלה אחת לא מוכיחה שליטה, ולכן אף נושא לא מסומן "שולט". */
+  function orderTopics(topics, placement) {
+    var r = placement && placement.results;
+    if (!r) return topics.slice();
+    function rank(t) { return r[t.id] === false ? 0 : r[t.id] === true ? 2 : 1; }
+    return topics.map(function (t, i) { return { t: t, i: i }; })
+      .sort(function (a, b) { return rank(a.t) - rank(b.t) || a.i - b.i; }).map(function (x) { return x.t; });
+  }
+
+  // ---------- הכתבה: שומעים משפט וכותבים אותו ----------
+  var NUMS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  /* מה שנשמע אותו דבר נחשב אותו דבר: he's = he is, 3 = three, בלי פיסוק ובלי אותיות גדולות. */
+  function soundKey(s) {
+    var t = normalize(s).replace(/[.!?;:"“”()]/g, ' ').replace(/-/g, ' ');
+    t = t.replace(/\b(he|she|it|that|what|where|who|there|here|everything|everyone)'s (been|got|had|gone|done)\b/g, '$1 has $2')
+      .replace(/\b(he|she|it|that|what|where|who|there|here|everything|everyone)'s\b/g, '$1 is')
+      .replace(/\b(i|you|he|she|it|we|they)'d (been|had|gone|done|better)\b/g, '$1 had $2').replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 would').replace(/\bcan not\b/g, 'cannot')
+      .replace(/\bokay\b/g, 'ok');
+    t = t.replace(/\b\d+\b/g, function (d) { return NUMS[+d] || d; });
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function dictationCheck(answer, target) {
+    if (soundKey(answer) === soundKey(target)) return { ok: true, right: words(target).length, total: words(target).length, diff: { ops: [{ op: 'same', text: target }], changes: 0 } };
+    var d = wordDiff(answer, [target], function (x) { return soundKey(x) === soundKey(target); });
+    var total = 0, right = 0;
+    d.ops.forEach(function (o) { var n = words(o.text).length; if (o.op === 'same') { right += n; total += n; } else if (o.op === 'ins') total += n; });
+    return { ok: false, right: right, total: total, diff: d };
+  }
+  /* משפטים מתרגילים שכבר נענו (הדקדוק מוכר, ההאזנה חדשה). קודם מה שעוד לא הוכתב, אחר כך הישן ביותר. קצר לפני ארוך. */
+  function dictationItems(topics, attempts, extra, size) {
+    size = size || 4;
+    var seen = {}, last = {}, used = {}, out = [];
+    attempts.forEach(function (a) { seen[a.ex] = 1; });
+    (extra || []).forEach(function (x) { if (x.kind === 'dict') (x.ids || []).forEach(function (id) { last[id] = Math.max(last[id] || 0, x.date); }); });
+    var pool = [];
+    topics.forEach(function (t) {
+      t.exercises.forEach(function (e, i) {
+        var n = words(e.modelAnswer).length, k = soundKey(e.modelAnswer);
+        if (!seen[e.id] || n < 3 || n > 12 || used[k]) return;
+        used[k] = 1; pool.push({ ex: e, topicId: t.id, n: n, i: i });
+      });
+    });
+    pool.sort(function (a, b) { return (last[a.ex.id] || 0) - (last[b.ex.id] || 0) || a.i - b.i || a.n - b.n; });
+    out = pool.slice(0, size).sort(function (a, b) { return a.n - b.n; });
+    return out.length >= Math.min(3, size) ? out : [];
+  }
+
+  // ---------- העט האדום אצלך: מציאת טעויות בטקסט ----------
+  /* מפרק טקסט עם [[n]] לחלקים: { t:'text', s } או { t:'fix', n }. */
+  function passageParts(p) {
+    var out = [], last = 0;
+    p.text.replace(/\[\[(\d+)\]\]/g, function (m, n, off) {
+      if (off > last) out.push({ t: 'text', s: p.text.slice(last, off) });
+      out.push({ t: 'fix', n: +n }); last = off + m.length; return m;
+    });
+    if (last < p.text.length) out.push({ t: 'text', s: p.text.slice(last) });
+    return out;
+  }
+  function correctedText(p) {
+    return passageParts(p).map(function (x) { return x.t === 'text' ? x.s : p.fixes.filter(function (f) { return f.n === x.n; })[0].right; }).join('');
+  }
+  function checkFix(answer, fix) {
+    var n = normalize(answer);
+    if (!n) return false;
+    return n === normalize(fix.right) || fix.accept.some(function (a) { var r = re('^(?:' + a + ')$'); return !!r && r.test(n); });
+  }
+  /* הטקסט הבא: מה שעוד לא נעשה, מהקל לקשה. כשנגמרו: זה שנעשה הכי מזמן. */
+  function nextPassage(passages, extra) {
+    var last = {};
+    (extra || []).forEach(function (x) { if (x.kind === 'editor') last[x.id] = Math.max(last[x.id] || 0, x.date); });
+    return passages.slice().sort(function (a, b) { return (last[a.id] || 0) - (last[b.id] || 0) || a.level - b.level || (a.id < b.id ? -1 : 1); })[0] || null;
+  }
+  /* פעם ביום לכל היותר, משימה אחת מעבר לדקדוק, לסירוגין: טקסט לתיקון או הכתבה. רק מהיום השני. */
+  function skillOfDay(can, attempts, extra, now) {
+    var today = dayKey(now);
+    if ((extra || []).some(function (x) { return x.day === today; })) return null;
+    if (!attempts.some(function (a) { return dayKey(a.date) !== today; })) return null;
+    var prev = null;
+    (extra || []).forEach(function (x) { if (!prev || x.date > prev.date) prev = x; });
+    var order = prev && prev.kind === 'editor' ? ['dict', 'editor'] : ['editor', 'dict'];
+    return order.filter(function (k) { return can[k]; })[0] || null;
+  }
+
   // ---------- נתונים שמורים: גרסה, עדכון וגיבוי ----------
   /* DATA_V עולה בכל שינוי במבנה הנתונים. migrateData לא זורקת ולא מוחקת:
      ok/migrated = אפשר לעבוד; newer = נשמר בגרסה חדשה יותר (במכשיר אחר), לא נוגעים בו; invalid = לא נתונים של הערכה. */
   var DATA_V = 1;
-  function emptyData() { return { v: DATA_V, progress: {}, attempts: [], vocab: [], mixedDay: null }; }
+  function emptyData() { return { v: DATA_V, progress: {}, attempts: [], vocab: [], mixedDay: null, extra: [], placement: null }; }
   function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function migrateData(raw) {
     if (raw == null) return { status: 'empty', data: emptyData() };
@@ -427,6 +526,9 @@
     if (!Array.isArray(d.attempts)) d.attempts = [];
     if (!Array.isArray(d.vocab)) d.vocab = [];
     if (!('mixedDay' in d)) d.mixedDay = null;
+    // נוספו 24/12/2026 בלי להעלות גרסה: שדות רשות, וגרסה ישנה של הדף שומרת אותם כמו שהם
+    d.extra = Array.isArray(d.extra) ? d.extra.filter(function (x) { return isObj(x) && typeof x.kind === 'string' && typeof x.date === 'number'; }) : [];
+    if (!isObj(d.placement)) d.placement = null;
     d.attempts = d.attempts.filter(function (a) { return isObj(a) && typeof a.ex === 'string' && typeof a.date === 'number'; });
     d.vocab = d.vocab.filter(function (x) { return isObj(x) && typeof x.en === 'string'; });
     return { status: v === DATA_V ? 'ok' : 'migrated', data: d };
@@ -453,6 +555,9 @@
     mistakeLog: mistakeLog, mixedReview: mixedReview,
     mistakeCards: mistakeCards, mistakePractice: mistakePractice, weekSummary: weekSummary, PROOFS_NEEDED: PROOFS_NEEDED,
     wordDiff: wordDiff, expandContractions: expandContractions,
+    placementItems: placementItems, orderTopics: orderTopics,
+    dictationItems: dictationItems, dictationCheck: dictationCheck,
+    passageParts: passageParts, correctedText: correctedText, checkFix: checkFix, nextPassage: nextPassage, skillOfDay: skillOfDay,
     DATA_V: DATA_V, emptyData: emptyData, migrateData: migrateData, makeBackup: makeBackup, readBackup: readBackup,
     startOfDay: startOfDay, addDays: addDays, daysBetween: daysBetween, dayKey: dayKey,
     INTERVALS: INTERVALS, STATE_HE: STATE_HE, SESSION_SIZE: SESSION_SIZE

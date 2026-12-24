@@ -4,11 +4,12 @@
   "titleHe": "עתיד: will / going to / הווה מתמשך",
   "summaryHe": "איך מדברים על מחר, ולמה לא \"I call you tomorrow\"",
   "ruleHe": [
-    "בעברית \"אני מתקשר מחר\" נשמע טבעי. באנגלית עתיד צריך will, going to או הווה מתמשך: I'll call you tomorrow.",
-    "will = החלטה ברגע הדיבור, הבטחה או הצעה: The phone's ringing. I'll get it.",
-    "going to = כוונה שכבר החלטת עליה, או משהו שרואים שעומד לקרות: It's going to rain.",
-    "הווה מתמשך = תוכנית שכבר נקבעה ביומן: I'm meeting my manager on Sunday.",
-    "אחרי will בא פועל בלי to: I will send, לא I will to send. ואחרי going to צריך am/is/are: I'm going to."
+    "בעברית \"אני מתקשר מחר\" נשמע טבעי. באנגלית צריך בדרך כלל צורת עתיד: I'll call you tomorrow",
+    "החלטה ברגע הדיבור, הבטחה או הצעה באות עם will, והפועל אחריו בלי to: I'll help you",
+    "כוונה קיימת, או משהו שרואים שעומד לקרות, באים עם going to: It's going to rain",
+    "לפני going to חייבים לשים am, is או are: She's going to start a new job",
+    "תוכנית שכבר נקבעה ביומן באה בהווה מתמשך: I'm meeting my manager on Sunday",
+    "יוצא מן הכלל הוא לוח זמנים קבוע, שנשאר בהווה פשוט: The train leaves at eight"
   ],
   "examples": [
     "I'll call you tomorrow.",
@@ -19,88 +20,509 @@
   "tags": {
     "FUT_PRESENT_FOR_FUTURE": "הווה פשוט במקום עתיד",
     "FUT_WILL_TO": "will to",
-    "FUT_GOING_FORM": "going to בלי am/is/are",
-    "FUT_WILL_GOING": "בלבול will / going to"
+    "FUT_GOING_FORM": "חסר חלק מצורת העתיד",
+    "FUT_WILL_GOING": "will או going to",
+    "FUT_WILL_FORM": "צורת הפועל אחרי will",
+    "CALL_TO": "call בלי to",
+    "FUT_DAY_ON": "on לפני יום"
   },
   "exercises": [
     {
       "id": "fut-01",
       "type": "translate",
       "promptHe": "אני אתקשר אליך מחר.",
-      "accept": ["i will (call|phone) you tomorrow", "i will give you a call tomorrow", "i am (going to call|calling) you tomorrow", "tomorrow i will (call|phone) you"],
+      "accept": [
+        "i (will|am going to) (call|phone|ring) you tomorrow",
+        "i (will|am going to) give you a call tomorrow",
+        "i (am|will be) calling you tomorrow",
+        "tomorrow i (will|am going to) (call you|phone you|give you a call)",
+        "tomorrow i am calling you"
+      ],
       "errors": [
-        { "pattern": "^i (call|phone|ring) you tomorrow", "tag": "FUT_PRESENT_FOR_FUTURE", "explainHe": "בעברית \"אני מתקשר מחר\" עובד, באנגלית צריך עתיד: I'll call you tomorrow." },
-        { "pattern": "\\bwill to\\b", "tag": "FUT_WILL_TO", "explainHe": "אחרי will בא פועל בלי to: I'll call." }
+        {
+          "pattern": "\\bi (call|phone|ring) you\\b",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "בעברית \"אני מתקשר מחר\" עובד, באנגלית צריך עתיד: I'll call you tomorrow.",
+          "hintHe": "זה עוד לא קרה. האם הזמן במשפט מראה את זה?"
+        },
+        {
+          "pattern": "\\bwill to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי will בא פועל בלי to: I'll call.",
+          "hintHe": "איזו מילה קטנה מיותרת לפני הפועל?"
+        },
+        {
+          "pattern": "\\bi going to\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "לפני going to צריך am: I'm going to call.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bwill calling\\b",
+          "tag": "FUT_WILL_FORM",
+          "explainHe": "אחרי will בא פועל בצורת הבסיס: I'll call.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל עזר?"
+        },
+        {
+          "pattern": "\\bcall(ing)? to you\\b",
+          "tag": "CALL_TO",
+          "explainHe": "אחרי call אין to: I'll call you.",
+          "hintHe": "בעברית יש כאן מילת יחס. האם גם באנגלית?"
+        }
       ],
       "modelAnswer": "I'll call you tomorrow.",
-      "tests": { "accept": ["I'll call you tomorrow.", "I'm going to call you tomorrow"], "flag": { "I call you tomorrow": "FUT_PRESENT_FOR_FUTURE", "I will to call you tomorrow": "FUT_WILL_TO" } }
+      "tests": {
+        "accept": [
+          "I'll call you tomorrow.",
+          "I'm going to call you tomorrow",
+          "I'm going to give you a call tomorrow",
+          "Tomorrow I'm going to call you",
+          "Tomorrow I'll give you a call"
+        ],
+        "flag": {
+          "I call you tomorrow": "FUT_PRESENT_FOR_FUTURE",
+          "I will to call you tomorrow": "FUT_WILL_TO",
+          "I going to call you tomorrow": "FUT_GOING_FORM",
+          "I'll call to you tomorrow": "CALL_TO",
+          "I will calling you tomorrow": "FUT_WILL_FORM"
+        }
+      }
     },
     {
       "id": "fut-02",
       "type": "choose",
-      "promptHe": "בחר:",
+      "diag": true,
+      "promptHe": "לבחור:",
       "promptEn": "Look at those clouds! It ___ rain.",
-      "options": ["is going to", "will to", "rains"],
-      "accept": ["is going to"],
+      "options": [
+        "is going to",
+        "will to",
+        "rains"
+      ],
+      "accept": [
+        "is going to"
+      ],
       "errors": [
-        { "pattern": "^will to$", "tag": "FUT_WILL_TO", "explainHe": "אין will to. וכשרואים סימנים שמשהו עומד לקרות, אומרים going to." },
-        { "pattern": "^rains$", "tag": "FUT_PRESENT_FOR_FUTURE", "explainHe": "זה עוד לא קורה, זה עומד לקרות: It's going to rain." }
+        {
+          "pattern": "^will to$",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אין will to. וכשרואים סימנים שמשהו עומד לקרות, אומרים going to."
+        },
+        {
+          "pattern": "^rains$",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "זה עוד לא קורה, זה עומד לקרות: It's going to rain."
+        }
       ],
       "modelAnswer": "Look at those clouds! It's going to rain.",
-      "tests": { "accept": ["is going to"], "flag": { "will to": "FUT_WILL_TO", "rains": "FUT_PRESENT_FOR_FUTURE" } }
+      "tests": {
+        "accept": [
+          "is going to"
+        ],
+        "flag": {
+          "will to": "FUT_WILL_TO",
+          "rains": "FUT_PRESENT_FOR_FUTURE"
+        }
+      }
     },
     {
       "id": "fut-03",
       "type": "translate",
       "promptHe": "אני נפגש עם המנהל שלי ביום ראשון.",
-      "accept": ["i am (meeting|going to meet|seeing|going to see) (with )?my (manager|boss) on sunday", "i will (meet|see) (with )?my (manager|boss) on sunday", "on sunday i am (meeting|going to meet) (with )?my (manager|boss)"],
+      "accept": [
+        "i (am|will be) (meeting|seeing) (with )?my (manager|boss)( on| this)? sunday",
+        "i (am going to|will) (meet|see) (with )?my (manager|boss)( on| this)? sunday",
+        "(on|this) sunday i (am (meeting|seeing|going to (meet|see))|will (meet|see)) (with )?my (manager|boss)",
+        "i (have|am having) a meeting with my (manager|boss)( on| this)? sunday",
+        "(on|this) sunday i have a meeting with my (manager|boss)"
+      ],
       "errors": [
-        { "pattern": "^i going to\\b", "tag": "FUT_GOING_FORM", "explainHe": "לפני going to צריך am: I'm going to meet." },
-        { "pattern": "^i (meet|see) (with )?my", "tag": "FUT_PRESENT_FOR_FUTURE", "explainHe": "פגישה שכבר נקבעה: I'm meeting my manager on Sunday." }
+        {
+          "pattern": "\\bi going to\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "לפני going to צריך am: I'm going to meet.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bi (meet|see) (with )?my",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "פגישה שכבר נקבעה: I'm meeting my manager on Sunday.",
+          "hintHe": "זה עוד לא קרה. האם הזמן במשפט מראה את זה?"
+        },
+        {
+          "pattern": "\\bwill to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי will בא פועל בלי to: I'll meet.",
+          "hintHe": "איזו מילה קטנה מיותרת לפני הפועל?"
+        },
+        {
+          "pattern": "\\b(in|at) sunday\\b",
+          "tag": "FUT_DAY_ON",
+          "explainHe": "לפני יום בשבוע בא on: on Sunday.",
+          "hintHe": "איזו מילת יחס באה באנגלית לפני יום בשבוע?"
+        },
+        {
+          "pattern": "\\bi am (meet|see)\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "אחרי am הפועל מקבל צורת ing: I'm meeting my manager.",
+          "hintHe": "הצורה של הפועל אחרי am לא מתאימה. מה חסר?"
+        }
       ],
       "modelAnswer": "I'm meeting my manager on Sunday.",
-      "alternatives": ["I'm going to meet my boss on Sunday."],
-      "tests": { "accept": ["I'm meeting my manager on Sunday.", "I am going to meet with my boss on Sunday"], "flag": { "I meet my manager on Sunday": "FUT_PRESENT_FOR_FUTURE", "I going to meet my manager on Sunday": "FUT_GOING_FORM" } }
+      "alternatives": [
+        "I'm going to meet my boss on Sunday."
+      ],
+      "tests": {
+        "accept": [
+          "I'm meeting my manager on Sunday.",
+          "I am going to meet with my boss on Sunday",
+          "I have a meeting with my manager on Sunday",
+          "I'm meeting my manager this Sunday",
+          "I'm meeting with my boss Sunday"
+        ],
+        "flag": {
+          "I meet my manager on Sunday": "FUT_PRESENT_FOR_FUTURE",
+          "I going to meet my manager on Sunday": "FUT_GOING_FORM",
+          "I'm meeting my manager in Sunday": "FUT_DAY_ON",
+          "I will to meet my manager on Sunday": "FUT_WILL_TO",
+          "I'm meet my manager on Sunday": "FUT_GOING_FORM"
+        }
+      }
     },
     {
       "id": "fut-04",
       "type": "rewrite",
-      "promptHe": "תקן את המשפט:",
+      "promptHe": "לתקן את המשפט:",
       "promptEn": "I will to send you the details tonight.",
-      "accept": ["i will send you the details (tonight|this evening)", "i am going to send you the details (tonight|this evening)"],
+      "accept": [
+        "i (will|am going to) send (you the details|the details to you) (tonight|this evening)",
+        "(tonight|this evening) i (will|am going to) send (you the details|the details to you)",
+        "i (am|will be) sending you the details (tonight|this evening)"
+      ],
       "errors": [
-        { "pattern": "\\bwill to\\b", "tag": "FUT_WILL_TO", "explainHe": "אחרי will בא פועל בלי to: I'll send." }
+        {
+          "pattern": "\\bwill to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי will בא פועל בלי to: I'll send.",
+          "hintHe": "איזו מילה קטנה מיותרת לפני הפועל?"
+        },
+        {
+          "pattern": "\\bi going to\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "לפני going to צריך am: I'm going to send.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "^i send\\b",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "הלילה עוד לפנינו, ולכן עתיד: I'll send.",
+          "hintHe": "זה עוד לא קרה. האם הזמן במשפט מראה את זה?"
+        },
+        {
+          "pattern": "\\bwill sending\\b",
+          "tag": "FUT_WILL_FORM",
+          "explainHe": "אחרי will בא פועל בצורת הבסיס: I'll send.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל עזר?"
+        }
       ],
       "modelAnswer": "I'll send you the details tonight.",
-      "tests": { "accept": ["I'll send you the details tonight."], "flag": { "I will to send you the details tonight": "FUT_WILL_TO" } }
+      "tests": {
+        "accept": [
+          "I'll send you the details tonight.",
+          "I will send the details to you tonight",
+          "Tonight I'll send you the details",
+          "I'm sending you the details tonight"
+        ],
+        "flag": {
+          "I will to send you the details tonight": "FUT_WILL_TO",
+          "I going to send you the details tonight": "FUT_GOING_FORM",
+          "I send you the details tonight": "FUT_PRESENT_FOR_FUTURE",
+          "I will sending you the details tonight": "FUT_WILL_FORM"
+        }
+      }
     },
     {
       "id": "fut-05",
       "type": "choose",
-      "promptHe": "הטלפון מצלצל, ואתה מחליט עכשיו לענות. בחר:",
+      "promptHe": "הטלפון מצלצל, ומחליטים עכשיו לענות. לבחור:",
       "promptEn": "The phone is ringing. I ___ get it.",
-      "options": ["will", "am going to", "get"],
-      "accept": ["will"],
+      "options": [
+        "will",
+        "am going to",
+        "get"
+      ],
+      "accept": [
+        "will"
+      ],
       "errors": [
-        { "pattern": "^am going to$", "tag": "FUT_WILL_GOING", "explainHe": "החלטת עכשיו, ברגע הדיבור, ולכן will: I'll get it." },
-        { "pattern": "^get$", "tag": "FUT_PRESENT_FOR_FUTURE", "explainHe": "זו החלטה על מה שתעשה עוד רגע: I'll get it." }
+        {
+          "pattern": "^am going to$",
+          "tag": "FUT_WILL_GOING",
+          "explainHe": "החלטת עכשיו, ברגע הדיבור, ולכן will: I'll get it."
+        },
+        {
+          "pattern": "^get$",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "זו החלטה על מה שתעשה עוד רגע: I'll get it."
+        }
       ],
       "modelAnswer": "The phone is ringing. I'll get it.",
-      "tests": { "accept": ["will"], "flag": { "am going to": "FUT_WILL_GOING", "get": "FUT_PRESENT_FOR_FUTURE" } }
+      "tests": {
+        "accept": [
+          "will"
+        ],
+        "flag": {
+          "am going to": "FUT_WILL_GOING",
+          "get": "FUT_PRESENT_FOR_FUTURE"
+        }
+      }
     },
     {
       "id": "fut-06",
       "type": "translate",
       "promptHe": "הם לא יבואו למסיבה.",
-      "accept": ["they (will not|are not going to) (come|be coming) to the party", "they are not coming to the party", "they (will not|are not going to) (make it to|be at) the party"],
+      "accept": [
+        "they (will not|are not going to) (come|be coming) to the party",
+        "they are not (coming|going) to the party",
+        "they (will not|are not going to) (make it to|be at|attend|show up (to|at)) the party"
+      ],
       "errors": [
-        { "pattern": "^they (do not|are not) come\\b", "tag": "FUT_PRESENT_FOR_FUTURE", "explainHe": "זה עתיד: They won't come, או They aren't coming." },
-        { "pattern": "\\bwill not to\\b", "tag": "FUT_WILL_TO", "explainHe": "אחרי won't בא פועל בלי to: They won't come." }
+        {
+          "pattern": "^they (do not|are not|not) come\\b",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "זה עתיד: They won't come, או They aren't coming.",
+          "hintHe": "איך שוללים באנגלית משהו שעוד לא קרה?"
+        },
+        {
+          "pattern": "\\bwill not to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי won't בא פועל בלי to: They won't come.",
+          "hintHe": "איזו מילה קטנה מיותרת לפני הפועל?"
+        },
+        {
+          "pattern": "^they not coming\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "חסר are: They aren't coming.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bwill (not coming|do not come|not came)\\b",
+          "tag": "FUT_WILL_FORM",
+          "explainHe": "אחרי won't בא פועל בצורת הבסיס: They won't come.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל עזר?"
+        }
       ],
       "modelAnswer": "They won't come to the party.",
-      "alternatives": ["They aren't coming to the party."],
-      "vocab": [{ "en": "make it to", "he": "להספיק להגיע ל..." }],
-      "tests": { "accept": ["They won't come to the party.", "They aren't coming to the party"], "flag": { "They don't come to the party": "FUT_PRESENT_FOR_FUTURE", "They won't to come to the party": "FUT_WILL_TO" } }
+      "alternatives": [
+        "They aren't coming to the party."
+      ],
+      "vocab": [
+        {
+          "en": "make it to",
+          "he": "להספיק להגיע ל..."
+        }
+      ],
+      "tests": {
+        "accept": [
+          "They won't come to the party.",
+          "They aren't coming to the party",
+          "They aren't going to the party",
+          "They won't be at the party",
+          "They won't attend the party"
+        ],
+        "flag": {
+          "They don't come to the party": "FUT_PRESENT_FOR_FUTURE",
+          "They won't to come to the party": "FUT_WILL_TO",
+          "They not coming to the party": "FUT_GOING_FORM",
+          "They won't coming to the party": "FUT_WILL_FORM"
+        }
+      }
+    },
+    {
+      "id": "fut-07",
+      "type": "rewrite",
+      "promptHe": "לתקן את המשפט:",
+      "promptEn": "She going to start a new job next month.",
+      "accept": [
+        "she( is|'s) (going to start|gonna start|starting|going to be starting|about to start) a new job next month",
+        "she (will start|will be starting|starts) a new job next month",
+        "next month she( is|'s) (going to start|starting) a new job",
+        "next month she (will start|will be starting|starts) a new job"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bshe going to\\b|\\bshe starting\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "לפני going to צריך is: She's going to start.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bwill to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי will בא פועל בלי to: She will start.",
+          "hintHe": "מה מיותר אחרי will?"
+        },
+        {
+          "pattern": "\\bis going (start|starting)\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "הצירוף המלא הוא going to: She's going to start.",
+          "hintHe": "הצירוף לעתיד לא שלם. מה חסר לפני הפועל?"
+        }
+      ],
+      "modelAnswer": "She's going to start a new job next month.",
+      "alternatives": [
+        "She's starting a new job next month."
+      ],
+      "tests": {
+        "accept": [
+          "She's going to start a new job next month.",
+          "She is going to start a new job next month",
+          "She's starting a new job next month",
+          "She will start a new job next month"
+        ],
+        "flag": {
+          "She going to start a new job next month": "FUT_GOING_FORM",
+          "She will to start a new job next month": "FUT_WILL_TO",
+          "She is going start a new job next month": "FUT_GOING_FORM"
+        }
+      }
+    },
+    {
+      "id": "fut-08",
+      "type": "choose",
+      "promptHe": "מציעים עזרה באותו רגע. לבחור:",
+      "promptEn": "That box looks heavy. ___ you carry it.",
+      "options": [
+        "I'm going to help",
+        "I help",
+        "I'll help"
+      ],
+      "accept": [
+        "i will help"
+      ],
+      "errors": [
+        {
+          "pattern": "^i am going to help$",
+          "tag": "FUT_WILL_GOING",
+          "explainHe": "זו הצעה שעלתה עכשיו, ברגע הדיבור, ולכן will: I'll help you."
+        },
+        {
+          "pattern": "^i help$",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "העזרה עוד לא קרתה, ולכן עתיד: I'll help you."
+        }
+      ],
+      "modelAnswer": "That box looks heavy. I'll help you carry it.",
+      "tests": {
+        "accept": [
+          "I'll help"
+        ],
+        "flag": {
+          "I'm going to help": "FUT_WILL_GOING",
+          "I help": "FUT_PRESENT_FOR_FUTURE"
+        }
+      }
+    },
+    {
+      "id": "fut-09",
+      "type": "translate",
+      "promptHe": "אנחנו טסים לרומא בשבוע הבא.",
+      "accept": [
+        "we (are|will be|are going to be) (flying|traveling|travelling|going|heading|flying out|off) to rome next week",
+        "we (are going to|will|are gonna) (fly|travel|go) to rome next week",
+        "we (fly|leave for) (to )?rome next week",
+        "next week we (are (flying|traveling|going|going to fly|going to travel|going to go)|will (fly|travel|go|be flying)|fly) to rome",
+        "we are taking a flight to rome next week",
+        "we have a flight to rome next week"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bwe (flying|traveling|going)\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "לפני הצורה עם ing צריך are: We're flying.",
+          "hintHe": "חסרה מילה קטנה אחרי הנושא. איזו?"
+        },
+        {
+          "pattern": "\\bwill to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי will בא פועל בלי to: We'll fly.",
+          "hintHe": "מה מיותר אחרי will?"
+        },
+        {
+          "pattern": "\\bwill (flying|traveling|going|flew)\\b",
+          "tag": "FUT_WILL_FORM",
+          "explainHe": "אחרי will בא פועל בצורת הבסיס: We'll fly.",
+          "hintHe": "באיזו צורה בא הפועל אחרי will?"
+        },
+        {
+          "pattern": "\\bwe are (fly|travel|go)\\b",
+          "tag": "FUT_GOING_FORM",
+          "explainHe": "אחרי are צריך צורת ing: We're flying.",
+          "hintHe": "הצורה של הפועל אחרי are לא מתאימה. מה חסר לו?"
+        }
+      ],
+      "modelAnswer": "We're flying to Rome next week.",
+      "alternatives": [
+        "We're going to fly to Rome next week."
+      ],
+      "tests": {
+        "accept": [
+          "We're flying to Rome next week.",
+          "We are flying to Rome next week",
+          "We're going to fly to Rome next week",
+          "We'll be flying to Rome next week"
+        ],
+        "flag": {
+          "We flying to Rome next week": "FUT_GOING_FORM",
+          "We will to fly to Rome next week": "FUT_WILL_TO",
+          "We will flying to Rome next week": "FUT_WILL_FORM",
+          "We are fly to Rome next week": "FUT_GOING_FORM"
+        }
+      }
+    },
+    {
+      "id": "fut-10",
+      "type": "translate",
+      "promptHe": "אני מבטיח שלא אשכח.",
+      "accept": [
+        "i promise (you )?(that )?i (will not|am not going to|am not gonna|will never) forget( it| this| that| about it)?",
+        "i promise (you )?not to forget( it| this| about it)?",
+        "i (will not|am not going to) forget( it)?[.]? i promise"
+      ],
+      "errors": [
+        {
+          "pattern": "\\bi (do not|not|am not) forget\\b",
+          "tag": "FUT_PRESENT_FOR_FUTURE",
+          "explainHe": "הבטחה מדברת על העתיד, ולכן will: I promise I won't forget.",
+          "hintHe": "ההבטחה היא על מה שיקרה. איזה זמן צריך?"
+        },
+        {
+          "pattern": "\\bwill not to\\b",
+          "tag": "FUT_WILL_TO",
+          "explainHe": "אחרי won't בא פועל בלי to: I won't forget.",
+          "hintHe": "מה מיותר לפני הפועל האחרון?"
+        },
+        {
+          "pattern": "\\bwill not (forgetting|forgot|forgotten)\\b",
+          "tag": "FUT_WILL_FORM",
+          "explainHe": "אחרי won't בא פועל בצורת הבסיס: I won't forget.",
+          "hintHe": "באיזו צורה בא הפועל אחרי פועל עזר כזה?"
+        }
+      ],
+      "modelAnswer": "I promise I won't forget.",
+      "tests": {
+        "accept": [
+          "I promise I won't forget.",
+          "I promise that I won't forget",
+          "I promise I will not forget",
+          "I promise not to forget"
+        ],
+        "flag": {
+          "I promise I don't forget": "FUT_PRESENT_FOR_FUTURE",
+          "I promise I won't to forget": "FUT_WILL_TO",
+          "I promise I won't forgot": "FUT_WILL_FORM"
+        }
+      }
     }
   ]
 }
