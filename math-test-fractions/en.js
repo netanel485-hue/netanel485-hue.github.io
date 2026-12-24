@@ -1,7 +1,8 @@
 /* English for the fixed texts of this page (24/12/2026). Runs only in EN mode, before gen.js. Changing texts come from tr(he,en) in the scripts. */
 (function(){
   'use strict';
-  if(!window.TR||!TR.en)return;
+  var BI=!!(window.LH&&LH.mode==='bi');
+  if(!BI&&(!window.TR||!TR.en))return;
   var M={
 "📤 שיתוף": "📤 Share",
 "הקראה": "Read aloud",
@@ -103,6 +104,7 @@
 "להורים · 8 עמודים חדשים בכל לחיצה, עם דף תשובות": "For parents · 8 new pages with every tap, with an answer sheet (in Hebrew)",
 "430 שאלות": "430 questions",
 "הערכה הזאת בנויה להכנה למבחן הקרוב בפעולות בשברים (חיבור, חיסור, כפל וחילוק — כולל מספרים מעורבים, בעיות מילוליות ושאלות פתוחות עם הקלדת תשובה). בכל אחד מ־14 הנושאים יש מאגר של": "This kit prepares for the next test on operations with fractions (adding, subtracting, multiplying and dividing, including mixed numbers, word problems and open questions with typed answers). Each of the 14 topics has a bank of"};
+  if(BI){Object.keys(M).forEach(function(k){LH.pair(k,M[k]);});LH.pair('מבין מצוין','I understand it well');LH.pair('ופתרתי בקלות','and solved it easily');LH.pair('הבנתי את הרוב','I understood most of it');LH.pair('נזקקתי למעט עזרה','and needed a little help');LH.pair('נושא זה דורש','This topic needs');LH.pair('ממני תרגול נוסף','more practice');LH.pair('🚦 רמזור למידה — חלק א׳','🚦 How did it go? Part 1');LH.pair('🚦 רמזור למידה — חלק ב׳','🚦 How did it go? Part 2');LH.pair('🚦 רמזור למידה — חלק ג׳','🚦 How did it go? Part 3');LH.pair('🚦 רמזור למידה — חלק ד׳','🚦 How did it go? Part 4');return;} /* bi: small English labels (shared/lang.js) */
   function k(s){return s.replace(/\s+/g,' ').trim();}
   document.title='Fractions test, grade 6';
   var w=document.createTreeWalker(document.body,5,{acceptNode:function(n){return n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.nodeName)?2:1;}}),n;
