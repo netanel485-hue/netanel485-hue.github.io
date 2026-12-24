@@ -1,0 +1,59 @@
+/* HANDS — פעילויות נגיעה בחשבון, כיתה א׳. כל המחלקות מתחילות ב-hm- */
+.hm{margin-top:6px;text-align:center}
+.hm button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.hm-row{display:flex;justify-content:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.hm-btn{min-height:60px;min-width:92px;padding:8px 18px;border:3px solid #cfe0d6;border-radius:18px;background:#fff;font-size:20px;font-weight:800;box-shadow:0 4px 0 #cfe0d6;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hm-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #cfe0d6}
+.hm button:focus-visible,.hm-poly [tabindex]:focus-visible{outline:4px solid #7c5cbf;outline-offset:2px}
+.hm-check{display:block;width:100%;min-height:62px;margin:12px 0 4px;border:0;border-radius:20px;background:#1b7a43;color:#fff!important;font-size:22px;font-weight:800;box-shadow:0 5px 0 #125a30}
+.hm-check:active{transform:translateY(3px);box-shadow:0 2px 0 #125a30}
+.hm-check:disabled{background:#dfe8e2;color:#56675d!important;box-shadow:none;cursor:default}
+.hm-more{display:block;margin:10px auto;min-height:56px;padding:8px 26px;border:3px solid #1b7a43;border-radius:18px;background:#fff;color:#14532d;font:800 20px inherit;font-family:inherit;cursor:pointer}
+.hm-note{min-height:30px;margin:8px 0;font-size:19px;font-weight:700;color:#33475a}
+.hm-note.bad{color:#a3260f}.hm-note.good{color:#14612f;font-size:22px}
+.hm-info{font-size:18px;font-weight:700;margin:6px 0}
+.hm-eq{font-size:34px;font-weight:800;margin:4px 0 8px}.hm-eq b{color:#b0206a}
+.hm-ltext{display:flex;align-items:center;justify-content:center;gap:10px;font-size:21px;font-weight:800;margin:6px 0 10px}
+.hm-spk{flex:none;width:52px;height:52px;min-width:0;min-height:0;padding:0;border-radius:50%;border:3px solid #ffc94d;background:#fff3d1;font-size:22px;box-shadow:none;cursor:pointer}
+.hm-objs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:360px;margin:0 auto}
+.hm-obj{position:relative;height:60px;padding:0;border:0;border-radius:16px;background:transparent;font-size:38px;line-height:60px}
+.hm-obj span{display:block;transition:transform .15s}.hm-obj:active span{transform:scale(.85)}
+.hm-obj.on{background:#e4f6ea}
+.hm-obj.gone span{opacity:.16;transform:scale(.7);filter:grayscale(1)}
+.hm-obj.gone::after{content:"✕";position:absolute;inset:0;line-height:60px;font-size:28px;font-weight:900;color:#a3260f}
+.hm-badge{position:absolute;top:-4px;right:0;min-width:24px;height:24px;border-radius:12px;background:#1b7a43;color:#fff;font:800 15px/24px Arial,sans-serif}
+.hm-frames{direction:ltr;display:flex;flex-direction:column;gap:12px;align-items:center}
+.hm-frame{display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,320px);border:3px solid #24324a;border-radius:12px;overflow:hidden;background:#24324a;gap:3px}
+.hm-cell{aspect-ratio:1.12;border:0;padding:0;background:#fff;position:relative;border-radius:0}
+.hm-frames .hm-frame:nth-child(2):last-child .hm-cell,.hm-frames .hm-frame:first-child:not(:last-child) .hm-cell{aspect-ratio:1.3}
+.hm-cell::after{content:"";position:absolute;inset:14%;border-radius:12px;transform:scale(0);transition:transform .18s}
+.hm-cell.red::after{background:#e2483a;transform:none}.hm-cell.blue::after{background:#2f80d0;transform:none}
+.hm-line{position:relative;display:grid;grid-template-columns:repeat(11,1fr);padding-top:52px;margin:0 0 4px;border-radius:14px}
+.hm-tick{display:block;position:relative;font-size:17px}.hm-tick i{display:block;height:16px;border-top:5px solid #24324a;position:relative}
+.hm-tick i::after{content:"";position:absolute;top:-5px;left:50%;width:4px;height:16px;margin-left:-2px;background:#24324a}
+.hm-tick b{display:inline-block;min-width:26px;line-height:26px;border-radius:13px}.hm-tick.path b{background:#d6f0de}.hm-tick.start b{background:#ffe08a}
+.hm-frog{position:absolute;top:6px;font-size:38px;line-height:46px;transform:translateX(-50%);transition:left .25s}
+.hm-frog.hop{animation:hmhop .3s}
+@keyframes hmhop{50%{margin-top:-14px}}
+.hm-build{min-height:150px;display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:12px 8px;border:3px dashed #bcd3c6;border-radius:18px;background:#fff}
+.hm-rods{display:flex;gap:6px;flex-wrap:nowrap}.hm-units{display:grid;grid-template-columns:repeat(2,24px);gap:3px;align-content:end}
+.hm-btn.hm-rod{width:18px;min-width:0;height:124px;min-height:0;padding:0;border:2px solid #a65a00;border-radius:5px;box-shadow:none;background:repeating-linear-gradient(#ffb03a 0 10.4px,#a65a00 10.4px 12px)}
+.hm-btn.hm-unit{width:24px;height:22px;min-width:0;min-height:0;padding:0;border:2px solid #14507f;border-radius:5px;box-shadow:none;background:#5aa9ec}
+.hm-mini{display:inline-block;border-radius:3px}.hm-mini.rod{width:10px;height:36px;background:repeating-linear-gradient(#ffb03a 0 3px,#a65a00 3px 3.6px)}.hm-mini.unit{width:18px;height:18px;background:#5aa9ec;border:2px solid #14507f}
+.hm-towers{display:flex;justify-content:center;gap:56px;align-items:flex-end;min-height:270px}
+.hm-tower{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}.hm-tower i{width:44px;height:19px;border-radius:5px;background:#e2483a}
+.hm-tower.blue i{background:#2f80d0}.hm-tower i.new{background:#7fbcf2;box-shadow:inset 0 0 0 2px #2f80d0}.hm-tower b{order:-1;font-size:22px}
+.hm-slot{width:70px;height:70px;border:3px dashed #9fb8aa;border-radius:16px;font-size:28px;font-weight:800;line-height:64px}.hm-slot.on{border-style:solid;border-color:#1b7a43;background:#e4f6ea}
+.hm-slots{gap:8px}.hm-cards{gap:8px;margin-top:18px}.hm-card{width:74px;min-width:0;height:74px;padding:0;font-size:28px}.hm-card.used{opacity:.25}
+.hm .no{animation:hmno .35s}@keyframes hmno{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hm-find{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto}
+.hm-shape{height:92px;padding:0;border:3px solid transparent;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center}.hm-shape.on{border-color:#1b7a43;background:#e4f6ea}
+.hm-poly{width:min(100%,320px);display:block;margin:0 auto}.hm-poly [role=button]{cursor:pointer}
+.hm-ruler{margin:18px 0 6px;min-height:92px}
+.hm-pencil{height:34px;background:linear-gradient(var(--pc) 0 100%);border-radius:6px 0 0 6px;position:relative;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.hm-pencil i{position:absolute;right:0;top:0;bottom:0;width:22px;background:#f3d3a4}
+.hm-cubes{display:grid;grid-template-columns:repeat(11,1fr);margin-top:6px}
+.hm-cubes i{aspect-ratio:1;background:#5aa9ec;border:2px solid #14507f;border-radius:6px;font:800 15px Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#0c2f4c}
+.hm-opts{margin-top:8px;grid-template-columns:repeat(4,1fr);gap:8px}.hm .hm-opts .opt{min-height:70px;padding:6px 2px}
+.hm-done{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hm *,.hm{animation:none!important;transition:none!important}}
