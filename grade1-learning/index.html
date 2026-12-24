@@ -223,6 +223,10 @@ body{background:var(--bg)}
 button:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline-color:#F59E0B!important}
 #grid-ג{opacity:.6}
 </style>
+<link rel="stylesheet" href="../shared/lang.css?v=3566c12c"><script src="../shared/lang.js?v=ef3225fb" data-key="g1lang"></script>
+<script id="g1-en-core" src="en/g1.js?v=d97a304b"></script><script>window.T=window.T||function(h){return h};window.EN=window.EN||false;</script>
+<link rel="stylesheet" href="en/g1.css?v=a248d01b">
+<script src="../shared/play-en.js?v=603a2d9c"></script>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=90b46a96">
 <script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
 </head>
@@ -230,43 +234,44 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus
 <div class="wrap">
   <!-- HOME -->
   <div id="screen-home">
-    <header class="g1-hero"><span class="g1-pal" aria-hidden="true">🐣</span><h1>כיתה א׳</h1><a class="g1-home" href="../" aria-label="מרכזי הלמידה">🏠</a></header>
-    <p class="sub">לומדים לקרוא עם "צלילים מספרים"</p>
+    <header class="g1-hero"><span class="g1-pal" aria-hidden="true">🐣</span><h1 data-en="Grade 1">כיתה א׳</h1><span id="g1Lang"></span><a class="g1-home" href="../" aria-label="מרכזי הלמידה" data-en-label="All learning centers">🏠</a></header>
+    <p data-en="Learning to read Hebrew and do math" class="sub">לומדים לקרוא עם "צלילים מספרים"</p>
     <div class="continuecard" id="continueCard">
-      <div class="cc-label">💪 המשיכי מאיפה שהפסקת</div>
+      <div data-en="💪 Pick up where you left off" class="cc-label">💪 המשיכי מאיפה שהפסקת</div>
       <div class="cc-title" id="ccTitle"></div>
       <div class="cc-sub" id="ccSub"></div>
-      <button class="bigbtn" id="btnContinue">▶️ ממשיכים!</button>
+      <button data-en="▶️ Keep going!" class="bigbtn" id="btnContinue">▶️ ממשיכים!</button>
     </div>
     <div class="bank">
-      <div><div class="coins">🪙 <span id="bankCoins">0</span></div><div class="note">מטבעות בבנק הידע</div></div>
+      <div><div class="coins">🪙 <span id="bankCoins">0</span></div><div class="note" data-en="coins in your bank">מטבעות בבנק הידע</div></div>
       <div class="goal"><div id="goalText"></div><div class="dots" id="weekDots"></div></div>
     </div>
     <div class="motiv" id="motivRow"></div>
     <div class="tabs" id="homeTabs">
-      <button class="tabbtn" id="tabHe"><span class="emo">📖</span><span>עברית</span></button>
-      <button class="tabbtn" id="tabMath"><span class="emo">🔢</span><span>חשבון</span></button>
-      <button class="tabbtn" id="tabEng"><span class="emo">🔤</span><span>אנגלית</span></button>
+      <button class="tabbtn" id="tabHe"><span class="emo">📖</span><span data-en="Hebrew">עברית</span></button>
+      <button class="tabbtn" id="tabMath"><span class="emo">🔢</span><span data-en="Math">חשבון</span></button>
+      <button class="tabbtn" id="tabEng"><span class="emo">🔤</span><span data-en="English">אנגלית</span></button>
     </div>
     <div id="booklets"></div>
-    <details class="homefold" id="homeMore"><summary>⚙️ עוד אפשרויות</summary>
-    <button class="bigbtn purple" id="btnReview">🔀 חזרה על הכול</button>
-    <button class="bigbtn ghost" id="btnNavSay">🔊 תקשיבי לכל האפשרויות</button>
-    <button class="bigbtn ghost" id="btnGoal">🎯 היעד השבועי שלי</button>
-    <button class="bigbtn ghost" id="btnParent">👨‍👩‍👧 מסך הורים</button>
+    <details class="homefold" id="homeMore"><summary data-en="⚙️ More options">⚙️ עוד אפשרויות</summary>
+    <button data-en="🔀 Review everything" class="bigbtn purple" id="btnReview">🔀 חזרה על הכול</button>
+    <button data-en="🔊 Listen to all the choices" class="bigbtn ghost" id="btnNavSay">🔊 תקשיבי לכל האפשרויות</button>
+    <button data-en="🎯 My weekly goal" class="bigbtn ghost" id="btnGoal">🎯 היעד השבועי שלי</button>
+    <button data-en="👨‍👩‍👧 For parents" class="bigbtn ghost" id="btnParent">👨‍👩‍👧 מסך הורים</button>
     </details>
   </div>
 
   <!-- LEARN -->
   <div id="screen-learn" class="hidden">
-    <button class="bigbtn ghost" id="learnBack">⬅ חזרה</button>
+    <button data-en="⬅ Back" class="bigbtn ghost" id="learnBack">⬅ חזרה</button>
     <div id="learnBody"></div>
-    <button class="bigbtn" id="learnStart">▶️ מתחילים לשחק!</button>
+    <button data-en="▶️ Let's play!" class="bigbtn" id="learnStart">▶️ מתחילים לשחק!</button>
+    <div id="g1Words"></div>
   </div>
 
   <!-- QUIZ -->
   <div id="screen-quiz" class="hidden">
-    <button class="bigbtn ghost" id="quizBack">⬅ חזרה</button>
+    <button data-en="⬅ Back" class="bigbtn ghost" id="quizBack">⬅ חזרה</button>
     <div class="prog"><div id="qProg" style="width:0%"></div></div>
     <div class="qcount" id="qCount"></div>
     <div class="qinst" id="qInst"></div>
@@ -281,15 +286,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus
       <div class="msg" id="endMsg"></div>
       <div id="endCoins" style="font-size:19px"></div>
       <div class="celeb" id="endCeleb"></div>
-      <button class="bigbtn" id="endAgain">🔁 עוד פעם</button>
-      <button class="bigbtn purple" id="endHome">🏠 הביתה</button>
+      <button data-en="🔁 Again" class="bigbtn" id="endAgain">🔁 עוד פעם</button>
+      <button data-en="🏠 Home" class="bigbtn purple" id="endHome">🏠 הביתה</button>
     </div>
   </div>
 
   <!-- PARENT -->
   <div id="screen-parent" class="hidden">
-    <button class="bigbtn ghost" id="parentBack">⬅ חזרה</button>
-    <h2 style="text-align:center">מסך הורים</h2>
+    <button data-en="⬅ Back" class="bigbtn ghost" id="parentBack">⬅ חזרה</button>
+    <h2 data-en="For parents" style="text-align:center">מסך הורים</h2>
     <div id="parentBody"></div>
   </div>
 </div>
@@ -299,6 +304,7 @@ var DATA = {"PAGES": [{"id": "א7", "booklet": "א", "page": 1, "kind": "letter"
 var AUDIO = {"חם": "audio/10c603f3650c.mp3", "חלש": "audio/39fc5fe0fbdf.mp3", "חנה": "audio/22dfa1c5009a.mp3", "נחה": "audio/ceffcd30dedd.mp3", "חנן": "audio/87f58a8ec4c6.mp3", "רן": "audio/555f76a17f2c.mp3", "ברח": "audio/068f9dde5f6b.mp3", "לגן": "audio/aefaa4beff75.mp3", "חלב": "audio/b82ae724cc91.mp3", "בננה": "audio/f2c048b7234c.mp3", "נחש": "audio/b3fa5bbf1434.mp3", "נחל": "audio/88e1b14be40a.mp3", "גן": "audio/a35848756afb.mp3", "הר": "audio/1407bc4585e5.mp3", "שם": "audio/3c0130c0cc5c.mp3", "שנה": "audio/632ba83a5393.mp3", "לבן": "audio/3cc182b80f41.mp3", "חלה": "audio/687f83db8cc3.mp3", "בנה": "audio/757ce8198d60.mp3", "מנה": "audio/5cb5586d93e5.mp3", "גמל": "audio/c95f34ec09c9.mp3", "חסה": "audio/069abe0b6dd5.mp3", "למה": "audio/f8e4ff9cda68.mp3", "חלל": "audio/ccaa7773c031.mp3", "קטן": "audio/b83006e35313.mp3", "דג": "audio/8e1585a9754b.mp3", "אבא": "audio/5ba98c032d0c.mp3", "סבא": "audio/2d720d228595.mp3", "קפה": "audio/4af1ccc24ceb.mp3", "פרה": "audio/ded2609456e4.mp3", "צב": "audio/debb328acf1d.mp3", "ענן": "audio/6ea9d66bb83c.mp3", "נהר": "audio/0587e5a972c4.mp3", "ים": "audio/2b3a8d45f101.mp3", "יד": "audio/d773595d9e18.mp3", "אדם": "audio/63e3898e24eb.mp3", "אננס": "audio/4125ea02ad31.mp3", "בשר": "audio/21fd6efafc57.mp3", "שבת": "audio/f9cdb3fb2f80.mp3", "נגן": "audio/c72f068cddd8.mp3", "חג": "audio/8fe1ff6f7ecd.mp3", "לילה": "audio/a238ca6f1294.mp3", "גג": "audio/3b0e293d27ed.mp3", "אח": "audio/ee0c5e67f916.mp3", "אגס": "audio/86f93ca778d0.mp3", "תמר": "audio/882074920cd1.mp3", "בצל": "audio/36d719b81f73.mp3", "לחם": "audio/d4b1cdb1f1d4.mp3", "שמש": "audio/720400ed91f4.mp3", "גשם": "audio/cac58e32f1b2.mp3", "שלג": "audio/6e51228d2f0f.mp3", "רגל": "audio/c064d0467430.mp3", "חבל": "audio/cfe192a7ddf0.mp3", "מחנה": "audio/c15166a90b57.mp3", "מבנה": "audio/e2f998029d2e.mp3", "נר": "audio/f1d786c2a90b.mp3", "חבר": "audio/0c1a5273fd7f.mp3", "שלם": "audio/05023625f6c6.mp3", "ירח": "audio/d64045fe3a5f.mp3", "משה": "audio/39d60523cb13.mp3", "שלום": "audio/488ea40df074.mp3", "חלון": "audio/bb404c965603.mp3", "חלום": "audio/fa08d905a153.mp3", "מים": "audio/9a6b077a1c93.mp3", "חנות": "audio/f8067ec98d5d.mp3", "תפוח": "audio/bf17e4e8b613.mp3", "כדור": "audio/1860901d7de5.mp3", "סוס": "audio/5b9864ec01b7.mp3", "חתול": "audio/7dfbe914e15d.mp3", "רוח": "audio/a6e439f9ec7a.mp3", "שועל": "audio/83818b8a7a0b.mp3", "דבורה": "audio/676301ade735.mp3", "נמלה": "audio/eba84fe3b3cf.mp3", "פרפר": "audio/9f6ff493b8e4.mp3", "סתיו": "audio/5fb6b0c82426.mp3", "סבתא": "audio/7ad38b147de1.mp3", "גמבה": "audio/22eacb781852.mp3", "בטטה": "audio/9355d65a7dc0.mp3", "גבינה": "audio/ae60abe1f34b.mp3", "מלפפון": "audio/f5e26656506c.mp3", "עגבניה": "audio/b8dc5e36c442.mp3", "עדש": "audio/d1bbdbab8ace.mp3", "אמא": "audio/682ee826af44.mp3", "ילד": "audio/00db773a926d.mp3", "מטה": "audio/67b44484604c.mp3", "ספר": "audio/c3dcc4aa51f4.mp3", "כסא": "audio/86f597013d3b.mp3", "כובע": "audio/4afd49ae4f53.mp3", "בלון": "audio/05671af1d2c7.mp3", "מנורה": "audio/1be7b80bcd69.mp3", "גזר": "audio/735533b7b507.mp3", "גינה": "audio/aec45f5e61c9.mp3", "פיל": "audio/94182e4056df.mp3", "ציפור": "audio/2bea36434cff.mp3", "תנין": "audio/1c9852725f19.mp3", "ראש": "audio/e45918532e67.mp3", "כוכב": "audio/129825673d52.mp3", "דוב": "audio/dbb71f6c22af.mp3", "קוף": "audio/6eaa71e83677.mp3", "חוף": "audio/f4d5f0fef275.mp3", "אריה": "audio/95e2c3903ad1.mp3", "זאב": "audio/7bce56bd89b9.mp3", "צפרדע": "audio/e5143181e9cd.mp3", "כלב": "audio/5fab8d7b2d1e.mp3", "עץ": "audio/7c4a6a22659c.mp3", "פה": "audio/66dc4e6fe662.mp3", "דלת": "audio/fcdb88eec276.mp3", "בית": "audio/bee73bde8ecc.mp3", "עין": "audio/7412ea3332cd.mp3", "קיץ": "audio/aa62cc4b8099.mp3", "שמים": "audio/e5255a4c30a6.mp3", "ארץ": "audio/2b2ce5d65dd6.mp3", "אדמה": "audio/ade97660d3ea.mp3", "מלך": "audio/6570a56e72fd.mp3", "אביב": "audio/04660f80feee.mp3", "חורף": "audio/f075e71480ec.mp3", "בריכה": "audio/a57037dd1bb1.mp3", "גדול": "audio/c2dde41d6621.mp3", "ארוך": "audio/5b4c71d167f2.mp3", "מתוק": "audio/24ffbe891818.mp3", "שמח": "audio/8d670db8e8c3.mp3", "נמר": "audio/1ca563617082.mp3", "קיר": "audio/1cafe60b242e.mp3", "חדר": "audio/3547b9d28f2a.mp3", "תה": "audio/6ab70d302508.mp3", "דבש": "audio/03b66038349c.mp3", "חמאה": "audio/766fec57a29c.mp3", "ביצה": "audio/f3ebb9d77068.mp3", "אורז": "audio/e93ada19edb8.mp3", "סוכר": "audio/3dcc90e59d61.mp3", "מלח": "audio/4c1e43841f6d.mp3", "פלפל": "audio/6b6cb98748cf.mp3", "תות": "audio/15d542b19bcf.mp3", "ענבים": "audio/44cc7b466a89.mp3", "לימון": "audio/a31287bbc1a2.mp3", "מנגו": "audio/edf0238678cf.mp3", "אבטיח": "audio/f52757649346.mp3", "זית": "audio/e5bdd16113d1.mp3", "חיטה": "audio/28a2ebe759c0.mp3", "אחות": "audio/fff9d6971cbd.mp3", "תינוק": "audio/d1f5a025bc80.mp3", "אָ": "audio/8bf3bfd6b6fa.mp3", "אַ": "audio/b1207be3112c.mp3", "אִי": "audio/2b1db265a7ef.mp3", "אֶ": "audio/fc7615857c0a.mp3", "אוֹ": "audio/6fcb2cb01b32.mp3", "אוּ": "audio/c9a68d01abe7.mp3", "בָּ": "audio/62c12696be62.mp3", "בַּ": "audio/d00ab1c3a41b.mp3", "בִּי": "audio/3fa059a9a787.mp3", "בֶּ": "audio/493dffdfcd78.mp3", "בּוֹ": "audio/9bd3a664fd23.mp3", "בּוּ": "audio/5f1260af2cc2.mp3", "גָּ": "audio/0fd0bb488671.mp3", "גַּ": "audio/ab9b927776a9.mp3", "גִּי": "audio/e2a618c760cf.mp3", "גֶּ": "audio/d6cf477313ef.mp3", "גּוֹ": "audio/3f22e3c07984.mp3", "גּוּ": "audio/6b5a4547319b.mp3", "דָּ": "audio/2e044757bad8.mp3", "דַּ": "audio/e35524b4c03d.mp3", "דִּי": "audio/6e1959808d87.mp3", "דֶּ": "audio/110f7608d30e.mp3", "דּוֹ": "audio/6706a852beb1.mp3", "דּוּ": "audio/35276a1f70ad.mp3", "הָ": "audio/22fa0e94d155.mp3", "הַ": "audio/f6d0c7d3f0aa.mp3", "הִי": "audio/f9f6ce00977a.mp3", "הֶ": "audio/7464965cf64d.mp3", "הוֹ": "audio/475c5191787a.mp3", "הוּ": "audio/d55200d49d6c.mp3", "וָ": "audio/f058eaf5a922.mp3", "וַ": "audio/066b0150bd15.mp3", "וִי": "audio/1cef35bd5353.mp3", "וֶ": "audio/96535b8230cc.mp3", "ווֹ": "audio/1a69c9b3b71a.mp3", "ווּ": "audio/754eb4ffc7a9.mp3", "זָ": "audio/638c31faa80f.mp3", "זַ": "audio/2bde21b8010d.mp3", "זִי": "audio/80233ef19bbc.mp3", "זֶ": "audio/fd1d15b4fbb5.mp3", "זוֹ": "audio/df900bc13492.mp3", "זוּ": "audio/9d5870b859d1.mp3", "חָ": "audio/244c57f9ed5a.mp3", "חַ": "audio/709a67650cc6.mp3", "חִי": "audio/9e0de619c321.mp3", "חֶ": "audio/01b1e7e17919.mp3", "חוֹ": "audio/0cc7ced7d41a.mp3", "חוּ": "audio/6507fc4a7e66.mp3", "טָ": "audio/3ff081ef7ca5.mp3", "טַ": "audio/5d88e1753de1.mp3", "טִי": "audio/2c7dae6d75a7.mp3", "טֶ": "audio/6cb04c2c81bc.mp3", "טוֹ": "audio/0f292ef36743.mp3", "טוּ": "audio/eb9c4149a388.mp3", "יָ": "audio/3403f5d5d523.mp3", "יַ": "audio/ea35f5a747e2.mp3", "יִי": "audio/f602d13df274.mp3", "יֶ": "audio/823217dc7c13.mp3", "יוֹ": "audio/4088353073a6.mp3", "יוּ": "audio/a3d9962b7a72.mp3", "כָּ": "audio/5df06b542d02.mp3", "כַּ": "audio/7ad6f5d5b5af.mp3", "כִּי": "audio/c842e8b5d19c.mp3", "כֶּ": "audio/e2d083f40ee2.mp3", "כּוֹ": "audio/ceb9cbd20faf.mp3", "כּוּ": "audio/16c9da456688.mp3", "לָ": "audio/0cae466461f1.mp3", "לַ": "audio/7424ce9eb96a.mp3", "לִי": "audio/7a607f5b68d1.mp3", "לֶ": "audio/6611a300b623.mp3", "לוֹ": "audio/964886ca9b6c.mp3", "לוּ": "audio/86b0bbbd2645.mp3", "מָ": "audio/3f5ac86752d9.mp3", "מַ": "audio/697296fc8c61.mp3", "מִי": "audio/c2d0e439368e.mp3", "מֶ": "audio/c471e6e2c0f2.mp3", "מוֹ": "audio/4566d63f3e10.mp3", "מוּ": "audio/ca268afb8152.mp3", "נָ": "audio/9f74620e4837.mp3", "נַ": "audio/2722f0581381.mp3", "נִי": "audio/4383f69dc86b.mp3", "נֶ": "audio/20003769241f.mp3", "נוֹ": "audio/b4ee73ae6558.mp3", "נוּ": "audio/a635efa4a6ec.mp3", "סָ": "audio/95cc7f21f3d5.mp3", "סַ": "audio/3d54d297b70e.mp3", "סִי": "audio/fb321a3f5ce0.mp3", "סֶ": "audio/0ff72717d9f7.mp3", "סוֹ": "audio/98131eaac745.mp3", "סוּ": "audio/a3f7aac9f1fc.mp3", "עָ": "audio/c0a2f155fb7e.mp3", "עַ": "audio/b6c298f67233.mp3", "עִי": "audio/d29fd0d226c4.mp3", "עֶ": "audio/c461b2eb9029.mp3", "עוֹ": "audio/f1b55c21efa0.mp3", "עוּ": "audio/27eaf978fd5d.mp3", "פָּ": "audio/b97ad7b0fa5e.mp3", "פַּ": "audio/3037ee50897f.mp3", "פִּי": "audio/7613495c40e3.mp3", "פֶּ": "audio/a14ff477175a.mp3", "פּוֹ": "audio/5f88da8561e7.mp3", "פּוּ": "audio/16f7acf977f0.mp3", "צָ": "audio/9d1d8d38da67.mp3", "צַ": "audio/57e5cec816e7.mp3", "צִי": "audio/53a665860d8d.mp3", "צֶ": "audio/dc0b78a77b34.mp3", "צוֹ": "audio/7791eaccc70b.mp3", "צוּ": "audio/3a9c709644e4.mp3", "קָ": "audio/f3e7a582d203.mp3", "קַ": "audio/a47c9a588ce2.mp3", "קִי": "audio/2ebcbd21cb62.mp3", "קֶ": "audio/1fece2bad695.mp3", "קוֹ": "audio/b815aa165a54.mp3", "קוּ": "audio/45ed761e2ae2.mp3", "רָ": "audio/a1bf13c11050.mp3", "רַ": "audio/15c62eb882a2.mp3", "רִי": "audio/8c31355228e1.mp3", "רֶ": "audio/c53d2d19916c.mp3", "רוֹ": "audio/95d03774dfeb.mp3", "רוּ": "audio/d680d40eb74e.mp3", "שָׁ": "audio/6cf5af5454a8.mp3", "שַׁ": "audio/94239106a86f.mp3", "שִׁי": "audio/1fa51a199358.mp3", "שֶׁ": "audio/20ea8da5e157.mp3", "שׁוֹ": "audio/db9ff013adbc.mp3", "שׁוּ": "audio/4f2321c9d7b1.mp3", "תָּ": "audio/d343fae26b0b.mp3", "תַּ": "audio/841db6e708e4.mp3", "תִּי": "audio/ad6bed5ba38e.mp3", "תֶּ": "audio/54dfb24bfbea.mp3", "תּוֹ": "audio/0334de58684e.mp3", "תּוּ": "audio/74bd0e839f40.mp3", "inst|snd": "audio/d51f768f7902.mp3", "inst|first": "audio/9db88c4e358c.mp3", "inst|hearword": "audio/639d09463fb5.mp3", "inst|reademoji": "audio/633a6a78f075.mp3", "inst|emojiword": "audio/99f3d7888c6f.mp3", "inst|missing": "audio/35113ec7ebd4.mp3", "inst|build": "audio/26d9c7558f26.mp3", "inst|sent": "audio/22bc6c8fe647.mp3", "praise|0": "audio/87dc2f44b9a3.mp3", "praise|1": "audio/c0b287ad9dc7.mp3", "praise|2": "audio/1590d80c5bae.mp3", "praise|3": "audio/4bc743b3fb7a.mp3", "sent|0": "audio/ba38e0467649.mp3", "sentq|0": "audio/9b97b38112db.mp3", "sent|1": "audio/19ec29fb357c.mp3", "sentq|1": "audio/f474a0ef4d45.mp3", "sent|2": "audio/3480237761e5.mp3", "sentq|2": "audio/2d6b59208923.mp3", "sent|3": "audio/b6dd10d5d985.mp3", "sentq|3": "audio/2b150fe6bf6a.mp3", "sent|4": "audio/385281a09199.mp3", "sentq|4": "audio/25916dc6dbc7.mp3", "sent|5": "audio/f5c71fd2a2db.mp3", "sentq|5": "audio/4ad15e71d33b.mp3", "sent|6": "audio/8f03dab854af.mp3", "sentq|6": "audio/e84af85f2645.mp3", "sent|7": "audio/3bd37a60f578.mp3", "sentq|7": "audio/b2c88303d594.mp3", "בְּ": "audio/796d5dd1158c.mp3", "גְּ": "audio/e20613e2dac5.mp3", "דְּ": "audio/da604549a1d4.mp3", "הְ": "audio/8b29743b82ef.mp3", "וְ": "audio/5e7254a34c2b.mp3", "זְ": "audio/bcf52d92d7cd.mp3", "חְ": "audio/401c2b950827.mp3", "טְ": "audio/bde7ee7c22b9.mp3", "יְ": "audio/5038d7c407c6.mp3", "כְּ": "audio/b52f891c8dd5.mp3", "לְ": "audio/91c821bc4ec6.mp3", "מְ": "audio/ca4b7d3093c7.mp3", "נְ": "audio/5330dcdf8594.mp3", "סְ": "audio/6cf27e898b2d.mp3", "פְּ": "audio/76ca51c35d4e.mp3", "צְ": "audio/0c3bc4dd716d.mp3", "קְ": "audio/6d024a529dc4.mp3", "רְ": "audio/3a91361c604b.mp3", "שְׁ": "audio/767f1a0186af.mp3", "תְּ": "audio/2dace16b46b9.mp3", "אְ": "audio/8bc2f69185ca.mp3", "עְ": "audio/a5ac7a3173c0.mp3", "זֹאת הָאוֹת אָלֶף": "audio/3b884bceeb15.mp3", "זֹאת הָאוֹת בֵּית": "audio/e2c12948b0f7.mp3", "זֹאת הָאוֹת דָּלֶת": "audio/760d28c4b402.mp3", "זֹאת הָאוֹת הֵא": "audio/d8592bdbccd3.mp3", "זֹאת הָאוֹת וָו": "audio/b07e30cb3275.mp3", "זֹאת הָאוֹת זַיִן": "audio/2c8e26bbc626.mp3", "זֹאת הָאוֹת חֵית": "audio/42aab1752fb7.mp3", "זֹאת הָאוֹת טֵית": "audio/b0787c953496.mp3", "זֹאת הָאוֹת כַּף": "audio/2132ec4d5833.mp3", "זֹאת הָאוֹת לָמֶד": "audio/fb26e7ceec32.mp3", "זֹאת הָאוֹת מֵם": "audio/8cc3fb7e2e8f.mp3", "זֹאת הָאוֹת נוּן": "audio/889a48ab0800.mp3", "זֹאת הָאוֹת סָמֶךְ": "audio/bc0927cdc535.mp3", "זֹאת הָאוֹת עַיִן": "audio/7478ddd5cea6.mp3", "זֹאת הָאוֹת רֵישׁ": "audio/bf0e5de3e1ec.mp3", "זֹאת הָאוֹת שִׁין": "audio/b28de90f8f28.mp3", "זֹאת הָאוֹת תָּו": "audio/2c610a5db047.mp3", "inst|fin": "audio/aa9b88152265.mp3", "inst|finw": "audio/c29a46ca0681.mp3", "זֹאת הָאוֹת פֵּא": "audio/2ce1ce420696.mp3", "זֹאת הָאוֹת צָדִי": "audio/7e2f157cbcd9.mp3", "זֹאת הָאוֹת גִּימֶל": "audio/81bd7b6a4b9a.mp3", "זֹאת הָאוֹת יוֹד": "audio/90535baeeda9.mp3", "זֹאת הָאוֹת קוֹף": "audio/c39875768b6e.mp3", "num|0": "audio/8a0c25f5a68c.mp3", "num|1": "audio/65ae20e26d0e.mp3", "num|2": "audio/5d21384193cf.mp3", "num|3": "audio/5efd4319c9fc.mp3", "num|4": "audio/66d6270fb3fc.mp3", "num|5": "audio/9583f539b155.mp3", "num|6": "audio/e5b64515924a.mp3", "num|7": "audio/27402cba9da8.mp3", "num|8": "audio/db7c6d41c1e0.mp3", "num|9": "audio/28b71fd852de.mp3", "num|10": "audio/649d348ca3b3.mp3", "num|11": "audio/8f626c6d228f.mp3", "num|12": "audio/dd173d41b4a7.mp3", "num|13": "audio/85d453430dc1.mp3", "num|14": "audio/95e5149fc332.mp3", "num|15": "audio/33fa625e97ba.mp3", "num|16": "audio/09c8eb118dc0.mp3", "num|17": "audio/7041a01d1fdc.mp3", "num|18": "audio/dfa8dc270403.mp3", "num|19": "audio/c014495b9b7e.mp3", "num|20": "audio/631c4910ed70.mp3", "min|count": "audio/8d00ac2767e3.mp3", "min|hear": "audio/242d5aa58659.mp3", "min|see": "audio/f14ee83fad98.mp3", "min|add": "audio/dc1890d732ab.mp3", "min|sub": "audio/4ce73ea8feb6.mp3", "min|bigger": "audio/fa957d642d40.mp3", "min|more": "audio/38f78841f2ae.mp3", "min|shape": "audio/dc5b797357d7.mp3", "min|next": "audio/ebddb331e980.mp3", "msc|plus": "audio/234194b35eb2.mp3", "msc|minus": "audio/82ae40df983b.mp3", "shp|circle": "audio/c67faf6d70b6.mp3", "shp|square": "audio/815f261afc98.mp3", "shp|triangle": "audio/bfc30243cbf9.mp3", "shp|rect": "audio/c93f5d93ca5f.mp3", "shp|star": "audio/a2ea70cc63d2.mp3", "shp|heart": "audio/812dd9c9297d.mp3", "num|21": "audio/2625d4ca772d.mp3", "num|22": "audio/90a044fd0146.mp3", "num|23": "audio/ac12896a8c14.mp3", "num|24": "audio/4a55de226abe.mp3", "num|25": "audio/313e50e92f37.mp3", "num|26": "audio/1affda6e0165.mp3", "num|27": "audio/605e61c27a03.mp3", "num|28": "audio/d9b27d640794.mp3", "num|29": "audio/c14e4d1e85ce.mp3", "num|30": "audio/ce3a43bf5705.mp3", "num|31": "audio/c85ceb48fc90.mp3", "num|32": "audio/f62e66a057e0.mp3", "num|33": "audio/d3cf5080ac65.mp3", "num|34": "audio/2c42b6fb488c.mp3", "num|35": "audio/6c3b51bee1d7.mp3", "num|36": "audio/63a9cf71a253.mp3", "num|37": "audio/a19de63ad3f4.mp3", "num|38": "audio/0d906fac490b.mp3", "num|39": "audio/9312d247d055.mp3", "num|40": "audio/afd614d08ab1.mp3", "num|41": "audio/bbaeef8f9b95.mp3", "num|42": "audio/d809adad59ac.mp3", "num|43": "audio/7e3c409c82ca.mp3", "num|44": "audio/f49181da62ad.mp3", "num|45": "audio/347c19dbe8cd.mp3", "num|46": "audio/433b4879bb0c.mp3", "num|47": "audio/3199a8d035dc.mp3", "num|48": "audio/8090a20f85f1.mp3", "num|49": "audio/4ec3b1dfd59e.mp3", "num|50": "audio/93b5aa537100.mp3", "num|51": "audio/d1ccdd52840b.mp3", "num|52": "audio/6f55896dd7c6.mp3", "num|53": "audio/4996aded92df.mp3", "num|54": "audio/0a39b7aa4cd4.mp3", "num|55": "audio/c832081eaa8a.mp3", "num|56": "audio/f0ba1b78cfd0.mp3", "num|57": "audio/628c9f7c3d12.mp3", "num|58": "audio/80ece738168b.mp3", "num|59": "audio/528ae7ec15b3.mp3", "num|60": "audio/9149f319e96f.mp3", "num|61": "audio/03fe3cddaf42.mp3", "num|62": "audio/0a8ac8db6d69.mp3", "num|63": "audio/38f5dc8f5fc7.mp3", "num|64": "audio/161b880d05da.mp3", "num|65": "audio/31d0b624ef07.mp3", "num|66": "audio/63a36fa7ade5.mp3", "num|67": "audio/a93c6b7043dd.mp3", "num|68": "audio/15ecb89bef60.mp3", "num|69": "audio/9b2b7d1eba9f.mp3", "num|70": "audio/05da6adb2dd2.mp3", "num|71": "audio/ce9392ade3b5.mp3", "num|72": "audio/7efad35c566a.mp3", "num|73": "audio/f8571aad37ff.mp3", "num|74": "audio/59035518d301.mp3", "num|75": "audio/fd765e94b0c0.mp3", "num|76": "audio/623ffeface5d.mp3", "num|77": "audio/29117e14c87b.mp3", "num|78": "audio/578e701cba46.mp3", "num|79": "audio/d2fe3b745730.mp3", "num|80": "audio/31439e933763.mp3", "num|81": "audio/a98fa6b4d8e3.mp3", "num|82": "audio/772424cc38be.mp3", "num|83": "audio/f1a52d76a892.mp3", "num|84": "audio/9659911e0d4b.mp3", "num|85": "audio/abd42bb952e5.mp3", "num|86": "audio/e5c912102a21.mp3", "num|87": "audio/71ad3424eb3c.mp3", "num|88": "audio/abb18e310190.mp3", "num|89": "audio/717af1db6f19.mp3", "num|90": "audio/d5cf721b0a28.mp3", "num|91": "audio/397fc61ff0c3.mp3", "num|92": "audio/498ab22f9ecd.mp3", "num|93": "audio/8811e9f9d3a7.mp3", "num|94": "audio/58a8e82e37a2.mp3", "num|95": "audio/ed52a17f556a.mp3", "num|96": "audio/b574f616a96d.mp3", "num|97": "audio/fe09660255c9.mp3", "num|98": "audio/6b3943a5daa9.mp3", "num|99": "audio/d0dfeecebaf7.mp3", "num|100": "audio/b67fab9d87a9.mp3", "min|tens": "audio/4ec5aaa65f37.mp3", "min|longer": "audio/773568b67894.mp3", "min|measure": "audio/7d78aab38b8b.mp3", "min|sides": "audio/8f163c5c566d.mp3", "min|prev": "audio/0b662953d790.mp3", "shp|penta": "audio/f20b809f8bb9.mp3", "shp|hexa": "audio/3e07c8643340.mp3", "min|corners": "audio/e63dc8cd63b5.mp3"};
 </script>
 <script>
+if (window.G1) G1.data(DATA, AUDIO);
 /* ================= state ================= */
 var LS_KEY = 'hub1ProgV1';
 var prog = {pages:{}, items:{}, bank:0, log:[], days:{}, goalPages:3, requests:[], weekBonus:{}, celebrated:{}};
@@ -319,12 +325,14 @@ function addCoins(n, why) { prog.bank += n; prog.log.unshift({d: todayKey(), n: 
 var curAudio = null;
 var seqToken = 0;
 function speak(key, delay, onend) {
+  if (window.G1 && G1.speakKey(key, delay, onend)) return;
   var src = AUDIO[key];
   if (!src) { if (onend) onend(); return; }
   if (!onend) seqToken++;
   var go = function () {
     try {
       if (curAudio) curAudio.pause();
+      if (window.G1) G1.stop();
       curAudio = new Audio(src);
       curAudio.preload = 'auto';
       if (onend) {
@@ -342,6 +350,7 @@ function speak(key, delay, onend) {
 function speakSeq(keys, delay) {
   var list = keys.filter(function (k) { return k && AUDIO[k]; });
   if (!list.length) return;
+  if (window.G1) list = G1.group(list);
   var my = ++seqToken;
   var step = function (i) {
     if (my !== seqToken || i >= list.length) return;
@@ -428,13 +437,13 @@ function navArt(id){
 }
 function navPageLabel(pg){
   if (pg.math) return pg.title;
-  if (pg.page) return 'עמוד ' + pg.page + ', ' + pg.title;
+  if (pg.page) return T('עמוד ', 'Page ') + pg.page + ', ' + pg.title;
   return pg.title;
 }
 function navBtnHtml(pg, stars){
   var main = pg.math
     ? '<span class="big">' + pg.icon + '</span><span class="ttl">' + pg.title + '</span>'
-    : '<span class="big">' + pg.icon + '</span><span class="ttl">' + (pg.pp ? 'עמ׳ ' + pg.pp : 'שיעור ' + pg.page) + '<br>' + pg.title + '</span>';
+    : '<span class="big">' + pg.icon + '</span><span class="ttl">' + (pg.pp ? T('עמ׳ ', 'p. ') + pg.pp : T('שיעור ', 'Lesson ') + pg.page) + '<br>' + pg.title + '</span>';
   return '<span class="navart">' + navArt(pg.id) + '</span>'
     + '<span class="spkbadge" aria-hidden="true">🔊</span>'
     + main + '<span class="stars">' + stars + '</span>';
@@ -454,6 +463,7 @@ function navCleanLabel(s){
 }
 function navTtsStop(){
   navTtsSeq++;
+  if (window.G1) G1.stop();
   if (navTtsAudio) { try { navTtsAudio.pause(); } catch (e) {} navTtsAudio = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
@@ -485,6 +495,8 @@ function navSay(text, done){
   var finished = false;
   var finish = function(){ if (finished) return; finished = true; if (done) done(); };
   if (!clean) { finish(); return; }
+  if (EN) { navTtsStop(); setTimeout(finish, 5000); G1.say(clean, finish); return; }
+  if (window.G1) G1.stop();
   var seq = ++navTtsSeq;
   if (navTtsAudio) { try { navTtsAudio.pause(); } catch (e) {} navTtsAudio = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
@@ -531,7 +543,7 @@ var navReadAllSeq = 0;
 function updateNavSayBtn(){
   var b = el('btnNavSay');
   if (!b) return;
-  b.textContent = navReadAllOn ? '⏹ עצרי — מקריאה עכשיו' : '🔊 תקשיבי לכל האפשרויות';
+  b.textContent = navReadAllOn ? T('⏹ עצרי — מקריאה עכשיו', '⏹ Stop reading') : T('🔊 תקשיבי לכל האפשרויות', '🔊 Listen to all the choices');
   b.classList.toggle('speaking', navReadAllOn);
 }
 function navStopReadAll(){
@@ -541,15 +553,15 @@ function navStopReadAll(){
 }
 function visibleNavLabels(){
   var out = [];
-  if (curTab === 'eng') { out.push('משחק האנגלית'); return out; }
+  if (curTab === 'eng') { out.push(T('משחק האנגלית', 'The English game')); return out; }
   if (curTab === 'math') {
-    out.push('חשבון');
+    out.push(T('חשבון', 'Math'));
     DATA.PAGES.forEach(function(pg){ if (pg.booklet === 'M') out.push(navPageLabel(pg)); });
     return out;
   }
-  out.push('חוברת א');
+  if (!EN) out.push('חוברת א');
   DATA.PAGES.forEach(function(pg){ if (pg.booklet === 'א') out.push(navPageLabel(pg)); });
-  out.push('חוברת ב');
+  if (!EN) out.push('חוברת ב');
   DATA.PAGES.forEach(function(pg){ if (pg.booklet === 'ב') out.push(navPageLabel(pg)); });
   return out;
 }
@@ -644,10 +656,10 @@ var STAR_MILESTONES = [10, 25, 50, 100];
 function reachedMilestones() {
   var out = [];
   var s = totalStars();
-  STAR_MILESTONES.forEach(function (m) { if (s >= m) out.push({key: 'stars' + m, label: '⭐ ' + m + ' כוכבים!'}); });
-  if (bookletDone('א')) out.push({key: 'bookA', label: '🏆 חוברת א׳ הושלמה!'});
-  if (bookletDone('ב')) out.push({key: 'bookB', label: '🏆 חוברת ב׳ הושלמה!'});
-  if (bookletDone('M')) out.push({key: 'bookM', label: '🏆 כל משחקי החשבון הושלמו!'});
+  STAR_MILESTONES.forEach(function (m) { if (s >= m) out.push({key: 'stars' + m, label: '⭐ ' + m + T(' כוכבים!', ' stars!')}); });
+  if (bookletDone('א')) out.push({key: 'bookA', label: T('🏆 חוברת א׳ הושלמה!', '🏆 Book 1 finished!')});
+  if (bookletDone('ב')) out.push({key: 'bookB', label: T('🏆 חוברת ב׳ הושלמה!', '🏆 Book 2 finished!')});
+  if (bookletDone('M')) out.push({key: 'bookM', label: T('🏆 כל משחקי החשבון הושלמו!', '🏆 All math games finished!')});
   return out;
 }
 function celebrateNew() {
@@ -656,17 +668,17 @@ function celebrateNew() {
   if (!fresh.length) return '';
   fresh.forEach(function (m) { prog.celebrated[m.key] = 1; });
   save();
-  return '🎉 מזל טוב! 🎉<br>' + fresh.map(function (m) { return m.label; }).join('<br>');
+  return T('🎉 מזל טוב! 🎉<br>', '🎉 Congratulations! 🎉<br>') + fresh.map(function (m) { return m.label; }).join('<br>');
 }
 function renderMotiv() {
   var st = dayStreak(), s = totalStars();
   var html = st === 0
-    ? '<span class="chip fire">🔥 מתחילים רצף חדש!</span>'
-    : '<span class="chip fire">🔥 רצף של ' + st + (st === 1 ? ' יום' : ' ימים') + '</span>';
-  html += '<span class="chip">⭐ ' + s + ' כוכבים</span>';
-  if (bookletDone('א')) html += '<span class="chip">🏆 חוברת א׳</span>';
-  if (bookletDone('ב')) html += '<span class="chip">🏆 חוברת ב׳</span>';
-  if (bookletDone('M')) html += '<span class="chip">🏆 חשבון</span>';
+    ? '<span class="chip fire">' + T('🔥 מתחילים רצף חדש!', '🔥 Start a new streak!') + '</span>'
+    : '<span class="chip fire">' + (EN ? '🔥 ' + st + '-day streak' : '🔥 רצף של ' + st + (st === 1 ? ' יום' : ' ימים')) + '</span>';
+  html += '<span class="chip">⭐ ' + s + T(' כוכבים', ' stars') + '</span>';
+  if (bookletDone('א')) html += '<span class="chip">🏆 ' + T('חוברת א׳', 'Book 1') + '</span>';
+  if (bookletDone('ב')) html += '<span class="chip">🏆 ' + T('חוברת ב׳', 'Book 2') + '</span>';
+  if (bookletDone('M')) html += '<span class="chip">🏆 ' + T('חשבון', 'Math') + '</span>';
   el('motivRow').innerHTML = html;
 }
 
@@ -687,7 +699,7 @@ function renderFocus(host) {
   [['he', foc.he], ['math', foc.math]].forEach(function (pair) {
     var tab = pair[0], ids = pair[1];
     var box = document.createElement('details'); box.className = 'focusbox'; box.setAttribute('data-tab', tab);
-    var head = document.createElement('summary'); head.className = 'focushead'; head.textContent = '🌟 לומדים עכשיו בכיתה';
+    var head = document.createElement('summary'); head.className = 'focushead'; head.textContent = T('🌟 לומדים עכשיו בכיתה', '🌟 What we are learning in class now');
     box.appendChild(head);
     var grid = document.createElement('div'); grid.className = 'pages';
     ids.forEach(function (id) {
@@ -721,17 +733,17 @@ function engStars() {
   } catch (e) { return 0; }
 }
 function renderEng(host) {
-  var h = document.createElement('div'); h.className = 'booklet'; h.textContent = '🔤 אנגלית';
+  var h = document.createElement('div'); h.className = 'booklet'; h.textContent = T('🔤 אנגלית', '🔤 English');
   h.setAttribute('data-tab', 'eng'); host.appendChild(h);
   var wrap = document.createElement('div'); wrap.setAttribute('data-tab', 'eng');
   var n = engStars();
-  var line = n > 0 ? '⭐ ' + n + ' כוכבים באנגלית — כל הכבוד!' : 'בואי נתחיל לשחק באנגלית! 🎉';
+  var line = n > 0 ? '⭐ ' + n + T(' כוכבים באנגלית — כל הכבוד!', ' stars in English. Great job!') : T('בואי נתחיל לשחק באנגלית! 🎉', "Let's start playing in English! 🎉");
   wrap.innerHTML = '<div class="engcard"><div style="font-size:52px;line-height:1.1">🌟</div>'
-    + '<div style="font-size:22px;font-weight:800">משחק האנגלית</div>'
+    + '<div style="font-size:22px;font-weight:800">' + T('משחק האנגלית', 'The English game') + '</div>'
     + '<div style="font-size:17px;margin:8px 0">' + line + '</div>'
-    + '<div style="font-size:15px;color:#555">אותיות, מילים ומשפטים מהחוברת שלך — קוראים ואומרים בקול</div>'
-    + '<a class="bigbtn purple" style="text-decoration:none;text-align:center;box-sizing:border-box" target="_blank" rel="noopener" href="' + ENG_GAME_URL + '">▶️ לשחק באנגלית</a>'
-    + '<div style="font-size:13px;color:#666;margin-top:4px">המשחק נפתח בלשונית חדשה — כל הכוכבים שלך נשמרים</div></div>';
+    + '<div style="font-size:15px;color:#555">' + T('אותיות, מילים ומשפטים מהחוברת שלך — קוראים ואומרים בקול', 'Letters, words and sentences from your workbook. Read them out loud!') + '</div>'
+    + '<a class="bigbtn purple" style="text-decoration:none;text-align:center;box-sizing:border-box" target="_blank" rel="noopener" href="' + ENG_GAME_URL + '">' + T('▶️ לשחק באנגלית', '▶️ Play in English') + '</a>'
+    + '<div style="font-size:13px;color:#666;margin-top:4px">' + T('המשחק נפתח בלשונית חדשה — כל הכוכבים שלך נשמרים', 'The game opens in a new tab. All your stars are saved.') + '</div></div>';
   host.appendChild(wrap);
 }
 /* ================= continue card (STAGE 3.6: resume from EXISTING prog.pages only, no new keys) ================= */
@@ -750,11 +762,11 @@ function renderContinue() {
   var pg = DATA.PAGES[idx];
   var st = prog.pages[pg.id] || {};
   var allDone = DATA.PAGES.every(function (p) { return (prog.pages[p.id] || {}).mastered; });
-  el('ccTitle').textContent = pg.icon + ' ' + pg.title + (pg.pp ? ' · עמ׳ ' + pg.pp : '');
+  el('ccTitle').textContent = pg.icon + ' ' + pg.title + (pg.pp ? T(' · עמ׳ ', ' · p. ') + pg.pp : '');
   var stars = st.best === undefined ? '' : (st.best >= 8 ? '⭐⭐⭐' : st.best >= 6 ? '⭐⭐' : st.best >= 4 ? '⭐' : '🌱');
-  el('ccSub').textContent = allDone ? 'סיימת את כל השיעורים! אפשר לשחק שוב מההתחלה 🎉'
-    : st.best === undefined ? 'עוד לא התחלנו את השיעור הזה — בואי נתחיל! 🌟'
-    : 'כבר התחלנו — ' + stars + ' — ממשיכים מאיפה שהפסקנו 💪';
+  el('ccSub').textContent = allDone ? T('סיימת את כל השיעורים! אפשר לשחק שוב מההתחלה 🎉', 'You finished every lesson! You can play again from the start 🎉')
+    : st.best === undefined ? T('עוד לא התחלנו את השיעור הזה — בואי נתחיל! 🌟', "A new lesson. Let's start! 🌟")
+    : T('כבר התחלנו — ', 'Already started ') + stars + T(' — ממשיכים מאיפה שהפסקנו 💪', ' Keep going! 💪');
 }
 function renderHome() {
   el('bankCoins').textContent = prog.bank;
@@ -762,7 +774,7 @@ function renderHome() {
   renderContinue();
   var wk = weekKey(); var donePages = 0;
   Object.keys(prog.pages).forEach(function (k) { if (prog.pages[k].wk === wk) donePages++; });
-  el('goalText').innerHTML = 'היעד: ' + prog.goalPages + ' שיעורים השבוע<br>סיימתי: ' + donePages + ' 📄';
+  el('goalText').innerHTML = T('היעד: ', 'Goal: ') + prog.goalPages + T(' שיעורים השבוע<br>סיימתי: ', ' lessons this week<br>Done: ') + donePages + ' 📄';
   var dots = el('weekDots'); dots.innerHTML = '';
   var s = new Date(); s.setDate(s.getDate() - s.getDay());
   for (var i = 0; i < 7; i++) { var d = new Date(s); d.setDate(s.getDate() + i); var k = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); var dv = document.createElement('div'); dv.className = 'dot' + (prog.days[k] ? ' on' : ''); dots.appendChild(dv); }
@@ -772,7 +784,7 @@ function renderHome() {
   DATA.PAGES.forEach(function (pg, idx) {
     if (pg.booklet !== curBooklet) {
       curBooklet = pg.booklet;
-      var h = document.createElement('div'); h.className = 'booklet'; h.textContent = {'א': '📗 צלילים מספרים 1', 'ב': '📘 צלילים מספרים 2', 'ג': '🔒 בהמשך — חוברת 3 (עוד לא למדנו)', 'M': '🔢 חשבון — משחקים'}[curBooklet] || curBooklet;
+      var h = document.createElement('div'); h.className = 'booklet'; h.textContent = {'א': T('📗 צלילים מספרים 1', '📗 Hebrew reading, book 1'), 'ב': T('📘 צלילים מספרים 2', '📘 Hebrew reading, book 2'), 'ג': T('🔒 בהמשך — חוברת 3 (עוד לא למדנו)', '🔒 Later: book 3 (not learned yet)'), 'M': T('🔢 חשבון — משחקים', '🔢 Math games')}[curBooklet] || curBooklet;
       h.setAttribute('data-tab', curBooklet === 'M' ? 'math' : 'he');
       host.appendChild(h);
       var grid = document.createElement('div'); grid.className = 'pages'; grid.id = 'grid-' + curBooklet; grid.setAttribute('data-tab', curBooklet === 'M' ? 'math' : 'he'); host.appendChild(grid);
@@ -800,25 +812,25 @@ function openLearn(idx) {
     var mhtml = '<h2 style="text-align:center">' + pg.icon + ' ' + pg.title + '</h2>';
     if (pg.math === 'shapes' || pg.math === 'shapes2') {
       var sl = pg.math === 'shapes' ? SHAPES : SHAPES2;
-      mhtml += '<div style="text-align:center;font-size:20px">הקישי על צורה ושמעי את שמה:</div><div class="sylrow">';
+      mhtml += '<div style="text-align:center;font-size:20px">' + T('הקישי על צורה ושמעי את שמה:', 'Tap a shape to hear its name:') + '</div><div class="sylrow">';
       sl.forEach(function (s) { mhtml += '<button class="syl shpbtn" data-shp="' + s[0] + '"><span style="font-size:52px;color:' + s[2] + '">' + s[1] + '</span><span style="font-size:16px">' + s[3] + '</span></button>'; });
       mhtml += '</div>';
-      if (pg.math === 'shapes2') mhtml += '<div style="text-align:center;font-size:19px">לכל מצולע מספר הצלעות שווה למספר הפינות: משולש 3, ריבוע ומלבן 4, מחומש 5, משושה 6!</div>';
+      if (pg.math === 'shapes2') mhtml += '<div style="text-align:center;font-size:19px">' + T('לכל מצולע מספר הצלעות שווה למספר הפינות: משולש 3, ריבוע ומלבן 4, מחומש 5, משושה 6!', 'Every polygon has the same number of sides and corners: a triangle has 3, a square and a rectangle have 4, a pentagon has 5, a hexagon has 6!') + '</div>';
     } else if (pg.math === 'len') {
-      mhtml += '<div style="text-align:center;font-size:20px">מודדים אורך בקוביות!</div><div style="text-align:center"><div style="height:28px;width:180px;background:#e74c3c;border-radius:8px;margin:6px auto"></div><div style="font-size:18px">🔴 אדום — ארוך</div><div style="height:28px;width:110px;background:#3498db;border-radius:8px;margin:6px auto"></div><div style="font-size:18px">🔵 כחול — קצר</div></div>';
+      mhtml += '<div style="text-align:center;font-size:20px">' + T('מודדים אורך בקוביות!', 'We measure length with cubes!') + '</div><div style="text-align:center"><div style="height:28px;width:180px;background:#e74c3c;border-radius:8px;margin:6px auto"></div><div style="font-size:18px">' + T('🔴 אדום — ארוך', '🔴 Red is long') + '</div><div style="height:28px;width:110px;background:#3498db;border-radius:8px;margin:6px auto"></div><div style="font-size:18px">' + T('🔵 כחול — קצר', '🔵 Blue is short') + '</div></div>';
     } else if (pg.math === 'tens100') {
-      mhtml += '<div style="text-align:center;font-size:20px">הקישי על עשרות ושמעי איך קוראים להן:</div><div class="sylrow">';
+      mhtml += '<div style="text-align:center;font-size:20px">' + T('הקישי על עשרות ושמעי איך קוראים להן:', 'Tap the tens to hear their names:') + '</div><div class="sylrow">';
       for (var t = 10; t <= 100; t += 10) mhtml += '<button class="syl" data-num="' + t + '">' + t + '</button>';
       mhtml += '</div>';
-      mhtml += '<div class="eq">10, 20, __, 40, 50</div><div style="text-align:center;font-size:19px">משלימים בעשרות!</div>';
+      mhtml += '<div class="eq">10, 20, __, 40, 50</div><div style="text-align:center;font-size:19px">' + T('משלימים בעשרות!', 'Count by tens to fill in the blank!') + '</div>';
     } else {
-      if (pg.math === 'add10' || pg.math === 'mix20') mhtml += '<div class="eq">🍎🍎 + 🍎 = 3</div><div style="text-align:center;font-size:19px">סופרים הכול ביחד!</div>';
-      if (pg.math === 'sub10') mhtml += '<div class="eq">🍎🍎🍎 − 🍎 = 2</div><div style="text-align:center;font-size:19px">לוקחים חלק — וסופרים כמה נשאר!</div>';
-      if (pg.math === 'count' || pg.math === 'nums20') mhtml += '<div class="objs">🍓🍓🍓🍓🍓</div><div style="text-align:center;font-size:19px">סופרים אחד־אחד, לאט ובקול!</div>';
-      if (pg.math === 'add20') mhtml += '<div class="eq">12 + 5 = 17</div><div style="text-align:center;font-size:19px">סופרים הכול ביחד!</div>';
-      if (pg.math === 'sub20') mhtml += '<div class="eq">17 − 5 = 12</div><div style="text-align:center;font-size:19px">לוקחים חלק — וסופרים כמה נשאר!</div>';
-      if (pg.math === 'next100') mhtml += '<div class="eq">47 ➡️ 48</div><div style="text-align:center;font-size:19px">אחרי 47 בא 48!</div>';
-      if (pg.math === 'compare100') mhtml += '<div class="eq">47 &nbsp;⚡&nbsp; 52</div><div style="text-align:center;font-size:19px">52 גדול יותר!</div>';
+      if (pg.math === 'add10' || pg.math === 'mix20') mhtml += '<div class="eq">🍎🍎 + 🍎 = 3</div><div style="text-align:center;font-size:19px">' + T('סופרים הכול ביחד!', 'Count everything together!') + '</div>';
+      if (pg.math === 'sub10') mhtml += '<div class="eq">🍎🍎🍎 − 🍎 = 2</div><div style="text-align:center;font-size:19px">' + T('לוקחים חלק — וסופרים כמה נשאר!', 'Take some away, then count how many are left!') + '</div>';
+      if (pg.math === 'count' || pg.math === 'nums20') mhtml += '<div class="objs">🍓🍓🍓🍓🍓</div><div style="text-align:center;font-size:19px">' + T('סופרים אחד־אחד, לאט ובקול!', 'Count one by one, slowly and out loud!') + '</div>';
+      if (pg.math === 'add20') mhtml += '<div class="eq">12 + 5 = 17</div><div style="text-align:center;font-size:19px">' + T('סופרים הכול ביחד!', 'Count everything together!') + '</div>';
+      if (pg.math === 'sub20') mhtml += '<div class="eq">17 − 5 = 12</div><div style="text-align:center;font-size:19px">' + T('לוקחים חלק — וסופרים כמה נשאר!', 'Take some away, then count how many are left!') + '</div>';
+      if (pg.math === 'next100') mhtml += '<div class="eq">47 ➡️ 48</div><div style="text-align:center;font-size:19px">' + T('אחרי 47 בא 48!', 'After 47 comes 48!') + '</div>';
+      if (pg.math === 'compare100') mhtml += '<div class="eq">47 &nbsp;⚡&nbsp; 52</div><div style="text-align:center;font-size:19px">' + T('52 גדול יותר!', '52 is bigger!') + '</div>';
     }
     body.innerHTML = mhtml;
     Array.prototype.forEach.call(body.querySelectorAll('[data-num]'), function (b) { b.onclick = function () { speak('num|' + b.getAttribute('data-num')); }; });
@@ -827,52 +839,52 @@ function openLearn(idx) {
     show('screen-learn');
     return;
   }
-  var html = '<h2 style="text-align:center">' + pg.title + (pg.pp ? ' · עמ׳ ' + pg.pp : '') + '</h2>';
+  var html = '<h2 style="text-align:center">' + pg.title + (pg.pp ? T(' · עמ׳ ', ' · p. ') + pg.pp : '') + '</h2>';
   if (pg.kind === 'letter') {
     var L = pg.letters[0];
     var introKey = 'זֹאת הָאוֹת ' + DATA.NAMES[L];
     html += '<div style="text-align:center"><button class="syl" data-syl="' + introKey + '" style="font-size:88px;padding:4px 34px">' + L + '</button></div>';
-    html += '<div style="text-align:center;font-size:21px;font-weight:700;margin-top:4px">זֹאת הָאוֹת ' + DATA.NAMES[L] + ' — הַקִּישִׁי עָלֶיהָ וְשִׁמְעִי אֶת שְׁמָהּ!</div>';
-    html += '<div style="text-align:center;font-size:20px;margin-top:8px">הַצְּלִילִים שֶׁלָּהּ:</div><div class="sylrow">';
+    html += '<div style="text-align:center;font-size:21px;font-weight:700;margin-top:4px">' + T('זֹאת הָאוֹת ' + DATA.NAMES[L] + ' — הַקִּישִׁי עָלֶיהָ וְשִׁמְעִי אֶת שְׁמָהּ!', 'This is the letter ' + (window.G1 ? G1.letter(L) : L) + '. Tap it to hear its name!') + '</div>';
+    html += '<div style="text-align:center;font-size:20px;margin-top:8px">' + T('הַצְּלִילִים שֶׁלָּהּ:', 'Its sounds:') + '</div><div class="sylrow">';
     pg.vowels.forEach(function (v) {
       ['a','A'].forEach(function (vv) { if (v === 'a') html += '<button class="syl" data-syl="' + syllable(L, vv) + '">' + syllable(L, vv) + '</button>'; });
       if (v !== 'a') html += '<button class="syl" data-syl="' + syllable(L, v) + '">' + syllable(L, v) + '</button>';
     });
     html += '</div>';
-    if (FINAL[L]) html += '<div style="text-align:center;font-size:20px;margin-top:6px">בְּסוֹף מִלָּה הִיא נִרְאֵית כָּכָה: <button class="syl" data-syl="' + syllable(L, 'a') + '">' + FINAL[L] + '</button></div>';
+    if (FINAL[L]) html += '<div style="text-align:center;font-size:20px;margin-top:6px">' + T('בְּסוֹף מִלָּה הִיא נִרְאֵית כָּכָה:', 'At the end of a word it looks like this:') + ' <button class="syl" data-syl="' + syllable(L, 'a') + '">' + FINAL[L] + '</button></div>';
     speak(introKey, 350);
   } else if (pg.kind === 'vowel' && pg.vowels[pg.vowels.length - 1] === 'shva') {
-    html += '<div style="text-align:center;font-size:20px">שְׁוָא — האות בלי תנועה!<br>בתחילת מילה: צליל קצר וחטוף. באמצע מילה: כמעט לא שומעים אותו — רק את האות.</div><div class="sylrow">';
+    html += '<div style="text-align:center;font-size:20px">' + T('שְׁוָא — האות בלי תנועה!<br>בתחילת מילה: צליל קצר וחטוף. באמצע מילה: כמעט לא שומעים אותו — רק את האות.', 'Shva: a letter without a vowel!<br>At the start of a word it is a short, quick sound. In the middle of a word you hardly hear it, only the letter.') + '</div><div class="sylrow">';
     pickN(cumLetters(idx), 10).forEach(function (L) { html += '<button class="syl" data-syl="' + syllable(L, 'shva') + '">' + syllable(L, 'shva') + '</button>'; });
     html += '</div>';
   } else if (pg.kind === 'vowel') {
-    html += '<div style="text-align:center;font-size:20px">תנועה חדשה! ככה היא נשמעת עם האותיות שלנו:</div><div class="sylrow">';
+    html += '<div style="text-align:center;font-size:20px">' + T('תנועה חדשה! ככה היא נשמעת עם האותיות שלנו:', 'A new vowel! This is how it sounds with our letters:') + '</div><div class="sylrow">';
     pickN(cumLetters(idx), 8).forEach(function (L) { html += '<button class="syl" data-syl="' + syllable(L, pg.vowels[pg.vowels.length - 1]) + '">' + syllable(L, pg.vowels[pg.vowels.length - 1]) + '</button>'; });
     html += '</div>';
   } else if (pg.kind === 'finals') {
-    html += '<div style="text-align:center;font-size:20px">יֵשׁ אוֹתִיּוֹת שֶׁמִּשְׁתַּנּוֹת בְּסוֹף מִלָּה! הַקִּישִׁי עַל כָּל זוּג וְלִמְדִי:</div>';
+    html += '<div style="text-align:center;font-size:20px">' + T('יֵשׁ אוֹתִיּוֹת שֶׁמִּשְׁתַּנּוֹת בְּסוֹף מִלָּה! הַקִּישִׁי עַל כָּל זוּג וְלִמְדִי:', 'Some letters change at the end of a word! Tap each pair to learn:') + '</div>';
     FINALS.forEach(function (pr) {
       var w = DATA.WORDS.filter(function (x) { return x.p === pr[2]; })[0];
       html += '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0">'
         + '<button class="syl" data-syl="' + syllable(pr[0], 'a') + '">' + pr[0] + '</button>'
         + '<span style="font-size:26px">⬅️</span>'
         + '<button class="syl" data-syl="' + syllable(pr[0], 'a') + '" style="background:#ffe9a8">' + pr[1] + '</button>'
-        + (w ? '<div class="wcard" data-w="' + w.p + '"><span class="e">' + w.e + '</span><span class="w">' + w.n + '</span></div>' : '')
+        + (w ? '<div class="wcard" translate="no" data-w="' + w.p + '"><span class="e">' + w.e + '</span><span class="w">' + w.n + '</span>' + (window.G1 ? G1.wordEn(w.p) : '') + '</div>' : '')
         + '</div>';
     });
   } else if (pg.kind === 'sentences') {
-    html += '<div style="text-align:center;font-size:20px">קוראים משפטים שלמים! 📖</div>';
+    html += '<div style="text-align:center;font-size:20px">' + T('קוראים משפטים שלמים! 📖', 'We read whole sentences! 📖') + '</div>';
   } else {
-    html += '<div style="text-align:center;font-size:20px">חוזרים ומתרגלים את כל מה שלמדנו 💪</div>';
+    html += '<div style="text-align:center;font-size:20px">' + T('חוזרים ומתרגלים את כל מה שלמדנו 💪', 'We practice everything we learned 💪') + '</div>';
   }
   var nw = DATA.WORDS.filter(function (w) { return w.s === idx; });
-  var gridWords = nw, gridTitle = 'מילים חדשות בשיעור הזה:';
+  var gridWords = nw, gridTitle = T('מילים חדשות בשיעור הזה:', 'New words in this lesson:');
   if (pg.kind === 'letter') {
     var L2 = pg.letters[0];
     var withL = DATA.WORDS.filter(function (w) { return w.s <= idx && w.p.split('').some(function (ch) { return baseOf(ch) === L2; }); });
     var seenW = {}; gridWords = [];
     nw.concat(withL).forEach(function (w) { if (!seenW[w.p] && gridWords.length < 6) { seenW[w.p] = 1; gridWords.push(w); } });
-    gridTitle = 'מִלִּים עִם הָאוֹת ' + DATA.NAMES[L2] + ':';
+    gridTitle = T('מִלִּים עִם הָאוֹת ' + DATA.NAMES[L2] + ':', 'Words with the letter ' + (window.G1 ? G1.letter(L2) : L2) + ':');
   }
   if (pg.kind === 'letter' && gridWords.length < 6) {
     var L3 = pg.letters[0];
@@ -882,20 +894,20 @@ function openLearn(idx) {
   }
   if (gridWords.length) {
     html += '<div style="font-size:19px;font-weight:700;margin-top:8px">' + gridTitle + '</div><div class="wordgrid">';
-    gridWords.forEach(function (w) { html += '<div class="wcard" data-w="' + w.p + '"><span class="e">' + w.e + '</span><span class="w">' + w.n + '</span></div>'; });
+    gridWords.forEach(function (w) { html += '<div class="wcard" translate="no" data-w="' + w.p + '"><span class="e">' + w.e + '</span><span class="w">' + w.n + '</span>' + (window.G1 ? G1.wordEn(w.p) : '') + '</div>'; });
     html += '</div>';
   }
   body.innerHTML = html;
   Array.prototype.forEach.call(body.querySelectorAll('[data-syl]'), function (b) { b.onclick = function () { speak(b.getAttribute('data-syl')); }; });
-  Array.prototype.forEach.call(body.querySelectorAll('[data-w]'), function (b) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); var wl = b.querySelector('.w'); if (wl) b.setAttribute('aria-label', 'שמעי את המילה ' + wl.textContent); b.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); b.onclick(); } }; b.onclick = function () { speak(b.getAttribute('data-w')); }; });
+  Array.prototype.forEach.call(body.querySelectorAll('[data-w]'), function (b) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); var wl = b.querySelector('.w'); if (wl) b.setAttribute('aria-label', T('שמעי את המילה ', 'Hear the word ') + wl.textContent); b.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); b.onclick(); } }; b.onclick = function () { speak(b.getAttribute('data-w')); }; });
   show('screen-learn');
 }
 
 /* ================= quiz generation ================= */
 /* ================= math questions (game-style, audio-first) ================= */
-var SHAPES = [['circle', '●', '#e74c3c', 'עיגול'], ['square', '■', '#3498db', 'ריבוע'], ['triangle', '▲', '#f39c12', 'משולש'], ['rect', '▬', '#9b59b6', 'מלבן'], ['star', '★', '#e6b800', 'כוכב'], ['heart', '♥', '#e84393', 'לב']];
-var SHAPES2 = [['penta', '⬠', '#e67e22', 'מחומש'], ['hexa', '⬡', '#27ae60', 'משושה']];
-var POLY = [['triangle', '▲', '#f39c12', 'משולש', 3], ['square', '■', '#3498db', 'ריבוע', 4], ['rect', '▬', '#9b59b6', 'מלבן', 4], ['penta', '⬠', '#e67e22', 'מחומש', 5], ['hexa', '⬡', '#27ae60', 'משושה', 6]];
+var SHAPES = [['circle', '●', '#e74c3c', T('עיגול', 'circle')], ['square', '■', '#3498db', T('ריבוע', 'square')], ['triangle', '▲', '#f39c12', T('משולש', 'triangle')], ['rect', '▬', '#9b59b6', T('מלבן', 'rectangle')], ['star', '★', '#e6b800', T('כוכב', 'star')], ['heart', '♥', '#e84393', T('לב', 'heart')]];
+var SHAPES2 = [['penta', '⬠', '#e67e22', T('מחומש', 'pentagon')], ['hexa', '⬡', '#27ae60', T('משושה', 'hexagon')]];
+var POLY = [['triangle', '▲', '#f39c12', T('משולש', 'triangle'), 3], ['square', '■', '#3498db', T('ריבוע', 'square'), 4], ['rect', '▬', '#9b59b6', T('מלבן', 'rectangle'), 4], ['penta', '⬠', '#e67e22', T('מחומש', 'pentagon'), 5], ['hexa', '⬡', '#27ae60', T('משושה', 'hexagon'), 6]];
 function genMathQuestions(pg) {
   var EM = ['🍎', '🍌', '🍓', '⭐', '🐶', '🌸', '🍪', '⚽', '🦋', '🍇', '🐠', '🌷'];
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -927,7 +939,7 @@ function genMathQuestions(pg) {
   }
   function qNext() {
     var n = ri(4, 19);
-    push({inst: 'min|next', seq: ['min|next', 'num|' + n], promptHtml: '<div class="eq">' + n + ' ⬅️ ?</div>', options: numOpts(n + 1, 20), correct: String(n + 1), optClass: 'small', itemKey: 'M:next:' + n});
+    push({inst: 'min|next', seq: ['min|next', 'num|' + n], promptHtml: '<div class="eq">' + n + ' ➡️ ?</div>', options: numOpts(n + 1, 20), correct: String(n + 1), optClass: 'small', itemKey: 'M:next:' + n});
   }
   function qAdd(maxSum, visual) {
     var a = ri(2, maxSum - 1), b = ri(1, maxSum - a);
@@ -987,7 +999,7 @@ function genMathQuestions(pg) {
     var longer = Math.random() < 0.5 ? 'red' : 'blue';
     var rw = longer === 'red' ? w2 : w1, bw = longer === 'red' ? w1 : w2;
     function bar(w, c) { return '<div style="height:28px;width:' + w + 'px;background:' + c + ';border-radius:8px;margin:6px auto"></div>'; }
-    push({inst: 'min|longer', seq: ['min|longer'], promptHtml: '<div style="text-align:center">' + bar(rw, '#e74c3c') + '<div style="font-size:18px">🔴 אדום</div>' + bar(bw, '#3498db') + '<div style="font-size:18px">🔵 כחול</div></div>', options: shuffle(['אדום', 'כחול']), correct: longer === 'red' ? 'אדום' : 'כחול', optClass: 'small', itemKey: 'M:lenc:' + w1 + 'v' + w2 + longer});
+    push({inst: 'min|longer', seq: ['min|longer'], promptHtml: '<div style="text-align:center">' + bar(rw, '#e74c3c') + '<div style="font-size:18px">🔴 ' + T('אדום', 'red') + '</div>' + bar(bw, '#3498db') + '<div style="font-size:18px">🔵 ' + T('כחול', 'blue') + '</div></div>', options: shuffle([T('אדום', 'red'), T('כחול', 'blue')]), correct: longer === 'red' ? T('אדום', 'red') : T('כחול', 'blue'), optClass: 'small', itemKey: 'M:lenc:' + w1 + 'v' + w2 + longer});
   }
   function qLenMeasure() {
     var n = ri(3, 12);
@@ -1022,7 +1034,7 @@ function genMathQuestions(pg) {
   else if (pg.math === 'sub10') { while (qs.length < 8 && guard++ < 40) qSub(10, true); }
   else if (pg.math === 'mix20') { while (qs.length < 8 && guard++ < 60) { if (Math.random() < 0.5) qAdd(20, Math.random() < 0.4); else qSub(20, Math.random() < 0.4); } }
   else if (pg.math === 'compare') { while (qs.length < 8 && guard++ < 40) { if (Math.random() < 0.5) qCompareDigits(); else qComparePiles(); } }
-  else if (pg.math === 'shapes') { while (qs.length < 8 && guard++ < 40) qShape(); }
+  else if (pg.math === 'shapes') { while (qs.length < 8 && guard++ < 80) { if (qs.length === SHAPES.length) seen = {}; qShape(); } } // 6 צורות, 8 שאלות: שתיים חוזרות (אחרת אי אפשר להגיע ל-3 כוכבים)
   else if (pg.math === 'add20') { while (qs.length < 8 && guard++ < 40) qAdd(20, true); }
   else if (pg.math === 'sub20') { while (qs.length < 8 && guard++ < 40) qSub(20, true); }
   else if (pg.math === 'hear100') { while (qs.length < 8 && guard++ < 40) qHear100(); }
@@ -1197,18 +1209,20 @@ function startRound(pageIdx, review) {
   roundIdx = 0; roundScore = 0;
   show('screen-quiz'); renderQ();
 }
+var INST = {"inst|snd": ["הקשיבי לצליל — איזו אות זו?", "Listen to the sound. Which letter is it?"], "inst|first": ["באיזו אות המילה מתחילה?", "Which letter does the word start with?"], "inst|hearword": ["הקשיבי — מצאי את המילה", "Listen. Find the word."], "inst|reademoji": ["קראי את המילה — מה היא אומרת?", "Read the word. What does it say?"], "inst|emojiword": ["מה רואים בתמונה?", "What is in the picture?"], "inst|syl": ["הקשיבי לצליל — איזו הברה זו?", "Listen to the sound. Which syllable is it?"], "inst|missing": ["איזו אות חסרה?", "Which letter is missing?"], "inst|build": ["בני את המילה מהאותיות", "Build the word from the letters"], "inst|sent": ["הקשיבי למשפט", "Listen to the sentence"], "min|count": ["כמה יש כאן?", "How many are there?"], "min|hear": ["איזה מספר שמעת?", "Which number did you hear?"], "min|see": ["איזה מספר זה?", "What number is this?"], "min|add": ["כמה יש ביחד?", "How many altogether?"], "min|sub": ["כמה נשאר?", "How many are left?"], "min|bigger": ["איזה מספר גדול יותר?", "Which number is bigger?"], "min|more": ["איפה יש יותר?", "Which side has more?"], "min|shape": ["איזו צורה שמעת?", "Which shape did you hear?"], "min|next": ["איזה מספר בא אחרי?", "Which number comes after?"], "min|tens": ["איזה מספר חסר בסדרה?", "Which number is missing?"], "min|longer": ["איזה פס ארוך יותר?", "Which bar is longer?"], "min|measure": ["כמה קוביות באורך של הפס?", "How many cubes long is the bar?"], "min|sides": ["כמה צלעות יש לצורה?", "How many sides does the shape have?"], "min|prev": ["איזה מספר בא לפני?", "Which number comes before?"], "min|corners": ["כמה פינות יש לצורה?", "How many corners does the shape have?"], "inst|fin": ["איך נראית האות בסוף מילה?", "What does the letter look like at the end of a word?"], "inst|finw": ["איזו אות יש בסוף המילה?", "Which letter is at the end of the word?"]};
+if (window.G1) G1.inst(INST);
 function renderQ() {
   var q = round[roundIdx];
   el('qProg').style.width = (roundIdx / round.length * 100) + '%';
-  el('qCount').textContent = 'שאלה ' + (roundIdx + 1) + ' מתוך ' + round.length;
+  el('qCount').textContent = T('שאלה ', 'Question ') + (roundIdx + 1) + T(' מתוך ', ' of ') + round.length;
   firstTry = true;
-  var instText = {'inst|snd':'הקשיבי לצליל — איזו אות זו?','inst|first':'באיזו אות המילה מתחילה?','inst|hearword':'הקשיבי — מצאי את המילה','inst|reademoji':'קראי את המילה — מה היא אומרת?','inst|emojiword':'מה רואים בתמונה?','inst|syl':'הקשיבי לצליל — איזו הברה זו?','inst|missing':'איזו אות חסרה?','inst|build':'בני את המילה מהאותיות','inst|sent':'הקשיבי למשפט','min|count':'כמה יש כאן?','min|hear':'איזה מספר שמעת?','min|see':'איזה מספר זה?','min|add':'כמה יש ביחד?','min|sub':'כמה נשאר?','min|bigger':'איזה מספר גדול יותר?','min|more':'איפה יש יותר?','min|shape':'איזו צורה שמעת?','min|next':'איזה מספר בא אחרי?','min|tens':'איזה מספר חסר בסדרה?','min|longer':'איזה פס ארוך יותר?','min|measure':'כמה קוביות באורך של הפס?','min|sides':'כמה צלעות יש לצורה?','min|prev':'איזה מספר בא לפני?','min|corners':'כמה פינות יש לצורה?'}[q.inst] || '';
-  el('qInst').innerHTML = instText + ' <span class="spk" id="qSpk" style="width:44px;height:44px;font-size:20px;line-height:38px">🔊</span>';
+  var instText = (INST[q.inst] ? T(INST[q.inst][0], INST[q.inst][1]) : '');
+  el('qInst').innerHTML = '<span id="qInstT">' + instText + '</span> <span class="spk" id="qSpk" style="width:44px;height:44px;font-size:20px;line-height:38px">🔊</span>';
   el('qPrompt').innerHTML = q.promptHtml;
   el('qSpk').onclick = function () { speakSeq(q.seq || [q.inst, q.audio, q.audio2]); };
   el('qSpk').setAttribute('role', 'button');
   el('qSpk').setAttribute('tabindex', '0');
-  el('qSpk').setAttribute('aria-label', 'השמעי את השאלה שוב');
+  el('qSpk').setAttribute('aria-label', T('השמעי את השאלה שוב', 'Hear the question again'));
   el('qSpk').onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); speakSeq(q.seq || [q.inst, q.audio, q.audio2]); } };
   var body = el('qBody'); body.innerHTML = '';
   // reademoji: the word IS the answer — auto-play the instruction only; the word stays on the 🔊 hint button
@@ -1248,7 +1262,7 @@ function markBtn(btn, sym, cls) {
 function sayTryAgain() {
   try { seqToken++; } catch (e) {}
   try { if (curAudio) curAudio.pause(); } catch (e) {}
-  navSay('נסי שוב');
+  navSay(T('נסי שוב', 'Try again!'));
 }
 function answer(q, chosen, btn, grid) {
   if (chosen === q.correct) {
@@ -1307,22 +1321,22 @@ function finishRound() {
   var total = round.length, score = roundScore;
   markDay();
   var stars = score >= total ? '⭐⭐⭐' : score >= total - 2 ? '⭐⭐' : score >= Math.ceil(total / 2) ? '⭐' : '🌱';
-  var msg = score >= total ? (DATA.PAGES[roundPage].math ? 'מושלם! את אלופה בחשבון! 🏆' : 'מושלם! את קוראת נהדר!') : score >= total - 2 ? 'כל הכבוד! כמעט הכול נכון!' : score >= Math.ceil(total / 2) ? 'יופי! ממשיכים להתאמן!' : 'עבודה יפה! נסי שוב ותצליחי יותר!';
+  var msg = score >= total ? (DATA.PAGES[roundPage].math ? T('מושלם! את אלופה בחשבון! 🏆', 'Perfect! You are a math star! 🏆') : T('מושלם! את קוראת נהדר!', 'Perfect! You read so well!')) : score >= total - 2 ? T('כל הכבוד! כמעט הכול נכון!', 'Great job! Almost everything is right!') : score >= Math.ceil(total / 2) ? T('יופי! ממשיכים להתאמן!', 'Nice! Keep practicing!') : T('עבודה יפה! נסי שוב ותצליחי יותר!', 'Nice work! Try again and you will do even better!');
   var coinMsg = '';
   if (!roundReview && score >= Math.ceil(total * 0.75)) {
     var st = prog.pages[DATA.PAGES[roundPage].id] || {};
-    if (!st.mastered) { st.mastered = 1; addCoins(10, 'סיימתי שיעור: ' + DATA.PAGES[roundPage].title); coinMsg = '🪙 +10 מטבעות לבנק!'; }
+    if (!st.mastered) { st.mastered = 1; addCoins(10, 'סיימתי שיעור: ' + (DATA.PAGES[roundPage].titleHe || DATA.PAGES[roundPage].title)); coinMsg = T('🪙 +10 מטבעות לבנק!', '🪙 +10 coins!'); }
     st.best = Math.max(st.best || 0, score); st.wk = weekKey(); prog.pages[DATA.PAGES[roundPage].id] = st;
   } else if (roundReview && score >= Math.ceil(total * 0.75)) {
     var key = 'rev|' + todayKey();
-    if (!prog.pages[key]) { prog.pages[key] = {best: score}; addCoins(5, 'סבב חזרה מוצלח'); coinMsg = '🪙 +5 מטבעות לבנק!'; }
+    if (!prog.pages[key]) { prog.pages[key] = {best: score}; addCoins(5, 'סבב חזרה מוצלח'); coinMsg = T('🪙 +5 מטבעות לבנק!', '🪙 +5 coins!'); }
   } else if (!roundReview) {
     var st2 = prog.pages[DATA.PAGES[roundPage].id] || {};
     st2.best = Math.max(st2.best || 0, score); prog.pages[DATA.PAGES[roundPage].id] = st2;
   }
   save();
   el('endStars').textContent = stars;
-  el('endMsg').textContent = msg + ' (' + score + ' מתוך ' + total + ')';
+  el('endMsg').textContent = msg + ' (' + score + T(' מתוך ', ' of ') + total + ')';
   el('endCoins').textContent = coinMsg;
   el('endCeleb').innerHTML = celebrateNew();
   speak(score >= 6 ? 'praise|0' : 'praise|3');
@@ -1341,7 +1355,7 @@ var parentUnlocked = false;
 function askParentGate() {
   var a = 20 + Math.floor(Math.random() * 60); // 20..79
   var b = 20 + Math.floor(Math.random() * 60);
-  var ans = prompt('🔒 מסך הורים — שאלת מבוגרים בלבד:\nכמה זה ' + a + ' + ' + b + '?');
+  var ans = prompt(T('🔒 מסך הורים — שאלת מבוגרים בלבד:\nכמה זה ', '🔒 For parents. Grown-ups only:\nWhat is ') + a + ' + ' + b + '?');
   if (ans !== null && parseInt(ans, 10) === a + b) { parentUnlocked = true; renderParent(); }
 }
 
@@ -1353,32 +1367,32 @@ function renderParent() {
   ['א','ב','ג'].forEach(function (bk) {
     var pages = DATA.PAGES.filter(function (p) { return p.booklet === bk; });
     var done = pages.filter(function (p) { return (prog.pages[p.id] || {}).mastered; }).length;
-    html += '<h3>חוברת ' + bk + '׳ — ' + done + '/' + pages.length + ' שיעורים הושלמו</h3><div class="bar"><div style="width:' + (pages.length ? done / pages.length * 100 : 0) + '%"></div></div>';
+    html += '<h3>' + (EN ? 'Book ' + ({'א':1,'ב':2,'ג':3})[bk] + ': ' + done + '/' + pages.length + ' lessons finished' : 'חוברת ' + bk + '׳ — ' + done + '/' + pages.length + ' שיעורים הושלמו') + '</h3><div class="bar"><div style="width:' + (pages.length ? done / pages.length * 100 : 0) + '%"></div></div>';
   });
   var foc = currentFocus();
-  html += '<h3>🌟 לומדים עכשיו בכיתה — בחירת הורה</h3><p class="note">בחרי שיעורים למיקוד — הם יופיעו בראש הטאב המתאים בדף הבית.</p>';
-  [['א', 'צלילים מספרים 1'], ['ב', 'צלילים מספרים 2'], ['ג', 'חוברת 3'], ['M', 'חשבון']].forEach(function (g) {
+  html += '<h3>' + T('🌟 לומדים עכשיו בכיתה — בחירת הורה', '🌟 Learning in class now (parent picks)') + '</h3><p class="note">' + T('בחרי שיעורים למיקוד — הם יופיעו בראש הטאב המתאים בדף הבית.', 'Pick lessons to focus on. They appear at the top of the matching tab on the home screen.') + '</p>';
+  [['א', T('צלילים מספרים 1', 'Hebrew book 1')], ['ב', T('צלילים מספרים 2', 'Hebrew book 2')], ['ג', T('חוברת 3', 'Book 3')], ['M', T('חשבון', 'Math')]].forEach(function (g) {
     var bk = g[0];
     var list = DATA.PAGES.filter(function (p) { return p.booklet === bk; });
     var tab = bk === 'M' ? 'math' : 'he';
     var picked = tab === 'he' ? foc.he : foc.math;
     html += '<div><b>' + g[1] + ':</b><br>';
     list.forEach(function (p) {
-      var label = p.math ? p.title : (p.page ? 'שיעור ' + p.page + ' — ' + p.title : p.title);
+      var label = p.math ? p.title : (p.page ? T('שיעור ', 'Lesson ') + p.page + T(' — ', ': ') + p.title : p.title);
       html += '<label style="display:inline-block;margin:3px 8px 3px 0"><input type="checkbox" data-focus="' + tab + '" value="' + p.id + '"' + (picked.indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + label + '</label>';
     });
     html += '</div>';
   });
-  html += '<p><button class="btn-primary" id="focusSave">💾 שמירת מיקוד</button> <button class="btn-ghost" id="focusReset">↩ ברירת מחדל</button> <span id="focusMsg"></span></p>';
+  html += '<p><button class="btn-primary" id="focusSave">' + T('💾 שמירת מיקוד', '💾 Save') + '</button> <button class="btn-ghost" id="focusReset">' + T('↩ ברירת מחדל', '↩ Default') + '</button> <span id="focusMsg"></span></p>';
   var weak = Object.keys(prog.items).filter(function (k) { return prog.items[k].wrong >= 2; }).sort(function (a, b) { return prog.items[b].wrong - prog.items[a].wrong; }).slice(0, 8);
-  html += '<h3>כדאי לחזק</h3>';
-  html += weak.length ? '<p>' + weak.map(function (k) { return k.replace('L:', 'האות ').replace('W:', 'המילה ').replace('Y:', 'ההברה ') + ' (' + prog.items[k].wrong + ' טעויות)'; }).join('<br>') + '</p>' : '<p>אין פריטים חלשים כרגע 🌟</p>';
-  html += '<h3>בנק הידע — ' + prog.bank + ' 🪙</h3>';
+  html += '<h3>' + T('כדאי לחזק', 'Needs more practice') + '</h3>';
+  html += weak.length ? '<p>' + weak.map(function (k) { if (EN) return G1.weak(k) + ' (' + prog.items[k].wrong + ' mistakes)'; if (/^M:/.test(k) && window.G1) return G1.weakHe(k) + ' (' + prog.items[k].wrong + ' טעויות)'; return k.replace('L:', 'האות ').replace('W:', 'המילה ').replace('Y:', 'ההברה ') + ' (' + prog.items[k].wrong + ' טעויות)'; }).join('<br>') + '</p>' : '<p>' + T('אין פריטים חלשים כרגע 🌟', 'No weak spots right now 🌟') + '</p>';
+  html += '<h3>' + T('בנק הידע — ', 'Coin bank: ') + prog.bank + ' 🪙</h3>';
   if (prog.requests.length) {
-    html += '<p><b>בקשות לצ׳ופר:</b></p>' + prog.requests.map(function (r, i) { return '<p>' + r.name + ' — 50 🪙 <button class="btn-danger" data-approve="' + i + '">אישור ומימוש</button></p>'; }).join('');
+    html += '<p><b>' + T('בקשות לצ׳ופר:', 'Treat requests:') + '</b></p>' + prog.requests.map(function (r, i) { return '<p>' + r.name + ' — 50 🪙 <button class="btn-danger" data-approve="' + i + '">' + T('אישור ומימוש', 'Approve') + '</button></p>'; }).join('');
   }
-  html += '<table class="ptable"><tr><th>תאריך</th><th>שינוי</th><th>סיבה</th></tr>' + prog.log.slice(0, 15).map(function (l) { return '<tr><td>' + l.d + '</td><td>' + (l.n > 0 ? '+' : '') + l.n + '</td><td>' + l.why + '</td></tr>'; }).join('') + '</table>';
-  html += '<p class="note">צ׳ופר = 50 מטבעות, באישור הורה כאן. הבנק רק גדל.</p>';
+  html += '<table class="ptable"><tr><th>' + T('תאריך', 'Date') + '</th><th>' + T('שינוי', 'Change') + '</th><th>' + T('סיבה', 'Why') + '</th></tr>' + prog.log.slice(0, 15).map(function (l) { return '<tr><td>' + l.d + '</td><td>' + (l.n > 0 ? '+' : '') + l.n + '</td><td>' + (EN ? G1.why(l.why) : l.why) + '</td></tr>'; }).join('') + '</table>';
+  html += '<p class="note">' + T('צ׳ופר = 50 מטבעות, באישור הורה כאן. הבנק רק גדל.', 'A treat costs 50 coins and a parent approves it here.') + '</p>';
   body.innerHTML = html;
   Array.prototype.forEach.call(body.querySelectorAll('[data-approve]'), function (b) {
     b.onclick = function () {
@@ -1393,7 +1407,7 @@ function renderParent() {
       if (cb.checked) (cb.getAttribute('data-focus') === 'he' ? he : math).push(cb.value);
     });
     setFocusSelection(he, math);
-    el('focusMsg').textContent = 'נשמר ✓';
+    el('focusMsg').textContent = T('נשמר ✓', 'Saved ✓');
   };
   el('focusReset').onclick = function () { setFocusSelection([], []); renderParent(); };
   show('screen-parent');
@@ -1401,15 +1415,15 @@ function renderParent() {
 
 /* ================= wiring ================= */
 el('learnBack').onclick = renderHome;
-el('quizBack').onclick = function () { seqToken++; try { if (curAudio) curAudio.pause(); } catch (e) {} renderHome(); };
+el('quizBack').onclick = function () { seqToken++; if (window.G1) G1.stop(); try { if (curAudio) curAudio.pause(); } catch (e) {} renderHome(); };
 el('parentBack').onclick = renderHome;
 el('btnParent').onclick = askParentGate; // STAGE 0: parent screen behind the grown-ups gate (was: renderParent directly)
 el('learnStart').onclick = function () { startRound(curPage, false); };
-el('btnReview').onclick = function () { navStopReadAll(); var my = ++navTapSeq; navSay('חזרה על הכל', function () { if (my !== navTapSeq) return; startRound(DATA.PAGES.length - 1, true); }); };
+el('btnReview').onclick = function () { navStopReadAll(); var my = ++navTapSeq; navSay(T('חזרה על הכל', 'Review everything'), function () { if (my !== navTapSeq) return; startRound(DATA.PAGES.length - 1, true); }); };
 el('btnContinue').onclick = function () { navStopReadAll(); var my = ++navTapSeq; var idx = continueTargetIdx(); navSay(navPageLabel(DATA.PAGES[idx]), function () { if (my !== navTapSeq) return; openLearn(idx); }); };
-el('tabHe').onclick = function () { navStopReadAll(); navSay('עברית'); setTab('he'); };
-el('tabMath').onclick = function () { navStopReadAll(); navSay('חשבון'); setTab('math'); };
-el('tabEng').onclick = function () { navStopReadAll(); navSay('אנגלית'); setTab('eng'); };
+el('tabHe').onclick = function () { navStopReadAll(); navSay(T('עברית', 'Hebrew')); setTab('he'); };
+el('tabMath').onclick = function () { navStopReadAll(); navSay(T('חשבון', 'Math')); setTab('math'); };
+el('tabEng').onclick = function () { navStopReadAll(); navSay(T('אנגלית', 'English')); setTab('eng'); };
 el('endAgain').onclick = function () { startRound(roundPage, roundReview); };
 el('btnNavSay').onclick = navReadAll;
 el('endHome').onclick = renderHome;
@@ -1418,7 +1432,7 @@ el('btnGoal').onclick = function () {
   var cur = prog.goalPages;
   var nxt = opts[(opts.indexOf(cur) + 1) % opts.length] || 3;
   prog.goalPages = nxt; save(); renderHome();
-  alert('היעד השבועי: ' + nxt + ' שיעורים (לחיצה שוב משנה)');
+  alert(T('היעד השבועי: ', 'Weekly goal: ') + nxt + T(' שיעורים (לחיצה שוב משנה)', ' lessons (tap again to change)'));
 };
 renderHome();
 </script>
@@ -1534,8 +1548,8 @@ try{(function(){
   openLearn=function(idx){ol.apply(this,arguments);
     try{var pg=DATA.PAGES[idx];if(pg.math||pg.kind!=='vowel'||pg.vowels[pg.vowels.length-1]!=='shva')return;
       var body=el('learnBody'),row=body.querySelector('.sylrow');if(!row)return;Array.prototype.forEach.call(row.querySelectorAll('[data-syl]'),function(b){if(gut(b.getAttribute('data-syl')))b.remove();});
-      var ex=[['שְׁוָא נָע — בְּתְחִלַּת מִלָּה שׁוֹמְעִים "אֶ" קָצָר',[['נמלה','נְמָלָה'],['לגן','לְגַן'],['דבש','דְּבַשׁ']]],
-              ['שְׁוָא נָח — בְּאֶמְצַע מִלָּה לֹא שׁוֹמְעִים תְּנוּעָה',[['סבתא','סָבְתָּא'],['גמבה','גַּמְבָּה'],['פרפר','פַּרְפַּר']]]];
+      var ex=[[T('שְׁוָא נָע — בְּתְחִלַּת מִלָּה שׁוֹמְעִים "אֶ" קָצָר', 'Moving shva: at the start of a word you hear a short "eh"'),[['נמלה','נְמָלָה'],['לגן','לְגַן'],['דבש','דְּבַשׁ']]],
+              [T('שְׁוָא נָח — בְּאֶמְצַע מִלָּה לֹא שׁוֹמְעִים תְּנוּעָה', 'Resting shva: in the middle of a word you hear no vowel'),[['סבתא','סָבְתָּא'],['גמבה','גַּמְבָּה'],['פרפר','פַּרְפַּר']]]];
       var d=document.createElement('div');d.id='shvaEx';
       ex.forEach(function(r){var h='<div class="shx-t">'+r[0]+'</div><div class="sylrow">';
         r[1].forEach(function(w){if(AUDIO[w[0]])h+='<button class="syl shx-w" data-w2="'+w[0]+'">'+w[1]+'</button>';});
@@ -1546,6 +1560,7 @@ try{(function(){
 })()}catch(e){}
 </script>
 <style id="g1-shva-css">#shvaEx .shx-t{text-align:center;font-size:19px;font-weight:700;margin-top:12px}#shvaEx .shx-w{font-size:30px;padding:6px 14px}</style>
+<script id="hub-lang-init">if(window.G1)G1.init({vocab:{math:"vocab/math.json?v=e6c8e54b",heb:"vocab/heb.json?v=67508385"},gloss:{math:"gloss/math.json?v=c4329d56",heb:"gloss/heb.json?v=1202e550"}});</script>
 <script type="module" src="../shared/cloud.js"></script>
 </body>
 </html>

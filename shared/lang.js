@@ -34,6 +34,8 @@
   function el(tag,cls,txt){var e=D.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   function stop(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  /* optional speech (young hubs): LH.init({say:function(text,'en'|'he'){}}) */
+  function say(t,l){if(typeof cfg.say==='function'&&t)try{cfg.say(t,l||'en');}catch(e){}}
   function raf(f){ // rAF, with a timer fallback (rAF does not run in background tabs)
     var done=false;function g(){if(done)return;done=true;f();}
     if(W.requestAnimationFrame)W.requestAnimationFrame(g);setTimeout(g,100);
@@ -102,7 +104,7 @@
   function normHtml(h){TPL.innerHTML=h;return TPL.innerHTML.replace(/\s+/g,' ');}
   function cleanClone(node){
     var c=node.cloneNode(true);
-    var ui=c.querySelectorAll('.lh-ui');for(var i=0;i<ui.length;i++)ui[i].remove();
+    var ui=c.querySelectorAll('.lh-ui'+(cfg.skip?','+cfg.skip:''));for(var i=0;i<ui.length;i++)ui[i].remove();
     var ts=c.querySelectorAll('.lh-term');for(var j=0;j<ts.length;j++)ts[j].replaceWith(D.createTextNode(ts[j].textContent));
     c.normalize();return c;
   }
@@ -196,7 +198,7 @@
     var sig=row._sig;
     LH.translate(anchor,row._lhK).then(function(h){
       if(row._sig!==sig||box.hidden)return;
-      if(h==null){box.innerHTML='<span class="lh-none">No translation yet</span>';}else box.innerHTML=h;
+      if(h==null){box.innerHTML='<span class="lh-none">No translation yet</span>';}else{box.innerHTML=h;say(box.textContent);}
       box.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id');});
     });
   }
@@ -360,6 +362,7 @@
     b.innerHTML='<button type="button" class="lh-x" data-lh-act="bclose" aria-label="'+L('סגירה','Close')+'">✕</button>'+h;
     D.body.appendChild(b);BUB=b;BUBterm=span;span.classList.add('lh-act');
     place(b,span.getBoundingClientRect());
+    if(MODE==='en')say(e.he,'he');else say(e.en);
   }
   function place(b,r){
     var vw=DE.clientWidth||W.innerWidth,vh=W.innerHeight,bw=b.offsetWidth,bh=b.offsetHeight;
@@ -426,6 +429,7 @@
       b.innerHTML='<span class="lh-whe2" lang="he">'+esc(res.he)+'</span> <bdi class="lh-wmiss" dir="ltr" lang="en">'+esc(res.msg)+'</bdi>';
     }
     D.body.appendChild(b);BUB=b;place(b,rect);
+    say(res.entry?res.entry.en:res.en);
   }
   function rowFor(zone){
     var R=cfg.roots,a=zone;
@@ -517,6 +521,8 @@
     var he='<span class="lh-whe" dir="rtl" lang="he">'+esc(e.he)+'</span>'+(e.tr?'<span class="lh-wtr" dir="ltr" lang="en">'+esc(e.tr)+'</span>':'');
     var en='<span class="lh-wen" dir="ltr" lang="en">'+esc(e.en)+'</span>';
     var top=MODE==='en'?'<div class="lh-wtop">'+en+'<span class="lh-wsep">=</span>'+he+'</div>':'<div class="lh-wtop">'+he+'<span class="lh-wsep">=</span>'+en+'</div>';
+    if(e.ic)top=top.replace('<div class="lh-wtop">','<div class="lh-wtop"><span class="lh-ic1" aria-hidden="true">'+esc(e.ic)+'</span>');
+    if(cfg.say)top=top.replace(/<\/div>$/,'<button type="button" class="lh-say" data-lh-act="say" data-t="'+esc(MODE==='en'?e.he:e.en)+'" data-l="'+(MODE==='en'?'he':'en')+'" aria-label="'+L('השמעה','Listen')+'">🔊</button></div>');
     return '<li class="lh-word">'+top+(e.def?'<div class="lh-wdef" dir="ltr" lang="en">'+esc(e.def)+'</div>':'')
       +(e.ex_he?'<div class="lh-wex" dir="rtl" lang="he">'+esc(e.ex_he)+'</div>':'')
       +(e.ex_en?'<div class="lh-wex" dir="ltr" lang="en">'+esc(e.ex_en)+'</div>':'')+'</li>';
@@ -560,6 +566,7 @@
         return '<button type="button" class="lh-fopt" data-lh-act="fpick" data-i="'+i+'" dir="'+(showHe?'ltr':'rtl')+'" lang="'+(showHe?'en':'he')+'">'+esc(t)+'</button>';}).join('')+'</div>'
       +'<div class="lh-ffb" aria-live="polite"></div>';
     c.answered=false;
+    say(showHe?c.e.he:c.e.en,showHe?'he':'en');
   }
   function pick(btn){
     var st=shState,R=st&&st.round;if(!R)return;var c=R.cards[R.i];if(!c||c.answered)return;
@@ -570,7 +577,7 @@
     for(var k=0;k<bs.length;k++){bs[k].disabled=true;var oo=c.opts[k];
       if(oo===c.e){bs[k].classList.add('lh-good');bs[k].insertAdjacentHTML('afterbegin','<span class="lh-ic" aria-hidden="true">✓ </span>');}
       else if(k===i){bs[k].classList.add('lh-bad');bs[k].insertAdjacentHTML('afterbegin','<span class="lh-ic" aria-hidden="true">✗ </span>');}}
-    var ans=showHe?c.e.en:c.e.he;
+    var ans=showHe?c.e.en:c.e.he;say(ans,showHe?'en':'he');
     var fb=SH.querySelector('.lh-ffb');
     fb.innerHTML='<div class="lh-fbmsg '+(ok?'lh-good':'lh-bad')+'">'+(ok?'✓ '+L('נכון!','Correct!'):'✗ '+L('לא בדיוק. התשובה:','Not quite. The answer:'))
       +' <b dir="'+(showHe?'ltr':'rtl')+'">'+esc(ans)+'</b></div>'
@@ -619,6 +626,7 @@
       if(act==='lang')setMode(a.getAttribute('data-m'));
       else if(act==='langmenu'){var w=a.closest('.lh-lang'),open=!w.classList.contains('lh-open');w.classList.toggle('lh-open',open);a.setAttribute('aria-expanded',open?'true':'false');}
       else if(act==='rv')toggleRow(a);
+      else if(act==='say')say(a.getAttribute('data-t'),a.getAttribute('data-l'));
       else if(act==='bclose')closeBubble();
       else if(act==='sclose')closeSheet();
       else if(act==='words')LH.openWords(a.getAttribute('data-lhs'),a.getAttribute('data-lht'));
@@ -673,6 +681,9 @@
     if(o.topicOf)cfg.topicOf=o.topicOf;
     if(o.mount!==undefined)cfg.mount=o.mount;
     if(o.fmt)cfg.fmt=o.fmt;
+    if(o.say)cfg.say=o.say;
+    if(o.skip)cfg.skip=o.skip; /* parts of a zone that are not translated (cards, buttons) */
+    if(o.pairSubjects)cfg.pairSubjects=o.pairSubjects;
     cfg.roots=Object.assign({},DEF_ROOTS,o.roots||{});
     if(inited)return LH;inited=true;
     onReady(function(){

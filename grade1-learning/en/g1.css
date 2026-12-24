@@ -1,0 +1,14 @@
+/* G1-EN: small additions for the language layer in grade 1 */
+#g1Lang{display:flex;color:#1E4634}
+.g1-hero{overflow:visible!important}
+.g1-hero::before{display:none}
+.g1-wen{display:block;font-size:16px;font-weight:700;color:#4F6B5D;margin-top:2px}
+[dir=ltr] .g1-hero h1,[dir=ltr] .bank .goal,[dir=ltr] table.ptable td,[dir=ltr] table.ptable th{text-align:left}
+.g1-hero h1{white-space:nowrap}
+[dir=ltr] .g1-hero h1{font-size:24px}
+@media (max-width:480px){.g1-hero{padding:14px 12px;gap:8px}.g1-pal{font-size:38px}}
+/* Hebrew reading material keeps its own direction on the English page */
+[dir=ltr] .slots,[dir=ltr] .tiles,[dir=ltr] .gapword,[dir=ltr] .qprompt .word{direction:rtl}
+#screen-quiz .lh-rvrow{margin:4px auto}
+.lh-ic1{font-size:30px;margin-inline-end:8px}
+.lh-say{min-width:44px;min-height:44px;border-radius:50%;border:2px solid #F59E0B;background:#FFF3D6;font-size:20px;cursor:pointer;margin-inline-start:auto}

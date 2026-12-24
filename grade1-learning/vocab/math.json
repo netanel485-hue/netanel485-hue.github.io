@@ -1,0 +1,847 @@
+{
+ "subject": "math",
+ "topics": {
+  "m0": [
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   },
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "יותר",
+    "tr": "yoter",
+    "en": "more",
+    "def": "A bigger amount.",
+    "ex_he": "5 זה יותר מ־3.",
+    "ex_en": "5 is more than 3.",
+    "ic": "⬆️"
+   }
+  ],
+  "m1": [
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   },
+   {
+    "he": "אחרי",
+    "tr": "aharei",
+    "en": "after",
+    "def": "The next number.",
+    "ex_he": "אחרי 47 בא 48.",
+    "ex_en": "After 47 comes 48.",
+    "ic": "⏭️"
+   },
+   {
+    "he": "לפני",
+    "tr": "lifnei",
+    "en": "before",
+    "def": "The number that comes first.",
+    "ex_he": "לפני 48 בא 47.",
+    "ex_en": "Before 48 comes 47.",
+    "ic": "⏮️"
+   }
+  ],
+  "m2": [
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "אחרי",
+    "tr": "aharei",
+    "en": "after",
+    "def": "The next number.",
+    "ex_he": "אחרי 47 בא 48.",
+    "ex_en": "After 47 comes 48.",
+    "ic": "⏭️"
+   }
+  ],
+  "m3": [
+   {
+    "he": "חיבור",
+    "tr": "hibur",
+    "en": "addition",
+    "def": "Put groups together.",
+    "ex_he": "2 + 3 = 5 הוא תרגיל חיבור.",
+    "ex_en": "2 + 3 = 5 is addition.",
+    "ic": "➕"
+   },
+   {
+    "he": "ועוד",
+    "tr": "ve-od",
+    "en": "plus",
+    "def": "The + sign.",
+    "ex_he": "2 ועוד 3 שווה 5.",
+    "ex_en": "2 plus 3 equals 5.",
+    "ic": "➕"
+   },
+   {
+    "he": "ביחד",
+    "tr": "beyahad",
+    "en": "altogether",
+    "def": "All the groups in one.",
+    "ex_he": "יש 5 ביחד.",
+    "ex_en": "There are 5 altogether.",
+    "ic": "🤝"
+   },
+   {
+    "he": "שווה",
+    "tr": "shave",
+    "en": "equals",
+    "def": "The = sign. Both sides are the same.",
+    "ex_he": "4 ועוד 1 שווה 5.",
+    "ex_en": "4 plus 1 equals 5.",
+    "ic": "🟰"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m4": [
+   {
+    "he": "חיסור",
+    "tr": "hisur",
+    "en": "subtraction",
+    "def": "Take some away.",
+    "ex_he": "5 − 2 = 3 הוא תרגיל חיסור.",
+    "ex_en": "5 − 2 = 3 is subtraction.",
+    "ic": "➖"
+   },
+   {
+    "he": "פחות",
+    "tr": "pahot",
+    "en": "minus",
+    "def": "The − sign.",
+    "ex_he": "5 פחות 2 שווה 3.",
+    "ex_en": "5 minus 2 equals 3.",
+    "ic": "➖"
+   },
+   {
+    "he": "נשאר",
+    "tr": "nishar",
+    "en": "left",
+    "def": "What is still there after you take some away.",
+    "ex_he": "היו 5, לקחנו 2, נשאר 3.",
+    "ex_en": "We had 5, took 2, and 3 are left.",
+    "ic": "🍪"
+   },
+   {
+    "he": "שווה",
+    "tr": "shave",
+    "en": "equals",
+    "def": "The = sign. Both sides are the same.",
+    "ex_he": "4 ועוד 1 שווה 5.",
+    "ex_en": "4 plus 1 equals 5.",
+    "ic": "🟰"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m5": [
+   {
+    "he": "חיבור",
+    "tr": "hibur",
+    "en": "addition",
+    "def": "Put groups together.",
+    "ex_he": "2 + 3 = 5 הוא תרגיל חיבור.",
+    "ex_en": "2 + 3 = 5 is addition.",
+    "ic": "➕"
+   },
+   {
+    "he": "חיסור",
+    "tr": "hisur",
+    "en": "subtraction",
+    "def": "Take some away.",
+    "ex_he": "5 − 2 = 3 הוא תרגיל חיסור.",
+    "ex_en": "5 − 2 = 3 is subtraction.",
+    "ic": "➖"
+   },
+   {
+    "he": "ועוד",
+    "tr": "ve-od",
+    "en": "plus",
+    "def": "The + sign.",
+    "ex_he": "2 ועוד 3 שווה 5.",
+    "ex_en": "2 plus 3 equals 5.",
+    "ic": "➕"
+   },
+   {
+    "he": "פחות",
+    "tr": "pahot",
+    "en": "minus",
+    "def": "The − sign.",
+    "ex_he": "5 פחות 2 שווה 3.",
+    "ex_en": "5 minus 2 equals 3.",
+    "ic": "➖"
+   },
+   {
+    "he": "ביחד",
+    "tr": "beyahad",
+    "en": "altogether",
+    "def": "All the groups in one.",
+    "ex_he": "יש 5 ביחד.",
+    "ex_en": "There are 5 altogether.",
+    "ic": "🤝"
+   },
+   {
+    "he": "נשאר",
+    "tr": "nishar",
+    "en": "left",
+    "def": "What is still there after you take some away.",
+    "ex_he": "היו 5, לקחנו 2, נשאר 3.",
+    "ex_en": "We had 5, took 2, and 3 are left.",
+    "ic": "🍪"
+   },
+   {
+    "he": "שווה",
+    "tr": "shave",
+    "en": "equals",
+    "def": "The = sign. Both sides are the same.",
+    "ex_he": "4 ועוד 1 שווה 5.",
+    "ex_en": "4 plus 1 equals 5.",
+    "ic": "🟰"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m6": [
+   {
+    "he": "גדול יותר",
+    "tr": "gadol yoter",
+    "en": "bigger",
+    "def": "The number that is more.",
+    "ex_he": "9 גדול יותר מ־4.",
+    "ex_en": "9 is bigger than 4.",
+    "ic": "🐘"
+   },
+   {
+    "he": "קטן יותר",
+    "tr": "katan yoter",
+    "en": "smaller",
+    "def": "The number that is less.",
+    "ex_he": "4 קטן יותר מ־9.",
+    "ex_en": "4 is smaller than 9.",
+    "ic": "🐜"
+   },
+   {
+    "he": "יותר",
+    "tr": "yoter",
+    "en": "more",
+    "def": "A bigger amount.",
+    "ex_he": "5 זה יותר מ־3.",
+    "ex_en": "5 is more than 3.",
+    "ic": "⬆️"
+   },
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   }
+  ],
+  "m7": [
+   {
+    "he": "צורה",
+    "tr": "tsura",
+    "en": "shape",
+    "def": "A circle, a square and a triangle are shapes.",
+    "ex_he": "עיגול הוא צורה.",
+    "ex_en": "A circle is a shape.",
+    "ic": "🔷"
+   },
+   {
+    "he": "עיגול",
+    "tr": "igul",
+    "en": "circle",
+    "def": "A round shape.",
+    "ex_he": "לעיגול אין פינות.",
+    "ex_en": "A circle has no corners.",
+    "ic": "🔴"
+   },
+   {
+    "he": "ריבוע",
+    "tr": "ribua",
+    "en": "square",
+    "def": "4 equal sides and 4 square corners.",
+    "ex_he": "לריבוע 4 צלעות שוות.",
+    "ex_en": "A square has 4 equal sides.",
+    "ic": "🟦"
+   },
+   {
+    "he": "משולש",
+    "tr": "meshulash",
+    "en": "triangle",
+    "def": "A shape with 3 sides.",
+    "ex_he": "למשולש 3 צלעות.",
+    "ex_en": "A triangle has 3 sides.",
+    "ic": "🔺"
+   },
+   {
+    "he": "מלבן",
+    "tr": "malben",
+    "en": "rectangle",
+    "def": "A shape with 4 sides and 4 square corners.",
+    "ex_he": "למלבן 4 פינות.",
+    "ex_en": "A rectangle has 4 corners.",
+    "ic": "🚪"
+   },
+   {
+    "he": "כוכב",
+    "tr": "kochav",
+    "en": "star",
+    "def": "A shape with points.",
+    "ex_he": "אני רואה כוכב.",
+    "ex_en": "I see a star.",
+    "ic": "⭐"
+   },
+   {
+    "he": "לב",
+    "tr": "lev",
+    "en": "heart",
+    "def": "The shape of love.",
+    "ex_he": "ציירתי לב.",
+    "ex_en": "I drew a heart.",
+    "ic": "💗"
+   }
+  ],
+  "m8": [
+   {
+    "he": "חיבור",
+    "tr": "hibur",
+    "en": "addition",
+    "def": "Put groups together.",
+    "ex_he": "2 + 3 = 5 הוא תרגיל חיבור.",
+    "ex_en": "2 + 3 = 5 is addition.",
+    "ic": "➕"
+   },
+   {
+    "he": "ועוד",
+    "tr": "ve-od",
+    "en": "plus",
+    "def": "The + sign.",
+    "ex_he": "2 ועוד 3 שווה 5.",
+    "ex_en": "2 plus 3 equals 5.",
+    "ic": "➕"
+   },
+   {
+    "he": "ביחד",
+    "tr": "beyahad",
+    "en": "altogether",
+    "def": "All the groups in one.",
+    "ex_he": "יש 5 ביחד.",
+    "ex_en": "There are 5 altogether.",
+    "ic": "🤝"
+   },
+   {
+    "he": "שווה",
+    "tr": "shave",
+    "en": "equals",
+    "def": "The = sign. Both sides are the same.",
+    "ex_he": "4 ועוד 1 שווה 5.",
+    "ex_en": "4 plus 1 equals 5.",
+    "ic": "🟰"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m9": [
+   {
+    "he": "חיסור",
+    "tr": "hisur",
+    "en": "subtraction",
+    "def": "Take some away.",
+    "ex_he": "5 − 2 = 3 הוא תרגיל חיסור.",
+    "ex_en": "5 − 2 = 3 is subtraction.",
+    "ic": "➖"
+   },
+   {
+    "he": "פחות",
+    "tr": "pahot",
+    "en": "minus",
+    "def": "The − sign.",
+    "ex_he": "5 פחות 2 שווה 3.",
+    "ex_en": "5 minus 2 equals 3.",
+    "ic": "➖"
+   },
+   {
+    "he": "נשאר",
+    "tr": "nishar",
+    "en": "left",
+    "def": "What is still there after you take some away.",
+    "ex_he": "היו 5, לקחנו 2, נשאר 3.",
+    "ex_en": "We had 5, took 2, and 3 are left.",
+    "ic": "🍪"
+   },
+   {
+    "he": "שווה",
+    "tr": "shave",
+    "en": "equals",
+    "def": "The = sign. Both sides are the same.",
+    "ex_he": "4 ועוד 1 שווה 5.",
+    "ex_en": "4 plus 1 equals 5.",
+    "ic": "🟰"
+   },
+   {
+    "he": "כמה",
+    "tr": "kama",
+    "en": "how many",
+    "def": "You ask this to find a number.",
+    "ex_he": "כמה תפוחים יש? 3.",
+    "ex_en": "How many apples are there? 3.",
+    "ic": "❓"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m10": [
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "עשרות",
+    "tr": "asarot",
+    "en": "tens",
+    "def": "Groups of 10: 10, 20, 30.",
+    "ex_he": "ב־30 יש 3 עשרות.",
+    "ex_en": "There are 3 tens in 30.",
+    "ic": "🔟"
+   },
+   {
+    "he": "אחרי",
+    "tr": "aharei",
+    "en": "after",
+    "def": "The next number.",
+    "ex_he": "אחרי 47 בא 48.",
+    "ex_en": "After 47 comes 48.",
+    "ic": "⏭️"
+   },
+   {
+    "he": "לפני",
+    "tr": "lifnei",
+    "en": "before",
+    "def": "The number that comes first.",
+    "ex_he": "לפני 48 בא 47.",
+    "ex_en": "Before 48 comes 47.",
+    "ic": "⏮️"
+   }
+  ],
+  "m11": [
+   {
+    "he": "עשרות",
+    "tr": "asarot",
+    "en": "tens",
+    "def": "Groups of 10: 10, 20, 30.",
+    "ex_he": "ב־30 יש 3 עשרות.",
+    "ex_en": "There are 3 tens in 30.",
+    "ic": "🔟"
+   },
+   {
+    "he": "סדרה",
+    "tr": "sidra",
+    "en": "number pattern",
+    "def": "Numbers that follow a rule.",
+    "ex_he": "10, 20, 30 היא סדרה.",
+    "ex_en": "10, 20, 30 is a number pattern.",
+    "ic": "🔗"
+   },
+   {
+    "he": "חסר",
+    "tr": "haser",
+    "en": "missing",
+    "def": "Not there. You find it.",
+    "ex_he": "ב־10, __, 30 חסר 20.",
+    "ex_en": "In 10, __, 30 the number 20 is missing.",
+    "ic": "🧩"
+   },
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   }
+  ],
+  "m12": [
+   {
+    "he": "אחרי",
+    "tr": "aharei",
+    "en": "after",
+    "def": "The next number.",
+    "ex_he": "אחרי 47 בא 48.",
+    "ex_en": "After 47 comes 48.",
+    "ic": "⏭️"
+   },
+   {
+    "he": "לפני",
+    "tr": "lifnei",
+    "en": "before",
+    "def": "The number that comes first.",
+    "ex_he": "לפני 48 בא 47.",
+    "ex_en": "Before 48 comes 47.",
+    "ic": "⏮️"
+   },
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "סופרים",
+    "tr": "sofrim",
+    "en": "count",
+    "def": "Say the numbers in order: 1, 2, 3.",
+    "ex_he": "סופרים: 1, 2, 3.",
+    "ex_en": "We count: 1, 2, 3.",
+    "ic": "🖐️"
+   }
+  ],
+  "m13": [
+   {
+    "he": "אורך",
+    "tr": "orech",
+    "en": "length",
+    "def": "How long something is.",
+    "ex_he": "אורך הפס 5 קוביות.",
+    "ex_en": "The length of the bar is 5 cubes.",
+    "ic": "📏"
+   },
+   {
+    "he": "מודדים",
+    "tr": "modedim",
+    "en": "measure",
+    "def": "Find out how long something is.",
+    "ex_he": "מודדים בקוביות.",
+    "ex_en": "We measure with cubes.",
+    "ic": "📐"
+   },
+   {
+    "he": "ארוך יותר",
+    "tr": "aroch yoter",
+    "en": "longer",
+    "def": "It has more length.",
+    "ex_he": "הפס האדום ארוך יותר.",
+    "ex_en": "The red bar is longer.",
+    "ic": "🐍"
+   },
+   {
+    "he": "ארוך",
+    "tr": "aroch",
+    "en": "long",
+    "def": "Not short.",
+    "ex_he": "הנחש ארוך.",
+    "ex_en": "The snake is long.",
+    "ic": "🐍"
+   },
+   {
+    "he": "קצר",
+    "tr": "katsar",
+    "en": "short",
+    "def": "Not long.",
+    "ex_he": "הפס קצר.",
+    "ex_en": "The bar is short.",
+    "ic": "✂️"
+   },
+   {
+    "he": "קוביות",
+    "tr": "kubiyot",
+    "en": "cubes",
+    "def": "Little blocks.",
+    "ex_he": "יש 4 קוביות.",
+    "ex_en": "There are 4 cubes.",
+    "ic": "🧊"
+   },
+   {
+    "he": "פס",
+    "tr": "pas",
+    "en": "bar",
+    "def": "A long, thin shape.",
+    "ex_he": "הפס כחול.",
+    "ex_en": "The bar is blue.",
+    "ic": "➖"
+   },
+   {
+    "he": "אדום",
+    "tr": "adom",
+    "en": "red",
+    "def": "The color of a strawberry.",
+    "ex_he": "התות אדום.",
+    "ex_en": "The strawberry is red.",
+    "ic": "🔴"
+   },
+   {
+    "he": "כחול",
+    "tr": "kachol",
+    "en": "blue",
+    "def": "The color of the sea.",
+    "ex_he": "הים כחול.",
+    "ex_en": "The sea is blue.",
+    "ic": "🔵"
+   }
+  ],
+  "m14": [
+   {
+    "he": "מצולע",
+    "tr": "metsula",
+    "en": "polygon",
+    "def": "A closed shape with straight sides.",
+    "ex_he": "משולש הוא מצולע.",
+    "ex_en": "A triangle is a polygon.",
+    "ic": "⬠"
+   },
+   {
+    "he": "צלעות",
+    "tr": "tsla-ot",
+    "en": "sides",
+    "def": "The straight lines of a shape.",
+    "ex_he": "למשולש 3 צלעות.",
+    "ex_en": "A triangle has 3 sides.",
+    "ic": "📐"
+   },
+   {
+    "he": "פינות",
+    "tr": "pinot",
+    "en": "corners",
+    "def": "Where two sides meet.",
+    "ex_he": "לריבוע 4 פינות.",
+    "ex_en": "A square has 4 corners.",
+    "ic": "📐"
+   },
+   {
+    "he": "מחומש",
+    "tr": "mehumash",
+    "en": "pentagon",
+    "def": "A shape with 5 sides.",
+    "ex_he": "למחומש 5 צלעות.",
+    "ex_en": "A pentagon has 5 sides.",
+    "ic": "⬠"
+   },
+   {
+    "he": "משושה",
+    "tr": "meshushe",
+    "en": "hexagon",
+    "def": "A shape with 6 sides.",
+    "ex_he": "למשושה 6 צלעות.",
+    "ex_en": "A hexagon has 6 sides.",
+    "ic": "⬡"
+   },
+   {
+    "he": "משולש",
+    "tr": "meshulash",
+    "en": "triangle",
+    "def": "A shape with 3 sides.",
+    "ex_he": "למשולש 3 צלעות.",
+    "ex_en": "A triangle has 3 sides.",
+    "ic": "🔺"
+   },
+   {
+    "he": "ריבוע",
+    "tr": "ribua",
+    "en": "square",
+    "def": "4 equal sides and 4 square corners.",
+    "ex_he": "לריבוע 4 צלעות שוות.",
+    "ex_en": "A square has 4 equal sides.",
+    "ic": "🟦"
+   },
+   {
+    "he": "מלבן",
+    "tr": "malben",
+    "en": "rectangle",
+    "def": "A shape with 4 sides and 4 square corners.",
+    "ex_he": "למלבן 4 פינות.",
+    "ex_en": "A rectangle has 4 corners.",
+    "ic": "🚪"
+   },
+   {
+    "he": "צורה",
+    "tr": "tsura",
+    "en": "shape",
+    "def": "A circle, a square and a triangle are shapes.",
+    "ex_he": "עיגול הוא צורה.",
+    "ex_en": "A circle is a shape.",
+    "ic": "🔷"
+   }
+  ],
+  "m15": [
+   {
+    "he": "גדול יותר",
+    "tr": "gadol yoter",
+    "en": "bigger",
+    "def": "The number that is more.",
+    "ex_he": "9 גדול יותר מ־4.",
+    "ex_en": "9 is bigger than 4.",
+    "ic": "🐘"
+   },
+   {
+    "he": "קטן יותר",
+    "tr": "katan yoter",
+    "en": "smaller",
+    "def": "The number that is less.",
+    "ex_he": "4 קטן יותר מ־9.",
+    "ex_en": "4 is smaller than 9.",
+    "ic": "🐜"
+   },
+   {
+    "he": "מספר",
+    "tr": "mispar",
+    "en": "number",
+    "def": "It tells how many.",
+    "ex_he": "7 הוא מספר.",
+    "ex_en": "7 is a number.",
+    "ic": "🔢"
+   },
+   {
+    "he": "עשרות",
+    "tr": "asarot",
+    "en": "tens",
+    "def": "Groups of 10: 10, 20, 30.",
+    "ex_he": "ב־30 יש 3 עשרות.",
+    "ex_en": "There are 3 tens in 30.",
+    "ic": "🔟"
+   }
+  ]
+ }
+}
