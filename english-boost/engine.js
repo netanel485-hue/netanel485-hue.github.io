@@ -525,7 +525,7 @@
     var ks = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 8);
     return ks.length ? 'kit--' + ks.map(function (k) { return k.toLowerCase().replace(/_/g, '-') + '-' + n[k]; }).join('--') : '';
   }
-  /* הקישור חזרה: #from-teacher=<base64url של {t: מזהה הדף, p: [[en, he, context]]}>. קלט מבחוץ: כל שדה נבדק, ו-null אם משהו לא תקין. */
+  /* הקישור חזרה: #from-teacher=<base64url של {t: מזהה הדף, p: [[en, he]]}. משפטים לדוגמה לא מתקבלים, כדי שטקסט אישי לא יגיע לאתר>. קלט מבחוץ: כל שדה נבדק, ו-null אם משהו לא תקין. */
   function readTeacher(hash) {
     var m = /^#from-teacher=([A-Za-z0-9_-]{4,20000})$/.exec(String(hash || '')); if (!m) return null;
     try {
@@ -535,7 +535,7 @@
       if (!isObj(d) || !/^[A-Za-z0-9]{10,40}$/.test(d.t)) return null;
       var str = function (x, n) { return typeof x === 'string' ? x.trim().slice(0, n) : ''; };
       var ps = (Array.isArray(d.p) ? d.p : []).slice(0, 20).map(function (p) {
-        p = Array.isArray(p) ? p : []; var en = str(p[0], 120); return { en: en, he: str(p[1], 120), context: str(p[2], 240) || en };
+        p = Array.isArray(p) ? p : []; var en = str(p[0], 120); return { en: en, he: str(p[1], 120), context: en };
       }).filter(function (p) { return /[A-Za-z]/.test(p.en) && p.he; });
       return { teacher: d.t, phrases: ps };
     } catch (e) { return null; }
@@ -568,6 +568,7 @@
     // נוספו 24/12/2026 בלי להעלות גרסה: שדות רשות, וגרסה ישנה של הדף שומרת אותם כמו שהם
     d.extra = Array.isArray(d.extra) ? d.extra.filter(function (x) { return isObj(x) && typeof x.kind === 'string' && typeof x.date === 'number'; }) : [];
     if (!isObj(d.placement)) d.placement = null;
+    delete d.teacher; // הקישור לדף האישי נשמר רק במכשיר, לעולם לא בנתונים שעולים לענן או נכנסים לגיבוי
     d.attempts = d.attempts.filter(function (a) { return isObj(a) && typeof a.ex === 'string' && typeof a.date === 'number'; });
     d.vocab = d.vocab.filter(function (x) { return isObj(x) && typeof x.en === 'string'; });
     return { status: v === DATA_V ? 'ok' : 'migrated', data: d };

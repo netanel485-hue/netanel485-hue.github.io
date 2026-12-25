@@ -389,10 +389,22 @@ test('phrases from the teacher: valid link is read, anything else is refused', (
   const T = 'ABCdef1234567890abcdef';
   const r = EB.readTeacher(link({ t: T, p: [['give up', 'לוותר', 'He gave up.'], ['x', 5], 'bad', ['look into', 'לבדוק']] }));
   assert.equal(r.teacher, T);
-  assert.deepEqual(r.phrases, [{ en: 'give up', he: 'לוותר', context: 'He gave up.' }, { en: 'look into', he: 'לבדוק', context: 'look into' }]);
+  assert.deepEqual(r.phrases, [{ en: 'give up', he: 'לוותר', context: 'give up' }, { en: 'look into', he: 'לבדוק', context: 'look into' }]);
   assert.equal(EB.readTeacher(link({ t: 'https://evil.example', p: [] })), null);
   assert.equal(EB.readTeacher(link({ t: T + '/../x', p: [] })), null);
   assert.equal(EB.readTeacher('#from-teacher=%%%'), null); assert.equal(EB.readTeacher('#from-teacher=abcd'), null); assert.equal(EB.readTeacher(''), null);
   assert.equal(EB.readTeacher(link({ t: T, p: Array(50).fill(['a b', 'ג']) })).phrases.length, 20);
   assert.deepEqual(EB.newPhrases(r.phrases, [{ en: 'Give up' }]).map(p => p.en), ['look into']);
+});
+test('the private page id never stays in data that is synced or backed up', () => {
+  const m = EB.migrateData({ v: 1, attempts: [], vocab: [], teacher: 'ABCdef1234567890abcdef' });
+  assert.equal(m.status, 'ok'); assert.ok(!('teacher' in m.data)); assert.ok(!/ABCdef/.test(EB.makeBackup(m.data, 1)));
+  const cloud = fs.readFileSync(path.join(__dirname, '..', '..', 'shared', 'cloud.js'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /TKEY = 'cloud\./); assert.match(cloud, /function own\(k\) \{[^}]*!k\.startsWith\('cloud\.'\)/);
+});
+test('content security policy: the kit cannot contact Claude or any unlisted host', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const csp = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
+  assert.match(csp, /default-src 'none'/); assert.ok(!/anthropic|claude|\*/.test(csp)); assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<script'));
 });

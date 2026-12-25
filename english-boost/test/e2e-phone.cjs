@@ -257,13 +257,19 @@ async function answer(page, ex, text) {
     assert.equal(await page.locator('#teacher').count(), 0, 'no teacher card before connecting');
     await page.goto(URL + '?t=1' + tlink); await page.locator('#teacherIn').waitFor();
     assert.equal(await page.evaluate(() => location.hash), '', 'link is removed from the address');
-    assert.ok(!JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).teacher, 'nothing saved before approval');
+    assert.ok(!/ABCdef/.test(await page.evaluate(() => JSON.stringify(localStorage))), 'nothing saved before approval');
     await page.click('#tYes'); await page.locator('#teacher').waitFor();
     assert.match(await page.getAttribute('#tGo', 'href'), /^https:\/\/claude\.ai\/artifact\/ABCdef1234567890abcdef#kit--[a-z0-9-]+$/);
     await page.click('[data-tab="vocab"]'); await page.getByText('לוותר').waitFor();
     assert.equal(await page.locator('#app img').count(), 0, 'incoming text is not HTML');
     await page.goto(URL + '?t=2' + tlink); await page.getByText('כבר נמצאים').waitFor();
-    await page.goto(URL);
+    await page.goto(URL); await page.locator('#teacher').waitFor();
+    const where = await page.evaluate(() => Object.keys(localStorage).filter(k => /ABCdef/.test(localStorage[k])));
+    assert.deepEqual(where, ['cloud.here-only.teacher'], 'page id only in the device-only key');
+    assert.ok(!/onerror/.test(await page.evaluate(() => localStorage.getItem('eb.data'))), 'example sentence from outside is not stored');
+    await page.click('#tOff'); await page.getByText('הוסר מהמכשיר').waitFor(); assert.equal(await page.locator('#teacher').count(), 0);
+    const blocked = await page.evaluate(() => new Promise(r => { document.addEventListener('securitypolicyviolation', e => r(e.effectiveDirective), { once: true }); fetch('https://api.anthropic.com/').catch(() => {}); setTimeout(() => r('none'), 2000); }));
+    assert.equal(blocked, 'connect-src', 'the browser blocks unlisted hosts');
 
     step('נתונים מגרסה חדשה יותר לא נדרסים');
     await page.evaluate(() => localStorage.setItem('eb.data', JSON.stringify({ v: 99, attempts: [{ keep: 1 }] })));

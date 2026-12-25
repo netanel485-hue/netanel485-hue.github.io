@@ -188,8 +188,9 @@ button{font:inherit;color:inherit}
       <p class="ok" id="cloudState" role="status">ההתקדמות נשמרת בענן אוטומטית</p>
       <p id="cloudWho" class="small" hidden></p>
       <p class="lab">להמשיך במכשיר נוסף:</p>
-      <button type="button" class="cbtn main" id="cloudShare">📲 שליחת קישור בוואטסאפ</button>
+      <button type="button" class="cbtn main" id="cloudShare">📲 לחבר מכשיר שלי (קישור אישי)</button>
       <button type="button" class="cbtn wide" id="cloudQrBtn">🔳 ברקוד לסריקה מהמכשיר השני</button>
+      <button type="button" class="cbtn wide" id="siteShare">👋 לשתף את האתר עם חברים (בלי ההתקדמות שלי)</button>
       <div id="cloudQr" class="qr" hidden></div>
       <p class="small">טיפ: שלחו את הקישור גם לעצמכם. אם הטלפון יאבד, הקישור יחזיר את כל ההתקדמות.</p>
     </div>
@@ -200,7 +201,7 @@ button{font:inherit;color:inherit}
       <summary>🔑 שם משפחה וסיסמה <small>לא חובה</small></summary>
       <p class="small">אפשר לבחור שם וסיסמה ולהיכנס איתם מכל מכשיר, גם בלי הקישור. אין צורך במייל.</p>
       <input id="cloudName" autocomplete="username" placeholder="שם משפחה (למשל: כהן)" aria-label="שם משפחה">
-      <input id="cloudPass" type="password" autocomplete="current-password" placeholder="סיסמה (לפחות 6 תווים)" aria-label="סיסמה">
+      <input id="cloudPass" type="password" autocomplete="current-password" placeholder="סיסמה (חדשה: לפחות 10 תווים)" aria-label="סיסמה">
       <button type="button" class="cbtn wide" id="cloudLogin">המשך</button>
     </details>
     <details class="sub">
@@ -278,22 +279,29 @@ try{(function(){
   function render(){paint();var c=C()&&C().code();$('cloudOn').hidden=!c;$('cloudOff').hidden=!!c;$('cloudLeave').hidden=!c;
     var n=C()&&C().loginName();$('cloudWho').hidden=!n;if(n)$('cloudWho').textContent='שם המשפחה: '+n}
   function err(e){var m=e&&e.message;return m==='bad-code'?'זה לא נראה כמו קישור או קוד תקין.':m==='not-found'?'לא מצאנו את הקוד הזה.':
-    m==='bad-name'?'כותבים שם משפחה (לפחות 2 אותיות).':m==='bad-password'?'הסיסמה צריכה לפחות 6 תווים.':m==='login-taken'?'השם והסיסמה האלה כבר בשימוש. בוחרים סיסמה אחרת.':
+    m==='bad-name'?'כותבים שם משפחה (לפחות 2 אותיות).':m==='bad-password'?'הסיסמה צריכה לפחות 6 תווים.':m==='weak-password'?'כדי ליצור כניסה חדשה צריך סיסמה של 10 תווים לפחות, עם אותיות ולא רק מספרים. למשל שלוש מילים.':m==='login-taken'?'השם והסיסמה האלה כבר בשימוש. בוחרים סיסמה אחרת.':
     !navigator.onLine?'אין אינטרנט כרגע. מנסים שוב כשיש חיבור.':'משהו לא הצליח. מנסים שוב בעוד רגע.'}
   function run(btn,fn){if(busy)return;if(!C()){say('אין חיבור לענן כרגע. בודקים שיש אינטרנט ומנסים שוב.');return}
     busy=true;if(btn)btn.disabled=true;say('רגע…');
     Promise.resolve().then(fn).then(function(t){say(t||'')},function(e){say(err(e))}).then(function(){busy=false;if(btn)btn.disabled=false;render()})}
   function joined(n){if(n)setTimeout(function(){location.reload()},1500);return n?'מחובר! ההתקדמות של המשפחה הגיעה.':'מחובר!'}
   function shareText(){return 'מרכזי הלמידה — להמשיך מאותו מקום במכשיר הזה: '+C().link()}
-  $('cloudShare').onclick=function(){var t=shareText();
+  /* הקישור והברקוד נותנים גישה מלאה להתקדמות. מוודאים שהם לא הולכים לחבר בטעות. */
+  var OWN='הקישור הזה מחבר מכשיר להתקדמות שלך: מי שפותח אותו רואה ומשנה את כל מה שנשמר, כולל תשובות שנכתבו.\n\nלשלוח רק למכשירים שלך ושל המשפחה. להמשיך?';
+  $('siteShare').onclick=function(){var u=location.origin+'/',t='מרכזי הלמידה: '+u;
     if(navigator.share){navigator.share({text:t}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(t)}};
-  $('cloudQrBtn').onclick=function(){var box=$('cloudQr');if(!box.hidden){box.hidden=true;return}
+  /* שם משפחה קל לנחש, ולכן סיסמה חדשה צריכה להיות ארוכה. סיסמאות קיימות ממשיכות לעבוד. */
+  function weak(n,p){var q=p.toLowerCase().replace(/\s/g,'');return q.length<10||/^\d+$/.test(q)||new Set(q).size<5||(n.trim()&&q.replace(n.trim().toLowerCase().replace(/\s/g,''),'').length<6)}
+  $('cloudShare').onclick=function(){if(!confirm(OWN))return;var t=shareText();
+    if(navigator.share){navigator.share({text:t}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(t)}};
+  $('cloudQrBtn').onclick=function(){var box=$('cloudQr');if(!box.hidden){box.hidden=true;return}if(!confirm(OWN))return;
     function draw(){box.innerHTML='';new window.QRCode(box,{text:C().link(),width:200,height:200,correctLevel:window.QRCode.CorrectLevel.M});box.hidden=false}
-    if(window.QRCode)return draw();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    if(window.QRCode)return draw();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.crossOrigin='anonymous';s.integrity='sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==';
     s.onload=draw;s.onerror=function(){say('אין אינטרנט כרגע. אפשר לשלוח קישור בוואטסאפ במקום.')};document.head.appendChild(s)};
   $('cloudLogin').onclick=function(){var n=$('cloudName').value,p=$('cloudPass').value;run(this,function(){
     return C().login(n,p).then(joined,function(e){if(e.message!=='login-not-found')throw e;
       if(!confirm('השם והסיסמה האלה עוד לא קיימים. ליצור אותם עבור ההתקדמות במכשיר הזה?'))return '';
+      if(weak(n,p))throw new Error('weak-password');
       return C().setLogin(n,p).then(function(){return 'נשמר! מעכשיו אפשר להיכנס עם השם והסיסמה מכל מכשיר.'})})})};
   $('cloudJoin').onclick=function(){var v=$('cloudInput').value;run(this,function(){return C().join(v).then(joined)})};
   $('cloudLeave').onclick=function(){if(confirm('לנתק את המכשיר הזה מהשמירה בענן? ההתקדמות נשארת במכשיר ובענן.')){C().leave();say('המכשיר נותק.');render()}};
