@@ -1,0 +1,23 @@
+/* אבני הדרך במפה של כיתה ג׳ (milestones.js), 25/12/2026. כל המחלקות מתחילות ב-ms-. */
+.pa-map .ms-stone{position:absolute;left:50%;transform:translateX(-50%);width:210px;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;z-index:1}
+.ms-pic{position:relative;display:block;width:150px;height:118px}
+.ms-pic svg{display:block;width:100%;height:100%;overflow:visible}
+.ms-e{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:36px;line-height:1;font-weight:400}
+.ms-rock{fill:#CDD3D8;stroke:#7C8791;stroke-width:4;stroke-linejoin:round}
+.ms-lit{fill:#fff;opacity:.45}
+.ms-crack{fill:none;stroke:#7C8791;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.is-ready .ms-rock,.is-up .ms-rock,.ms-pic.is-up .ms-rock{fill:#F3D48B;stroke:#A8741A}
+.is-ready .ms-crack,.is-up .ms-crack{stroke:#A8741A}
+.ms-n{font-size:17px;font-weight:900;line-height:1.2;color:var(--pa-ink)}
+.ms-stone small{font-size:14px;font-weight:700;color:var(--pa-soft);background:color-mix(in srgb,var(--pa-surface) 85%,transparent);border-radius:8px;padding:0 6px}
+.ms-stone.is-cur .ms-pic{animation:msHop 1.8s ease-in-out infinite}
+.ms-count{white-space:nowrap}
+.ms-big{margin:0 auto;width:210px;height:165px}
+.ms-big .ms-e{font-size:50px}
+.ms-weak{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.is-new .ms-flag{animation:msRaise .9s cubic-bezier(.3,1.5,.5,1) both .35s}
+@keyframes msHop{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+@keyframes msRaise{0%{transform:translateY(46px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ms-stone.is-cur .ms-pic,.is-new .ms-flag{animation:none}}
+/* כלל כללי בדף מותח את השביל לפי רוחב המסך, והוא לא עובר בתחנות */
+#app .pa-map>.pa-trail{height:100%!important}
