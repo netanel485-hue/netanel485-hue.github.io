@@ -1,10 +1,11 @@
 /* אנגלית לכל הכיתות: המסכים (25/12/2026). התוכן: content.js. הכללים (חזרות, שלבים, קפיצת רמה): rules.js.
    הכתובת: english/?g=4 (מספר הכיתה). ההתקדמות נשמרת לכל כיתה בנפרד: engV1_g4.
    המסלול אחד, והעולם לפי גיל: איים עם מילים חיות (א׳-ב׳), דרכון (ג׳-ד׳), הודעות מחברים בעולם (ה׳-ו׳).
-   הקול: הקראה של המכשיר. ההקלטה של הילד נשארת בזיכרון הדף ונמחקת מיד, ולא נשלחת לשום מקום. */
+   הקול: הקראה של המכשיר. ההקלטה להשוואה נשארת בזיכרון הדף ונמחקת מיד, ולא נשלחת לשום מקום.
+   בדיקת ההגייה (speak.js) כבויה עד שהורה מפעיל אותה. */
 (function () {
   'use strict';
-  var U = ENG.UNITS, LV = ENG.LEVELS, R = ENGR, root = document.getElementById('app');
+  var U = ENG.UNITS, LV = ENG.LEVELS, R = ENGR, SP = window.ENGS, root = document.getElementById('app');
   var GN = ['', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'];
   var G = +(/[?&]g=([1-6])/.exec(location.search) || [])[1] || 0;
   if (!G) { try { G = +(/^g([1-6])$/.exec(localStorage.getItem('home-grade') || '') || [])[1] || 0; } catch (e) { } }
@@ -41,7 +42,7 @@
   }
   function hush() { tok++; try { synth && synth.cancel(); } catch (e) { } }
   document.addEventListener('pointerdown', function () { if (primed || !synth) return; primed = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { } }, true);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) hush(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { hush(); if (SP) SP.stop(); } });
 
   /* ---------- דף הבית ---------- */
   var STEP = ['מכירים מילים', 'מתרגלים', 'משתמשים באנגלית'];
@@ -54,6 +55,7 @@
     if (mute()) h += '<p class="warn">🔇 לא נמצא קול באנגלית במכשיר הזה. המילים יופיעו כתובות, ואפשר להקריא אותן במקומו.</p>';
     if (u) h += '<section class="card nextc"><span class="em" aria-hidden="true">' + u.e + '</span><b>' + esc(u.n) + '</b><small>' + STEP[Math.min(2, x.s)] + '</small><div class="steps" role="img" aria-label="שלב ' + (Math.min(2, x.s) + 1) + ' מתוך 3">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < x.s ? 'on' : '') + '"></i>'; }).join('') + '</div><button type="button" class="btn" data-a="go" data-i="' + c + '">▶ ' + (Object.keys(S.w).length ? 'ממשיכים' : 'מתחילים') + '</button></section>';
     else h += '<section class="card ctr"><div class="big">🏆</div><h2>סיימתם את כל המסלול!</h2></section>';
+    if (u) h += '<button type="button" class="btn gh" data-a="talk" data-i="' + c + '">🎤 תרגול דיבור</button>';
     if (d >= 5) h += '<button type="button" class="btn gh" data-a="rev">🔁 חזרה קצרה על מילים שלמדנו</button>';
     if (!S.placed && G >= 3 && !Object.keys(S.w).length) h += '<button type="button" class="btn gh" data-a="place">🎯 לא בטוחים באיזו רמה? בודקים בשתי דקות</button>';
     h += '<nav class="lv" aria-label="רמות">'; for (var i = 1; i <= 7; i++) h += '<button type="button" data-a="lv" data-i="' + i + '" class="' + (i === sel ? 'sel ' : '') + (i < L ? 'done ' : '') + (i === L ? 'now' : '') + '" aria-label="רמה ' + i + ', ' + LV[i].n + '"' + (i === sel ? ' aria-current="true"' : '') + '>' + i + '</button>'; h += '</nav>';
@@ -79,7 +81,7 @@
       + (hard.length ? '<h3>מילים שכדאי לחזק</h3><p lang="en">' + hard.map(esc).join(', ') + '</p>' : '')
       + '<h3>איך זה עובד</h3><ul><li>קודם שומעים ומדברים, אחר כך קוראים, ובסוף כותבים.</li><li>כל מילה חוזרת אחרי יום, 3 ימים, שבוע, שבועיים וחודש.</li><li>רמות 1 עד 6 מתאימות לכיתות א׳ עד ו׳. מי שמצליח מקבל הצעה למבחן קפיצה, גם אל מעבר לכיתה. רמה 7 מיועדת למי שסיים את החומר של ו׳.</li><li>עדיף עשר דקות ביום על שעה פעם בשבוע.</li></ul>'
       + '<h3>מדברים על זה ביחד</h3><p>בסוף סבב כדאי לשאול: <span lang="en">What is it? What color is it? Do you like it?</span></p>'
-      + '<h3>שינוי הרמה</h3><p><select data-lvl aria-label="בחירת רמה">' + [1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<option value="' + i + '"' + (i === L ? ' selected' : '') + '>רמה ' + i + ': ' + LV[i].n + '</option>'; }).join('') + '</select></p><button type="button" class="btn gh" data-a="place">🎯 בדיקת רמה</button><p class="note">שינוי הרמה לא מוחק מילים שנלמדו. ההתקדמות נשמרת לכל כיתה בנפרד.</p></div></details>';
+      + '<h3>שינוי הרמה</h3><p><select data-lvl aria-label="בחירת רמה">' + [1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<option value="' + i + '"' + (i === L ? ' selected' : '') + '>רמה ' + i + ': ' + LV[i].n + '</option>'; }).join('') + '</select></p><button type="button" class="btn gh" data-a="place">🎯 בדיקת רמה</button>' + micPar() + '<p class="note">שינוי הרמה לא מוחק מילים שנלמדו. ההתקדמות נשמרת לכל כיתה בנפרד.</p></div></details>';
   }
 
   /* ---------- סבב ---------- */
@@ -102,7 +104,7 @@
     if (q.kind === 'teach') h += '<p class="ask">מילה חדשה</p>' + picH(q.e, q.he) + (q.L > 1 ? '<div class="wd" lang="en">' + esc(q.w) + '</div>' : '') + (q.e ? '<div class="sub">' + esc(q.he) + '</div>' : '') + ears(q) + '<button type="button" class="btn" data-a="next">אמרתי בקול, הלאה</button>';
     else if (q.kind === 'x') h += '<div class="rule"><p class="ask">💡 ' + mix(q.x[0]) + '</p><p>' + mix(q.x[1]) + '</p><span class="exl" lang="en">' + esc(q.x[2]).split(' · ').join('<br>') + '</span></div><button type="button" class="btn" data-a="next">הבנו, ממשיכים</button>';
     else if (q.kind === 'letters') { var uu = v.u; h += '<p class="ask">לוחצים ושומעים את הצליל בתוך מילה</p><div class="lts">' + q.l.map(function (l) { var p = l.replace('_', ''), w = (uu.w.filter(function (x) { return x.en.indexOf(l) === 0; })[0] || uu.w.filter(function (x) { return l.indexOf('_') > 0 ? new RegExp(l.charAt(0) + '[a-z]' + 'e$').test(x.en) : x.en.indexOf(l) >= 0; })[0]); return '<button type="button" data-a="say" data-t="' + esc(w ? w.en : p) + '"><span lang="en">' + (l.length === 1 ? l.toUpperCase() + ' ' + l : l) + '</span><small lang="en">' + (w ? w.e + ' ' + w.en : '') + '</small></button>'; }).join('') + '</div><button type="button" class="btn" data-a="next">ממשיכים</button>'; }
-    else if (q.kind === 'say') h += '<p class="ask">מקשיבים ואומרים בקול</p><div class="line" lang="en">' + (G <= 2 ? '' : esc(q.say)) + '</div>' + ears(q) + '<div class="aux" id="rec">' + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" data-a="rec">🎙️ להקליט ולהשוות</button>' : '') + '</div><button type="button" class="btn" data-a="next">אמרתי!</button>';
+    else if (q.kind === 'say') { v.said = 0; h += '<p class="ask">מקשיבים ואומרים בקול</p>' + (q.e ? '<div class="pic" aria-hidden="true">' + q.e + '</div>' : '') + '<div class="line" lang="en">' + (G <= 2 ? '' : esc(q.say)) + '</div>' + ears(q) + mic() + '<button type="button" class="btn" data-a="next">אמרתי!</button>'; }
     else h += body(q) + '<div class="fb" role="status" aria-live="polite"></div>';
     paint(h + '</main>');
     if (!q.quiet && !q.noAuto && q.say && q.kind !== 'x') say(q.say);
@@ -157,7 +159,7 @@
     var i = v.i; say(q.t === 'fs' ? q.first.replace(' · ', ', ') : q.t === 'cs' || q.t === 'rd' ? '' : ans, false, function () { if (first && !q.why && ['dl', 'rd', 'or', 'mp', 'cs', 'fs'].indexOf(q.t) < 0) setTimeout(function () { if (V === v && v.i === i && v.over) next(); }, 700); });
     var b = f.querySelector('.btn'); b.focus({ preventScroll: true }); var y = f.getBoundingClientRect(); if (y.bottom > innerHeight - 90) scrollBy({ top: y.bottom - innerHeight + 100, behavior: 'smooth' });
   }
-  function next() { var v = V, now = Date.now(); if (!v || now - v.t0 < 250) return; stopRec(); hush(); if (v.q.kind === 'teach' && !S.w[v.q.w]) { S.w[v.q.w] = { b: 0, d: R.day(), n: 0, x: 0 }; save(); } v.i++; show(); }
+  function next() { var v = V, now = Date.now(); if (!v || now - v.t0 < 250) return; stopRec(); if (SP) SP.stop(); hush(); if (v.q.kind === 'teach' && !S.w[v.q.w]) { S.w[v.q.w] = { b: 0, d: R.day(), n: 0, x: 0 }; save(); } v.i++; show(); }
 
   function end() {
     var v = V, today = R.day(), h = '<section class="card ctr">', p = v.total ? Math.round(v.right / v.total * 100) : 100, before = R.levelNow(S);
@@ -172,6 +174,7 @@
       var ok = R.jump(S, v.level, v.right, v.total); sel = 0; save();
       return paint(h + '<div class="big">' + (ok ? '🚀' : '💪') + '</div><h2>' + (ok ? 'קפצתם לרמה ' + v.level + '!' : 'עוד קצת ונגיע לשם') + '</h2><p>' + v.right + ' מתוך ' + v.total + ' בניסיון ראשון' + (ok ? '' : '. כדי לקפוץ צריך 8') + '</p><button type="button" class="btn" data-a="home">ממשיכים</button></section>');
     }
+    if (v.mode === 'talk') return paint(h + '<div class="big" aria-hidden="true">🗣️</div><h2>דיברתם אנגלית!</h2><button type="button" class="btn" data-a="talk" data-i="' + v.u.i + '">🎤 עוד סבב</button><button type="button" class="btn gh" data-a="home">חזרה</button></section>');
     var s0 = v.u ? R.unitOf(S, v.u).s : 0, r = R.finish(S, v.mode, v.u, v.right, v.total, today), after = R.levelNow(S), c = R.current(S); save();
     var up = after > before, title = up ? 'עליתם לרמה ' + after + '!' : r.done ? { a: 'האי הושלם!', b: 'קיבלתם חותמת בדרכון!', c: 'השיחה הושלמה!' }[B] : v.mode === 'know' ? 'כדאי ללמוד את היחידה' : p >= 75 ? 'כל הכבוד!' : 'יופי של תרגול!';
     h += '<div class="big" aria-hidden="true">' + (up ? '🏆' : r.done ? '⭐' : p >= 75 ? '🎉' : '💪') + '</div><h2>' + title + '</h2>' + (v.total ? '<p>' + v.right + ' מתוך ' + v.total + ' בניסיון ראשון</p>' : '');
@@ -198,10 +201,58 @@
     }).catch(function () { var r = $('#rec'); if (r) r.innerHTML = '<span class="note">אין גישה למיקרופון. אומרים בקול וממשיכים.</span>'; });
   }
 
+  /* ---------- בדיקת הגייה ---------- */
+  function recBtn() { return window.MediaRecorder && navigator.mediaDevices ? '<button type="button" data-a="rec">🎙️ להקליט ולהשוות</button>' : ''; }
+  function mic(note) {
+    var on = !note && SP && SP.mode();
+    return (on ? '<button type="button" class="btn mic" data-a="mic">🎤 אומרים, והאתר מקשיב</button>' : '') + '<div class="said" role="status" aria-live="polite">' + (note ? '<p class="note">' + note + '</p>' : '') + '</div><div class="aux" id="rec">' + recBtn() + '</div>'
+      + (!on && !note && SP && SP.has ? '<p class="note">להורים: אפשר להפעיל בדיקת הגייה בתחתית דף הבית, ב"להורים".</p>' : '');
+  }
+  function hear() {
+    var v = V, q = v.q, b = $('.mic'), out = $('.said');
+    if (b.classList.contains('on')) return SP.finish();
+    stopRec(); hush(); $('#rec').innerHTML = recBtn();
+    var started = SP.listen(function (alts, err) {
+      if (V !== v || v.q !== q) return; b.classList.remove('on'); b.textContent = '🎤 אומרים שוב';
+      if (err === 'no-speech' || err === 'aborted') return void (out.innerHTML = '<p class="note">לא שמעתי. מתקרבים למכשיר ואומרים בקול.</p>');
+      if (err) { b.remove(); return void (out.innerHTML = '<p class="note">' + (err === 'not-allowed' || err === 'audio-capture' ? 'אין גישה למיקרופון.' : 'ההקשבה לא עובדת כרגע במכשיר הזה.') + ' אומרים בקול וממשיכים.</p>'); }
+      verdict(q, SP.check(q.say, alts, q.other), ++v.said);
+    });
+    if (started) { b.classList.add('on'); b.textContent = '👂 מקשיבים… לוחצים כשסיימנו'; out.innerHTML = ''; }
+    else { b.remove(); out.innerHTML = '<p class="note">ההקשבה לא עובדת כרגע במכשיר הזה.</p>'; }
+  }
+  function verdict(q, c, tries) {
+    var out = $('.said'), h = '', good = c.all || c.mostly;
+    if (good) h = '<b>' + (c.all ? '🌟 ' + en('Great!') + ' הבנתי הכול' : '👍 כמעט הכול') + '</b>';
+    else h = '<b>' + (tries > 1 ? '💪 יופי שניסיתם. אפשר להמשיך' : '🙂 עוד פעם אחת') + '</b>';
+    if (c.words.length > 1 && G > 2) h += '<p class="wds" lang="en">' + c.words.map(function (w, i) { return '<span class="' + (c.ok[i] ? 'y' : 'n') + '">' + esc(w) + '</span>'; }).join(' ') + '</p>';
+    if (!c.all) {
+      var m = c.mixed ? q.say : c.miss[0], t = SP.tip(m, c.mixed ? q.other : '');
+      if (c.mixed) h += '<p>שמעתי ' + en(q.other) + ', וצריך ' + en(q.say) + '.</p>';
+      h += '<div class="aux"><button type="button" data-a="say" data-t="' + esc(m) + '">🔊 ' + en(m) + '</button>' + (c.mixed ? '<button type="button" data-a="say" data-t="' + esc(q.other) + '">🔊 ' + en(q.other) + '</button>' : '') + '</div>';
+      if (t) h += '<p class="tip">👄 ' + en(t.s) + ': ' + mix(t.t) + '</p>';
+    }
+    out.innerHTML = '<div class="fb ' + (good ? 'ok' : 'try') + '">' + h + '</div>';
+  }
+  /* הגדרת ההורים: מה קורה לקול במכשיר הזה */
+  function micPar() {
+    var h = '<h3>בדיקת הגייה</h3>';
+    if (!SP || !SP.has) return h + '<p>הדפדפן הזה לא יודע להקשיב. אפשר להקליט ולהשוות בהשמעה.</p>';
+    h += '<p>האתר בודק אם המכשיר הבין את מה שנאמר. זה לא ציון הגייה, וגם זיהוי טוב טועה לפעמים בקול של ילדים.</p>';
+    if (SP.mode() === 'local') return h + '<p><b>פועלת, והקול נשאר במכשיר.</b></p><button type="button" class="btn gh" data-a="micoff">לכבות</button>';
+    if (SP.mayLocal()) return h + '<p>בודקים אם הדפדפן הזה יודע להקשיב בלי לשלוח את הקול החוצה. אם צריך, תרד חבילת זיהוי למכשיר.</p><button type="button" class="btn gh" data-a="dl">להפעיל, והקול נשאר במכשיר</button>';
+    if (SP.allowed()) return h + '<p><b>פועלת דרך השירות של יצרן הדפדפן.</b> הקול של הילד נשלח אליו כדי לזהות את המילים.</p><button type="button" class="btn gh" data-a="micoff">לכבות</button>';
+    return h + '<p>כדי להקשיב, הדפדפן הזה עשוי לשלוח את ההקלטה של הילד לשרתים של יצרן הדפדפן (למשל גוגל או אפל). האתר עצמו לא שומר אותה. ההחלטה של הורה בלבד, ותקפה למכשיר הזה.</p><button type="button" class="btn gh" data-a="micon">אני ההורה, ומאשרים להפעיל</button>';
+  }
+  function reparent() { if (V) return; var y = scrollY; home(); var d = $('.par'); if (d) d.open = true; scrollTo(0, y); }
+
   /* ---------- לחיצות ---------- */
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return; var a = b.getAttribute('data-a'), i = +b.getAttribute('data-i'), v = V, q = v && v.q;
-    if (a === 'home') { stopRec(); return home(); }
+    if (a === 'home') { stopRec(); if (SP) SP.stop(); return home(); }
+    if (a === 'talk') return begin('talk', R.talk(U[i]), { u: U[i] });
+    if (a === 'micon' || a === 'micoff') { SP.allow(a === 'micon'); return reparent(); }
+    if (a === 'dl') { b.disabled = true; b.textContent = 'בודקים ומורידים, עד דקה…'; return void SP.enableLocal().then(function (r) { reparent(); if (r === 'slow' || r === 'downloading') { var d = $('[data-a=dl]'); if (d) d.textContent = 'ההורדה עוד לא הסתיימה. לנסות שוב'; } }); }
     if (a === 'lv') { sel = i; var y = scrollY; home(); scrollTo(0, y); return; }
     if (a === 'hop') { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); return say(b.getAttribute('data-w')); }
     if (a === 'say') return say(b.getAttribute('data-t'));
@@ -218,7 +269,7 @@
     if (a === 'ask') { hush(); var hu = new SpeechSynthesisUtterance(q.ask); hu.voice = heb; hu.lang = heb.lang; hu.rate = .9; setTimeout(function () { synth.speak(hu); }, 40); return; }
     if (a === 'ear') return say(q.say); if (a === 'slow') return say(q.say, true);
     if (a === 'see') { $('#see').hidden = false; return; } if (a === 'tr') { $('#tr').hidden = false; return; }
-    if (a === 'rec') return record(); if (a === 'mine') { if (url) new Audio(url).play().catch(function () { }); return; }
+    if (a === 'mic') return hear(); if (a === 'rec') { if (SP) { SP.stop(); var mb = $('.mic'); if (mb) { mb.classList.remove('on'); mb.textContent = '🎤 אומרים, והאתר מקשיב'; } } return record(); } if (a === 'mine') { if (url) new Audio(url).play().catch(function () { }); return; }
     if (v.over) return;
     if (a === 'op') { if (i !== q.a) { b.classList.add('no'); b.disabled = true; } return result(i === q.a); }
     if (a === 'tl') { if (v.put.indexOf(i) >= 0 || v.put.length >= q.ans.length) return; v.put.push(i); slots(); if (v.put.length === q.ans.length) { var ok = v.put.map(function (k) { return v.ts[k]; }).join(q.join) === q.ans.join(q.join), sl = $('.slots'); result(ok); if (v.over) { if (!ok) sl.innerHTML = q.ans.map(function (t) { return '<span class="tl" lang="en">' + esc(t) + '</span>'; }).join(''); sl.classList.add('good'); } else { sl.classList.add('bad'); setTimeout(function () { if (V === v && v.q === q && !v.over) { v.put = [v.ts.indexOf(q.ans[0])]; slots(); } }, 700); } } return; }
@@ -228,5 +279,6 @@
   root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('inp')) { e.preventDefault(); $('[data-a=chk]').click(); } });
   root.addEventListener('change', function (e) { if (e.target.hasAttribute('data-lvl')) { R.setStart(S, +e.target.value); sel = 0; save(); home(); } });
   home();
+  if (SP) SP.start().then(function (r) { if (r && !V && $('.par') && !$('.par').open) { var y = scrollY; home(); scrollTo(0, y); } });
   window.EnglishApp = { state: function () { return S; }, view: function () { return V; } };
 })();
