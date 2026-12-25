@@ -377,31 +377,12 @@ test('spoken check: any matching transcript passes, otherwise the closest one is
   const r = EB.spokenCheck(['banana', 'i lived here for ten years'], T);
   assert.ok(!r.ok); assert.equal(r.heard, 'i lived here for ten years');
 });
-test('teacher code: only letters, digits and hyphens, open mistakes only, most frequent first', () => {
-  const c = EB.teacherCode([{ tag: 'SV_DOES', state: 'open', wrongCount: 1 }, { tag: 'PP_SINCE_TENSE', state: 'proving', wrongCount: 3 }, { tag: 'ART_A_AN', state: 'ink', wrongCount: 9 }, { tag: null, state: 'open', wrongCount: 2 }]);
-  assert.equal(c, 'kit--pp-since-tense-3--sv-does-1');
-  assert.equal(EB.teacherCode([]), '');
-  // כל התגים חוזרים לעצמם אחרי ההמרה (הדף של המורה עושה את ההפך)
-  topics.forEach(t => Object.keys(t.tags).forEach(k => assert.match(k, /^[A-Z0-9]+(_[A-Z0-9]+)*$/)));
-});
-test('phrases from the teacher: valid link is read, anything else is refused', () => {
-  const link = o => '#from-teacher=' + Buffer.from(JSON.stringify(o)).toString('base64url');
-  const T = 'ABCdef1234567890abcdef';
-  const r = EB.readTeacher(link({ t: T, p: [['give up', 'לוותר', 'He gave up.'], ['x', 5], 'bad', ['look into', 'לבדוק']] }));
-  assert.equal(r.teacher, T);
-  assert.deepEqual(r.phrases, [{ en: 'give up', he: 'לוותר', context: 'give up' }, { en: 'look into', he: 'לבדוק', context: 'look into' }]);
-  assert.equal(EB.readTeacher(link({ t: 'https://evil.example', p: [] })), null);
-  assert.equal(EB.readTeacher(link({ t: T + '/../x', p: [] })), null);
-  assert.equal(EB.readTeacher('#from-teacher=%%%'), null); assert.equal(EB.readTeacher('#from-teacher=abcd'), null); assert.equal(EB.readTeacher(''), null);
-  assert.equal(EB.readTeacher(link({ t: T, p: Array(50).fill(['a b', 'ג']) })).phrases.length, 20);
-  assert.deepEqual(EB.newPhrases(r.phrases, [{ en: 'Give up' }]).map(p => p.en), ['look into']);
-});
-test('the private page id never stays in data that is synced or backed up', () => {
+test('the kit has no link to a personal Claude account, and drops leftovers of the old one', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), js = ['engine.js', 'activities.js', 'platform.js'].map(f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('');
+  assert.ok(!/claude\.ai|anthropic\.com/.test(html + js)); assert.equal(EB.readTeacher, undefined); assert.equal(EB.teacherCode, undefined);
   const m = EB.migrateData({ v: 1, attempts: [], vocab: [], teacher: 'ABCdef1234567890abcdef' });
-  assert.equal(m.status, 'ok'); assert.ok(!('teacher' in m.data)); assert.ok(!/ABCdef/.test(EB.makeBackup(m.data, 1)));
-  const cloud = fs.readFileSync(path.join(__dirname, '..', '..', 'shared', 'cloud.js'), 'utf8');
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /TKEY = 'cloud\./); assert.match(cloud, /function own\(k\) \{[^}]*!k\.startsWith\('cloud\.'\)/);
+  assert.equal(m.status, 'ok'); assert.ok(!('teacher' in m.data));
+  topics.forEach(t => Object.keys(t.tags).forEach(k => assert.match(k, /^[A-Z0-9]+(_[A-Z0-9]+)*$/)));
 });
 test('content security policy: the kit cannot contact Claude or any unlisted host', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
