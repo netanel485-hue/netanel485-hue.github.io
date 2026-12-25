@@ -5,11 +5,15 @@
   var tr = TR.tr, T = TestKit, LET = TR.en ? 'abcdefgh'.split('') : ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'];
   var LINE = '<span class="bl"></span>', GRID = '<svg class="sq" aria-hidden="true"><defs><pattern id="sq5" width="18.9" height="18.9" patternUnits="userSpaceOnUse"><path d="M18.9 0H0V18.9" fill="none" stroke="#b9c2cc" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#sq5)"/></svg>';
   var ANS = '<div class="an">' + tr('תשובה:', 'Answer:') + ' <span class="bl w"></span></div>';
-  function bare(h) { return h.replace(/^\s*(חשבו|Calculate)[^:<]*:\s*/, ''); }
+  function bare(h) {
+    h = h.replace(/^\s*(חשבו|Calculate)[^:<]*:\s*/, '').replace(/^\s*כמה זה\s*(<span class="m">[^<]*)(<\/span>)\s*\?\s*$/, '$1 = ?$2');
+    /* the heading already says "write the missing number" */
+    return /□|_{3,}/.test(h) ? h.replace(/^\s*(מה המספר החסר\?|איזה מספר חסר( בסדרה)?\?|השלימו את הסדרה:|Which number is missing( in the sequence)?\?)\s*/, '') : h;
+  }
   function options(q) { return '<div class="op' + (q.opts.some(function (o) { return T.plain(o).length > 14; }) ? ' o1' : '') + '">' + q.opts.map(function (o) { return '<span><i></i>' + o + '</span>'; }).join('') + '</div>'; }
   function item(it, k, i) {
-    var q = it.q, h = bare(T.body(q)), gap = /_{3,}/.test(h), calc = /=\s*\?\s*(<\/[^>]*>\s*)*$/.test(h);
-    if (gap) h = h.replace(/_{3,}/g, LINE);
+    var q = it.q, h = bare(T.body(q)), gap = /_{3,}|□/.test(h), calc = /=\s*\?\s*(<\/[^>]*>\s*)*$/.test(h);
+    if (gap) h = h.replace(/_{3,}|□/g, LINE);
     if (k === 'mc') return '<div class="it"><b>' + LET[i] + '</b><div>' + h + (T.typed(q) ? ANS : options(q)) + '</div></div>';
     if (calc) h = h.replace(/\?(\s*(<\/[^>]*>\s*)*)$/, k === 'line' ? LINE + '$1' : '$1');
     if (k === 'line') return '<div class="it"><b>' + LET[i] + '</b><div>' + h + (calc || gap ? '' : ' ' + LINE) + '</div></div>';
@@ -58,7 +62,7 @@
         }).join('') + '</div>' + foot(cfg, seed) + '</div>';
       document.body.classList.toggle('withkey', O.key);
       /* a page that came out too full gets smaller drawings */
-      box.querySelectorAll('.page:not(.keypage) .bd').forEach(function (b) { ['tight', 'tight2'].forEach(function (c) { if (b.scrollHeight > b.clientHeight + 1) b.parentNode.classList.add(c); }); });
+      box.querySelectorAll('.page:not(.keypage) .bd').forEach(function (b) { ['tight', 'tight2', 'tight3'].forEach(function (c) { if (b.scrollHeight > b.clientHeight + 1) b.parentNode.classList.add(c); }); });
       $('skSeed').textContent = seed; $('skKey').checked = O.key;
       document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === O.mode); });
       $('skPick').hidden = O.mode === 'test';

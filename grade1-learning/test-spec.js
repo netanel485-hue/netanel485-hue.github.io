@@ -2,7 +2,7 @@
 (function () {
   var tr = TR.tr, ADD = tr('חברו.', 'Add.'), SUB = tr('חסרו.', 'Subtract.'), MISS = tr('כתבו את המספר החסר.', 'Write the missing number.');
   window.SPEC1 = {
-    big: true, short: true, testName: tr('מה אני יודע?', 'What do I know?'),
+    big: true, short: true, testName: tr('בדיקה קצרה', 'Short check'),
     parts: [
       { id: 'num', emoji: '🔢', name: tr('מספרים', 'Numbers'), st: ['c', 'nb', 'cmp'], n: 3 },
       { id: 'add', emoji: '➕', name: tr('חיבור וחיסור', 'Adding and subtracting'), st: ['a10', 's10', 'ms', 'a20'], n: 4 },
