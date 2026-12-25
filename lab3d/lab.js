@@ -44,9 +44,9 @@
     if (!drag && Math.abs(spin) > .0005) { cur.yaw += spin; spin *= Math.pow(.0002, dt); busy = true; }
     /* כמה מקום הסצנה תופסת */
     var net = mode === 'net', u = cur.un, W = D[0], Z = D[1], H = D[2],
-      hx = W / 2 + (net ? H * u : 0) + cur.sp * .7, hz = Z / 2 + (net ? (H + Z / 2) * u : 0) + cur.sp * .7, hy = net ? H * (1 - u) : H + cur.ex * (H - 1) + cur.sp * 1.4;
+      hx = W / 2 + (net ? H * u : 0) + cur.sp * .7, hz = Z / 2 + (net ? (H + Z / 2) * u : 0) + cur.sp * .7, hy = net ? H * Math.cos(u * Math.PI / 2) + Z * Math.max(0, Math.sin(u * Math.PI)) : H + cur.ex * (H - 1) + cur.sp * 1.4;
     var asp = cv.clientWidth / Math.max(1, cv.clientHeight), fov = .5, vf = asp < 1 ? 2 * Math.atan(Math.tan(fov / 2)) : fov,
-      rr = Math.sqrt(hx * hx + hz * hz + hy * hy / 4), T = { r: Math.max(2, rr), at: [0, hy / 2, net ? -Z / 2 * u : 0] };
+      rr = Math.sqrt(hx * hx + hz * hz + hy * hy / 4), T = { r: Math.max(2, rr) * (net ? 1 - .12 * u : 1), at: [0, hy / 2, net ? -Z / 2 * u : 0] };
     var nr = still || !last ? T.r : ease(cur.r, T.r, dt, 6); if (nr !== cur.r) busy = true; cur.r = nr;
     for (i = 0; i < 3; i++) { v = still ? T.at[i] : ease(cur.at[i], T.at[i], dt, 6); if (v !== cur.at[i]) busy = true; cur.at[i] = v; }
     var pitch = cur.pitch + (net ? (1.12 - cur.pitch) * u : 0), half = Math.atan(Math.tan(vf / 2) * Math.min(1, asp)),
