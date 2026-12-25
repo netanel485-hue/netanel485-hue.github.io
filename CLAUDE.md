@@ -10,7 +10,7 @@
 | ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js` |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/`, `grade6-path/`, `grade6-hebrew/` על `shared/path.js` |
 
-משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים.
+משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
 
 ## כללים
 - שינוי בקובץ JS או CSS: לעדכן את `?v=` (8 תווים ראשונים של sha1) בכל דף שטוען אותו, ולהעלות את `site-N` ב-`sw.js`. קובץ חדש נכנס גם ל-`PAGES` שם. `cloud.js`: `python3 tools/version_cloud.py`.
