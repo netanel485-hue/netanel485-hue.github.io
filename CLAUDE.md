@@ -11,7 +11,7 @@
 | ה׳: הלוח | `grade5-math/` | `cases.js` (תיקי חקירה במקום המפה), `mysteries.js` (תעלומות וחוקים) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/` (`city.js`: בונים עיר), `grade6-path/` (`records.js`: אתגרים, שיאים ומדד מוכנות, גם לעברית), `grade6-hebrew/` על `shared/path.js` |
 
-משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים.
+משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
 
 ## כללים
 - שינוי בקובץ JS או CSS: לעדכן את `?v=` (8 תווים ראשונים של sha1) בכל דף שטוען אותו, ולהעלות את `site-N` ב-`sw.js`. קובץ חדש נכנס גם ל-`PAGES` שם. `cloud.js`: `python3 tools/version_cloud.py`.
