@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>מבחן לדוגמה בחשבון — כיתה ה׳</title>
+<style>
+/* DESIGN-TOKENS-START */
+/* ==========================================================================
+   DESIGN TOKENS — מקור אמת אחד לכל מוצרי הלמידה
+   --------------------------------------------------------------------------
+   הפלטה הקנונית היא פלטת grade6 אחרי העיצוב המחודש (8/11/2026):
+   רקע קרם, כרטיסים ירוקים בהירים, טקסט ירוק כהה, מבטא אחד צהוב-כתום.
+   הערכים כאן מועתקים בדיוק מ־grade6 — אין לעצב מחדש בקובץ הזה.
+
+   כלל ברזל: לא עורכים את הבלוק המוזרק בתוך קובץ מוצר.
+   שינוי טוקן נעשה כאן בלבד, ואז מריצים:
+     node ~/workspace/hub-audit/inject-tokens.js <קובץ מוצר>
+   ובודקים סטייה לפני כל פרסום:
+     node ~/workspace/hub-audit/check-tokens-drift.js
+   אין תלות ריצה: אחרי ההזרקה הטוקנים חיים בתוך כל קובץ מוצר.
+   אין פונטים חיצוניים, אין URL-ים, אין תמונות.
+   ========================================================================== */
+
+:root {
+  /* --- צבעי רקע --- */
+  --bg: #FAF6EB;          /* רקע הדף — קרם */
+  --bar: #FFFDF7;         /* סרגל עליון — קרם בהיר יותר */
+  --card: #EAF4E6;        /* כרטיס — ירוק בהיר רך */
+  --card-focus: #FFFFFF;  /* כרטיס במוקד (שאלה פעילה) — לבן */
+
+  /* --- צבעי טקסט --- */
+  --ink: #1E4634;         /* טקסט ראשי — ירוק כהה */
+  --ink-soft: #4F6B5D;    /* טקסט משני — ירוק-אפור */
+  --muted: #7A8B7F;       /* טקסט חלש / כיתוב קטן */
+
+  /* --- קווים וגבולות --- */
+  --line: #D8E4D4;        /* גבול כרטיסים וכפתורים */
+
+  /* --- מבטא — צהוב-כתום אחד בלבד --- */
+  --accent: #F59E0B;      /* מבטא ראשי (מוקד, פס התקדמות) */
+  --accent-deep: #D97706; /* מבטא כהה — כפתורים ראשיים */
+  --accent-soft: #FDF3DC; /* רקע רך למבטא (בחירה, טיפ) */
+
+  /* --- מצבים: הצלחה / שגיאה / אזהרה --- */
+  --good: #2E7D4F;        /* ירוק הצלחה */
+  --good-bg: #DFF0E3;     /* רקע הצלחה */
+  --bad: #B3382E;         /* אדום שגיאה */
+  --bad-bg: #FBE7E3;      /* רקע שגיאה */
+  /* אזהרה: אין גוון חדש בפלטה — משתמשים במשפחת המבטא בלבד */
+  --warn: #D97706;        /* = --accent-deep */
+  --warn-bg: #FDF3DC;     /* = --accent-soft */
+
+  /* --- מצב מושבת (מועתק מחוקי הכפתורים ב־grade6) --- */
+  --disabled-bg: #E7EDE6;
+  --disabled-ink: #8A9A8F;
+
+  /* --- צל --- */
+  --shadow-card: 0 2px 12px rgba(30, 70, 50, .08);
+
+  /* --- רדיוסים (מועתקים מ־grade6) --- */
+  --radius-card: 24px;    /* כרטיס גדול */
+  --radius-md: 20px;      /* כרטיס נושא / חלונית */
+  --radius-btn: 16px;     /* כפתור ואפשרות תשובה */
+  --radius-sm: 12px;      /* שדה קלט / משוב */
+  --radius-pill: 999px;   /* צ'יפ / פס התקדמות */
+
+  /* --- מרווחים (סקאלה, מבוססת על הערכים הנפוצים ב־grade6) --- */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 20px;
+  --sp-xl: 28px;
+}
+
+/* ==========================================================================
+   שפת כפתורים משותפת — class-ים עצמאיים, לא דורסים class-ים קיימים.
+   .btn-primary / .btn-secondary / .btn-ghost / .btn-danger הם שמות חדשים
+   (אין אף מוצר שמגדיר אותם היום), והערכים מועתקים מ־grade6:
+   .btn-primary = .btn-main, .btn-secondary = .btn, .btn-ghost = .btn-ghost.
+   כפתור מסוכן (.btn-danger) חדש — משתמש ב־--bad הקיים, בלי גוון חדש.
+   ========================================================================== */
+
+/* בסיס משותף לכל הכפתורים */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-block;
+  border-radius: var(--radius-btn);
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+/* ראשי — הפעולה החשובה בעמוד (התחל / בדוק / המשך) */
+.btn-primary {
+  background: var(--accent-deep);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 14px 28px;
+}
+
+/* משני — פעולה רגילה (חזרה / דלג / ביטול) */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* שקט — פעולה זניחה, בלי מסגרת בולטת (סגירה / פרטים) */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  padding: 10px 16px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* מסוכן — פעולה הרסנית / בלתי הפיכה (מחיקת פרופיל) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+  border: none;
+}
+
+/* מצב מושבת — זהה לכל הכפתורים */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border: 2px solid var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+/* מוקד מקלדת נראה — אותו כלל כמו ב־grade6 */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* DESIGN-TOKENS-END */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg, #FAF6EB); color: var(--ink, #1E4634); font-family: "Segoe UI", Arial, system-ui, sans-serif; font-size: 16px; }
+</style>
+<style id="g6q-css">/* מה שהשאלות של כיתה ה׳ צריכות (מספרים, שברים, שרטוטים) */
+.m { direction: ltr; unicode-bidi: isolate; white-space: normal; overflow-wrap: anywhere; }
+.frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 3px; unicode-bidi: isolate; max-width: 100%; }
+.frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 3px; font-size: .92em; }
+.frac .bot { display: block; padding: 0 3px; font-size: .92em; }
+.sep { margin: 0 6px; color: #94a3b8; font-weight: 700; }
+.viz { margin: 8px 0 4px; text-align: center; }
+.viz svg, .pa svg:not(.pl-svg), .mw svg { max-width: 100%; height: auto; direction: ltr; }
+.g2pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.g2pair > div { text-align: center; } .g2pair b { display: block; font-size: 18px; margin-bottom: 4px; }
+.g2pair svg { width: min(240px, 42vw); }
+.path-top { display: flex; align-items: center; gap: 10px; margin: 10px 12px 0; }
+.path-top a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--card, #EAF3EA); color: inherit; text-decoration: none; font-size: 20px; }
+.path-top h1 { font-size: 20px; margin: 0; font-weight: 900; }
+body { --c: #C2410C; }
+</style>
+<link id="play-css" rel="stylesheet" href="../../shared/play.css?v=2a9bf8ea">
+<link id="mw-css" rel="stylesheet" href="../../shared/mathwidgets.css?v=3ad34178">
+<link id="mw6-css" rel="stylesheet" href="../../shared/mathwidgets6.css?v=8169f8fb">
+<link id="mw5-css" rel="stylesheet" href="../../shared/mathwidgets5.css?v=fc04b934">
+<link id="path-css" rel="stylesheet" href="../../shared/path.css?v=51cc9169">
+<link id="tk-css" rel="stylesheet" href="../../shared/testkit.css?v=64f4b71f">
+<link rel="stylesheet" href="../../shared/lang.css?v=736800f4">
+<script src="../../shared/lang.js?v=95f654bd" data-key="g5lang"></script>
+<script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+<script src="../../shared/play-en.js?v=072734fd"></script>
+<style id="lang-en-css">/* language switch + English left to right (24/12/2026) */
+.path-top{flex-wrap:wrap}#langBox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-inline-start:auto}
+[dir=ltr] .pa,[dir=ltr] .mw-pv-lab{direction:ltr}
+[dir=ltr] .mw{direction:ltr}
+[dir=ltr] .pa-node-n{-webkit-line-clamp:3}
+</style>
+</head>
+<body>
+<div class="path-top"><a href="../" aria-label="חזרה למסלול">🏠</a><div id="langBox"></div></div>
+<div id="app"></div>
+<script src="../../shared/tr.js?v=feb919e0"></script>
+<script>if(window.TR&&TR.en){document.title="Sample math test, grade 5";document.querySelector(".path-top a").setAttribute("aria-label","Back to the path");}</script>
+<script src="../../grade6-path/gen-fr.js?v=ae0d44e2"></script>
+<script src="../gen-num.js?v=e55a7631"></script>
+<script src="../gen-geo.js?v=e981ecf1"></script>
+<script src="../../shared/mathwidgets.js?v=6154a93f"></script>
+<script src="../../shared/mathwidgets6.js?v=f3d80f76"></script>
+<script src="../../shared/mathwidgets5.js?v=8fbe5b55"></script>
+<script src="../tools5.js?v=13084716"></script>
+<script src="../course.js?v=8cfc8b17"></script>
+<script id="play-js" src="../../shared/play.js?v=2417dced" defer data-sound="off"></script>
+<script src="../test-spec.js?v=bae28b4c"></script>
+<script src="../../shared/testkit.js?v=1c499509"></script>
+<script>window.TEST = TestKit.start({ course: COURSE, spec: SPEC5, root: document.getElementById("app"), storeKey: "test5V1", path: "../", sheets: "../sheets/" });</script>
+<script id="lang-init">
+(function(){
+  if(!window.LH)return;
+  LH.init({
+    vocab:{math:'../vocab.json?v=c26dd4e0'},gloss:{math:'../gloss.json?v=d5c57661'},data:{},
+    topicOf:function(){var id=document.getElementById('app').getAttribute('data-sid'),s=id&&TestKit.station(COURSE,id);return {subject:'math',topic:s?id:null,name:s?s.name:''};},
+    mount:'#langBox',noLabels:'.tk-a summary',roots:{q:'.pa-qtext',opts:'.pa-opts',fb:'.tk-sol',learn:'.pa-learn',learnTitle:''}
+  });
+  document.getElementById('langBox').appendChild(LH.wordsButton());
+})();
+</script>
+</body>
+</html>
