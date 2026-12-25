@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1E4634">
 <title>מרכזי הלמידה</title>
-<meta name="description" content="מרכזי למידה לכיתות א׳, ב׳, ד׳ ו־ו׳: אימונים, מבחנים ומשחקים בעברית, חשבון, אנגלית ועוד.">
+<meta name="description" content="מרכזי למידה לכיתות א׳ עד ו׳: אימונים, מבחנים ומשחקים בעברית, חשבון, אנגלית ועוד.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,7 +26,7 @@
 :root{
   --bg:#FAF6EB;--card:#EAF4E6;--ink:#1E4634;--ink-soft:#4F6B5D;--muted:#7A8B7F;
   --accent:#F59E0B;
-  --g1:#d6336c;--g2:#2E7D4F;--g4:#3B6FE0;--g6:#7C3AED;--more:#0F766E;
+  --g1:#d6336c;--g2:#2E7D4F;--g3:#1D7A8C;--g4:#3B6FE0;--g5:#C2410C;--g6:#7C3AED;--more:#0F766E;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Segoe UI",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
@@ -116,6 +116,32 @@ button{font:inherit;color:inherit}
 .adults a{color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
+<style id="home-layout">
+/* פריסה לפי גודל מסך (25/12/2026): טלפון — 2 בשורה והאחרונה לרוחב; טאבלט ומחשב — מדרגות מא׳ עד ו׳ */
+.tile .sub{font-size:13px;font-weight:700;line-height:1.2;opacity:.95}
+.tile:nth-child(5){animation-delay:.24s}.tile:nth-child(5) .pal{animation-delay:-2.2s}.tile:nth-child(6){animation-delay:.3s}.tile:nth-child(6) .pal{animation-delay:-2.8s}
+@media (max-width:699px){
+  .tile{aspect-ratio:auto;min-height:clamp(132px,39vw,190px)}
+  .tile:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:16px;min-height:104px}
+}
+@media (min-width:700px){
+  .wrap{max-width:1120px;padding:24px clamp(24px,4vw,48px) 56px}
+  .hero{padding:30px 32px 30px 150px;min-height:136px}
+  .hero h1{font-size:clamp(34px,4vw,46px)}.hero p{font-size:20px}
+  .b1{left:28px;top:20px}.b2{left:82px;top:14px}.b3{left:34px;top:76px}.b4{left:104px;top:88px}
+  .grid{grid-template-columns:repeat(6,1fr);align-items:end;gap:clamp(10px,1.6vw,20px);margin-top:28px}
+  .tile{aspect-ratio:auto;height:calc(var(--h0) + var(--i)*var(--step));--h0:190px;--step:18px;--i:0}
+  .tile:nth-child(2){--i:1}.tile:nth-child(3){--i:2}.tile:nth-child(4){--i:3}.tile:nth-child(5){--i:4}.tile:nth-child(6){--i:5}
+  .tile .pal{font-size:clamp(46px,6vw,68px)}.tile .let{font-size:clamp(56px,7vw,80px)}.tile .nm{font-size:clamp(17px,1.8vw,21px)}.tile .sub{font-size:15px}
+  .below{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:32px}
+  .below .more>.go:first-child,.col-adults>:first-child,.below .more{margin-top:0}
+  .col-adults>.nudge[hidden]+.install,.col-adults>.nudge[hidden]+.install[hidden]+.cloud{margin-top:0}
+}
+@media (min-width:1000px){.tile{--h0:220px;--step:24px}}
+/* טלפון שוכב: הכול בשורה אחת נמוכה */
+@media (min-width:700px) and (max-height:480px){.hero{min-height:0;padding-block:14px}.blob{display:none}.hero{padding-left:32px}.tile{--h0:150px;--step:8px}.tile .pal{font-size:34px}.tile .let{font-size:44px}}
+@media (hover:hover){.tile:hover{filter:brightness(1.07)}.go:hover{background:#FFFDF7}.go.main:hover{background:var(--c)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -128,23 +154,27 @@ button{font:inherit;color:inherit}
 
   <nav class="grid" aria-label="כיתות">
     <a class="tile" style="--c:var(--g1)" data-g="g1" href="grade1-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐣</span><span class="let">א</span><span class="nm">כיתה א׳</span></a>
-    <a class="tile" style="--c:var(--g2)" data-g="g2" href="grade2-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦊</span><span class="let">ב</span><span class="nm">כיתה ב׳</span></a>
+    <a class="tile" style="--c:var(--g2)" data-g="g2" href="grade2-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦊</span><span class="let">ב</span><span class="nm">כיתה ב׳</span><span class="sub">חשבון</span></a>
+    <a class="tile" style="--c:var(--g3)" data-g="g3" href="grade3-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐢</span><span class="let">ג</span><span class="nm">כיתה ג׳</span><span class="sub">חשבון</span></a>
     <a class="tile" style="--c:var(--g4)" data-g="g4" href="grade4-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🚀</span><span class="let">ד</span><span class="nm">כיתה ד׳</span></a>
+    <a class="tile" style="--c:var(--g5)" data-g="g5" href="grade5-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐬</span><span class="let">ה</span><span class="nm">כיתה ה׳</span><span class="sub">חשבון</span></a>
     <a class="tile" style="--c:var(--g6)" data-g="g6" href="grade6-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦉</span><span class="let">ו</span><span class="nm">כיתה ו׳</span></a>
   </nav>
 
-
+  <div class="below">
+  <div class="col-kids">
+  <div class="more" style="--c:var(--more)">
+    <a class="go" href="dvir-melachim/"><span class="em">📜</span><span><b>מלכים א׳</b><small>עוד באתר · פרקים י״ז–כ״ב</small></span><i class="ar" aria-hidden="true">←</i></a>
+    <a class="go" href="english-boost/"><span class="em">🗽</span><span><b>English Boost</b><small>עוד באתר · חיזוק דקדוק באנגלית למבוגרים</small></span><i class="ar" aria-hidden="true">←</i></a>
+  </div>
+  </div>
+  <div class="col-adults">
   <div class="nudge" id="saveNudge" hidden role="region" aria-label="שמירת ההתקדמות">
     <p class="nt">🔒 לשמור את ההתקדמות לתמיד? <small>להורים</small></p>
     <p class="ns">ההתקדמות כבר נשמרת לבד. כדי לא לאבד אותה אם מחליפים טלפון, בוחרים פעם אחת שם משפחה וסיסמה.</p>
     <p class="ns ios" id="nudgeIos" hidden>באייפון כדאי גם להוסיף את האתר למסך הבית. בלי זה, Safari מוחק את הנתונים אחרי שבוע בלי כניסה.</p>
     <div class="nrow"><button type="button" class="cbtn main" id="nudgeLogin">🔑 בחירת שם וסיסמה</button></div>
     <div class="nrow"><button type="button" class="cbtn" id="nudgeLink">📲 שליחת קישור לעצמי</button><button type="button" class="linkbtn" id="nudgeLater">לא עכשיו</button></div>
-  </div>
-
-  <div class="more" style="--c:var(--more)">
-    <a class="go" href="dvir-melachim/"><span class="em">📜</span><span><b>מלכים א׳</b><small>עוד באתר · פרקים י״ז–כ״ב</small></span><i class="ar" aria-hidden="true">←</i></a>
-    <a class="go" href="english-boost/"><span class="em">🗽</span><span><b>English Boost</b><small>עוד באתר · חיזוק דקדוק באנגלית למבוגרים</small></span><i class="ar" aria-hidden="true">←</i></a>
   </div>
 
   <div class="install" id="installBox" hidden>
@@ -184,6 +214,8 @@ button{font:inherit;color:inherit}
 
   <p class="note">בכל מרכז בוחרים או יוצרים פרופיל. ההתקדמות והמטבעות נשמרים לפרופיל הזה במכשיר, וגם בענן.</p>
   <p class="adults">להורים: <a href="mdryk-claude-code.html">מדריך Claude Code בעברית</a></p>
+  </div>
+  </div>
 </div>
 <script id="home-tiles-js">
 try{

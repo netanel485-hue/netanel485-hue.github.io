@@ -9,7 +9,9 @@
 | מרכזי הלמידה | דף הבית — בחירת כיתה | https://netanel485-hue.github.io/ |
 | כיתה א׳ | קריאה, אותיות ומשחקים | https://netanel485-hue.github.io/grade1-learning/ |
 | כיתה ב׳ | מתמטיקה — שבילים פלוס 4 | https://netanel485-hue.github.io/grade2-math/ |
+| כיתה ג׳ | מסלול החשבון | https://netanel485-hue.github.io/grade3-math/ |
 | כיתה ד׳ | מרכז הלמידה | https://netanel485-hue.github.io/grade4-learning/ |
+| כיתה ה׳ | מסלול החשבון | https://netanel485-hue.github.io/grade5-math/ |
 | כיתה ו׳ | מרכז הלמידה | https://netanel485-hue.github.io/grade6-learning/ |
 | מתמטיקה — שברים | הכנה למבחן בפעולות בשברים (שאלות סגורות, מילוליות ופתוחות) — כיתה ו׳ | https://netanel485-hue.github.io/math-test-fractions/ |
 | מתמטיקה | מסלול השבוע למבחן — כיתה ו׳ | https://netanel485-hue.github.io/math-test-prep/ |

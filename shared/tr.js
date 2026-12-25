@@ -44,6 +44,20 @@
       var t=q.text;Object.defineProperty(q,'text',{configurable:true,enumerable:true,get:function(){if(p){p.forEach(function(x){reg(x[0],x[1]);});p=null;}return t;}});
       return q;
     },
+    /* bi mode: a text that was glued together from pieces (tr(..)+number+tr(..)) gets its own pair. Call between collect() and attach() */
+    glue:function(q){
+      if(!BI||!q)return q;
+      var L=null,H=/[\u05D0-\u05EA]/;
+      function one(s){
+        if(typeof s!=='string'||!H.test(s)||MAP.has(bare(s)))return;
+        if(!L){L=[];MAP.forEach(function(v,k){if(H.test(k)&&typeof v==='string')L.push([k,v]);});(col||[]).forEach(function(x){if(typeof x[1]==='string'&&H.test(x[0]))L.push(x);});L.sort(function(a,b){return b[0].length-a[0].length;});}
+        var t=s,i,p,at;
+        for(i=0;i<L.length&&H.test(t);i++){p=L[i];at=0;while((at=t.indexOf(p[0],at))>=0){if(H.test(p[0][0])&&H.test(t[at-1]||'')||H.test(p[0].slice(-1))&&H.test(t[at+p[0].length]||'')){at++;continue;}t=t.slice(0,at)+p[1]+t.slice(at+p[0].length);at+=p[1].length;}}
+        if(!H.test(t.replace(/<[^>]*>/g,'')))tr(s,t);
+      }
+      [q.text,q.prompt,q.why,q.hint,q.ans].concat(q.steps||[],q.opts||[]).forEach(one);
+      return q;
+    },
     /* once: a copy per bank grew past the limit, and then every question copied the whole map */
     keep:function(){if(!KEEP.size)KEEP=new Map(MAP);},
     /* a saved question that was written in another language, or whose English is not known any more */
