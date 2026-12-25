@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- לאן הדף רשאי לפנות: האתר עצמו, והענן ששומר התקדמות. כל כתובת אחרת, כולל Claude, חסומה בדפדפן. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://learning-hubs.firebaseapp.com; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <script src="../shared/grades.js?v=0f2f0bda" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -281,7 +284,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
   <button type="button" data-tab="vocab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6M17 11v8M14 15h6"/></svg></span>מילים</button>
 </nav>
 <script src="platform.js?v=ebceecf1"></script>
-<script src="engine.js?v=51773c07"></script>
+<script src="engine.js?v=057dac76"></script>
 <script src="activities.js?v=edcf5cba"></script>
 <script>
 /* English Boost — הממשק (17–18/11/2026). המנוע והכללים ב-engine.js, כל מה שתלוי במכשיר ב-platform.js.
@@ -576,11 +579,14 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
 
   // ---------- המורה: דף אישי ב-Claude (לא חלק מהאתר). כאן רק החיבור: טעויות הולכות אליו, ביטויים חוזרים ממנו ----------
   /* קישור מבחוץ לא משנה שום דבר לבד: מציגים מה הגיע, ורק לחיצה מחברת ושומרת. */
+  /* מזהה הדף האישי: רק במכשיר הזה. המפתח מתחיל ב-cloud. ולכן shared/cloud.js לא מעלה אותו, והוא לא נכנס לגיבוי. */
+  var TKEY = 'cloud.here-only.teacher';
+  function teacherId() { var t = P.storage.get(TKEY); return typeof t === 'string' && /^[A-Za-z0-9]{10,40}$/.test(t) ? t : ''; }
   var incoming = null, teacherNote = '';
   function takeHash() {
     var r = EB.readTeacher ? EB.readTeacher(location.hash) : null; if (!r) return false;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    incoming = { teacher: r.teacher, isNew: S.teacher !== r.teacher, fresh: EB.newPhrases(r.phrases, S.vocab) };
+    incoming = { teacher: r.teacher, isNew: teacherId() !== r.teacher, fresh: EB.newPhrases(r.phrases, S.vocab) };
     if (!incoming.isNew && !incoming.fresh.length) { incoming = null; teacherNote = 'כל הביטויים מהמורה כבר נמצאים ב"מילים".'; }
     return true;
   }
@@ -588,26 +594,28 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     if (!incoming) return teacherNote ? '<div class="card" role="status">' + esc(teacherNote) + '</div>' : '';
     var n = incoming.fresh.length;
     return '<div class="card" id="teacherIn"><b>' + (n ? (n === 1 ? 'ביטוי אחד הגיע' : n + ' ביטויים הגיעו') + ' מהמורה' : 'לחבר את המורה לערכה?') + '</b>'
-      + incoming.fresh.slice(0, 5).map(function (p) { return '<div class="kv"><span>' + esc(p.he) + '</span>' + en(p.en, 'span') + '</div>'; }).join('') + (n > 5 ? '<p class="small muted">ועוד ' + (n - 5) + '</p>' : '')
-      + (incoming.isNew ? '<p class="small muted" style="margin:6px 0 0">החיבור מוסיף כאן קישור לדף האישי שלך ב-Claude. מאשרים רק אם פתחת את הקישור מהדף שלך.</p>' : '')
+      + incoming.fresh.map(function (p) { return '<div class="kv"><span>' + esc(p.he) + '</span>' + en(p.en, 'span') + '</div>'; }).join('')
+      + (incoming.isNew ? '<p class="small muted" style="margin:6px 0 0">החיבור מוסיף קישור לדף האישי שלך ב-Claude, רק במכשיר הזה. מאשרים רק אם פתחת את הקישור מהדף שלך.</p>' : '')
       + '<div class="row"><button type="button" class="btn" id="tYes">' + (n ? 'להוסיף למילים' : 'לחבר') + '</button><button type="button" class="btn quiet" id="tNo">לא עכשיו</button></div></div>';
   }
   function teacherCard() {
-    if (!/^[A-Za-z0-9]{10,40}$/.test(S.teacher || '')) return '';
+    var id = teacherId(); if (!id) return '';
     var code = EB.teacherCode ? EB.teacherCode(notebook().cards) : '';
     return '<div class="card" id="teacher"><b>המורה שלך ב-Claude</b><p class="small muted" style="margin:4px 0 0">שיחה, תיקון של טקסטים אמיתיים ומשפטים חדשים. '
       + (code ? 'סוגי הטעויות מהמחברת עוברים איתך.' : '') + '</p>'
-      + '<a class="btn sec" id="tGo" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" data-code="' + esc(code) + '" href="https://claude.ai/artifact/' + esc(S.teacher) + (code ? '#' + esc(code) : '') + '">לפתוח את המורה ←</a></div>';
+      + '<a class="btn sec" id="tGo" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener noreferrer" data-code="' + esc(code) + '" href="https://claude.ai/artifact/' + esc(id) + (code ? '#' + esc(code) : '') + '">לפתוח את המורה ←</a>'
+      + '<button type="button" class="btn quiet" id="tOff" style="margin-top:10px">להסיר מהמכשיר הזה</button></div>';
   }
   function wireTeacher() {
     teacherNote = '';
     var y = document.getElementById('tYes'), n = document.getElementById('tNo'), g = document.getElementById('tGo');
     if (y) y.onclick = function () {
-      var t = now(); S.teacher = incoming.teacher;
+      var t = now(); P.storage.set(TKEY, incoming.teacher);
       incoming.fresh.forEach(function (p) { S.vocab.push({ en: p.en, he: p.he, context: p.context, topic: null, box: 0, nextDue: t, created: t }); });
       teacherNote = incoming.fresh.length ? 'נוסף ל"מילים". הביטויים יחזרו באימון של היום.' : 'המורה מחוברת. הקישור אליה מופיע בתחתית המסך.';
       incoming = null; save(); draw();
     };
+    var off = document.getElementById('tOff'); if (off) off.onclick = function () { P.storage.remove(TKEY); teacherNote = 'הקישור למורה הוסר מהמכשיר הזה.'; draw(); };
     if (n) n.onclick = function () { incoming = null; draw(); };
     // אם האפליקציה של Claude לא מעבירה את הקוד שבקישור, אפשר להדביק אותו שם
     if (g) g.addEventListener('click', function () { try { if (g.dataset.code) navigator.clipboard.writeText(g.dataset.code).catch(function () {}); } catch (e) {} });
