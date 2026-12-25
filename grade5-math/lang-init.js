@@ -8,7 +8,7 @@
   }
   LH.pair('להורים','For parents');LH.pair('ממשיכים','Continue');
   LH.init({
-    vocab:{math:'vocab.json?v=c26dd4e0'},gloss:{math:'gloss.json?v=2606fc6a'},data:{},
+    vocab:{math:'vocab.json?v=c26dd4e0'},gloss:{math:'gloss.json?v=79b68510'},data:{},
     topicOf:topic,mount:'#langBox',skip:'.pa-learn-n',
     roots:{q:'.pa-qtext,.mw-prompt',opts:'.pa-opts',fb:'.pa-fb-box',learn:'.pa-learn',learnTitle:''}
   });
