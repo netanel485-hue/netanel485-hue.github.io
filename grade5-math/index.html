@@ -214,8 +214,9 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <script src="../shared/path.js?v=efe103df"></script>
 <link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=8cfc8b17"></script>
+<link rel="stylesheet" href="cases.css?v=30e207c3"><script src="mysteries.js?v=1f1587b9"></script><script src="cases.js?v=2015cc44"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-sound="off"></script>
-<script>(function(){var A=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 5), 5), root: document.getElementById("app"), storeKey: "path5V1" }),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
+<script>(function(){var A=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 5), 5), root: document.getElementById("app"), storeKey: "path5V1" }),B=window.CASES&&CASES.attach(A),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
 /* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
 <script id="lang-init" src="lang-init.js?v=42ac39bb"></script>
 <script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
