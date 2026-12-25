@@ -365,3 +365,34 @@ test('editor passages: valid, and every fix is accepted while the mistake is not
     assert.ok(!/\[\[/.test(EB.correctedText(p)));
   }
 });
+test('skill of the day: speaking joins the rotation, least recent first', () => {
+  const D = 86400000, n = new Date(2026, 11, 24, 10).getTime(), can = { dict: true, editor: true, say: true }, at = [{ date: n - 5 * D }];
+  const ex = (kind, d) => ({ kind, date: n - d * D, day: EB.dayKey(n - d * D) });
+  assert.equal(EB.skillOfDay(can, at, [ex('editor', 2), ex('dict', 1)], n), 'say');
+  assert.equal(EB.skillOfDay(can, at, [ex('editor', 3), ex('dict', 2), ex('say', 1)], n), 'editor');
+});
+test('spoken check: any matching transcript passes, otherwise the closest one is shown', () => {
+  const T = "I've lived here for ten years.";
+  assert.ok(EB.spokenCheck(['i lift here for ten years', 'i have lived here for ten years'], T).ok);
+  const r = EB.spokenCheck(['banana', 'i lived here for ten years'], T);
+  assert.ok(!r.ok); assert.equal(r.heard, 'i lived here for ten years');
+});
+test('teacher code: only letters, digits and hyphens, open mistakes only, most frequent first', () => {
+  const c = EB.teacherCode([{ tag: 'SV_DOES', state: 'open', wrongCount: 1 }, { tag: 'PP_SINCE_TENSE', state: 'proving', wrongCount: 3 }, { tag: 'ART_A_AN', state: 'ink', wrongCount: 9 }, { tag: null, state: 'open', wrongCount: 2 }]);
+  assert.equal(c, 'kit--pp-since-tense-3--sv-does-1');
+  assert.equal(EB.teacherCode([]), '');
+  // כל התגים חוזרים לעצמם אחרי ההמרה (הדף של המורה עושה את ההפך)
+  topics.forEach(t => Object.keys(t.tags).forEach(k => assert.match(k, /^[A-Z0-9]+(_[A-Z0-9]+)*$/)));
+});
+test('phrases from the teacher: valid link is read, anything else is refused', () => {
+  const link = o => '#from-teacher=' + Buffer.from(JSON.stringify(o)).toString('base64url');
+  const T = 'ABCdef1234567890abcdef';
+  const r = EB.readTeacher(link({ t: T, p: [['give up', 'לוותר', 'He gave up.'], ['x', 5], 'bad', ['look into', 'לבדוק']] }));
+  assert.equal(r.teacher, T);
+  assert.deepEqual(r.phrases, [{ en: 'give up', he: 'לוותר', context: 'He gave up.' }, { en: 'look into', he: 'לבדוק', context: 'look into' }]);
+  assert.equal(EB.readTeacher(link({ t: 'https://evil.example', p: [] })), null);
+  assert.equal(EB.readTeacher(link({ t: T + '/../x', p: [] })), null);
+  assert.equal(EB.readTeacher('#from-teacher=%%%'), null); assert.equal(EB.readTeacher('#from-teacher=abcd'), null); assert.equal(EB.readTeacher(''), null);
+  assert.equal(EB.readTeacher(link({ t: T, p: Array(50).fill(['a b', 'ג']) })).phrases.length, 20);
+  assert.deepEqual(EB.newPhrases(r.phrases, [{ en: 'Give up' }]).map(p => p.en), ['look into']);
+});

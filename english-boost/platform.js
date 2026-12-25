@@ -49,6 +49,33 @@
     stop: function () { try { synth && synth.cancel(); } catch (e) {} }
   };
 
+  // ---------- האזנה (זיהוי דיבור) ----------
+  /* הדפדפן מתמלל, ובכרום ובספארי ההקלטה יכולה להישלח לשרתי Google או Apple. לכן מפעילים רק אחרי הסכמה.
+     once מחזירה פעם אחת בלבד: { heard: [ניסוחים אפשריים] } או { error: 'denied' | 'silent' | 'failed' }. */
+  var Rec = root.SpeechRecognition || root.webkitSpeechRecognition, activeRec = null;
+  var listen = {
+    available: !!Rec,
+    once: function (done) {
+      var r, over = false, timer;
+      function end(x) { if (over) return; over = true; activeRec = null; root.clearTimeout(timer); done(x); }
+      listen.stop();
+      try {
+        r = new Rec(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+        r.onresult = function (e) {
+          var alts = e.results[0], out = [];
+          for (var i = 0; i < alts.length; i++) out.push(String(alts[i].transcript || '').trim());
+          out = out.filter(Boolean); end(out.length ? { heard: out } : { error: 'silent' });
+        };
+        r.onerror = function (e) { end({ error: /not-allowed|service-not-allowed/.test(e.error) ? 'denied' : e.error === 'no-speech' ? 'silent' : 'failed' }); };
+        r.onend = function () { end({ error: 'silent' }); };
+        timer = root.setTimeout(function () { try { r.abort(); } catch (e) {} end({ error: 'silent' }); }, 15000);
+        activeRec = { stop: function () { over = true; root.clearTimeout(timer); try { r.abort(); } catch (e) {} } };
+        speech.stop(); r.start();
+      } catch (e) { end({ error: 'failed' }); }
+    },
+    stop: function () { if (activeRec) { activeRec.stop(); activeRec = null; } }
+  };
+
   // ---------- רטט ----------
   var haptics = {
     tap: function (kind) {
@@ -103,5 +130,5 @@
     }
   };
 
-  root.Platform = { storage: storage, speech: speech, haptics: haptics, install: install, files: files };
+  root.Platform = { storage: storage, speech: speech, listen: listen, haptics: haptics, install: install, files: files };
 })(window);
