@@ -13,7 +13,7 @@
   /* ---------- names ---------- */
   var LET={'א':'Alef','ב':'Bet','ג':'Gimel','ד':'Dalet','ה':'He','ו':'Vav','ז':'Zayin','ח':'Het','ט':'Tet','י':'Yod','כ':'Kaf','ל':'Lamed','מ':'Mem','נ':'Nun','ס':'Samekh','ע':'Ayin','פ':'Pe','צ':'Tsadi','ק':'Kof','ר':'Resh','ש':'Shin','ת':'Tav'};
   G.letter=function(l){return LET[l]||l;};
-  var TITLE={m0:'Count to 10',m1:'Which number did I hear?',m2:'Numbers to 20',m3:'Adding to 10',m4:'Subtracting to 10',m5:'Add and subtract to 20',m6:'Which is bigger?',m7:'Shapes',m8:'Adding to 20',m9:'Subtracting to 20',m10:'Which number did I hear? Up to 100',m11:'Tens to 100',m12:'Before and after, to 100',m13:'Measuring length',m14:'Polygons',m15:'Which is bigger? Up to 100',
+  var TITLE={m0:'Count to 10',m1:'Which number did I hear?',m2:'Numbers to 20',m3:'Adding to 10',m4:'Subtracting to 10',m5:'Add and subtract to 20',m6:'Which is bigger?',m7:'Shapes',m8:'Adding to 20',m9:'Subtracting to 20',m10:'Which number did I hear? Up to 100',m11:'Tens to 100',m12:'Before and after, to 100',m13:'Measuring length',m14:'Polygons',m15:'Which is bigger? Up to 100',m16:'The missing number',m17:'Adding three numbers',m18:'Tens and ones',m19:'Adding to 100',m20:'Subtracting to 100',m21:'Math stories',
     'ב6':'Final letters','ב11':'Shva and hataf-patah','א18':'Book 1 review','ב14':'Book 2 review','ב7':'The hirik vowel (ee)','ב9':'The holam vowel (oh)','ב8':'Sounds: tsere and segol (eh)','ב10':'Sounds: shuruk and kubuts (oo)','ב12':'Reading sentences','ב13':'Reading sentences'};
   function titleEn(p){
     if(TITLE[p.id])return TITLE[p.id];
@@ -44,7 +44,9 @@
       case 'hear':case 'hear100':case 'hten':return p('שמיעת המספר ','Hearing the number ')+a;
       case 'next':case 'next100':return p('המספר אחרי ','The number after ')+a;
       case 'prev100':return p('המספר לפני ','The number before ')+a;
-      case 'add':case 'sub':return '\u2066'+a.replace('+',' + ').replace('-',' \u2212 ')+'\u2069';
+      case 'add':case 'sub':return '\u2066'+a.replace(/\+/g,' + ').replace('-',' \u2212 ')+'\u2069';
+      case 'miss':return p('המספר החסר: ','The missing number: ')+'\u2066'+a+'\u2069';
+      case 'story':return p('סיפור חשבון','A math story');
       case 'big':case 'big100':return p('מה גדול יותר: ','Which is bigger: ')+v;
       case 'more':return p('איפה יש יותר: ','Which side has more: ')+v;
       case 'tens':return p('סדרת עשרות','Counting by tens');
@@ -59,7 +61,7 @@
   G.weakHe=function(k){return mathItem(k,0);};
   G.weak=function(k){
     if(/^M:/.test(k))return mathItem(k,1);
-    return k.replace(/^L:/,'The letter ').replace(/^W:/,'The word ').replace(/^Y:/,'The syllable ').replace(/^FINW?:/,'Final letter: ').replace(/^S:/,'Sentence ');
+    return k.replace(/^L:/,'The letter ').replace(/^W:/,'The word ').replace(/^Y:/,'The syllable ').replace(/^FINW?:/,'Final letter: ').replace(/^[SR]:/,'Sentence ');
   };
   G.why=function(s){
     s=String(s);

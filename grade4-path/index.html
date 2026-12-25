@@ -175,9 +175,9 @@ body { margin: 0; background: var(--bg, #FAF6EB); color: var(--ink, #1E4634); fo
 .path-top a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--card, #EAF3EA); color: inherit; text-decoration: none; font-size: 20px; }
 .path-top h1 { font-size: 20px; margin: 0; font-weight: 900; }
 </style>
-<link id="play-css" rel="stylesheet" href="../shared/play.css?v=2a9bf8ea">
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <link id="mw-css" rel="stylesheet" href="../shared/mathwidgets.css?v=3ad34178">
-<link id="path-css" rel="stylesheet" href="../shared/path.css?v=51cc9169">
+<link id="path-css" rel="stylesheet" href="../shared/path.css?v=7eb7114e">
 <link rel="stylesheet" href="../shared/lang.css?v=736800f4">
 <script src="../shared/lang.js?v=95f654bd" data-key="g4lang"></script>
 <script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
@@ -202,10 +202,11 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <script>if(window.TR&&TR.en){document.title="Math path, grade 4";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
 <script src="../grade4-math-test/gen.js?v=8c0489b5"></script>
 <script src="../shared/mathwidgets.js?v=6154a93f"></script>
-<script src="../shared/path.js?v=d629891a"></script>
+<script src="../shared/path.js?v=efe103df"></script>
+<link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=27b19771"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer></script>
-<script>PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path4V1" });</script>
+<script>PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 4), 4), root: document.getElementById("app"), storeKey: "path4V1" });</script>
 <script id="lang-init" src="lang-init.js?v=c359f059"></script>
 <script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
 </body>

@@ -176,10 +176,10 @@ body { margin: 0; background: var(--bg, #FAF6EB); color: var(--ink, #1E4634); fo
 .path-top h1 { font-size: 20px; margin: 0; font-weight: 900; }
 body { --c: #7C3AED; }
 </style>
-<link id="play-css" rel="stylesheet" href="../shared/play.css?v=2a9bf8ea">
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <link id="mw-css" rel="stylesheet" href="../shared/mathwidgets.css?v=3ad34178">
 <link id="mw6-css" rel="stylesheet" href="../shared/mathwidgets6.css?v=8169f8fb">
-<link id="path-css" rel="stylesheet" href="../shared/path.css?v=51cc9169">
+<link id="path-css" rel="stylesheet" href="../shared/path.css?v=7eb7114e">
 <link rel="stylesheet" href="../shared/lang.css?v=736800f4">
 <script src="../shared/lang.js?v=95f654bd" data-key="g6lang"></script>
 <script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
@@ -209,10 +209,11 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <script src="gen-hub.js?v=3709db32"></script>
 <script src="../shared/mathwidgets.js?v=6154a93f"></script>
 <script src="../shared/mathwidgets6.js?v=f3d80f76"></script>
-<script src="../shared/path.js?v=d629891a"></script>
+<script src="../shared/path.js?v=efe103df"></script>
+<link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=e3a718df"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-sound="off"></script>
-<script>(function(){var A=PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path6V1" }),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
+<script>(function(){var A=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 6), 6), root: document.getElementById("app"), storeKey: "path6V1" }),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
 /* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
 <script id="lang-init" src="lang-init.js?v=cb672236"></script>
 <script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
