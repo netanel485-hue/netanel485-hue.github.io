@@ -35,7 +35,7 @@
   /* ---------- ציור ---------- */
   function wake() { if (g && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
-    raf = 0; var dt = Math.min(.05, (now - last) / 1000), busy = false; last = now;
+    raf = 0; var dt = Math.max(0, Math.min(.05, (now - last) / 1000)), busy = false; last = now;
     if (play) { play(now); busy = true; }
     ['ex', 'un', 'sp'].forEach(function (k) { var v = still ? want[k] : ease(cur[k], want[k], dt, k === 'un' ? 3.4 : 6); if (v !== cur[k]) busy = true; cur[k] = v; });
     if (want.yaw !== null) { cur.yaw = still ? want.yaw : ease(cur.yaw, want.yaw, dt, 3); if (cur.yaw === want.yaw) want.yaw = null; busy = true; }
