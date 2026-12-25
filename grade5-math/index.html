@@ -211,11 +211,12 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <script src="../shared/mathwidgets6.js?v=f3d80f76"></script>
 <script src="../shared/mathwidgets5.js?v=8fbe5b55"></script>
 <script src="tools5.js?v=13084716"></script>
-<script src="../shared/path.js?v=614cfa3b"></script>
+<script src="../shared/path.js?v=d629891a"></script>
 <script src="course.js?v=8cfc8b17"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-sound="off"></script>
 <script>(function(){var A=PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path5V1" }),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
 /* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
 <script id="lang-init" src="lang-init.js?v=42ac39bb"></script>
+<script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
 </body>
 </html>

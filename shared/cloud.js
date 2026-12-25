@@ -4,7 +4,8 @@
    מה נשמר: רק מה שהאתר כבר שומר במכשיר (localStorage) — פרופילים, מטבעות, רמות ונקודת עצירה.
    בענן הקוד עצמו לא נשמר, רק "טביעת אצבע" שלו (SHA-256), כך שאי אפשר לנחש משפחות.
    הקובץ נטען כ-module. אם הוא נכשל (בלי אינטרנט, חסימה) — האתר ממשיך לעבוד כרגיל במכשיר.
-   שימוש: <script type="module" src="../shared/cloud.js"></script> */
+   שימוש: <script type="module" src="../shared/cloud.js"></script> — חובה בכל דף ששומר התקדמות (tools/check.py בודק).
+   25/12/2026: שני מכשירים שהתקדמו בנפרד ממוזגים ולא דורסים זה את זה. בדיקה: node tools/cloud_test.js */
 const SDK = 'https://www.gstatic.com/firebasejs/13.3.0/';
 const CONFIG = {
   apiKey: 'AIzaSyCUsXagtqYebZKt20-apPgjFlLoN3Sdv0Q',
@@ -15,31 +16,84 @@ const CONFIG = {
   appId: '1:93127719780:web:dd7d543d0cf3c1689fd871'
 };
 const LS = window.localStorage;
-const K_CODE = 'cloud.family', K_META = 'cloud.meta', K_LAST = 'cloud.lastSync', K_NAME = 'cloud.loginName';
-const MAX = 900000;                       // מגבלת גודל לערך אחד בענן
+const K_CODE = 'cloud.family', K_META = 'cloud.meta', K_LAST = 'cloud.lastSync', K_NAME = 'cloud.loginName', K_BASE = 'cloud.base', K_DEL = 'cloud.deleted';
+const MAX = 900000, MAX_BYTES = 1000000;   // מגבלת גודל לערך אחד בענן (תווים בחוקים, בתים במסמך)
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // בלי O/0/I/1/L שמתבלבלים
 
 // ---- מצב מקומי ----
 const raw = {set: Storage.prototype.setItem, remove: Storage.prototype.removeItem};
 /* הגדרות של המכשיר עצמו (למשל שפת התצוגה) לא עולות לענן: אחרת מכשיר אחד מחליף שפה לכל המשפחה, והמשיכה מהענן מחזירה את השפה הישנה וטוענת את הדף מחדש */
-const DEVICE_ONLY = new Set(['g6lang', 'g5lang', 'g4lang', 'g3lang', 'g1lang']);
+const DEVICE_ONLY = new Set(['home-grade', 'g6lang', 'g5lang', 'g4lang', 'g3lang', 'g1lang']);
 function own(k) { return typeof k === 'string' && !k.startsWith('cloud.') && !k.startsWith('firebase') && !DEVICE_ONLY.has(k); }
-function meta() { try { return JSON.parse(LS.getItem(K_META) || '{}') || {}; } catch (e) { return {}; } }
-function saveMeta(m) { try { raw.set.call(LS, K_META, JSON.stringify(m)); } catch (e) {} }
+function readMap(name) { try { return JSON.parse(LS.getItem(name) || '{}') || {}; } catch (e) { return {}; } }
+/* קוראים מחדש לפני כל כתיבה, כדי ששתי לשוניות לא ידרסו זו את זו */
+function patchMap(name, k, v) { const m = readMap(name); if (v === undefined) delete m[k]; else m[k] = v; try { raw.set.call(LS, name, JSON.stringify(m)); } catch (e) {} }
+/* טביעת אצבע של הערך האחרון שהיה זהה במכשיר ובענן. ככה יודעים מי השתנה מאז, גם אם השינוי נעשה בדף שלא טוען את הקובץ הזה */
+function hash(v) {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < v.length; i++) { const c = v.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36) + '.' + v.length;
+}
 function code() { try { return LS.getItem(K_CODE) || ''; } catch (e) { return ''; } }
-const dirty = new Set();
-let timer = null, api = null, pulling = false;
+const dirty = new Set(), stale = new Map();
+let timer = null, api = null, busy = Promise.resolve();
+
+// ---- מיזוג: כששני מכשירים התקדמו בנפרד, אף אחד לא מאבד ----
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const DATE = /^\d{4}-/;
+/* a = החדש, b = הישן. מספרים: הגבוה. כן/לא: כן. רשימות וטקסט: מהחדש. */
+function deep(a, b) {
+  if (a === undefined || a === null) return b === undefined ? a : b;
+  if (b === undefined || b === null) return a;
+  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b);
+  if (typeof a === 'boolean' && typeof b === 'boolean') return a || b;
+  if (!isObj(a) || !isObj(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every(x => typeof x === 'boolean') ? a.map((x, i) => x || !!b[i]) : a;
+  /* רשומה של יום או שבוע אחר: לא מערבבים */
+  if (Object.keys(a).some(k => typeof a[k] === 'string' && typeof b[k] === 'string' && a[k] !== b[k] && DATE.test(a[k]) && DATE.test(b[k]))) return a;
+  const o = {};
+  new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => { if (k !== '__proto__') o[k] = deep(a[k], b[k]); });
+  return o;
+}
+function unionBy(a, b, id) { const seen = new Set(a.map(id)); return a.concat(b.filter(x => !seen.has(id(x)))); }
+function merge(k, newer, older) {
+  if (/:round$/.test(k)) return newer;
+  let a, b; try { a = JSON.parse(newer); b = JSON.parse(older); } catch (e) { return newer; }
+  if (!isObj(a) || !isObj(b)) return newer;
+  const o = deep(a, b);
+  if (/:profiles$/.test(k) && Array.isArray(a.list) && Array.isArray(b.list)) o.list = unionBy(a.list, b.list, x => x && x.id);
+  if (/^path/.test(k) && Array.isArray(a.review) && Array.isArray(b.review)) o.review = unionBy(a.review, b.review, x => x && x.id);
+  if (/^test/.test(k)) { o.run = a.run === undefined ? null : a.run;
+    if (Array.isArray(a.hist) && Array.isArray(b.hist)) o.hist = unionBy(a.hist, b.hist, x => JSON.stringify(x)).slice(0, 20); }
+  if (k === 'playV1' && Array.isArray(a.stickers) && Array.isArray(b.stickers)) { o.stickers = unionBy(a.stickers, b.stickers, x => JSON.stringify(x)); o.combo = a.combo; o.mission = a.mission; o.mute = a.mute; }
+  return JSON.stringify(o);
+}
+/* איזה פרופיל פעיל — עניין של המכשיר. אחרת ילד אחד ממשיך בטעות בפרופיל של אחיו */
+function keepActive(k, v, local) {
+  if (!/:profiles$/.test(k) || local === null) return v;
+  try { const n = JSON.parse(v), l = JSON.parse(local);
+    if (l.active && n.active !== l.active && n.list.some(x => x.id === l.active)) { n.active = l.active; return JSON.stringify(n); } } catch (e) {}
+  return v;
+}
+function same(k, a, b) { return a === b || (a !== null && b !== null && /:profiles$/.test(k) && keepActive(k, b, a) === a); }
 
 // כל שינוי ב-localStorage של האתר מסומן לשליחה (עם זמן השינוי)
 Storage.prototype.setItem = function (k, v) {
-  raw.set.call(this, k, v);
-  if (this === LS && own(k) && !pulling) { const m = meta(); m[k] = Date.now(); saveMeta(m); dirty.add(k); schedule(); }
+  if (this !== LS || !own(k)) return raw.set.call(this, k, v);
+  v = String(v);
+  /* הגיע ערך חדש מהענן והדף עוד מחזיק את הישן בזיכרון: ממזגים במקום לדרוס */
+  if (stale.has(k)) v = merge(k, v, stale.get(k));
+  if (LS.getItem(k) === v) return;
+  raw.set.call(LS, k, v);
+  patchMap(K_META, k, Date.now()); if (readMap(K_DEL)[k]) patchMap(K_DEL, k); dirty.add(k); schedule();
 };
 Storage.prototype.removeItem = function (k) {
+  const had = this === LS && own(k) && LS.getItem(k) !== null;
   raw.remove.call(this, k);
-  if (this === LS && own(k) && !pulling) { const m = meta(); m[k] = Date.now(); saveMeta(m); dirty.add(k); schedule(); }
+  if (had) { stale.delete(k); patchMap(K_META, k, Date.now()); patchMap(K_DEL, k, Date.now()); dirty.add(k); schedule(); }
 };
-function schedule() { if (!code()) return; clearTimeout(timer); timer = setTimeout(() => push().catch(() => {}), 2500); }
+function schedule(ms) { if (!code()) return; clearTimeout(timer); timer = setTimeout(() => push().catch(() => {}), ms || 2500); }
+/* פעולה אחת בכל רגע: משיכה ושליחה לא רצות יחד */
+function locked(fn) { const p = busy.then(fn, fn); busy = p.catch(() => {}); return p; }
 
 // ---- עזר ----
 function newCode() {
@@ -83,55 +137,101 @@ async function aliasRef(name, pw) {
 }
 async function col() { const {db, fs} = await connect(); return fs.collection(db, 'families', await familyId(code()), 'keys'); }
 
-// שליחת השינויים המקומיים
-async function push(all) {
-  if (!code() || !navigator.onLine) return;
-  const {db, fs} = await connect(); const c = await col(); const m = meta();
-  const keys = all ? Object.keys(localStorage).filter(own) : Array.from(dirty);
-  if (!keys.length) return;
-  for (let i = 0; i < keys.length; i += 400) {
-    const b = fs.writeBatch(db);
-    keys.slice(i, i + 400).forEach(k => {
-      const v = LS.getItem(k), ref = fs.doc(c, enc(k));
-      if (v === null) b.delete(ref);
-      else if (v.length <= MAX) b.set(ref, {v, t: m[k] || Date.now()});
-    });
-    await b.commit();
+// מה עושים עם מפתח אחד. r = המסמך בענן או null. מחזיר {local, cloud}: מה לכתוב בכל צד (undefined = כלום, null = למחוק)
+function resolve(k, r, joining) {
+  const l = LS.getItem(k), base = readMap(K_BASE)[k], t = readMap(K_META)[k] || 0, gone = readMap(K_DEL)[k];
+  const dead = !!r && r.v === '';                       // מחיקה נשמרת בענן כסימון, אחרת מכשיר אחר היה מחזיר את המידע
+  if (l === null) {
+    if (!r || dead) return {};
+    return gone && !joining && (r.t <= gone || hash(r.v) === base) ? {cloud: null} : {local: r.v};
   }
-  keys.forEach(k => dirty.delete(k));
-  raw.set.call(LS, K_LAST, String(Date.now())); emit('saved');
+  if (!r) return {cloud: l};
+  if (dead) return !joining && (hash(l) === base || (!base && t && t < r.t)) ? {local: null} : {cloud: l};
+  if (same(k, l, r.v)) return {};
+  if (joining) return both(k, r.v, l, l);
+  if (base) {
+    if (hash(l) === base) return {local: keepActive(k, r.v, l)};
+    if (hash(r.v) === base) return {cloud: l};
+    return r.t > t ? both(k, r.v, l, l) : both(k, l, r.v, l);
+  }
+  /* נתונים מלפני 25/12/2026, בלי טביעת אצבע */
+  if (t && t !== r.t) return t > r.t ? {cloud: l} : {local: keepActive(k, r.v, l)};
+  return both(k, l, r.v, l);
+}
+function both(k, newer, older, local) { const v = merge(k, newer, older); return {cloud: v, local: keepActive(k, v, local)}; }
+function fits(v) { return v.length < MAX && new TextEncoder().encode(v).length < MAX_BYTES; }
+
+async function write(ops) {                              // ops: [{k, v, t}] · v=null = סימון מחיקה
+  const {db, fs} = await connect(); const c = await col(); const failed = new Set(); let last = null;
+  const send = async list => { const b = fs.writeBatch(db); list.forEach(o => b.set(fs.doc(c, enc(o.k)), {v: o.v === null ? '' : o.v, t: o.t})); await b.commit(); };
+  const good = ops.filter(o => { if (o.v === null || fits(o.v)) return true; failed.add(o.k); last = new Error('too-big'); return false; });
+  for (let i = 0; i < good.length;) {
+    let size = 0, j = i; while (j < good.length && j - i < 200 && (j === i || size + (good[j].v || '').length < 2000000)) size += (good[j++].v || '').length;
+    const part = good.slice(i, j); i = j;
+    /* ערך אחד בעייתי לא חוסם את כל השאר */
+    try { await send(part); } catch (e) { if (part.length === 1) { failed.add(part[0].k); last = e; } else for (const o of part) { try { await send([o]); } catch (e2) { failed.add(o.k); last = e2; } } }
+  }
+  return {failed, last};
 }
 
-// משיכה מהענן: לכל מפתח, הגרסה החדשה יותר מנצחת. remoteWins=true כשמצטרפים ממכשיר חדש.
-async function pull(remoteWins) {
-  if (!code() || !navigator.onLine) return 0;
-  const {fs} = await connect(); const snap = await fs.getDocs(await col());
-  const m = meta(), seen = new Set(); let changed = 0;
-  pulling = true;
-  try {
-    snap.forEach(d => {
-      const k = dec(d.id), r = d.data(); seen.add(k);
-      if (!own(k) || typeof r.v !== 'string') return;
-      const localT = remoteWins ? 0 : (m[k] || 0);
-      if (r.t > localT) { if (LS.getItem(k) !== r.v) { raw.set.call(LS, k, r.v); changed++; } m[k] = r.t; }
-      else if (r.t < localT) dirty.add(k);
-    });
-    Object.keys(localStorage).filter(own).forEach(k => { if (!seen.has(k)) dirty.add(k); });
-  } finally { pulling = false; }
-  saveMeta(m);
-  if (dirty.size) await push();
+// remote: מפה של מה שבענן (אחרי משיכה מלאה), או null = לקרוא רק את המפתחות שהשתנו
+async function settle(keys, remote, joining) {
+  const {fs} = await connect(); const c = await col();
+  if (!remote) { remote = new Map(); await Promise.all(keys.map(async k => { const d = await fs.getDoc(fs.doc(c, enc(k))); if (d.exists()) remote.set(k, d.data()); })); }
+  const full = joining !== undefined, ops = [], after = new Map(); let changed = 0;
+  keys.forEach(k => {
+    const r = remote.get(k) || null; if (r && typeof r.v !== 'string') return;
+    const before = LS.getItem(k), a = resolve(k, r, joining);
+    dirty.delete(k);
+    if (a.cloud !== undefined) ops.push({k, v: a.cloud, t: Date.now()});
+    if (a.local !== undefined && a.local !== before) {
+      if (full) {
+        if (a.local === null) raw.remove.call(LS, k); else { raw.set.call(LS, k, a.local); stale.set(k, a.local); }
+        changed++; if (r) patchMap(K_META, k, a.cloud === undefined ? r.t : Date.now());
+      } else { after.set(k, '!'); return; }              // באמצע שימוש בדף: המיזוג נשמר בענן, ויגיע לדף בטעינה הבאה
+    }
+    const v = LS.getItem(k); after.set(k, v === null ? undefined : hash(a.cloud !== undefined && a.cloud !== null ? a.cloud : r ? r.v : v));
+  });
+  const {failed, last} = ops.length ? await write(ops) : {failed: new Set(), last: null};
+  after.forEach((h, k) => { if (failed.has(k)) return; patchMap(K_BASE, k, h); if (h === undefined) patchMap(K_DEL, k); });
+  if (failed.size) { failed.forEach(k => { if (!last || last.message !== 'too-big') dirty.add(k); }); throw last; }
   raw.set.call(LS, K_LAST, String(Date.now()));
   return changed;
 }
 
+// שליחת השינויים המקומיים
+function push() { return locked(async () => {
+  if (!code() || !navigator.onLine || !dirty.size) return;
+  const keys = Array.from(dirty);
+  try { await settle(keys, null); emit('saved'); }
+  catch (e) { emit('error', {message: String(e && e.message || e)}); if (dirty.size) schedule(30000); throw e; }
+}); }
+
+// שינויים שנעשו בלי שהקובץ הזה היה טעון (או שלא הספיקו להישלח)
+function scan() {
+  const base = readMap(K_BASE), del = readMap(K_DEL);
+  Object.keys(localStorage).filter(own).forEach(k => { if (base[k] !== hash(LS.getItem(k))) dirty.add(k); });
+  Object.keys(del).forEach(k => { if (own(k) && LS.getItem(k) === null) dirty.add(k); });
+}
+function pull(joining) { return locked(async () => {
+  if (!code() || !navigator.onLine) return 0;
+  const {fs} = await connect(); const snap = await fs.getDocs(await col()); const remote = new Map();
+  snap.forEach(d => { const k = dec(d.id); if (own(k)) remote.set(k, d.data()); });
+  scan();
+  return settle(Array.from(new Set([...remote.keys(), ...Object.keys(localStorage).filter(own), ...dirty])), remote, !!joining);
+}); }
+function forget() { [K_BASE, K_DEL].forEach(k => raw.remove.call(LS, k)); stale.clear(); }
+
 async function sync(remoteWins) {
+  if (!navigator.onLine) { emit('offline'); return 0; }
   emit('syncing');
   try {
     const changed = await pull(remoteWins);
     emit('saved', {changed});
-    // המרכזים קוראים את ההתקדמות בעלייה; אם הגיע משהו חדש — טוענים מחדש פעם אחת
+    // המרכזים קוראים את ההתקדמות בעלייה; אם הגיע משהו חדש — טוענים מחדש (לא יותר מפעם ב-20 שניות לכל דף)
     const home = location.pathname === '/' || location.pathname === '/index.html';
-    if (changed && !home && !sessionStorage.getItem('cloud.reloaded')) { sessionStorage.setItem('cloud.reloaded', '1'); location.reload(); }
+    const flag = 'cloud.reloaded:' + location.pathname, last = +sessionStorage.getItem(flag) || 0;
+    if (changed && !home && Date.now() - last > 20000) { sessionStorage.setItem(flag, String(Date.now())); location.reload(); }
     return changed;
   } catch (e) { emit('error', {message: String(e && e.message || e)}); throw e; }
 }
@@ -142,8 +242,12 @@ window.LHCloud = {
   lastSync: () => +(LS.getItem(K_LAST) || 0),
   async create() {
     const c = newCode(); raw.set.call(LS, K_CODE, c);
-    const m = meta(), now = Date.now(); Object.keys(localStorage).filter(own).forEach(k => { m[k] = m[k] || now; }); saveMeta(m);
-    try { await connect(); await push(true); emit('saved'); }
+    forget();
+    try {
+      /* סימון שהמשפחה קיימת: בלעדיו אי אפשר לחבר מכשיר נוסף לפני שיש התקדמות */
+      const {failed, last} = await write([{k: 'cloud.created', v: '1', t: Date.now()}]); if (failed.size) throw last;
+      scan(); await push(); emit('saved');
+    }
     catch (e) { raw.remove.call(LS, K_CODE); emit('error', {message: String(e && e.message || e)}); throw e; }
     return pretty(c);
   },
@@ -153,7 +257,7 @@ window.LHCloud = {
     try {
       const {fs} = await connect(); const snap = await fs.getDocs(await col());
       if (snap.empty) { if (prev) raw.set.call(LS, K_CODE, prev); else raw.remove.call(LS, K_CODE); throw new Error('not-found'); }
-      return await sync(true);
+      forget(); return await sync(true);
     } catch (e) { if (e.message !== 'not-found') emit('error', {message: String(e && e.message || e)}); throw e; }
   },
   // שם משפחה + סיסמה: "כינוי" לקוד המשפחה. בענן נשמר מסמך מצביע תחת טביעת אצבע של השם והסיסמה יחד.
@@ -177,7 +281,7 @@ window.LHCloud = {
   pendingJoin: () => { const m = location.hash.match(/join=([A-Za-z0-9-]+)/); return m ? norm(m[1]) : ''; },
   sameFamily: c => norm(c) === norm(code()),
   hasLocalData: () => Object.keys(localStorage).some(own),
-  leave() { raw.remove.call(LS, K_CODE); raw.remove.call(LS, K_LAST); raw.remove.call(LS, K_NAME); emit('off'); },
+  leave() { forget(); dirty.clear(); raw.remove.call(LS, K_CODE); raw.remove.call(LS, K_LAST); raw.remove.call(LS, K_NAME); emit('off'); },
   sync: () => sync(false)
 };
 
@@ -185,12 +289,23 @@ window.LHCloud = {
 // אין קוד? יוצרים אחד בשקט — השמירה בענן מתחילה לבד. קישור הצטרפות (#join=) מטופל בדף הבית.
 function hooks() {
   addEventListener('online', () => sync(false).catch(() => {}));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty.size) push().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (dirty.size) push().catch(() => {}); }
+    else if (Date.now() - lastPull > 60000) start();     // חזרו לדף שנשאר פתוח: קודם בודקים מה חדש בענן
+  });
   addEventListener('pagehide', () => { if (dirty.size) push().catch(() => {}); });
+}
+let lastPull = 0;
+/* מעבר מהיר בין דפים: לא קוראים שוב את כל הענן אם זה נעשה בדקה האחרונה, רק שולחים מה שהשתנה */
+function start(first) {
+  const p = +sessionStorage.getItem('cloud.pulled') || 0;
+  lastPull = Date.now();
+  if (first && Date.now() - p < 60000) { scan(); return push().catch(() => {}); }
+  return sync(false).then(() => { try { sessionStorage.setItem('cloud.pulled', String(Date.now())); } catch (e) {} }, () => { scan(); if (dirty.size) schedule(30000); });
 }
 try {
   const joining = /join=/.test(location.hash);
-  if (code()) { if (!joining) sync(false).catch(() => {}); hooks(); }
+  if (code()) { if (!joining) start(true); hooks(); }
   else if (!joining && navigator.onLine) { window.LHCloud.create().then(hooks, () => emit('off')); }
   else emit('off');
 } catch (e) {}

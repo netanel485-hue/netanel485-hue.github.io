@@ -14,6 +14,9 @@ def warn(m): warns.append(m)
 PAGES = sorted(glob.glob('*.html') + glob.glob('*/index.html') + glob.glob('*/*/index.html'))
 KID_NAMES = ['עדי', 'איתי', 'אריאל', 'דביר', 'אורי']
 
+import hashlib
+CLOUD_V = hashlib.sha1(open('shared/cloud.js', 'rb').read()).hexdigest()[:8]
+
 def scripts_of(s):
     return [x for x in re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S) if x.strip()]
 
@@ -29,6 +32,11 @@ QPAT = re.compile(r'"q":\s*"((?:[^"\\]|\\.)*)",\s*"(?:opts|options)":\s*(\[(?:\s
 for p in PAGES:
     s = open(p, encoding='utf-8').read()
     # 1. meta robots
+    # דף ששומר התקדמות בלי שמירה בענן: ההתקדמות אובדת במעבר בין מכשירים (קרה ב-12/2026)
+    if re.search(r'PathApp\.start|TestKit\.start|localStorage\.setItem', s) and p != 'review-sheets/index.html' and not p.endswith('/sheets/index.html'):   # דפים להדפסה: רק העדפות
+        m = re.search(r'src="(?:\.\./)*shared/cloud\.js(?:\?v=(\w+))?"', s)
+        if not m: fail(f'{p}: שומר התקדמות אבל לא טוען את shared/cloud.js')
+        elif m.group(1) != CLOUD_V: fail(f'{p}: גרסה ישנה של shared/cloud.js — להריץ python3 tools/version_cloud.py')
     if 'name="robots" content="noindex' not in s: fail(f'{p}: חסר <meta name="robots" content="noindex, nofollow">')
     # 2. no kids names in <title>
     t = re.search(r'<title>(.*?)</title>', s, re.S)

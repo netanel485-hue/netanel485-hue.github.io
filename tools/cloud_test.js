@@ -1,0 +1,83 @@
+/* בדיקת שמירה בענן עם שני מכשירים וענן מדומה בזיכרון. הרצה: node tools/cloud_test.js [קובץ cloud.js אחר] */
+'use strict';
+const fs0 = require('fs'), vm = require('vm'), path = require('path');
+let src = fs0.readFileSync(process.argv[2] || path.join(__dirname, '../shared/cloud.js'), 'utf8');
+const re = /await Promise\.all\(\[\s*import\([\s\S]*?firestore-lite\.js'\)\]\)/;
+if (!re.test(src)) throw new Error('connect() changed: update the test');
+src = src.replace(re, '__sdk');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let skew = 0, reads = 0;
+class Cloud { constructor() { this.m = new Map(); this.down = false; this.bad = null; this.slow = 0; }
+  sdk() { const T = this; const chk = () => { if (T.down) throw new Error('unavailable'); };
+    const F = { getFirestore: () => 1, collection: (d, ...p) => p.join('/'), doc: (c, ...p) => (typeof c === 'string' ? [c, ...p] : p).join('/'),
+      getDocs: async c => { chk(); const l = [...T.m].filter(([k]) => k.startsWith(c + '/')); reads += l.length; return { empty: !l.length, forEach: f => l.forEach(([k, v]) => f({ id: k.slice(c.length + 1), data: () => v })) }; },
+      getDoc: async k => { chk(); reads++; const v = T.m.get(k); return { exists: () => !!v, data: () => v }; }, setDoc: async (k, v) => { chk(); T.m.set(k, v); },
+      writeBatch: () => { const o = []; return { set: (k, v) => o.push([k, v]), delete: k => o.push([k]), commit: async () => { chk(); await wait(T.slow); if (T.bad && o.some(([k]) => k.endsWith(T.bad))) throw new Error('invalid'); o.forEach(([k, v]) => v ? T.m.set(k, v) : T.m.delete(k)); } }; } };
+    return [{ initializeApp: () => 1 }, { getAuth: () => ({ currentUser: 1 }) }, F]; } }
+class Device { constructor(cloud, skewMs) { this.cloud = cloud; this.skew = skewMs || 0; this.online = true; class Storage { getItem(k) { return Object.hasOwn(this, k) ? this[k] : null; } }
+    Storage.prototype.setItem = function (k, v) { this[k] = String(v); }; Storage.prototype.removeItem = function (k) { delete this[k]; };
+    this.S = Storage; this.clean = [Storage.prototype.setItem, Storage.prototype.removeItem]; this.ls = new Storage(); this.ss = new Storage(); }
+  get(k) { const v = this.ls.getItem(k); return v && JSON.parse(v); }
+  raw(k, v) { this.clean[0].call(this.ls, k, typeof v === 'string' ? v : JSON.stringify(v)); }
+  /* פותח דף. cloud=false: דף שלא טוען cloud.js */
+  open(p, cloud = true, hash = '') { const D = this, S = this.S; [S.prototype.setItem, S.prototype.removeItem] = this.clean; const on = {};
+    const add = (t, f) => (on[t] = on[t] || []).push(f), page = { reloads: 0, set: (k, v) => D.ls.setItem(k, JSON.stringify(v)), del: k => D.ls.removeItem(k), states: [], fire: async t => { (on[t] || []).forEach(f => f()); await wait(60); }, doc: { visibilityState: 'visible', addEventListener: add } };
+    if (!cloud) return page;
+    class Dt extends Date { constructor(...a) { if (a.length) super(...a); else super(Date.now() + skew + D.skew); } static now() { return Date.now() + skew + D.skew; } }
+    const w = { localStorage: this.ls, dispatchEvent: e => { if (e.detail) page.states.push(e.detail.state); }, addEventListener: add };
+    vm.runInNewContext('(()=>{' + src + '\n})()', { window: w, localStorage: this.ls, sessionStorage: this.ss, Storage: S, navigator: { get onLine() { return D.online; } }, location: { pathname: p, hash, origin: 'http://x', reload() { page.reloads++; } }, document: page.doc, addEventListener: add,
+      CustomEvent: class { constructor(t, o) { this.detail = o.detail; } }, Event: class {}, crypto: globalThis.crypto, TextEncoder, Date: Dt, setTimeout: (f, ms) => setTimeout(f, ms / 100), clearTimeout, __sdk: this.cloud.sdk() });
+    page.api = w.LHCloud; return page; } }
+let fails = 0, n = 0;
+const J = JSON.stringify, eq = (a, b, m) => { n++; if (J(a) !== J(b)) { fails++; console.log('  ✗ ' + m + '\n      יש: ' + J(a) + '\n      צריך: ' + J(b)); } };
+const st = (a, seen) => ({ stars: a, L: 1, upRun: 0, downRun: 0, ok2: 0, seen, correct: seen });
+const P = (o, days, review) => ({ v: 1, st: o, review: review || [], days: days || {} });
+async function pair(skewB) { const c = new Cloud(), A = new Device(c), B = new Device(c, skewB); skew = 0; A.raw('seed', '1'); const h = A.open('/'); await wait(40); const b = B.open('/', true, '#join=1'); await b.api.join(h.api.code()); await wait(40); later(); return { c, A, B, inCloud: k => { const e = [...c.m].find(([x]) => x.endsWith('/' + encodeURIComponent(k))); return e ? (e[1].v === '' ? null : JSON.parse(e[1].v)) : undefined; } }; }
+const later = () => { skew += 3600e3; };                                  // שעה עוברת
+const T = [];
+const test = (name, f) => T.push([name, f]);
+const one = P({ a: st([true, false, false], 8) }), two = P({ a: st([true, true, false], 16), b: st([true, false, false], 8) });
+
+test('התקדמות בדף מסלול עולה לענן ומגיעה למכשיר השני', async () => { const { A, B, inCloud } = await pair();
+  A.open('/g5/').set('path5V1', one); await wait(80); eq(inCloud('path5V1'), one, 'בענן'); later();
+  const p = B.open('/g5/'); await wait(80); eq(B.get('path5V1'), one, 'במכשיר השני'); eq(p.reloads, 1, 'הדף נטען מחדש'); });
+test('נתונים שנכתבו בלי cloud.js לא חוזרים אחורה (התקלה מ-12/2026)', async () => { const { A, inCloud } = await pair();
+  A.open('/g5/', false).set('path5V1', one); A.open('/'); await wait(80); later();
+  A.open('/g5/', false).set('path5V1', two); A.open('/'); await wait(80); eq(A.get('path5V1'), two, 'במכשיר'); eq(inCloud('path5V1'), two, 'בענן'); });
+test('נתונים ישנים מלפני התיקון: בענן ישן, במכשיר חדש, בלי שום סימון', async () => { const { A, c, inCloud } = await pair();
+  const fam = [...c.m.keys()][0] || null; A.open('/').set('path5V1', one); await wait(80); A.raw('path5V1', two); A.clean[1].call(A.ls, 'cloud.base'); A.clean[1].call(A.ls, 'cloud.meta'); later();
+  A.open('/g5/'); await wait(80); eq(A.get('path5V1'), two, 'במכשיר'); eq(inCloud('path5V1'), two, 'בענן'); });
+test('דף שנשאר פתוח לא דורס התקדמות ממכשיר אחר', async () => { const { A, B, inCloud } = await pair();
+  const p = A.open('/g5/'); p.set('path5V1', one); await wait(80); later();
+  B.open('/g5/').set('path5V1', two); await wait(80); later();
+  p.set('path5V1', P({ a: st([true, false, true], 20) })); await wait(80);
+  const want = P({ a: st([true, true, true], 20), b: st([true, false, false], 8) }); eq(inCloud('path5V1'), want, 'בענן'); later();
+  A.open('/g5/'); await wait(80); eq(A.get('path5V1'), want, 'במכשיר אחרי טעינה'); });
+test('חזרה לדף פתוח מושכת את החדש', async () => { const { A, B } = await pair(); const p = A.open('/g5/'); p.set('path5V1', one); await wait(80); later();
+  B.open('/g5/').set('path5V1', two); await wait(80); later(); await p.fire('visibilitychange'); eq(A.get('path5V1'), two, 'במכשיר'); eq(p.reloads, 1, 'נטען מחדש'); });
+test('שני מכשירים בלי אינטרנט: אף אחד לא מאבד', async () => { const { A, B, inCloud } = await pair(); A.online = B.online = false;
+  A.open('/x/').set('path5V1', P({ a: st([true, false, false], 5) }, { '2026-12-25': { n: 5, ok: 4 } }, [{ id: 'r1' }]));
+  B.open('/x/').set('path5V1', P({ b: st([true, true, false], 9) }, { '2026-12-26': { n: 9, ok: 9 } }, [{ id: 'r2' }])); later(); A.online = B.online = true;
+  A.open('/x/'); await wait(80); later(); B.open('/x/'); await wait(80); later(); A.open('/x/'); await wait(80);
+  eq(Object.keys(A.get('path5V1').st).sort(), ['a', 'b'], 'תחנות'); eq(Object.keys(A.get('path5V1').days).length, 2, 'ימים'); eq(A.get('path5V1').review.length, 2, 'חזרות'); eq(A.get('path5V1'), B.get('path5V1'), 'שני המכשירים זהים'); eq(A.get('path5V1'), inCloud('path5V1'), 'זהה לענן'); });
+test('שינוי בזמן השליחה לא נשכח', async () => { const { A, c, inCloud } = await pair(); const p = A.open('/x/'); await wait(40); c.slow = 40; p.set('path5V1', one); await wait(45); p.set('path5V1', two); await wait(160); eq(inCloud('path5V1'), two, 'בענן'); });
+test('מחיקת פרופיל לא חוזרת מהמכשיר השני', async () => { const { A, B, inCloud } = await pair(); A.open('/h/').set('hubProgV1:p1', { prog: { x: 1 } }); await wait(80); later(); B.open('/h/'); await wait(80); later();
+  A.open('/h/').del('hubProgV1:p1'); await wait(80); later(); B.open('/h/'); await wait(80); eq(B.get('hubProgV1:p1'), null, 'נמחק במכשיר השני'); later(); A.open('/h/'); await wait(80); eq(A.get('hubProgV1:p1'), null, 'לא חזר'); eq(inCloud('hubProgV1:p1'), null, 'מסומן כמחוק'); });
+test('פרופילים חדשים בשני מכשירים נשארים שניהם, והפעיל נשאר של המכשיר', async () => { const { A, B } = await pair(); const R = (a, ...l) => ({ v: 1, active: a, list: l.map(id => ({ id, name: id })) });
+  A.open('/h/').set('hubProgV1:profiles', R('k1', 'k1')); await wait(80); later(); B.open('/h/'); await wait(80); later(); A.online = B.online = false;
+  A.open('/h/').set('hubProgV1:profiles', R('k1', 'k1', 'k2')); B.open('/h/').set('hubProgV1:profiles', R('k3', 'k1', 'k3')); A.online = B.online = true; later();
+  for (const d of [A, B, A, B]) { d.open('/h/'); await wait(80); later(); }
+  for (const d of [A, B]) eq(d.get('hubProgV1:profiles').list.map(x => x.id).sort(), ['k1', 'k2', 'k3'], 'רשימה'); eq([A.get('hubProgV1:profiles').active, B.get('hubProgV1:profiles').active], ['k1', 'k3'], 'פעיל'); });
+test('חיבור מכשיר שכבר יש בו התקדמות ממזג', async () => { const c = new Cloud(), A = new Device(c), B = new Device(c); const a = A.open('/'); await wait(40); a.set('path5V1', one); await wait(80);
+  const b = B.open('/'); await wait(40); b.set('path5V1', P({ z: st([true, false, false], 3) })); await wait(80); await b.api.join(a.api.code()); eq(Object.keys(B.get('path5V1').st).sort(), ['a', 'z'], 'תחנות משני המכשירים'); });
+test('חיבור למשפחה חדשה שעוד אין בה כלום', async () => { const c = new Cloud(), A = new Device(c), B = new Device(c); const a = A.open('/'); await wait(40); const b = B.open('/', true, '#join=1'); let e = ''; try { await b.api.join(a.api.code()); } catch (x) { e = x.message; } eq(e, '', 'מתחבר'); eq(b.api.code(), a.api.code(), 'אותו קוד'); });
+test('ערך אחד פגום לא חוסם את השאר', async () => { const { A, c, inCloud } = await pair(); c.bad = 'huge'; const p = A.open('/x/'); await wait(40); p.set('huge', { a: 1 }); p.set('path5V1', one); await wait(80); eq(inCloud('path5V1'), one, 'השאר נשמר'); eq(p.states.includes('error'), true, 'מדווח על תקלה'); });
+test('ענן לא זמין: לא מדווחים "נשמר", ומנסים שוב', async () => { const { A, c, inCloud } = await pair(); const p = A.open('/x/'); await wait(40); c.down = true; p.states.length = 0; p.set('path5V1', one); await wait(80); eq(p.states.includes('saved'), false, 'אין "נשמר"'); c.down = false; await wait(400); eq(inCloud('path5V1'), one, 'נשמר בניסיון חוזר'); });
+test('שעון לא מכוון (שנה אחורה) לא מוחק התקדמות', async () => { const { A, B } = await pair(-365 * 864e5); A.open('/x/').set('path5V1', one); await wait(80); later(); B.open('/x/'); await wait(80); later(); B.open('/x/').set('path5V1', two); await wait(80); later(); A.open('/x/'); await wait(80); eq(A.get('path5V1'), two, 'הגיע מהמכשיר עם השעון השגוי'); });
+test('ענן ריק לא מוחק את המכשיר', async () => { const { A, c, inCloud } = await pair(); A.open('/x/').set('path5V1', one); await wait(80); c.m.clear(); later(); A.open('/x/'); await wait(80); eq(A.get('path5V1'), one, 'במכשיר'); eq(inCloud('path5V1'), one, 'הועלה שוב'); });
+test('ניצוצות ומבחנים מתמזגים', async () => { const { A, B } = await pair(); A.online = B.online = false; const h = (g, d) => ({ kind: 'full', g, d });
+  A.open('/x/').set('playV1', { stars: 90, stickers: ['a'] }); A.ls.setItem('test5V1', J({ v: 1, hist: [h(80, '1.1')], run: null })); B.open('/x/').set('playV1', { stars: 40, stickers: ['b'] }); B.ls.setItem('test5V1', J({ v: 1, hist: [h(95, '2.1')], run: null })); A.online = B.online = true; later();
+  for (const d of [A, B, A]) { d.open('/x/'); await wait(80); later(); } eq(A.get('playV1').stars, 90, 'ניצוצות'); eq(A.get('playV1').stickers.sort(), ['a', 'b'], 'מדבקות'); eq(A.get('test5V1').hist.length, 2, 'ציונים'); });
+test('מצב רגוע: אין כתיבות מיותרות ואין טעינות חוזרות', async () => { const { A, c } = await pair(); A.open('/x/').set('path5V1', one); await wait(80); later(); const before = J([...c.m]); const p = A.open('/x/'); await wait(80); eq(J([...c.m]) === before, true, 'הענן לא השתנה'); eq(p.reloads, 0, 'אין טעינה מחדש'); reads = 0; A.open('/y/'); await wait(80); eq(reads, 0, 'מעבר מהיר בין דפים לא קורא שוב'); });
+(async () => { for (const [name, f] of T) { const b = fails; try { await f(); } catch (e) { fails++; console.log('  ✗ ' + String(e.stack).slice(0, 400)); } console.log((fails === b ? '✓ ' : '✗ ') + name); }
+  console.log('\n' + T.length + ' תרחישים · ' + n + ' בדיקות · ' + fails + ' כשלים'); process.exit(fails ? 1 : 0); })();
