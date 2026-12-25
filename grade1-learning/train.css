@@ -1,0 +1,30 @@
+/* TRAIN — ראו train.js */
+.tn{margin:4px 0 16px}
+.tn-strip{position:relative;direction:ltr;display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding:10px 8px 12px 0;scrollbar-width:none;border-bottom:5px solid #8a6d4b}
+.tn-strip::-webkit-scrollbar{display:none}
+.tn-strip>*{flex:none;box-sizing:border-box;font-family:inherit}
+.tn-eng{position:sticky;left:0;z-index:2;width:92px;height:88px;padding:0;border:0;border-radius:0 18px 18px 0;background:#FAF6EC;cursor:pointer}
+.tn-eng svg{display:block;overflow:visible;width:100%;height:auto}
+.tn-puff{animation:tnPuff 2.4s ease-in-out infinite}
+.tn-car{position:relative;width:62px;height:88px;padding:0;border:0;background:none;color:#1E4634;cursor:pointer}
+.tn-ani{position:absolute;inset:0 0 auto;font-size:40px;line-height:48px;text-align:center}
+.tn-box{position:absolute;inset:42px 0 8px;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 14px 14px;background:var(--c);border:3px solid #1E4634;font-size:20px;font-weight:800;line-height:1;overflow:hidden;white-space:nowrap}
+.tn-car::before,.tn-car::after{content:"";position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;background:#FFB627;border:3px solid #1E4634;z-index:1}
+.tn-car::before{left:8px}.tn-car::after{right:8px}
+.tn-car.c0{--c:#ffd9e6}.tn-car.c1{--c:#cfeaf5}.tn-car.c2{--c:#ffe9b0}.tn-car.c3{--c:#d3f1dc}.tn-car.c4{--c:#e4dcff}
+.tn-slot{width:62px;height:46px;margin-bottom:8px;border:3px dashed #b9c9b5;border-radius:8px 8px 14px 14px}
+.tn-slot.next{border-color:#d6336c;background:#fff}
+.tn-post{display:flex;align-items:flex-start;justify-content:center;width:48px;height:88px;padding:0;border:0;font-size:32px;line-height:44px;background:linear-gradient(#8a6d4b,#8a6d4b) center bottom/6px 44px no-repeat}
+.tn-post.far{opacity:.75}
+.tn-post.open{cursor:pointer}.tn-post.open span{animation:tnHop 1.6s ease-in-out infinite}
+.tn-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+.tn-gift{min-height:76px;border:3px solid #F59E0B;border-radius:20px;background:#FFF3D6;box-shadow:0 5px 0 #F59E0B;font-family:inherit;font-size:42px;line-height:1;cursor:pointer}
+.tn-gift:active{transform:translateY(4px);box-shadow:none}
+.tn button:focus-visible{outline:4px solid #1f6f8b;outline-offset:-4px}
+.tn .hop{animation:tnHop .6s ease}
+.tn-car.join{animation:tnJoin 1.1s .3s cubic-bezier(.2,.8,.3,1.1) backwards}
+.party .tn-car .tn-ani{animation:tnHop .7s ease-in-out infinite}.party .tn-car:nth-child(even) .tn-ani{animation-delay:.35s}
+@keyframes tnHop{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+@keyframes tnJoin{from{transform:translateX(260px)}}
+@keyframes tnPuff{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tn *{animation:none!important}}
