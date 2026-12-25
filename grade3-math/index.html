@@ -200,12 +200,19 @@ body { --c: #1D7A8C; }
 [dir=ltr] .mw{direction:ltr}
 [dir=ltr] .pa-node-n{-webkit-line-clamp:3}
 </style>
+<style id="g5-more-css">/* קישורים למבחן ולדפים, רק במפה */
+.g5-more{max-width:560px;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g5-more a{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 12px;border-radius:18px;border:2px solid var(--line);background:#fff;color:inherit;text-decoration:none;font-weight:800;line-height:1.2;box-shadow:0 4px 0 var(--line)}
+.g5-more i{font-style:normal;font-size:24px}
+body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
+</style>
 </head>
 <body>
 <div class="path-top"><a href="../" aria-label="חזרה לדף הבית">🏠</a><div id="langBox"></div></div>
+<div class="g5-more"><a href="test/"><i aria-hidden="true">📝</i><span data-en="Sample test">מבחן לדוגמה</span></a><a href="sheets/"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a></div>
 <div id="app"></div>
 <script src="../shared/tr.js?v=feb919e0"></script>
-<script>if(window.TR&&TR.en){document.title="Math path, grade 3";document.querySelector(".path-top a").setAttribute("aria-label","Back to the home page");}</script>
+<script>if(window.TR&&TR.en){document.title="Math path, grade 3";document.querySelector(".path-top a").setAttribute("aria-label","Back to the home page");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
 <script src="../grade6-path/gen-fr.js?v=ae0d44e2"></script>
 <script src="../grade5-math/gen-num.js?v=e55a7631"></script>
 <script src="../grade5-math/gen-geo.js?v=e981ecf1"></script>
@@ -217,7 +224,8 @@ body { --c: #1D7A8C; }
 <script src="../shared/path.js?v=614cfa3b"></script>
 <script src="course.js?v=ed37cfb1"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-sound="off"></script>
-<script>PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path3V1" });</script>
-<script id="lang-init" src="lang-init.js?v=f0788cda"></script>
+<script>(function(){var A=PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path3V1" }),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
+/* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
+<script id="lang-init" src="lang-init.js?v=a33fec74"></script>
 </body>
 </html>

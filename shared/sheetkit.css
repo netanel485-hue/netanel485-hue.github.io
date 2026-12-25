@@ -42,3 +42,8 @@
 .mc .viz svg{max-height:27mm}.mc .items{gap:2.5mm 8mm;grid-auto-rows:auto;align-content:space-between}
 .page.tight{font-size:11.5pt;line-height:1.35}.tight .viz svg{max-height:30mm}.tight .mc .viz svg{max-height:22mm}.tight .items{gap:2mm 8mm}
 .page.tight2{font-size:11pt;line-height:1.3}.tight2 .viz svg{max-height:27mm}.tight2 .mc .viz svg{max-height:19mm}
+.page.tight3 .viz svg{max-height:22mm}
+/* young grades: bigger print and bigger squares */
+.big .page{font-size:15pt}.big .page h3{font-size:14pt}.big .page.tight{font-size:13.5pt}.big .page.tight2{font-size:12.5pt}.big .sq{transform:scale(1.4);transform-origin:0 0}.big .items{gap:5mm 8mm}.big .op{gap:2mm 8mm}.big .keypage{font-size:12pt}
+/* a page without squared paper spreads its rows over the whole page */
+.bd:not(:has(.wk)) .row{flex-grow:1}.page .m{white-space:nowrap}
