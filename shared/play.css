@@ -75,3 +75,6 @@
 @media (prefers-reduced-motion:reduce){#pl-root *,.pl-modal,.pl-card,.pl-gift,.pl-prize,.pl-big,#homeMascot.pl-home svg,.pl-nz *{animation:none!important;transition:none!important}}
 #pl-space{height:84px}.pl-nohud-space#pl-space{height:60px}
 @media print{#pl-root,.pl-modal,.pl-conf,#pl-space{display:none!important}}
+
+/* 25/12/2026: הבועה של ניצוץ כיסתה את כפתור "ממשיכים" ובלעה את הלחיצה */
+#pl-root .pl-bub{pointer-events:none}

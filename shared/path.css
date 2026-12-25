@@ -202,3 +202,7 @@
 .pa-try .pa-learn-n{margin-bottom:8px}
 .pa-try-b{display:flex;gap:10px;margin-top:12px}
 .pa-try .mw-check{min-height:52px;font-size:19px}
+
+/* 25/12/2026: מקום לניצוץ ולסרגל שבתחתית, כדי שלא יסתירו כפתורים */
+.pa{padding-bottom:130px}
+.pa-fb .pa-btn{scroll-margin-bottom:130px}
