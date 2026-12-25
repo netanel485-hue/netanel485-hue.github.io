@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="en/ui.js?v=255074cc"></script>
+<script src="en/ui.js?v=6731e9ed"></script>
 <link rel="stylesheet" href="../shared/lang.css?v=736800f4"><script src="../shared/lang.js?v=95f654bd" data-key="g6lang"></script>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
@@ -638,15 +638,23 @@ body:not(.g6-enddetail) #hubEnd #hubEndTips+div{display:none}
 #hubExtra .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#B85A0A}
 </style>
 <style id="hub-frac-css">
-/* HUB-PATH — כרטיס למסלול החשבון (24/12/2026). להסרה: למחוק את הבלוק הזה, את a#hubMathPath ואת a#mathPathLink. */
-#hubMathPath,#mathPathLink{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
+/* HUB-RECS — אתגרים ושיאים (grade6-path/records.js) בראש דף הבית, 25/12/2026. להסרה: הבלוק הזה, div#hubRecs ו-script#hub-recs-js. */
+#hubRecs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px;padding:14px;border-radius:22px;background:#221B44;color:#fff}
+#hubRecs h2{grid-column:1/-1;margin:0;font-size:19px;font-weight:900}
+#hubRecs a{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:64px;padding:8px 14px;border-radius:16px;background:#3A3163;color:#fff;text-decoration:none}
+#hubRecs b{font-size:18px;font-weight:800}
+#hubRecs small{grid-row:2;font-size:13.5px;color:#DAD5F0}
+#hubRecs i{grid-row:1/3;grid-column:2;font-style:normal;font-size:28px;font-weight:900;color:#FFC24B}
+#hubRecs a:focus-visible{outline:3px solid #FFC24B;outline-offset:2px}
+/* HUB-PATH — כרטיס למסלול החשבון (24/12/2026). להסרה: למחוק את הבלוק הזה, ואת a#mathPathLink. */
+#mathPathLink{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
   background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #7C3AED;box-shadow:0 5px 0 #7C3AED;transition:transform .08s ease,box-shadow .08s ease}
-#hubMathPath:active,#mathPathLink:active{transform:translateY(4px);box-shadow:0 1px 0 #7C3AED}
-#hubMathPath:focus-visible,#mathPathLink:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}
-#hubMathPath .hx-em,#mathPathLink .hx-em{font-size:32px;line-height:1}
-#hubMathPath b,#mathPathLink b{display:block;font-size:18px;font-weight:800}
-#hubMathPath small,#mathPathLink small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubMathPath .hx-ar,#mathPathLink .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#6D28D9}
+#mathPathLink:active{transform:translateY(4px);box-shadow:0 1px 0 #7C3AED}
+#mathPathLink:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}
+#mathPathLink .hx-em{font-size:32px;line-height:1}
+#mathPathLink b{display:block;font-size:18px;font-weight:800}
+#mathPathLink small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
+#mathPathLink .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#6D28D9}
 #mathPathLink{margin:10px 0 12px}
 /* HUB-HEBPATH — כרטיס למסלול העברית (24/12/2026), רק בעמוד המקצוע עברית. להסרה: למחוק את הבלוק הזה ואת a#hebPathLink. */
 #hebPathLink{display:none;align-items:center;gap:12px;margin:10px 0 0;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
@@ -776,9 +784,10 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <h1>מרכז הלמידה — כיתה ו׳</h1>
     <p>כל המקצועות, לפי ספרי הלימוד של בית הספר · אימונים, מבחנים והכנה כוללת</p>
   </div>
+  <div id="hubRecs"><h2>🏆 אתגרים ושיאים</h2>
+    <a href="../grade6-path/" data-k="rec6V1"><b>חשבון</b><small>מדד מוכנות</small><i>0</i></a><a href="../grade6-hebrew/" data-k="rec6hV1"><b>עברית</b><small>מדד מוכנות</small><i>0</i></a></div>
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
-<a id="hubMathPath" href="../grade6-path/"><span class="hx-em" aria-hidden="true">🗺️</span><span><b>מסלול החשבון — מתקדמים תחנה אחרי תחנה</b><small>25 תחנות: שברים, עשרוניים, אחוזים ויחס · כלים לגרור וללחוץ</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubFrac" href="../math-test-fractions/"><span class="hx-em" aria-hidden="true">🍕</span><span><b>מבחן בשברים — הכנה למבחן הקרוב</b><small>חיבור, חיסור, כפל וחילוק · שאלות סגורות, מילוליות ופתוחות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubSheets" href="../review-sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בשברים — להדפסה</b><small>להורים · 8 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../math-test-prep/"><span class="hx-em" aria-hidden="true">📐</span><span><b>חזרה למבחן הקודם</b><small>גאומטריה וחישוב · מסלול השבוע</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
@@ -5227,5 +5236,6 @@ try{(function(){
 })();
 </script>
 <script id="hub-lang-init">if(window.LH){LH.init({"vocab":{"hal_weekly":"vocab/hal_weekly.json?v=fd4ea655","halacha":"vocab/halacha.json?v=99904bee","history":"vocab/history.json?v=2c0ef476","math":"vocab/math.json?v=fa38263a","mishna":"vocab/mishna.json?v=7a1996c1","navi":"vocab/navi.json?v=8910175d","science":"vocab/science.json?v=25c14fa7","tefilla":"vocab/tefilla.json?v=962b8b4f","torah":"vocab/torah.json?v=39e5cbba","torah2":"vocab/torah2.json?v=d00019e8"},"data":{"science":{"he":"data/data_science.json?v=8f2ea568","en":"data/en/data_science.json?v=d3608f45"},"history":{"he":"data/data_history.json?v=7908bfc2","en":"data/en/data_history.json?v=d49b735c"},"torah":{"he":"data/data_torah.json?v=ff9e96e5","en":"data/en/data_torah.json?v=f2e8eb5a"},"torah2":{"he":"data/data_torah2.json?v=0acc5914","en":"data/en/data_torah2.json?v=f5170a92"},"navi":{"he":"data/data_navi.json?v=311ad4a8","en":"data/en/data_navi.json?v=9b6cd5c6"},"mishna":{"he":"data/data_mishna.json?v=e825aab6","en":"data/en/data_mishna.json?v=3aba9b64"},"halacha":{"he":"data/data_halacha.json?v=23de3717","en":"data/en/data_halacha.json?v=4cad2d2b"},"hal_weekly":{"he":"data/data_hal_weekly.json?v=975caccd","en":"data/en/data_hal_weekly.json?v=0da8ab64"},"tefilla":{"he":"data/data_tefilla.json?v=612acbb9","en":"data/en/data_tefilla.json?v=56781360"}},"gloss":{"history":"gloss/history.json?v=715767bb","math":"gloss/math.json?v=e1acf500","science":"gloss/science.json?v=6b0efd77"}});[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>
+<script id="hub-recs-js">(function(){function f(){document.querySelectorAll('#hubRecs a').forEach(function(a){try{a.querySelector('i').textContent=(JSON.parse(localStorage.getItem(a.dataset.k))||{}).ready||0;}catch(e){}});}f();addEventListener('pageshow',f);addEventListener('focus',f);})();</script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <script src="../shared/grades.js?v=0f2f0bda" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>מסלול החשבון — כיתה ד׳</title>
+<title>בונים עיר — חשבון לכיתה ד׳</title>
 <style>
 /* DESIGN-TOKENS-START */
 /* ==========================================================================
@@ -200,14 +200,15 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <div class="g5-more"><a href="../grade4-math-test/"><i aria-hidden="true">📝</i><span data-en="Test prep">הכנה למבחן</span></a><a href="../grade4-math-test/sheets/"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a></div>
 <div id="app"></div>
 <script src="../shared/tr.js?v=feb919e0"></script>
-<script>if(window.TR&&TR.en){document.title="Math path, grade 4";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
+<script>if(window.TR&&TR.en){document.title="Build a city: math, grade 4";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
 <script src="../grade4-math-test/gen.js?v=8c0489b5"></script>
 <script src="../shared/mathwidgets.js?v=6154a93f"></script>
 <script src="../shared/path.js?v=efe103df"></script>
 <link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=27b19771"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer></script>
-<script>PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 4), 4), root: document.getElementById("app"), storeKey: "path4V1" });</script>
+<script>window.PATH4=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 4), 4), root: document.getElementById("app"), storeKey: "path4V1" });</script>
+<link id="city-css" rel="stylesheet" href="city.css?v=0f027252"><script id="city-js" src="city.js?v=e57c7038"></script>
 <script id="lang-init" src="lang-init.js?v=c359f059"></script>
 <script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
 </body>

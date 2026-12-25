@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="../shared/grades.js?v=0f2f0bda" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="en/ui.js?v=6b58e3c2"></script>
+<script src="en/ui.js?v=0c3d4544"></script>
 <link rel="stylesheet" href="../shared/lang.css?v=736800f4"><script src="../shared/lang.js?v=95f654bd" data-key="g4lang"></script>
 <!-- הקראה: Google TTS דוחה בקשות עם Referer של צד שלישי; בלי השורה הזאת ההקראה נכשלת -->
 <meta name="referrer" content="no-referrer">
@@ -721,6 +721,12 @@ body[data-subj="english"] :is(#hubQuiz,#hubEnd){--c:var(--fun-english)}
 body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #kcMore{display:block;margin:14px auto 4px;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
 </style>
+<style id="hub-city-css">
+/* הכניסה למשחק העיר, מעל רשימת המקצועות (25/12/2026). להסרה: למחוק את הבלוק הזה */
+#hubHome #hubMathPath{margin:4px 0 18px;padding:16px;background:#1F5F7A;color:#fff;border-color:#1F5F7A;box-shadow:0 5px 0 #123E51}
+#hubHome #hubMathPath .hx-em{font-size:44px}#hubHome #hubMathPath b{font-size:22px}
+#hubHome #hubMathPath small{color:#fff;font-size:15px}#hubHome #hubMathPath .hx-ar{color:#fff}
+</style>
 <style id="hub-g4test-css">
 /* HUB-G4TEST — קישורים להכנה למבחן בחשבון ולמחולל הדפים (20/12/2026). להסרה: למחוק את הבלוק הזה, את a#hubMathTest ואת a#hubMathSheets. */
 #hubMathPath,#hubMathTest,#hubMathSheets{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
@@ -754,8 +760,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <p>כל המקצועות, לפי ספרי הלימוד של בית הספר · אימונים, מבחנים והכנה כוללת</p>
   </div>
   <div id="hubHomeTop"></div>
+<a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🏙️</span><span><b>בונים עיר</b><small>משחק החשבון: כל נושא מוסיף לעיר שכונה או מגרש</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div id="hubGrid" class="h-grid"></div>
-<a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🗺️</span><span><b>מסלול החשבון — מתקדמים תחנה אחרי תחנה</b><small>14 תחנות · תרגול שמתאים את עצמו · כלים לגרור וללחוץ</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubMathTest" href="../grade4-math-test/"><span class="hx-em" aria-hidden="true">🔢</span><span><b>מבחן בחשבון וגאומטריה — הכנה למבחן</b><small>מספרים עד מיליון · שטח והיקף · שיעורים, אימון ומבחן</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubMathSheets" href="../grade4-math-test/sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בחשבון — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../grade4-mivdak/"><span class="hx-em" aria-hidden="true">📝</span><span><b>חזרה למבדק</b><small>מבדק תחילת שנה · 250 שאלות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>

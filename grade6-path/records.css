@@ -1,0 +1,59 @@
+/* אתגרים ושיאים, כיתה ו׳ (records.js). כל המחלקות מתחילות ב-rc-. */
+#recNav{display:flex;gap:4px;max-width:536px;margin:10px auto 0;padding:4px;border-radius:16px;background:#E9E6F2;width:calc(100% - 24px)}
+#recNav button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;font:inherit;font-weight:800;color:#4A4563;cursor:pointer;padding:4px 6px}
+#recNav button[aria-pressed=true]{background:#fff;color:#221B44;box-shadow:0 1px 4px rgba(34,27,68,.2)}
+body:not([data-rec=map]) #app[data-sid=""],body[data-rec=run] :is(#app,.path-top,.g5-more,#recNav,#pl-root),body[data-rec=end] :is(#app,.g5-more,#recNav),body[data-rec=map] #rec,
+body:not([data-rec=run]):has(#app[data-sid]:not([data-sid=""])) :is(#rec,#recNav){display:none!important}
+#rec{padding-top:10px}
+#rec h1,#rec p{margin:0}
+.rc-hero{background:#221B44;color:#fff;border-radius:24px;padding:18px 16px}
+.rc-hero-r{display:flex;align-items:center;gap:16px}
+.rc-hero svg{width:116px;flex:0 0 116px}
+.rc-hero circle{fill:none;stroke:#443B70;stroke-width:11}
+.rc-hero .rc-on{stroke:#FFC24B;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px}
+.rc-hero text{fill:#fff;font-size:36px;font-weight:900;text-anchor:middle;direction:ltr}
+.rc-hero h1{font-size:16px;font-weight:700;color:#CFC8EC}
+.rc-word{font-size:23px;font-weight:900;line-height:1.2}
+.rc-hero details{font-size:14px;color:#DAD5F0}
+.rc-hero summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.rc-hero details p{margin:0 0 6px!important;line-height:1.45}
+#rec .rc-sub{margin:12px 0 8px;font-size:15px;font-weight:700;color:#CFC8EC}
+#rec .rc-go{background:#FFC24B;color:#221B44;border:0;text-decoration:none;font-weight:900;text-align:center;line-height:1.2}
+#rec .rc-h{font-size:18px;font-weight:900;margin:20px 2px 8px}
+.rc-chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc-ch{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:20px;border:2px solid var(--pa-border);background:#fff;text-align:start;cursor:pointer}
+.rc-ch>b{font-size:19px;font-weight:900}
+.rc-ch-i{font-size:24px;line-height:1.2}
+.rc-ch small{font-size:14px;line-height:1.35;color:var(--pa-soft);flex:1}
+.rc-best{margin-top:8px;padding:3px 10px;border-radius:99px;background:#221B44;color:#fff;font-size:14px;font-weight:700}
+.rc-best b{color:#FFC24B;font-size:16px;font-weight:900}
+.rc-list{display:grid;gap:8px}
+.rc-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:16px;border:2px solid var(--pa-border);background:#fff;text-align:start;cursor:pointer;width:100%}
+.rc-row:active,.rc-ch:active{transform:translateY(2px)}
+.rc-e{font-size:24px;width:30px;text-align:center}
+.rc-t{flex:1;min-width:0;display:grid;gap:6px}
+.rc-t b{font-size:16px;font-weight:800;line-height:1.25}
+.rc-row>b{font-size:17px;font-weight:900;min-width:28px;text-align:center}
+.rc-bar{display:block;height:7px;border-radius:9px;background:#E9E6F2;overflow:hidden}
+.rc-bar i{display:block;height:100%;border-radius:9px;background:var(--pa-accent)}
+.rc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:8px 10px;border-radius:18px;background:#221B44;color:#fff}
+#rec .rc-top .pa-icon{background:#3A3163;color:#fff;border-color:transparent;box-shadow:none}
+.rc-clock{font-size:25px;font-weight:900;font-variant-numeric:tabular-nums;min-width:58px}
+.rc-clock.is-low{color:#FF9C8A}
+.rc-flame{font-size:18px}
+.rc-hearts{font-size:15px;white-space:nowrap}
+.rc-n{margin-inline-start:auto;text-align:center;line-height:1.1}
+#rec .rc-n>b{display:block;font-size:25px;font-weight:900}
+.rc-n small{font-size:13px;color:#CFC8EC}
+.rc-n.is-rec b,.rc-n.is-rec small{color:#FFC24B}
+.rc-end{text-align:center;padding-top:10px}
+.rc-end h1{font-size:25px;font-weight:900}
+.rc-end-k{font-weight:700;color:var(--pa-soft)}
+.rc-end .rc-big{font-size:92px;font-weight:900;line-height:1.05;color:var(--pa-accent)}
+#rec .rc-end-l{font-weight:800;margin-bottom:6px}
+.rc-tries{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:18px 0 4px;direction:ltr}
+.rc-tries span{display:grid;gap:3px;width:28px;font-size:14px}
+.rc-tries i{display:block;border-radius:6px 6px 0 0;background:#CFC8EC}
+.rc-tries .is-now i{background:var(--pa-accent)}
+/* השביל במפה: הכלל הכללי .pa svg{height:auto} מותח אותו מעבר לתחנות */
+#app .pa-map>.pa-trail{height:100%!important}
