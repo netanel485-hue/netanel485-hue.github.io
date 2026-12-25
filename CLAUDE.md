@@ -8,11 +8,12 @@
 | א׳ | `grade1-learning/` | `flow.js` (דף הבית והסדר), `train.js` (הרכבת שגדלה), `hands*.js` (פעילויות) |
 | ב׳ | `grade2-math/` | `gen2.js` (נושאים ושאלות), `journey.js` (המסע עם השועל), המנוע בתוך `index.html` |
 | ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js`. ג׳: גם `milestones.js` (אבני הדרך) |
+| ה׳: הלוח | `grade5-math/` | `cases.js` (תיקי חקירה במקום המפה), `mysteries.js` (תעלומות וחוקים) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/` (`city.js`: בונים עיר), `grade6-path/` (`records.js`: אתגרים, שיאים ומדד מוכנות, גם לעברית), `grade6-hebrew/` על `shared/path.js` |
 
-אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `app.js` מסכים בשלושה עולמות לפי גיל. דפדפן: `english/test/e2e-phone.cjs`.
+אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `app.js` מסכים בשלושה עולמות לפי גיל. כפתור "כיתות" מצויר ב-`app.js`. דפדפן: `english/test/e2e-phone.cjs`.
 
-משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים.
+משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
 
 ## כללים
 - שינוי בקובץ JS או CSS: לעדכן את `?v=` (8 תווים ראשונים של sha1) בכל דף שטוען אותו, ולהעלות את `site-N` ב-`sw.js`. קובץ חדש נכנס גם ל-`PAGES` שם. `cloud.js`: `python3 tools/version_cloud.py`.
