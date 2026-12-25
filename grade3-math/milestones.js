@@ -1,4 +1,4 @@
-/* אבני דרך במפה של כיתה ג׳ (25/12/2026). נטען אחרי shared/path.js ו-course.js, ולא משנה אותם.
+/* אבני דרך במפה של כיתה ג׳ (25/12/2026). לילדים הן מוצגות כפסגות הר, ובקוד הן נקראות "אבן". נטען אחרי shared/path.js ו-course.js, ולא משנה אותם.
    · אבן בסוף כל פרק (פרק = תחנה עם chap ב-course.js). שום דבר לא ננעל: אפשר לנסות כל אבן מתי שרוצים.
    · באבן: 6 שאלות מעורבות מכל תחנות הפרק. 5 נכונות בניסיון ראשון מניפות את הדגל.
    · כשכל תחנות הפרק הושלמו, "ממשיכים" מוביל לאבן פעם אחת. מי שניסה ולא עבר ממשיך הלאה, והאבן מחכה.
@@ -66,12 +66,14 @@
     function calm() { return W.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
     function stoneSVG(c, up) {
-      return '<svg viewBox="0 0 150 118" aria-hidden="true"><ellipse cx="75" cy="108" rx="60" ry="8" fill="#22304A" opacity=".12"/>' +
-        (up ? '<g class="ms-flag"><path d="M104 46V4" stroke="#6B4A2B" stroke-width="5" stroke-linecap="round"/><path class="ms-cloth" d="M106 5 Q122 0 143 10 Q128 18 141 29 Q122 24 106 31z" fill="#D9482B" stroke="#8E2A16" stroke-width="2.5" stroke-linejoin="round"/></g>' : '') +
-        '<path class="ms-rock" d="M33 107 Q27 74 36 46 Q43 21 70 20 Q101 17 110 44 Q121 76 116 107z"/>' +
-        '<path class="ms-lit" d="M40 100 Q35 74 43 50 Q49 31 68 28 Q50 40 49 66 Q48 86 52 101z"/>' +
-        '<path class="ms-crack" d="M104 60l-8 8 5 9M61 105l5-9-4-6"/>' +
-        '<path d="M22 108q2-13 7-15 0 8 4 15zM112 108q5-12 11-14-1 8 4 14z" fill="#5E9A54"/></svg><b class="ms-e">' + chs[c].emoji + '</b>';
+      /* הר צבעוני ולא אבן זקופה: האבן הראשונה נראתה כמו מצבה */
+      return '<svg viewBox="0 0 150 118" aria-hidden="true"><circle class="ms-sun" cx="122" cy="30" r="13"/>' +
+        '<path class="ms-back" d="M62 108L104 46Q108 41 112 46L149 108z"/>' +
+        (up ? '<g class="ms-flag"><path d="M62 24V-14" stroke="#6B4A2B" stroke-width="4.5" stroke-linecap="round"/><path class="ms-cloth" d="M64-14Q79-19 98-9Q84-2 96 9Q79 4 64 11z" fill="#E5482B" stroke="#8E2A16" stroke-width="2.5" stroke-linejoin="round"/></g>' : '') +
+        '<path class="ms-hill" d="M3 108L55 24Q62 14 69 24L123 108z"/>' +
+        '<path class="ms-snow" d="M37 53L55 24Q62 14 69 24L88 53L77 47L69 57L61 47L51 57z"/>' +
+        '<path d="M0 110Q20 96 44 104T92 103T150 110Q76 120 0 110z" fill="#7CC36A"/>' +
+        '<g fill="#fff"><circle cx="17" cy="107" r="3"/><circle cx="133" cy="107" r="3"/></g><g fill="#FF8FB1"><circle cx="28" cy="109" r="3"/><circle cx="121" cy="109" r="3"/></g></svg><b class="ms-e">' + chs[c].emoji + '</b>';
     }
 
     /* ---------- המפה: מפנים מקום בסוף כל פרק ומניחים אבן ---------- */
@@ -93,7 +95,7 @@
           n === all ? tr('מוכנים? ' + ASK + ' שאלות', 'Ready? ' + ASK + ' questions') : tr(n + ' מתוך ' + all + ' תחנות', n + ' of ' + all + ' stations');
         if (up) flags++;
         map.insertAdjacentHTML('beforeend', '<button type="button" class="ms-stone' + (up ? ' is-up' : n === all ? ' is-ready' : '') + (to === c ? ' is-cur' : '') + (raise === c ? ' is-new' : '') +
-          '" data-ms="' + c + '" style="top:' + y + 'px">' + '<span class="ms-pic">' + stoneSVG(c, up) + '</span><span class="ms-n">' + tr('אבן דרך', 'Milestone') + '</span><small>' + sub + '</small></button>');
+          '" data-ms="' + c + '" style="top:' + y + 'px">' + '<span class="ms-pic">' + stoneSVG(c, up) + '</span><span class="ms-n">' + tr('הפסגה', 'The peak') + '</span><small>' + sub + '</small></button>');
         if (up) { var j = app.querySelector('.pa-jump[data-i="' + ch.at[0] + '"]'); if (j) j.insertAdjacentHTML('beforeend', ' <span class="ms-chip" role="img" aria-label="' + tr('עם דגל', 'with a flag') + '">🚩</span>'); }
       });
       var H = map.offsetHeight + chs.length * STONE, svg = map.querySelector('.pa-trail');
@@ -103,7 +105,7 @@
         var cur = map.querySelector('.pa-node.is-cur'), nx = app.querySelector('.pa-next'), b = nx.querySelector('.pa-btn');
         if (cur) cur.classList.remove('is-cur');
         nx.querySelector('.pa-next-e').textContent = chs[to].emoji;
-        nx.querySelector('small').textContent = tr('הגעתם לאבן דרך!', 'You reached a milestone!');
+        nx.querySelector('small').textContent = tr('הגעתם לפסגה!', 'You reached the peak!');
         nx.querySelector('b').textContent = chs[to].name;
         b.removeAttribute('data-act'); b.setAttribute('data-ms', to);
       }
@@ -118,7 +120,7 @@
       if (!box || !at || box.querySelector('[data-ms]')) return;
       var c = nextStone(path.state(), load(), chs); if (c < 0 || chs[c].ids.indexOf(at.s.id) < 0) return;
       box.querySelectorAll('.pa-primary').forEach(function (b) { b.classList.remove('pa-primary'); b.classList.add('pa-ghost'); });
-      box.insertAdjacentHTML('afterbegin', '<button type="button" class="pa-btn pa-primary" data-ms="' + c + '">' + tr('🚩 לאבן הדרך של הפרק', '🚩 To the chapter milestone') + '</button>');
+      box.insertAdjacentHTML('afterbegin', '<button type="button" class="pa-btn pa-primary" data-ms="' + c + '">' + tr('🚩 לפסגה של הפרק', '🚩 To the chapter peak') + '</button>');
       box.firstChild.focus({ preventScroll: true });
     }
 
@@ -157,14 +159,14 @@
     function dress() {
       if (!run) return;
       var t = run.el.querySelector('.pa-bar-t'), end = run.el.querySelector('.pa-end'), c = run.c;
-      if (t) t.textContent = tr('🚩 אבן דרך', '🚩 Milestone');
+      if (t) t.textContent = tr('🚩 הפסגה', '🚩 The peak');
       if (!end || !run.before) return;
       var ok = !!end.querySelector('[data-act="map"]') && !end.querySelector('[data-act="challenge"]'), weak = settle(), stars = end.querySelector('.pa-stars');
       if (stars) stars.remove();
       if (ok) {
         if (!run.had) raise = c;
         end.querySelector('.pa-end-i').innerHTML = '<span class="ms-pic ms-big is-up' + (calm() ? '' : ' is-new') + '">' + stoneSVG(c, true) + '</span>';
-        end.querySelector('h2').textContent = run.had ? tr('שוב הצלחתם!', 'You did it again!') : tr('הדגל שלכם על אבן הדרך!', 'Your flag is on the milestone!');
+        end.querySelector('h2').textContent = run.had ? tr('שוב הצלחתם!', 'You did it again!') : tr('הדגל שלכם על הפסגה!', 'Your flag is on the peak!');
       } else {
         end.querySelector('.pa-end-i').innerHTML = '<span class="ms-pic ms-big">' + stoneSVG(c, passed(run.path.state(), c)) + '</span>';
         var acts = end.querySelector('.pa-actions'), m = acts.querySelector('[data-act="station"]'); if (m) m.textContent = tr('למפה', 'To the map');
