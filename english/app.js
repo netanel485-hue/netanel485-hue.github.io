@@ -50,7 +50,7 @@
   function home() {
     hush(); V = null; var today = R.day(), c = R.current(S), L = R.levelNow(S); if (!sel) sel = L;
     var u = c >= 0 ? U[c] : null, d = R.due(S, today).length, x = u ? R.unitOf(S, u) : null, h;
-    h = '<header class="top"><a class="ib" href="../" aria-label="חזרה לדף הבית">🏠</a><h1>אנגלית<small>כיתה ' + GN[G] + '</small></h1></header>';
+    h = '<header class="top"><a class="ib grades-btn" href="../" aria-label="כיתות: חזרה לבחירת כיתה"><span aria-hidden="true">🏫</span><b>כיתות</b></a><h1>אנגלית<small>כיתה ' + GN[G] + '</small></h1></header>';
     if (mute()) h += '<p class="warn">🔇 לא נמצא קול באנגלית במכשיר הזה. המילים יופיעו כתובות, ואפשר להקריא אותן במקומו.</p>';
     if (u) h += '<section class="card nextc"><span class="em" aria-hidden="true">' + u.e + '</span><b>' + esc(u.n) + '</b><small>' + STEP[Math.min(2, x.s)] + '</small><div class="steps" role="img" aria-label="שלב ' + (Math.min(2, x.s) + 1) + ' מתוך 3">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < x.s ? 'on' : '') + '"></i>'; }).join('') + '</div><button type="button" class="btn" data-a="go" data-i="' + c + '">▶ ' + (Object.keys(S.w).length ? 'ממשיכים' : 'מתחילים') + '</button></section>';
     else h += '<section class="card ctr"><div class="big">🏆</div><h2>סיימתם את כל המסלול!</h2></section>';

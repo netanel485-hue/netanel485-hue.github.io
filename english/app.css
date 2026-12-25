@@ -22,6 +22,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .nextc b{font-size:21px;line-height:1.2}.nextc small{color:var(--soft);font-size:15px}.nextc .btn{grid-column:1/-1}
 .steps{display:flex;gap:6px;margin-top:10px;grid-column:1/-1}
 .steps i{flex:1;height:8px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--c)}
+/* אותו מראה כמו shared/grades.js. הכותרת כאן נבנית מחדש בכל מסך, ולכן הכפתור מצויר ב-app.js */
+.ib.grades-btn{flex-direction:column;gap:2px;min-width:54px;height:50px;padding:3px 7px;line-height:1}.ib.grades-btn b{font-size:13px;line-height:1.1;font-weight:800;color:#1E4634}
 /* הרמות */
 .lv{display:flex;gap:6px;margin:14px 0 4px;justify-content:space-between}
 .lv button{flex:1;min-height:48px;min-width:0;padding:2px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:17px;position:relative}
