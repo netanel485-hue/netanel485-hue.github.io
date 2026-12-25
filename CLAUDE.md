@@ -11,7 +11,7 @@
 | ה׳: הלוח | `grade5-math/` | `cases.js` (תיקי חקירה במקום המפה), `mysteries.js` (תעלומות וחוקים) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/` (`city.js`: בונים עיר), `grade6-path/` (`records.js`: אתגרים, שיאים ומדד מוכנות, גם לעברית), `grade6-hebrew/` על `shared/path.js` |
 
-אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `app.js` מסכים בשלושה עולמות לפי גיל. כפתור "כיתות" מצויר ב-`app.js`. דפדפן: `english/test/e2e-phone.cjs`.
+אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `speak.js` בדיקת הגייה (קול יוצא מהמכשיר רק באישור הורה), `app.js` מסכים בשלושה עולמות לפי גיל. כפתור "כיתות" מצויר ב-`app.js`. דפדפן: `english/test/e2e-phone.cjs`.
 
 משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
 

@@ -109,6 +109,13 @@
   function sentPic(s) { var p = cut(s); return choice({ t: 'hs', say: p[0], he: p[1], ask: 'שומעים ובוחרים', big: 'ear', optKind: 'pic' }, p[2], [p[3], p[4]]); }
   function firstSound(s) { var p = cut(s).map(pw); return choice({ t: 'fs', say: p[0].en, he: '', ask: 'מה מתחיל באותו צליל?', big: 'pic', pic: p[0].e, optKind: 'picvoice', first: p[0].en + ' · ' + p[1].en, names: p.slice(1) }, p[1].e, [p[2].e, p[3].e]); }
   function pair(s) { var p = cut(s).map(function (x) { var i = x.indexOf(' '); return { en: x.slice(0, i), he: x.slice(i + 1) }; }), k = R(2); return choice({ t: 'mp', say: p[k].en, he: p[k].he, ask: 'מקשיבים טוב: איזו מילה?', big: 'ear', optKind: 'en', subs: p }, p[k].en, [p[1 - k].en]); }
+  /* אומרים בקול מילה מתוך זוג דומה: אם שמעו את השנייה, אומרים את זה לילד */
+  function sayPair(s) { var p = cut(s).map(function (x) { return x.split(' ')[0]; }), k = R(2); return { kind: 'say', t: 'say', say: p[k], other: p[1 - k] }; }
+  /* תרגול דיבור קצר לפי בקשה: מילים מהיחידה, ואחריהן משפטים (לקטנים קצרים) */
+  function talk(u) {
+    var w = take(u.w, 3).map(function (x) { return { kind: 'say', t: 'say', say: x.en, e: x.e, he: x.he }; }), src = u.L <= 2 ? u.h : u.s;
+    return w.concat(take(src || [], 2).map(function (s) { var p = cut(s); return { kind: 'say', t: 'say', say: p[0], he: p[1], e: u.L <= 2 ? p[2] : '' }; }));
+  }
   function gap(s) { var p = cut(s); return choice({ t: 'gp', say: p[0].replace('___', p[1]), quiet: 1, ask: 'משלימים את המשפט', big: 'line', line: p[0], optKind: 'en', why: p[3] }, p[1], p[2].split(',')); }
   function order(s) { var p = cut(s), end = p[0].slice(-1); return { t: 'or', kind: 'tiles', say: p[0], quiet: 1, he: p[1], ask: 'מסדרים את המשפט', big: 'he', sub: p[1], ans: p[0].slice(0, -1).split(' '), join: ' ', end: end, extra: [] }; }
   function chat(s, i, n) { var p = cut(s); return choice({ t: 'dl', say: p[0], he: p[1], ask: 'מה עונים?', big: 'chat', turn: i, turns: n, reply: p[2], replyHe: p[3], optKind: 'en' }, p[2], [p[4], p[5]]); }
@@ -141,7 +148,7 @@
       return out;
     }
     if (L <= 2) return take(u.w, 3).map(function (w) { return Q(w, 1); }).concat(u.h.map(sentPic), u.p ? shuffle(u.p).map(firstSound) : [], [{ kind: 'say', t: 'say', say: cut(u.h[0])[0] }]);
-    if (L === 3) return take(u.w, 4).map(function (w) { return Q(w, 2); }).concat(shuffle(u.m).slice(0, 3).map(pair), clean([letter(u)]), take(u.s, 3).map(order), [{ kind: 'say', t: 'say', say: cut(u.s[0])[0] }]);
+    if (L === 3) return take(u.w, 4).map(function (w) { return Q(w, 2); }).concat(shuffle(u.m).slice(0, 3).map(pair), clean([letter(u)]), take(u.s, 3).map(order), take(u.m, 1).map(sayPair), [{ kind: 'say', t: 'say', say: cut(u.s[0])[0] }]);
     return take(u.w, 2).map(function (w) { return Q(w, 2); }).concat(u.g.slice(4).map(gap), u.s.slice(1, 3).map(order), u.d.map(function (d, i) { return chat(d, i, u.d.length); }), u.r.q.map(function (q, i) { return read(u.r, q, i); }), [{ kind: 'say', t: 'say', say: cut(u.d[0])[2] }]);
   }
   /* שאלות בלי לימוד לפניהן: בדיקת רמה, "כבר יודעים?" ומבחן קפיצה */
@@ -161,6 +168,6 @@
   function band(g) { return g <= 2 ? 'a' : g <= 4 ? 'b' : 'c'; }
 
   var api = { day: day, load: load, fresh: fresh, unitOf: unitOf, done: done, current: current, levelNow: levelNow, isOpen: isOpen, answerWord: answerWord, due: due, known: known, finish: finish, jump: jump,
-    placeNext: placeNext, setStart: setStart, session: session, probe: probe, levelProbe: levelProbe, review: review, norm: norm, band: band, wordQ: wordQ, ALL: ALL, PASS: PASS, shuffle: shuffle };
+    placeNext: placeNext, setStart: setStart, session: session, probe: probe, levelProbe: levelProbe, review: review, talk: talk, norm: norm, band: band, wordQ: wordQ, ALL: ALL, PASS: PASS, shuffle: shuffle };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.ENGR = api;
 })(typeof window === 'object' ? window : globalThis);
