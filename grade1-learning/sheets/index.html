@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>דפי עבודה בחשבון להדפסה — כיתה א׳</title>
+<style>
+/* DESIGN-TOKENS-START */
+/* ==========================================================================
+   DESIGN TOKENS — מקור אמת אחד לכל מוצרי הלמידה
+   --------------------------------------------------------------------------
+   הפלטה הקנונית היא פלטת grade6 אחרי העיצוב המחודש (8/11/2026):
+   רקע קרם, כרטיסים ירוקים בהירים, טקסט ירוק כהה, מבטא אחד צהוב-כתום.
+   הערכים כאן מועתקים בדיוק מ־grade6 — אין לעצב מחדש בקובץ הזה.
+
+   כלל ברזל: לא עורכים את הבלוק המוזרק בתוך קובץ מוצר.
+   שינוי טוקן נעשה כאן בלבד, ואז מריצים:
+     node ~/workspace/hub-audit/inject-tokens.js <קובץ מוצר>
+   ובודקים סטייה לפני כל פרסום:
+     node ~/workspace/hub-audit/check-tokens-drift.js
+   אין תלות ריצה: אחרי ההזרקה הטוקנים חיים בתוך כל קובץ מוצר.
+   אין פונטים חיצוניים, אין URL-ים, אין תמונות.
+   ========================================================================== */
+
+:root {
+  /* --- צבעי רקע --- */
+  --bg: #FAF6EB;          /* רקע הדף — קרם */
+  --bar: #FFFDF7;         /* סרגל עליון — קרם בהיר יותר */
+  --card: #EAF4E6;        /* כרטיס — ירוק בהיר רך */
+  --card-focus: #FFFFFF;  /* כרטיס במוקד (שאלה פעילה) — לבן */
+
+  /* --- צבעי טקסט --- */
+  --ink: #1E4634;         /* טקסט ראשי — ירוק כהה */
+  --ink-soft: #4F6B5D;    /* טקסט משני — ירוק-אפור */
+  --muted: #7A8B7F;       /* טקסט חלש / כיתוב קטן */
+
+  /* --- קווים וגבולות --- */
+  --line: #D8E4D4;        /* גבול כרטיסים וכפתורים */
+
+  /* --- מבטא — צהוב-כתום אחד בלבד --- */
+  --accent: #F59E0B;      /* מבטא ראשי (מוקד, פס התקדמות) */
+  --accent-deep: #D97706; /* מבטא כהה — כפתורים ראשיים */
+  --accent-soft: #FDF3DC; /* רקע רך למבטא (בחירה, טיפ) */
+
+  /* --- מצבים: הצלחה / שגיאה / אזהרה --- */
+  --good: #2E7D4F;        /* ירוק הצלחה */
+  --good-bg: #DFF0E3;     /* רקע הצלחה */
+  --bad: #B3382E;         /* אדום שגיאה */
+  --bad-bg: #FBE7E3;      /* רקע שגיאה */
+  /* אזהרה: אין גוון חדש בפלטה — משתמשים במשפחת המבטא בלבד */
+  --warn: #D97706;        /* = --accent-deep */
+  --warn-bg: #FDF3DC;     /* = --accent-soft */
+
+  /* --- מצב מושבת (מועתק מחוקי הכפתורים ב־grade6) --- */
+  --disabled-bg: #E7EDE6;
+  --disabled-ink: #8A9A8F;
+
+  /* --- צל --- */
+  --shadow-card: 0 2px 12px rgba(30, 70, 50, .08);
+
+  /* --- רדיוסים (מועתקים מ־grade6) --- */
+  --radius-card: 24px;    /* כרטיס גדול */
+  --radius-md: 20px;      /* כרטיס נושא / חלונית */
+  --radius-btn: 16px;     /* כפתור ואפשרות תשובה */
+  --radius-sm: 12px;      /* שדה קלט / משוב */
+  --radius-pill: 999px;   /* צ'יפ / פס התקדמות */
+
+  /* --- מרווחים (סקאלה, מבוססת על הערכים הנפוצים ב־grade6) --- */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 20px;
+  --sp-xl: 28px;
+}
+
+/* ==========================================================================
+   שפת כפתורים משותפת — class-ים עצמאיים, לא דורסים class-ים קיימים.
+   .btn-primary / .btn-secondary / .btn-ghost / .btn-danger הם שמות חדשים
+   (אין אף מוצר שמגדיר אותם היום), והערכים מועתקים מ־grade6:
+   .btn-primary = .btn-main, .btn-secondary = .btn, .btn-ghost = .btn-ghost.
+   כפתור מסוכן (.btn-danger) חדש — משתמש ב־--bad הקיים, בלי גוון חדש.
+   ========================================================================== */
+
+/* בסיס משותף לכל הכפתורים */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-block;
+  border-radius: var(--radius-btn);
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+/* ראשי — הפעולה החשובה בעמוד (התחל / בדוק / המשך) */
+.btn-primary {
+  background: var(--accent-deep);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 14px 28px;
+}
+
+/* משני — פעולה רגילה (חזרה / דלג / ביטול) */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* שקט — פעולה זניחה, בלי מסגרת בולטת (סגירה / פרטים) */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  padding: 10px 16px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* מסוכן — פעולה הרסנית / בלתי הפיכה (מחיקת פרופיל) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+  border: none;
+}
+
+/* מצב מושבת — זהה לכל הכפתורים */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border: 2px solid var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+/* מוקד מקלדת נראה — אותו כלל כמו ב־grade6 */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* DESIGN-TOKENS-END */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg, #FAF6EB); color: var(--ink, #1E4634); font-family: "Segoe UI", Arial, system-ui, sans-serif; font-size: 16px; }
+</style>
+<style id="g6q-css">/* מה שהשאלות של כיתה א׳ צריכות (מספרים, שברים, שרטוטים) */
+.m { direction: ltr; unicode-bidi: isolate; white-space: normal; overflow-wrap: anywhere; }
+.frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 3px; unicode-bidi: isolate; max-width: 100%; }
+.frac .top { display: block; border-bottom: 2px solid currentColor; padding: 0 3px; font-size: .92em; }
+.frac .bot { display: block; padding: 0 3px; font-size: .92em; }
+.sep { margin: 0 6px; color: #94a3b8; font-weight: 700; }
+.viz { margin: 8px 0 4px; text-align: center; }
+.viz svg, .pa svg:not(.pl-svg), .mw svg { max-width: 100%; height: auto; direction: ltr; }
+.g2pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.g2pair > div { text-align: center; } .g2pair b { display: block; font-size: 18px; margin-bottom: 4px; }
+.g2pair svg { width: min(240px, 42vw); }
+.path-top { display: flex; align-items: center; gap: 10px; margin: 10px 12px 0; }
+.path-top a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--card, #EAF3EA); color: inherit; text-decoration: none; font-size: 20px; }
+.path-top h1 { font-size: 20px; margin: 0; font-weight: 900; }
+body { --c: #7C3AED; }
+</style>
+<link id="sk-css" rel="stylesheet" href="../../shared/sheetkit.css?v=f429dc7f">
+<script src="../../shared/lang.js?v=95f654bd" data-key="g1lang"></script>
+<script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+</head>
+<body>
+<div class="sk-bar">
+  <div class="sk-top"><h1 data-en="Printable math sheets, grade 1">🖨️ דפים להדפסה בחשבון, כיתה א׳</h1><a href="../" aria-label="חזרה לערכה" data-en-label="Back to the kit">🏠</a></div>
+  <div class="sk-mode"><button type="button" data-mode="sheets" data-en="Practice sheets">דפי תרגול</button><button type="button" data-mode="test" data-en="Short check">בדיקה קצרה</button></div>
+  <div class="sk-pick" id="skPick"></div>
+  <label><input type="checkbox" id="skKey"> <span data-en="Add a page with the answers">להוסיף דף תשובות</span></label>
+  <div class="sk-btns"><button type="button" id="skPrint"></button><button type="button" id="skNew" data-en="🎲 New questions">🎲 שאלות חדשות</button></div>
+  <p class="sk-seed"><span data-en="Set no.">סדרה מס׳</span> <b id="skSeed"></b></p>
+</div>
+<div id="pages"></div>
+<script src="../../shared/tr.js?v=feb919e0"></script>
+<script>if(TR.en){document.title="Printable math sheets, grade 1";document.querySelectorAll("[data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});document.querySelectorAll("[data-en-label]").forEach(function(e){e.setAttribute("aria-label",e.getAttribute("data-en-label"));});}</script>
+<script src="../gen1.js?v=0"></script>
+<script src="../test-spec.js?v=bae28b4c"></script>
+<script src="../../shared/testkit.js?v=1c499509"></script>
+<script src="../../shared/sheetkit.js?v=43d9ab2d"></script>
+<script>window.SHEETS = SheetKit.start({ course: COURSE, spec: SPEC1, storeKey: "sheets1V1", foot: TR.tr("חשבון · כיתה א׳", "Math · Grade 1") });</script>
+</body>
+</html>

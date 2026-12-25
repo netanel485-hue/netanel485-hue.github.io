@@ -8,10 +8,11 @@
   function bare(h) { return h.replace(/^\s*(חשבו|Calculate)[^:<]*:\s*/, ''); }
   function options(q) { return '<div class="op' + (q.opts.some(function (o) { return T.plain(o).length > 14; }) ? ' o1' : '') + '">' + q.opts.map(function (o) { return '<span><i></i>' + o + '</span>'; }).join('') + '</div>'; }
   function item(it, k, i) {
-    var q = it.q, h = bare(T.body(q)), calc = /=\s*\?\s*(<\/[^>]*>\s*)*$/.test(h);
+    var q = it.q, h = bare(T.body(q)), gap = /_{3,}/.test(h), calc = /=\s*\?\s*(<\/[^>]*>\s*)*$/.test(h);
+    if (gap) h = h.replace(/_{3,}/g, LINE);
     if (k === 'mc') return '<div class="it"><b>' + LET[i] + '</b><div>' + h + (T.typed(q) ? ANS : options(q)) + '</div></div>';
     if (calc) h = h.replace(/\?(\s*(<\/[^>]*>\s*)*)$/, k === 'line' ? LINE + '$1' : '$1');
-    if (k === 'line') return '<div class="it"><b>' + LET[i] + '</b><div>' + h + (calc ? '' : ' ' + LINE) + '</div></div>';
+    if (k === 'line') return '<div class="it"><b>' + LET[i] + '</b><div>' + h + (calc || gap ? '' : ' ' + LINE) + '</div></div>';
     return '<div class="it wk"><div class="tx"><b>' + LET[i] + '</b><div>' + h + '</div></div><div class="gr">' + GRID + '</div>' + ANS + '</div>';
   }
   function head(t, n, of) { return '<div class="ph"><span>' + tr('שם: ', 'Name: ') + '<span class="bl w"></span></span><span>' + tr('תאריך: ', 'Date: ') + '<span class="bl"></span></span><span>' + tr('עמוד ' + n + ' מתוך ' + of, 'Page ' + n + ' of ' + of) + '</span></div><h2 class="pt">' + t + '</h2>'; }
@@ -21,7 +22,7 @@
     return T.seeded(seed * 31 + n, function () {
       var used = {}, key = [];
       var h = sh.rows.map(function (r, ri) {
-        var LV = r.n > 4 ? [1, 1, 2, 2, 3, 3] : r.n > 2 ? [1, 2, 2, 3] : [1, 2], its = [];
+        var LV = r.n > 6 ? [1, 1, 1, 2, 2, 2, 3, 3] : r.n > 4 ? [1, 1, 2, 2, 3, 3] : r.n > 2 ? [1, 2, 2, 3] : [1, 2], its = [];
         for (var i = 0; i < r.n; i++) { var x = T.draw(C, r.s, LV[i], used, r.ok) || T.draw(C, r.s, 2, used, r.ok); if (x) its.push(x); }
         key.push({ n: ri + 1, a: its.map(function (x, i) { return '<b>' + LET[i] + '</b> ' + T.answer(x.q); }), its: its });
         return '<section class="row ' + r.k + '" style="--w:' + (r.w || 0) + '"><h3><i>' + (ri + 1) + '</i>' + r.h + '</h3><div class="items c' + r.c + '">' + its.map(function (x, i) { return item(x, r.k, i); }).join('') + '</div></section>';
@@ -33,9 +34,9 @@
   function test(C, SP, seed) {
     var qs = T.build(C, T.plan(SP, 'full', seed), seed), out = [], per = 4, pts = Math.round(100 / qs.length);
     for (var p = 0; p < qs.length; p += per) {
-      out.push({ t: tr('מבחן לדוגמה', 'Sample test'), h: '<div class="tq">' + qs.slice(p, p + per).map(function (x, i) {
+      out.push({ t: SP.testName || tr('מבחן לדוגמה', 'Sample test'), h: '<div class="tq">' + qs.slice(p, p + per).map(function (x, i) {
         var q = x.q;
-        return '<section class="q"><div class="tx"><i>' + (p + i + 1) + '</i><div>' + T.body(q) + '</div><small>' + tr(pts + ' נק׳', pts + ' pts') + '</small></div>' + (T.typed(q) ? '' : options(q)) + '<div class="gr">' + GRID + '</div>' + (T.typed(q) ? ANS : '') + '</section>';
+        return '<section class="q"><div class="tx"><i>' + (p + i + 1) + '</i><div>' + T.body(q).replace(/_{3,}/g, LINE) + '</div>' + (SP.short ? '' : '<small>' + tr(pts + ' נק׳', pts + ' pts') + '</small>') + '</div>' + (T.typed(q) ? '' : options(q)) + '<div class="gr">' + GRID + '</div>' + (T.typed(q) ? ANS : '') + '</section>';
       }).join('') + '</div>', key: [{ n: '', its: qs.slice(p, p + per), a: qs.slice(p, p + per).map(function (x, i) { return '<b>' + (p + i + 1) + '</b> ' + T.answer(x.q); }) }] });
     }
     return out;
@@ -76,6 +77,7 @@
       if (O.off.length === SP.sheets.length) O.off = O.off.filter(function (x) { return x !== e.target.value; });   /* at least one page */
       var id = e.target.value; render(); var f = $('skPick').querySelector('[value="' + id + '"]'); if (f) f.focus();
     };
+    if (SP.big) document.body.classList.add('big');
     fit(); addEventListener('resize', fit); render();
     return { set: function (s, mode) { seed = s; if (mode) O.mode = mode; return render(); } };
   }

@@ -10,7 +10,7 @@
     try{var t=TOPICS.find(function(x){return x.id===id;});if(t)name=t.name;}catch(e){}
     return {subject:'math',topic:id||null,name:name};
   }
-  LH.pair('להורים','For parents');LH.pair('ממשיכים','Continue');
+  LH.pair('להורים','For parents');LH.pair('ממשיכים','Continue');LH.pair('הכנה למבחן','Test prep');LH.pair('דפים להדפסה','Printable sheets');
   LH.init({
     vocab:{math:'../grade4-path/vocab.json?v=bc17c5ab'},gloss:{math:'../grade4-path/gloss.json?v=a62b96e8'},data:{},
     topicOf:topic,mount:'#langBox',

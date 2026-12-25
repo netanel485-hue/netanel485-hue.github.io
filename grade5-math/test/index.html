@@ -208,13 +208,13 @@ body { --c: #C2410C; }
 <script src="../course.js?v=8cfc8b17"></script>
 <script id="play-js" src="../../shared/play.js?v=2417dced" defer data-sound="off"></script>
 <script src="../test-spec.js?v=bae28b4c"></script>
-<script src="../../shared/testkit.js?v=1c499509"></script>
+<script src="../../shared/testkit.js?v=c78281b9"></script>
 <script>window.TEST = TestKit.start({ course: COURSE, spec: SPEC5, root: document.getElementById("app"), storeKey: "test5V1", path: "../", sheets: "../sheets/" });</script>
 <script id="lang-init">
 (function(){
   if(!window.LH)return;
   LH.init({
-    vocab:{math:'../vocab.json?v=c26dd4e0'},gloss:{math:'../gloss.json?v=d5c57661'},data:{},
+    vocab:{math:'../vocab.json?v=c26dd4e0'},gloss:{math:'../gloss.json?v=78698dba'},data:{},
     topicOf:function(){var id=document.getElementById('app').getAttribute('data-sid'),s=id&&TestKit.station(COURSE,id);return {subject:'math',topic:s?id:null,name:s?s.name:''};},
     mount:'#langBox',noLabels:'.tk-a summary',roots:{q:'.pa-qtext',opts:'.pa-opts',fb:'.tk-sol',learn:'.pa-learn',learnTitle:''}
   });

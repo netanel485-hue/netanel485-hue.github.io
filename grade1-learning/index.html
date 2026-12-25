@@ -799,6 +799,7 @@ function renderHome() {
     navBtnClick(b, idx);
     el('grid-' + curBooklet).appendChild(b);
   });
+  var pr = document.createElement('a'); pr.className = 'bigbtn ghost'; pr.href = 'sheets/'; pr.setAttribute('data-tab', 'math'); pr.style.cssText = 'text-align:center;text-decoration:none;box-sizing:border-box'; pr.textContent = T('🖨️ להורים: דפים להדפסה', '🖨️ For parents: printable sheets'); host.appendChild(pr);
   try { renderEng(host); } catch (e) {}
   show('screen-home');
   setTab(curTab);

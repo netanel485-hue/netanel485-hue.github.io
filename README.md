@@ -8,13 +8,19 @@
 | --- | --- | --- |
 | מרכזי הלמידה | דף הבית — בחירת כיתה | https://netanel485-hue.github.io/ |
 | כיתה א׳ | קריאה, אותיות ומשחקים | https://netanel485-hue.github.io/grade1-learning/ |
+| כיתה א׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade1-learning/sheets/ |
 | כיתה ב׳ | מתמטיקה — שבילים פלוס 4 | https://netanel485-hue.github.io/grade2-math/ |
+| כיתה ב׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade2-math/sheets/ |
 | כיתה ג׳ | מסלול החשבון | https://netanel485-hue.github.io/grade3-math/ |
+| כיתה ג׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade3-math/test/ |
+| כיתה ג׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade3-math/sheets/ |
 | כיתה ד׳ | מרכז הלמידה | https://netanel485-hue.github.io/grade4-learning/ |
 | כיתה ה׳ | מסלול החשבון | https://netanel485-hue.github.io/grade5-math/ |
 | כיתה ה׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade5-math/test/ |
 | כיתה ה׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade5-math/sheets/ |
 | כיתה ו׳ | מרכז הלמידה | https://netanel485-hue.github.io/grade6-learning/ |
+| כיתה ו׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade6-path/test/ |
+| כיתה ו׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade6-path/sheets/ |
 | מתמטיקה — שברים | הכנה למבחן בפעולות בשברים (שאלות סגורות, מילוליות ופתוחות) — כיתה ו׳ | https://netanel485-hue.github.io/math-test-fractions/ |
 | מתמטיקה | מסלול השבוע למבחן — כיתה ו׳ | https://netanel485-hue.github.io/math-test-prep/ |
 | חזרה למבדק | חזרה למבדק תחילת שנה — כיתה ד׳ | https://netanel485-hue.github.io/grade4-mivdak/ |

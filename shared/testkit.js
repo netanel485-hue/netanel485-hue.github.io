@@ -6,11 +6,12 @@
   var tr = TR.tr, eO = TR.e;
   function mul32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function newSeed() { return 1 + Math.floor(Math.random() * 999999); }
+  /* generators with a random source of their own */
+  function own(s) { [G.P6_FR, G.P6_PREP, G.GEN2].forEach(function (g, i) { if (g && g.srand) g.srand(s + i); }); }
   /* everything drawn inside f() depends only on the seed */
   function seeded(seed, f) {
-    var old = Math.random; Math.random = mul32(seed);
-    if (G.P6_FR && P6_FR.srand) P6_FR.srand(seed);
-    try { return f(); } finally { Math.random = old; if (G.P6_FR && P6_FR.srand) P6_FR.srand(newSeed()); }
+    var old = Math.random; Math.random = mul32(seed); own(seed);
+    try { return f(); } finally { Math.random = old; own(newSeed()); }
   }
   function st(course, id) { return course.stations.find(function (s) { return s.id === id; }); }
   function body(q) { return q.kind === 'mw' ? q.prompt : q.text + (q.viz ? '<div class="viz">' + q.viz + '</div>' : ''); }
@@ -44,7 +45,7 @@
   }
   function typed(q) { return q.kind === 'mw'; }
   function num(s) { s = String(s == null ? '' : s).replace(/[,\s]/g, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? parseFloat(s) : NaN; }
-  function one(q) { return q.type !== 'frac' || /class="(top|bot)">\s*\?|השלימו|כמה \S+ יש ב|Complete|How many \S+ are in/.test(q.prompt); }
+  function one(q) { return q.type !== 'frac' || /class="(top|bot)">\s*\?|השלימו|כמה \S+ יש ב־|Complete|How many \S+ are in (?!each)/.test(q.prompt); }
   /* v: option index, or [text] / [whole, top, bottom] */
   function given(q, v) { return v != null && (typed(q) ? v.some(function (x) { return String(x || '').trim() !== ''; }) : true); }
   function right(q, v) {
