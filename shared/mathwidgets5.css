@@ -1,0 +1,60 @@
+/* כלי החשבון המשותפים לכיתות ג׳ ו־ה׳ (shared/mathwidgets5.js) — 25/12/2026. כל המחלקות מתחילות ב-m5-. */
+.m5-ops{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:27px;font-weight:900;min-height:60px;font-variant-numeric:tabular-nums}
+.m5-n{padding:0 2px}
+.m5-b{color:#6B7280}
+.mw .m5-op{width:48px;height:48px;border:2px solid var(--mwl);border-radius:14px;background:var(--mws);color:var(--mwa);font-size:26px;font-weight:900;line-height:1;box-shadow:0 3px 0 var(--mwl)}
+.m5-log{font-size:17px;font-weight:700;color:#4B5563;text-align:center;line-height:1.7;font-variant-numeric:tabular-nums}
+.m5-log .m5-bad{color:#B3382E}
+.mw .m5-mini{min-height:44px;padding:8px 16px;border:2px solid var(--mwl);border-radius:14px;background:#fff;color:var(--mwi);font-size:16px;font-weight:800}
+.mw .m5-mini[hidden]{display:none}
+.mw .m5-act{border-color:var(--mwa);color:var(--mwa)}
+/* boxes and one keypad */
+.m5-fields{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px}
+.m5-f{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:17px;font-weight:800}
+.m5-fl{flex:1;min-width:0}
+.mw .m5-fv{min-width:104px;min-height:48px;border:3px solid var(--mwl);border-radius:14px;background:#fff;color:var(--mwi);font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.mw .m5-fv.m5-cur{border-color:var(--mwa);background:var(--mws)}
+.m5-fields+.m5-kp .mw-kp-disp{display:none}
+/* long division */
+.m5-ld{display:flex;align-items:center;justify-content:center;gap:5px;font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}
+.m5-qd{min-width:34px;height:46px;border:3px solid var(--mwl);border-radius:12px;background:#fff;display:grid;place-items:center}
+.m5-qd.m5-cur{border-color:var(--mwa);background:var(--mws)}
+.m5-ask{font-size:18px;font-weight:800;text-align:center;min-height:28px}
+.m5-digits{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:340px}
+/* drag stages */
+.m5-stage{width:100%;display:flex;justify-content:center}
+.m5-stage svg{width:100%;max-width:360px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;border-radius:14px}
+.m5-stage svg:focus-visible{outline:3px solid var(--accent,#F59E0B);outline-offset:2px}
+.m5-ray{stroke:var(--mwi);stroke-width:4;stroke-linecap:round}
+.m5-arm{stroke:var(--mwa)}
+.m5-arc{fill:var(--mws);stroke:var(--mwa);stroke-width:2}
+.m5-knob{fill:var(--mwa);stroke:#fff;stroke-width:3}
+.m5-dot{fill:var(--mwi)}
+.m5-shape{fill:var(--mws);stroke:var(--mwi);stroke-width:3;stroke-linejoin:round}
+.m5-drop{stroke:var(--mwa);stroke-width:4;stroke-dasharray:8 5}
+.mw-shown .m5-knob{fill:#0284C7}.mw-shown .m5-arm,.mw-shown .m5-drop{stroke:#0284C7}
+/* tap all that fit */
+.m5-multi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:380px}
+.m5-multi.m5-pics{grid-template-columns:repeat(3,1fr)}
+.mw .m5-it{min-height:56px;padding:4px;border:3px solid var(--mwl);border-radius:16px;background:#fff;color:var(--mwi);font-size:20px;font-weight:900;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.mw .m5-it.m5-on{border-color:var(--mwa);background:var(--mws);box-shadow:inset 0 0 0 2px var(--mwa)}
+.mw-shown .m5-it.m5-on{border-color:#0284C7;box-shadow:inset 0 0 0 2px #0284C7}
+.m5-it svg{width:100%;height:auto;pointer-events:none}
+/* bar chart */
+.m5-bars{display:flex;gap:6px;width:100%;max-width:380px;align-items:flex-start}
+.m5-ax{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;font-weight:800;text-align:right;margin:-7px 0;padding-inline-end:2px;box-sizing:content-box;height:194px}
+.m5-ax span{line-height:14px}
+.m5-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.m5-colb{height:180px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px solid var(--mwi);background-image:linear-gradient(to bottom,#CBD5E1 1px,transparent 1px)}
+.m5-colb i{display:block;width:62%;background:var(--mwa);border-radius:6px 6px 0 0;transition:height .15s}
+.m5-col small{font-size:13px;font-weight:800;min-height:34px;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.mw-shown .m5-colb i{background:#0284C7}
+.g5-t{border-collapse:collapse;margin:0 auto;font-size:16px;font-weight:700;background:#fff}
+.g5-t th,.g5-t td{border:2px solid #CBD5E1;padding:5px 14px;text-align:center}
+.g5-t th{background:#F1F5F9}
+@media (prefers-reduced-motion:reduce){.m5-colb i{transition:none}}
+@media (max-width:360px){.m5-ops{font-size:23px;gap:4px}.mw .m5-op{width:44px;height:44px}.m5-ld{font-size:21px}}
+/* a short keypad: two rows, so the figure and the boxes stay on the screen */
+.m5-kp .mw-kp-keys{grid-template-columns:repeat(6,1fr);gap:7px;max-width:none}
+.mw .m5-kp .mw-key{min-width:0;padding:0}
+.mw-prompt{text-wrap:balance}

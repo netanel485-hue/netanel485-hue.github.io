@@ -95,7 +95,8 @@ window.G5 = (function () {
     if (Math.random() < .25) {
       var t = toks(x.s), i = next(t), p = function (j) { return M(fmt(t[j - 1]) + ' ' + t[j] + ' ' + fmt(t[j + 1])); }, wr = [];
       t.forEach(function (o, j) { if (j !== i && /[+−×÷]/.test(o) && typeof t[j - 1] === 'number' && typeof t[j + 1] === 'number') wr.push(p(j)); });
-      if (wr.length) return Q({ text: tr('מה מחשבים קודם בתרגיל ', 'What do you calculate first in ') + E(M(x.s)) + '?', ans: p(i), opts: opts(p(i), wr.concat([tr('לא משנה, אפשר בכל סדר', 'It does not matter, any order works')])), hint: hint,
+      var many = t.indexOf('(') < 0 && t.filter(function (o) { return o === '×' || o === '÷'; }).length > 1;   /* two products: any of them can go first */
+      if (wr.length && !many) return Q({ text: tr('מה מחשבים קודם בתרגיל ', 'What do you calculate first in ') + E(M(x.s)) + '?', ans: p(i), opts: opts(p(i), wr.concat([tr('לא משנה, אפשר בכל סדר', 'It does not matter, any order works')])), hint: hint,
         why: tr('מתחילים ב־' + p(i) + '. התוצאה של כל התרגיל: ' + N(x.v), 'Start with ' + p(i) + '. The result of the whole exercise: ' + N(x.v)), steps: x.steps });
     }
     var l = leftToRight(x.s), nb = x.s.indexOf('(') >= 0 ? noBrackets(x.s) : l;
@@ -107,7 +108,7 @@ window.G5 = (function () {
     var a, b, k = Math.random();
     if (L > 1 && k < .3) {         /* same product, without calculating */
       a = pick([15, 25, 35, 45, 18, 24]); b = 2 * R(3, 12); if (b === a) b += 2;
-      var good = E(M(2 * a + ' × ' + b / 2)), w = [E(M(2 * a + ' × ' + b)), E(M((a + 1) + ' × ' + (b - 1))), E(M(a / 1 + 10 + ' × ' + (b - 10 > 0 ? b - 10 : b + 10))), E(M(2 * a + ' × ' + 2 * b))];
+      var good = E(M(2 * a + ' × ' + b / 2)), w = [E(M(2 * a + ' × ' + b)), a + 1 === b ? null : E(M((a + 1) + ' × ' + (b - 1))), E(M(a + 10 + ' × ' + (b - 10 > 0 ? b - 10 : b + 10))), E(M(2 * a + ' × ' + 2 * b))];
       return Q({ text: tr('בלי לחשב: לאיזה תרגיל יש אותה תוצאה כמו ', 'Without calculating: which exercise has the same result as ') + E(M(a + ' × ' + b)) + '?', ans: good, opts: opts(good, w),
         hint: tr('אם גורם אחד גדל פי 2, השני צריך לקטון פי 2.', 'If one factor is doubled, the other one has to be halved.'), why: E(M(a + ' × ' + b + ' = ' + 2 * a + ' × ' + b / 2 + ' = ' + fmt(a * b))),
         steps: [E(M(a + ' × 2 = ' + 2 * a)), E(M(b + ' ÷ 2 = ' + b / 2)), tr('פי 2 ואז חצי: התוצאה לא משתנה', 'Double and then half: the result does not change')] });
@@ -291,7 +292,7 @@ window.G5 = (function () {
     var sa = +dec(a).replace(/[.,]/g, ''), sb = +dec(b).replace(/[.,]/g, ''), mis = (plus ? sa + sb : Math.abs(sa - sb)) * (1000 / Math.pow(10, pl)), noCarry = plus ? (Math.floor(a / 1000) + Math.floor(b / 1000)) * 1000 + (a % 1000 + b % 1000) % 1000 : v + 1000;
     var o = { text: tr('חשבו: ', 'Calculate: ') + E(M(ex + ' = ?')), hint: tr('כותבים נקודה מתחת לנקודה, ומשלימים אפסים בסוף.', 'Write point under point, and fill in zeros at the end.'), why: E(M(ex + ' = ' + dec(v))), steps: [(fa === dec(a) && fb === dec(b) ? tr('נקודה מתחת לנקודה: ', 'Point under point: ') : tr('משלימים אפסים: ', 'Fill in zeros: ')) + E(M(fa + (plus ? ' + ' : ' − ') + fb)), E(M(ex + ' = ' + dec(v)))] };
     if (k < .3) {
-      var S = plus ? tr('קנינו מחברת ב־' + D(a) + ' ש״ח ועט ב־' + D(b) + ' ש״ח. כמה שילמנו ביחד?', 'We bought a notebook for ' + D(a) + ' shekels and a pen for ' + D(b) + ' shekels. How much did we pay in total?') : tr('לסרט באורך ' + D(a) + ' מ׳ גזרו חתיכה של ' + D(b) + ' מ׳. כמה מטרים נשארו?', 'A piece of ' + D(b) + ' m was cut from a ribbon of ' + D(a) + ' m. How many meters are left?').replace('לסרט באורך', 'מסרט באורך');
+      var S = plus ? tr('קנינו מחברת ב־' + D(a) + ' ש״ח ועט ב־' + D(b) + ' ש״ח. כמה שילמנו ביחד?', 'We bought a notebook for ' + D(a) + ' shekels and a pen for ' + D(b) + ' shekels. How much did we pay in total?') : tr('מסרט באורך ' + D(a) + ' מ׳ גזרו חתיכה של ' + D(b) + ' מ׳. כמה מטרים נשארו?', 'A piece of ' + D(b) + ' m was cut from a ribbon of ' + D(a) + ' m. How many meters are left?');
       if (!plus || (a % 10 === 0 && b % 10 === 0)) o.text = S;
     }
     return decimal(o, v, [mis, noCarry, v + 100, v - 100, v + 1000], L);
