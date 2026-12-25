@@ -202,10 +202,11 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <script>if(window.TR&&TR.en){document.title="Math path, grade 4";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
 <script src="../grade4-math-test/gen.js?v=8c0489b5"></script>
 <script src="../shared/mathwidgets.js?v=6154a93f"></script>
-<script src="../shared/path.js?v=d629891a"></script>
+<script src="../shared/path.js?v=efe103df"></script>
+<link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=27b19771"></script>
 <script id="play-js" src="../shared/play.js?v=2417dced" defer></script>
-<script>PathApp.start({ course: COURSE, root: document.getElementById("app"), storeKey: "path4V1" });</script>
+<script>PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 4), 4), root: document.getElementById("app"), storeKey: "path4V1" });</script>
 <script id="lang-init" src="lang-init.js?v=c359f059"></script>
 <script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
 </body>

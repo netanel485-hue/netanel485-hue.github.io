@@ -1,0 +1,16 @@
+/* EXPLAIN — ראו explain.js */
+.xp-on{overflow:hidden}
+.xp{position:fixed;inset:0;z-index:9999;background:#FAF6EB;color:#1E4634;overflow:auto;font-family:inherit}
+.xp-in{max-width:520px;min-height:100%;box-sizing:border-box;margin:0 auto;padding:14px 16px 20px;display:flex;flex-direction:column}
+.xp-top{display:flex;align-items:center;gap:12px;font-size:22px}.xp-top b{flex:1}
+.xp button{font:inherit;font-weight:800;cursor:pointer;border-radius:18px;min-height:52px}
+.xp-x{width:52px;border:2px solid #D8E4D4;background:#fff;color:#1E4634;font-size:20px!important}
+.xp-stage{position:relative;width:100%;aspect-ratio:340/230;background:#fff;border:2px solid #D8E4D4;border-radius:24px;margin:16px 0;overflow:hidden;box-sizing:border-box}
+.xp-s{position:absolute;left:0;top:0;width:340px;height:230px;transform-origin:0 0}
+.xp-s i{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;white-space:nowrap;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .5s,background-color .5s,width .5s}
+.xp-t{font-size:22px;line-height:1.45;font-weight:600;min-height:96px;margin:0;text-align:center}
+.xp-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}.xp-dots i{width:10px;height:10px;border-radius:50%;background:#D8E4D4}.xp-dots i.on{background:#1E4634}
+.xp-b{display:flex;gap:12px}.xp-next{flex:2;border:0;background:#1E4634;color:#fff;font-size:22px!important}.xp-prev{flex:1;border:2px solid #D8E4D4;background:#fff;color:#1E4634;font-size:18px!important}.xp-prev:disabled{opacity:.4}
+.xp button:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.xp-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:52px;margin:10px 0;border:2px solid #F59E0B;border-radius:18px;background:#FFF3D6;color:#1E4634;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.xp-s i{transition:none}}

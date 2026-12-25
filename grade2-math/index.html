@@ -542,7 +542,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
           <div>⭐ כל תשובה נכונה = <b>כוכב</b>! <b>5 כוכבים</b> מעלים אותך רמה</div>
           <div>🔥 <b>3 נכונות ברצף</b> = עליית רמה מיידית! 🚀</div>
           <div>💚 טעות? רואים את הצעד הראשון ומנסים שוב פעם אחת</div>
-          <div>🏆 יש <b>3 רמות</b> — מהקל לקשה ביותר!</div>
+          <div>🏆 יש <b>3 רמות</b>. מתחילים ברמה 2, וברמה 3 יש גם שאלות חשיבה!</div>
         </div>
         <div class="center" style="margin-bottom:12px"><button class="ttsbtn" onclick="speakText(document.getElementById('tIntro').innerText)" title="השמעת ההסבר" aria-label="השמעת ההסבר">🔊</button></div>
         <button class="btn btn-new" onclick="acceptIntro()">הבנתי, מתחילים! 🎉</button>
@@ -566,7 +566,8 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
         <p class="msg">סיימת את כל 3 הרמות בנושא הזה! 🎉</p>
         <p id="masteryStats" style="font-size:17px"></p>
         <div class="center" style="margin:8px 0"><button class="ttsbtn" onclick="speakText(document.getElementById('tMastery').innerText)" title="השמעה" aria-label="השמעה">🔊</button></div>
-        <button class="btn btn-new" onclick="showTest()">עכשיו למבחן! 📝</button>
+        <button class="btn btn-new" onclick="nextTopic()">▶️ לנושא הבא</button>
+        <div style="margin-top:10px"><button class="btn-ghost" onclick="showTest()">📝 מבחן בנושא הזה</button></div>
         <div style="margin-top:10px"><button class="btn-ghost" onclick="restartTrain()">🔄 עוד אימון</button></div>
       </div>
     </div>
@@ -648,6 +649,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
     <div><button class="btn btn-new" style="margin-top:14px" onclick="hideCeleb()">ממשיכים! 🚀</button></div>
   </div>
 </div>
+<link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="gen2.js?v=1931a81f"></script>
 <script>
 "use strict";
@@ -1092,7 +1094,7 @@ function renderContinue(){
 function continueGo(){
   if(!continueTarget) computeContinue();
   if(continueTarget.kind==="plan"){ startSession(continueTarget.day); return; }
-  openTopic(continueTarget.tid); showTrain();
+  openTopic(continueTarget.tid); stopTts(); showTrain(); acceptIntro(); /* לחיצה אחת עד לשאלה */
 }
 function renderHome(){
  const host=$("partsHost"); host.innerHTML="";
@@ -1127,7 +1129,7 @@ function setTabs(which){ for(const [id,key] of [["tabLearn","learn"],["tabTrain"
 
 /* ---------- LEARN + mini-check ---------- */
 function showLearn(){ if(!curTopic)return; setTabs("learn");
- const host=$("learnPane"); host.innerHTML="";
+ const host=$("learnPane"); host.innerHTML=animBtn2();
  curTopic.learn.forEach((c,i)=>{
    const d=document.createElement("div"); d.className="card learncard";
    d.innerHTML=`<h3>${i+1}. ${c.t}</h3><div class="lx">${fixMath(c.x)}</div>${c.e? `<div class="ex">💡 <b>דוגמה:</b> ${fixMath(c.e)}</div>`:""}`;
@@ -1153,13 +1155,13 @@ function showLearn(){ if(!curTopic)return; setTabs("learn");
 
 /* ---------- TRAIN (from the bank, by level, teaching interactions) ---------- */
 function showTrain(){ if(!curTopic)return; setTabs("train");
- if(!trainState){ trainState={level:1,stars:0,streak:0,total:0,correct:0,cur:null,curRef:null};
+ if(!trainState){ trainState={level:2,stars:0,streak:0,total:0,correct:0,cur:null,curRef:null};
    $("tIntro").style.display=""; $("tMain").style.display="none"; $("tMastery").style.display="none";
    speakAuto($("tIntro").innerText); }
  else { $("tIntro").style.display="none"; $("tMain").style.display=""; if(!trainState.cur) nextTrainQ(); }
 }
 function acceptIntro(){ $("tIntro").style.display="none"; $("tMain").style.display=""; updateTrainStatus(); nextTrainQ(); }
-function restartTrain(){ trainState={level:1,stars:0,streak:0,total:0,correct:0,cur:null,curRef:null};
+function restartTrain(){ trainState={level:2,stars:0,streak:0,total:0,correct:0,cur:null,curRef:null};
  $("tMastery").style.display="none"; $("tMain").style.display=""; updateTrainStatus(); nextTrainQ(); }
 function updateTrainStatus(){ const st=trainState; if(!st)return;
  $("tLevel").innerHTML=`<b>רמה ${st.level} מתוך 3</b> ${st.level===1?"🌱":st.level===2?"🌿":"🌳"}`;
@@ -1168,14 +1170,20 @@ function updateTrainStatus(){ const st=trainState; if(!st)return;
  $("tProgStars").textContent="⭐".repeat(st.stars)+"☆".repeat(5-st.stars);
  $("tTotal").textContent=`ענית על ${st.total} שאלות · ${st.correct} נכונות · מהמאגר של ${BANKS[curTopic.id].length} שאלות`;
 }
+/* 25/12/2026: האימון מתחיל ברמה 2, וברמה 3 כל שאלה שלישית היא שאלת חשיבה (shared/think.js) */
+const THINK2={tens:["digits"],compare:["digits"],tensops:["back"],add1:["back","shop"],sub1:["back","shop"],add2:["back","shop"],sub2:["fix","shop"],missing:["back"],word1:["shop"],word2:["shop","back"],smart:["digits","back","fix"]};
+const ANIM2={add2:"ten",sub2:"borrow"};
+function animBtn2(){ const a=curTopic&&ANIM2[curTopic.id]; return a? `<button type="button" class="xp-open" onclick="stopTts();EXPLAIN.open('${a}')">🎬 הסבר מונפש</button>`:""; }
 function nextTrainQ(){ const st=trainState; if(!st) return;
- const d=drawFromBank(curTopic.id, st.level); st.cur=d.q; st.curRef=d;
+ const kinds=THINK2[curTopic.id], th=st.level===3 && kinds && st.total%3===2 ? THINK.make(2, kinds[Math.floor(Math.random()*kinds.length)]) : null;
+ const d=th? {q:th} : drawFromBank(curTopic.id, st.level); st.cur=d.q; st.curRef=d;
  $("tNext").style.display="none";
- mountQuestion($("tQ"), d.q, {tag:`שאלה · רמה ${st.level} · מהמאגר`}, (firstTry, finalCorrect)=>{
+ mountQuestion($("tQ"), d.q, {tag: th? "🧠 שאלת חשיבה" : `שאלה · רמה ${st.level} · מהמאגר`}, (firstTry, finalCorrect)=>{
    st.total++;
    if(finalCorrect){ st.correct++; st.stars++; st.streak = firstTry? st.streak+1 : 0; }
    else st.streak=0;
-   recordAnswer(d.tid, d.idx, finalCorrect);
+   if(!th) recordAnswer(d.tid, d.idx, finalCorrect);
+   if(!finalCorrect){ st.miss=(st.miss||0)+1; if(st.miss>=2 && st.level>1){ st.level--; st.stars=0; st.miss=0; } } else st.miss=0;
    let leveled=false;
    if(st.streak>=3 && st.level<3){ st.level++; st.stars=0; st.streak=0; leveled=true; }
    else if(st.stars>=5){ if(st.level<3){ st.level++; st.stars=0; leveled=true; } else { updateTrainStatus(); mastery(); return; } }
@@ -1184,6 +1192,7 @@ function nextTrainQ(){ const st=trainState; if(!st) return;
    $("tNext").style.display="";
  });
 }
+function nextTopic(){ const i=TOPICS.findIndex(t=>t.id===curTopic.id); openTopic(TOPICS[(i+1)%TOPICS.length].id); }
 function mastery(){ $("tMain").style.display="none"; const m=$("tMastery"); m.style.display="";
  $("masteryStats").textContent=`ענית על ${trainState.total} שאלות, ${trainState.correct} נכונות!`;
  showCeleb("🏆","סיימת את כל הרמות! כל הכבוד!"); }

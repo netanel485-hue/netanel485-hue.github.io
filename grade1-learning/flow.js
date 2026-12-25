@@ -189,7 +189,9 @@
   W.openLearn = function (i) {
     learn.apply(this, arguments);
     try {
-      var pg = DATA.PAGES[i]; if (!pg || pg.kind !== 'letter') return;
+      var pg = DATA.PAGES[i];
+      if (pg && /^(m5|m8|m17)$/.test(pg.id) && W.EXPLAIN) { var x = h('button', 'xp-open', tr('🎬 הסבר מונפש: 8 + 5', '🎬 Animated explanation: 8 + 5')); x.onclick = function () { EXPLAIN.open('ten'); }; el('learnBody').insertBefore(x, el('hmLearn')); }
+      if (!pg || pg.kind !== 'letter') return;
       var L = cumLetters(i), grid = document.querySelector('#learnBody .wordgrid'); if (!grid) return;
       [].forEach.call(grid.querySelectorAll('[data-w]'), function (x) { var w = x.getAttribute('data-w'), page = DATA.WORDS.filter(function (y) { return y.p === w; })[0]; if (!page || page.s > i || w.split('').some(function (c) { return L.indexOf(baseOf(c)) < 0; })) x.remove(); });
       if (!grid.children.length) { if (grid.previousElementSibling) grid.previousElementSibling.remove(); grid.remove(); }

@@ -11,7 +11,7 @@
   var tr = TR_.tr, eO = TR_.e, _cap = TR_.cap;
 
   /* ================= pure rules (no DOM) ================= */
-  var SESSION_N = 8, CHAL_N = 6, CHAL_PASS = 5, STAR2_N = 8, REVIEW_CAP = 40, REVIEW_PER_SESSION = 2, MW_SHARE = 0.3;
+  var SESSION_N = 8, CHAL_N = 6, CHAL_PASS = 5, STAR2_N = 10, THINK_SHARE = 0.4, THINK_CHAL = 2, REVIEW_CAP = 40, REVIEW_PER_SESSION = 2, MW_SHARE = 0.3;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -19,12 +19,13 @@
   function clampL(L) { L = Math.round(+L); return L >= 1 && L <= 3 ? L : 1; }
 
   function freshState() { return { v: 1, st: {}, review: [], days: {} }; }
-  function newSt() { return { stars: [false, false, false], L: 1, upRun: 0, downRun: 0, ok2: 0, seen: 0, correct: 0 }; }
+  function newSt() { return { stars: [false, false, false], L: 2,   /* 25/12/2026: תחנה חדשה מתחילה ברמה 2. שתי טעויות ברצף מורידות לרמה 1 */
+      upRun: 0, downRun: 0, ok2: 0, seen: 0, correct: 0 }; }
   function normSt(x) {
     var s = newSt();
     if (!x || typeof x !== 'object') return s;
     if (Array.isArray(x.stars)) s.stars = [!!x.stars[0], !!x.stars[1], !!x.stars[2]];
-    s.L = clampL(x.L);
+    s.L = x.seen > 0 ? clampL(x.L) : 2;
     ['upRun', 'downRun', 'ok2', 'seen', 'correct'].forEach(function (k) { s[k] = Math.max(0, Math.floor(+x[k] || 0)); });
     return s;
   }
@@ -248,17 +249,26 @@
         tr('<div class="pa-top"><div class="pa-top-t"><b>' + esc(course.title || 'המסלול') + '</b><span>' + done + ' מתוך ' + n + ' תחנות</span></div>' +
         '<button type="button" class="pa-parent-btn" data-act="parent">👪 להורים</button></div>' +
         '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>התחנה שלכם</small><b>' + esc(cs.name) + '</b></div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>ממשיכים</button></div>' + jump +
+        '<button type="button" class="pa-btn pa-primary" data-act="go" data-i="' + cur + '" data-focus>▶ ממשיכים</button></div>' + jump +
         '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '"/></svg>' + chaps + nodes + '</div>','<div class="pa-top"><div class="pa-top-t"><b>' + esc(eO(course.title) || 'The path') + '</b><span>' + done + ' of ' + n + ' stations</span></div>' +
         '<button type="button" class="pa-parent-btn" data-act="parent">👪 For parents</button></div>' +
         '<div class="pa-next"><span class="pa-next-e">' + cs.emoji + '</span><div class="pa-next-t"><small>Your station</small><b>' + esc(eO(cs.name)) + '</b></div>' +
-        '<button type="button" class="pa-btn pa-primary" data-act="node" data-i="' + cur + '" data-focus>Continue</button></div>' + jump +
+        '<button type="button" class="pa-btn pa-primary" data-act="go" data-i="' + cur + '" data-focus>▶ Continue</button></div>' + jump +
         '<div class="pa-map" style="height:' + H + 'px"><svg class="pa-trail" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="' + d + '"/></svg>' + chaps + nodes + '</div>'), false);
       var c = root.querySelector('.pa-node.is-cur');
       if (c && cur > 2 && !jump) c.scrollIntoView({ block: 'center', behavior: 'auto' });
     }
+    /* לחיצה אחת עד לתוכן: תחנה חדשה פותחת את ההסבר (עם דילוג), תחנה שהתחילו פותחת ישר תרגול */
+    function go(i) {
+      var ss = st(i); if (S.last !== course.stations[i].id) { S.last = course.stations[i].id; save(); }
+      if (!ss.stars[0] && !ss.seen) { sheet = null; showLearn(i, 0); }
+      else if (ss.stars[1] && !ss.stars[2]) { view = { screen: 'station', i: i }; startChallenge(i, false); }
+      else { view = { screen: 'station', i: i }; startPractice(i); }
+    }
+    function animBtn(i) { var a = course.stations[i].anim; return a && window.EXPLAIN ? '<button type="button" class="xp-open" data-act="anim" data-k="' + a + '">' + tr('🎬 הסבר מונפש', '🎬 Animated explanation') + '</button>' : ''; }
+    function skipBtn() { return tr('<button type="button" class="pa-btn pa-ghost" data-act="practice">⏩ ישר לתרגול</button>', '<button type="button" class="pa-btn pa-ghost" data-act="practice">⏩ Straight to practice</button>'); }
     function lockedSheet(i) {
       var s = course.stations[i], prev = course.stations[i - 1];
       sheet = tr('<div class="pa-sheet-bg" data-act="close-sheet"><div class="pa-sheet" role="dialog" aria-label="תחנה נעולה">' +
@@ -300,7 +310,7 @@
         step('learn', '📖', tr('לומדים','Learn'), tr((s.learn || []).length + ' כרטיסים קצרים',(s.learn || []).length + ' short cards'), ss.stars[0]) +
         step('practice', '💪', tr('מתרגלים','Practice'), tr(SESSION_N + ' שאלות',SESSION_N + ' questions'), ss.stars[1]) +
         step('challenge', '🏆', tr('אתגר','Challenge'), tr(CHAL_N + ' שאלות קשות',CHAL_N + ' hard questions'), ss.stars[2]) +
-        '</div>' + meter);
+        '</div>' + animBtn(i) + meter);
     }
 
     /* ---------- learn ---------- */
@@ -312,13 +322,13 @@
       for (var j = 0; j <= cards.length; j++) dots += '<i class="' + (j < k ? 'done' : j === k ? 'cur' : '') + '"></i>';
       paint(tr(bar(quitBtn(), '📖 לומדים', '<div class="pa-dots" aria-label="כרטיס ' + (k + 1) + ' מתוך ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 רעיון ' + (k + 1) + ' מתוך ' + cards.length + '</div>' +
-        '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' + toolBox(c) +
+        '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' + animBtn(i) + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>הבנתי ←</button>' +
-        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : '') + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
+        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : skipBtn()) + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 Idea ' + (k + 1) + ' of ' + cards.length + '</div>' +
-        '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' + toolBox(c) +
+        '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' + animBtn(i) + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>Got it →</button>' +
-        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : '') + '</div>'));
+        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : skipBtn()) + '</div>'));
       if (c.tool && window.MW) startTool(c.tool);
     }
     /* a tool to play with inside the lesson: no score, as many times as you like */
@@ -346,7 +356,7 @@
       showItem();
     }
     function startChallenge(i, testout) {
-      var items = []; for (var j = 0; j < CHAL_N; j++) items.push({ kind: 'gen', L: 3 });
+      var items = []; for (var j = 0; j < CHAL_N; j++) items.push({ kind: 'gen', L: 3, think: course.stations[i].think && !testout ? j >= CHAL_N - THINK_CHAL : false });
       view = { screen: 'q', mode: testout ? 'testout' : 'challenge', i: i, items: items, pos: 0, res: [], used: {}, sp0: sparks() };
       showItem();
     }
@@ -379,8 +389,10 @@
       if (slot.kind === 'mw' && window.MW) {
         try { var tk = MW.make(slot.type, L); if (tk) return { q: tk, sid: station.id, L: L, mw: true }; } catch (e) { }
       }
-      var q = drawGen(station, L);
-      return q ? { q: q, sid: station.id, L: L, mw: q.kind === 'mw' } : null;
+      var q = null, th = slot.think === undefined ? (view.mode === 'practice' && L === 3 && Math.random() < THINK_SHARE) : slot.think;
+      if (th && station.think) for (var z = 0; z < 8 && (!q || view.used[q.text]); z++) q = station.think();
+      var hard = !!q; q = q || drawGen(station, L);
+      return q ? { q: q, sid: station.id, L: L, mw: q.kind === 'mw', think: hard } : null;
     }
     function showItem() {
       var v = view, it = null;
@@ -392,6 +404,7 @@
       var total = v.items.length, dots = '';
       for (var j = 0; j < total; j++) dots += '<i class="' + (j < v.res.length ? (v.res[j] ? 'ok' : 'bad') : j === v.pos ? 'cur' : '') + '"></i>';
       var tag = v.mode === 'learn' ? tr('🎯 ננסה אחת קלה','🎯 Let\'s try an easy one') : it.review ? tr('🔁 חזרה' + (it.sid !== course.stations[v.i].id && stationById(it.sid) ? ' · ' + stationById(it.sid).emoji + ' ' + esc(stationById(it.sid).name) : ''),'🔁 Review' + (it.sid !== course.stations[v.i].id && stationById(it.sid) ? ' · ' + stationById(it.sid).emoji + ' ' + esc(eO(stationById(it.sid).name)) : ''))
+        : it.think ? tr('🧠 שאלת חשיבה','🧠 Thinking question')
         : '';
       var title = v.mode === 'learn' ? tr('📖 לומדים','📖 Learn') : v.mode === 'practice' ? tr('💪 מתרגלים','💪 Practice') : tr('🏆 אתגר','🏆 Challenge');
       var lvl = v.mode === 'practice' ? tr('<span class="pa-lvl" aria-label="רמה ' + it.L + '">' + ['', '●○○', '●●○', '●●●'][it.L] + '</span>','<span class="pa-lvl" aria-label="Level ' + it.L + '">' + ['', '●○○', '●●○', '●●●'][it.L] + '</span>') : '';
@@ -441,8 +454,8 @@
     function hintFb(why) {
       var q = view.cur.q;
       fb(tr('<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ עוד לא — נסו שוב</b>' + (why ? '<div class="pa-why">' + why + '</div>' : '') +
-        '<div class="pa-hint">💡 ' + (q.hint || 'קראו שוב את השאלה לאט, ובדקו כל מספר.') + '</div></div>','<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ Not yet. Try again</b>' + (why ? '<div class="pa-why">' + eO(why) + '</div>' : '') +
-        '<div class="pa-hint">💡 ' + (eO(q.hint) || 'Read the question again slowly, and check every number.') + '</div></div>'));
+        '<div class="pa-hint">💡 ' + (q.hint || 'קראו שוב את השאלה לאט, ובדקו כל מספר.') + '</div>' + (view.cur.think || view.cur.review ? '' : animBtn(view.i)) + '</div>','<div class="pa-fb-box pa-fb-try"><b class="pa-fb-h">✗ Not yet. Try again</b>' + (why ? '<div class="pa-why">' + eO(why) + '</div>' : '') +
+        '<div class="pa-hint">💡 ' + (eO(q.hint) || 'Read the question again slowly, and check every number.') + '</div>' + (view.cur.think || view.cur.review ? '' : animBtn(view.i)) + '</div>'));
     }
     function right() {
       var v = view; v.over = true; lockOpts();
@@ -504,9 +517,8 @@
         if (unl) extra += tr('<li>🔓 נפתחה תחנה: ' + unl.emoji + ' ' + esc(unl.name) + '</li>','<li>🔓 New station open: ' + unl.emoji + ' ' + esc(eO(unl.name)) + '</li>');
         extra += sparkLine(v);
         return endScreen(good >= 6 ? '🎉' : '💪', tr('סיימתם סיבוב!','Round finished!'), tr(good + '/' + n + ' נכונות',good + '/' + n + ' correct'), s2.stars, v.star2 ? 1 : -1,
-          tr('<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 עוד סיבוב</button>' +
-          '<button type="button" class="pa-btn pa-ghost" data-act="' + (unl ? 'map' : 'station') + '">' + (unl ? 'למפה' : 'לתחנה') + '</button>','<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 Another round</button>' +
-          '<button type="button" class="pa-btn pa-ghost" data-act="' + (unl ? 'map' : 'station') + '">' + (unl ? 'To the map' : 'To the station') + '</button>'), extra);
+          unl ? tr('<button type="button" class="pa-btn pa-primary" data-act="go" data-i="' + (i + 1) + '" data-focus>▶ לתחנה הבאה</button><button type="button" class="pa-btn pa-ghost" data-act="map">למפה</button>', '<button type="button" class="pa-btn pa-primary" data-act="go" data-i="' + (i + 1) + '" data-focus>▶ Next station</button><button type="button" class="pa-btn pa-ghost" data-act="map">To the map</button>')
+            : tr('<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 עוד סיבוב</button><button type="button" class="pa-btn pa-ghost" data-act="station">לתחנה</button>', '<button type="button" class="pa-btn pa-primary" data-act="practice" data-focus>🔁 Another round</button><button type="button" class="pa-btn pa-ghost" data-act="station">To the station</button>'), extra);
       }
       /* challenge / test-out */
       var testout = v.mode === 'testout', had = st(i).stars.slice();
@@ -574,7 +586,7 @@
           return '<tr><td>' + r.s.emoji + ' ' + esc(r.s.name) + '</td><td>' + starsHTML(r.x.stars, 'sm') + '</td><td>' +
             (r.acc === null ? '—' : '<span class="m">' + r.acc + '%</span> <small>(' + r.x.seen + ')</small>') + '</td><td>' + r.x.L + '</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<p class="pa-small">דיוק = נכון בניסיון ראשון. ⭐ לומדים · ⭐⭐ ' + STAR2_N + ' נכונות ברמה 2+ · ⭐⭐⭐ אתגר ' + CHAL_PASS + '/' + CHAL_N + '. ההתקדמות נשמרת במכשיר הזה בלבד.</p>' +
+        '<p class="pa-small">דיוק = נכון בניסיון ראשון. ⭐ לומדים · ⭐⭐ ' + STAR2_N + ' נכונות ברמה 2+ · ⭐⭐⭐ אתגר ' + CHAL_PASS + '/' + CHAL_N + '. ההתקדמות נשמרת במכשיר, ובענן אם חיברתם משפחה בדף הבית.</p>' +
         '</div>',bar(backBtn('map', 'Back to the map'), '👪 For parents') +
         '<div class="pa-par">' +
         '<div class="pa-kpis"><div><b>' + tn + '</b><span>questions in 7 days</span></div>' +
@@ -590,7 +602,7 @@
           return '<tr><td>' + r.s.emoji + ' ' + esc(eO(r.s.name)) + '</td><td>' + starsHTML(r.x.stars, 'sm') + '</td><td>' +
             (r.acc === null ? '—' : '<span class="m">' + r.acc + '%</span> <small>(' + r.x.seen + ')</small>') + '</td><td>' + r.x.L + '</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<p class="pa-small">Accuracy = correct on the first try. ⭐ Learn · ⭐⭐ ' + STAR2_N + ' correct at level 2+ · ⭐⭐⭐ challenge ' + CHAL_PASS + '/' + CHAL_N + '. Progress is saved on this device only.</p>' +
+        '<p class="pa-small">Accuracy = correct on the first try. ⭐ Learn · ⭐⭐ ' + STAR2_N + ' correct at level 2+ · ⭐⭐⭐ challenge ' + CHAL_PASS + '/' + CHAL_N + '. Progress is saved on this device, and in the cloud if you connected a family on the home page.</p>' +
         '</div>'));
     }
 
@@ -602,6 +614,8 @@
       if (b.disabled) return;
       switch (act) {
         case 'node': if (isUnlocked(S, course, i)) showStation(i); else lockedSheet(i); break;
+        case 'go': go(i); break;
+        case 'anim': EXPLAIN.open(b.getAttribute('data-k')); break;
         case 'jump': var ch = root.querySelector('#pa-ch' + i); if (ch) ch.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); break;
         case 'parent': showParent(); break;
         case 'map': showMap(); break;
