@@ -177,6 +177,7 @@ textarea{font-size:19px}
 .card.next.k0{border-inline-start-color:var(--st-open)}.card.next.k1{border-inline-start-color:var(--st-work)}
 .card.next.k2{border-inline-start-color:var(--st-new)}.card.next.kx{border-inline-start-color:var(--st-ink)}
 .next-t{display:flex;align-items:center;gap:10px;margin-top:4px}.next-t .ic{font-size:28px}.next-t b{font-size:20px}
+  .acct{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;color:inherit;text-decoration:none;line-height:1.5}
 .then{margin:-4px 4px 14px}
 .pick summary,.bk summary{cursor:pointer}.nb-how p{margin:6px 0}
 .week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -284,7 +285,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
   <button type="button" data-tab="vocab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6M17 11v8M14 15h6"/></svg></span>מילים</button>
 </nav>
 <script src="platform.js?v=ebceecf1"></script>
-<script src="engine.js?v=057dac76"></script>
+<script src="engine.js?v=13636bea"></script>
 <script src="activities.js?v=edcf5cba"></script>
 <script>
 /* English Boost — הממשק (17–18/11/2026). המנוע והכללים ב-engine.js, כל מה שתלוי במכשיר ב-platform.js.
@@ -542,7 +543,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     if (loadError) h += '<div class="card err">' + esc(loadError) + '</div>';
     if (dataNote) h += '<div class="card err" role="alert">' + esc(dataNote) + '</div>';
     var dateHe = ''; try { dateHe = new Date(t).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
-    h += teacherInCard() + '<div class="page-head"><h2>האימון של היום</h2><span class="date">' + esc(dateHe) + '</span></div>';
+    h += '<div class="page-head"><h2>האימון של היום</h2><span class="date">' + esc(dateHe) + '</span></div>';
     if (q.length) {
       var it = q[0];
       h += '<div class="card next ' + it.cls + '"><div class="small muted">' + (q.length > 1 ? 'נשארו ' + q.length + ' משימות להיום' : practicedToday() ? 'משימה אחרונה להיום' : 'המשימה של היום') + '</div>'
@@ -566,10 +567,9 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       h += '<div class="kv"><span>' + bidi(tp.titleHe) + ' ' + statePill(p ? p.state : 'new') + '</span>'
         + '<button type="button" class="btn sec" style="width:auto;min-height:44px;padding:4px 14px" data-free="' + esc(tp.id) + '">תרגול</button></div>';
     });
-    h += '</details>' + teacherCard() + (S.attempts.length ? installCard() : '');
+    h += '</details><a class="acct" id="acct" href="../#login"></a>' + (S.attempts.length ? installCard() : '');
     if (dayOffset()) h += '<p class="devnote">מצב פיתוח: התאריך מוזז ב-' + dayOffset() + ' ימים</p>';
-    render(h);
-    wireTeacher();
+    render(h); paintAccount();
     var nt = document.getElementById('nextTask'); if (nt) nt.onclick = function () { q[0].start(); };
     var sp = document.getElementById('skipPlace'); if (sp) sp.onclick = function () { S.placement = { date: now(), results: null, skipped: true }; save(); nextTask(); };
     app.querySelectorAll('[data-skill]').forEach(function (b) { b.onclick = function () { SKILLS[b.dataset.skill].start(); }; });
@@ -577,48 +577,19 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     var ib = document.getElementById('installBtn'); if (ib) ib.onclick = function () { P.install.prompt().then(draw); };
   }
 
-  // ---------- המורה: דף אישי ב-Claude (לא חלק מהאתר). כאן רק החיבור: טעויות הולכות אליו, ביטויים חוזרים ממנו ----------
-  /* קישור מבחוץ לא משנה שום דבר לבד: מציגים מה הגיע, ורק לחיצה מחברת ושומרת. */
-  /* מזהה הדף האישי: רק במכשיר הזה. המפתח מתחיל ב-cloud. ולכן shared/cloud.js לא מעלה אותו, והוא לא נכנס לגיבוי. */
-  var TKEY = 'cloud.here-only.teacher';
-  function teacherId() { var t = P.storage.get(TKEY); return typeof t === 'string' && /^[A-Za-z0-9]{10,40}$/.test(t) ? t : ''; }
-  var incoming = null, teacherNote = '';
-  function takeHash() {
-    var r = EB.readTeacher ? EB.readTeacher(location.hash) : null; if (!r) return false;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    incoming = { teacher: r.teacher, isNew: teacherId() !== r.teacher, fresh: EB.newPhrases(r.phrases, S.vocab) };
-    if (!incoming.isNew && !incoming.fresh.length) { incoming = null; teacherNote = 'כל הביטויים מהמורה כבר נמצאים ב"מילים".'; }
-    return true;
+  /* הכניסה עצמה בדף הבית, אחת לכל הערכות. כאן רק מראים אם מחוברים ובאיזה שם. */
+  function paintAccount() {
+    var a = document.getElementById('acct'); if (!a) return;
+    var C = window.LHCloud, n = C && C.code() && C.loginName();
+    a.innerHTML = n ? '<span aria-hidden="true">✓</span> <span>התחברת בשם <b>' + esc(n) + '</b></span>'
+      : '<span aria-hidden="true">🔑</span> <span><b>כניסה עם שם וסיסמה</b><br><span class="small muted">כדי להמשיך מאותו מקום בכל מכשיר</span></span>';
   }
-  function teacherInCard() {
-    if (!incoming) return teacherNote ? '<div class="card" role="status">' + esc(teacherNote) + '</div>' : '';
-    var n = incoming.fresh.length;
-    return '<div class="card" id="teacherIn"><b>' + (n ? (n === 1 ? 'ביטוי אחד הגיע' : n + ' ביטויים הגיעו') + ' מהמורה' : 'לחבר את המורה לערכה?') + '</b>'
-      + incoming.fresh.map(function (p) { return '<div class="kv"><span>' + esc(p.he) + '</span>' + en(p.en, 'span') + '</div>'; }).join('')
-      + (incoming.isNew ? '<p class="small muted" style="margin:6px 0 0">החיבור מוסיף קישור לדף האישי שלך ב-Claude, רק במכשיר הזה. מאשרים רק אם פתחת את הקישור מהדף שלך.</p>' : '')
-      + '<div class="row"><button type="button" class="btn" id="tYes">' + (n ? 'להוסיף למילים' : 'לחבר') + '</button><button type="button" class="btn quiet" id="tNo">לא עכשיו</button></div></div>';
-  }
-  function teacherCard() {
-    var id = teacherId(); if (!id) return '';
-    var code = EB.teacherCode ? EB.teacherCode(notebook().cards) : '';
-    return '<div class="card" id="teacher"><b>המורה שלך ב-Claude</b><p class="small muted" style="margin:4px 0 0">שיחה, תיקון של טקסטים אמיתיים ומשפטים חדשים. '
-      + (code ? 'סוגי הטעויות מהמחברת עוברים איתך.' : '') + '</p>'
-      + '<a class="btn sec" id="tGo" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener noreferrer" data-code="' + esc(code) + '" href="https://claude.ai/artifact/' + esc(id) + (code ? '#' + esc(code) : '') + '">לפתוח את המורה ←</a>'
-      + '<button type="button" class="btn quiet" id="tOff" style="margin-top:10px">להסיר מהמכשיר הזה</button></div>';
-  }
-  function wireTeacher() {
-    teacherNote = '';
-    var y = document.getElementById('tYes'), n = document.getElementById('tNo'), g = document.getElementById('tGo');
-    if (y) y.onclick = function () {
-      var t = now(); P.storage.set(TKEY, incoming.teacher);
-      incoming.fresh.forEach(function (p) { S.vocab.push({ en: p.en, he: p.he, context: p.context, topic: null, box: 0, nextDue: t, created: t }); });
-      teacherNote = incoming.fresh.length ? 'נוסף ל"מילים". הביטויים יחזרו באימון של היום.' : 'המורה מחוברת. הקישור אליה מופיע בתחתית המסך.';
-      incoming = null; save(); draw();
-    };
-    var off = document.getElementById('tOff'); if (off) off.onclick = function () { P.storage.remove(TKEY); teacherNote = 'הקישור למורה הוסר מהמכשיר הזה.'; draw(); };
-    if (n) n.onclick = function () { incoming = null; draw(); };
-    // אם האפליקציה של Claude לא מעבירה את הקוד שבקישור, אפשר להדביק אותו שם
-    if (g) g.addEventListener('click', function () { try { if (g.dataset.code) navigator.clipboard.writeText(g.dataset.code).catch(function () {}); } catch (e) {} });
+  window.addEventListener('lhcloud', paintAccount); window.addEventListener('lhcloud-ready', paintAccount);
+
+  // ---------- אין כאן חיבור לחשבון אישי (הוסר 25/12/2026). מנקים מהמכשיר את מה שנשאר ממנו ----------
+  function dropOldLink() {
+    P.storage.remove('cloud.here-only.teacher');
+    if (/^#from-teacher=/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 
   // ---------- שיעור ----------
@@ -1014,11 +985,11 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       .then(function (d) { passages = d.passages || []; }).catch(function () { passages = []; });
   }).catch(function (e) {
     loadError = 'לא הצלחתי לטעון את התרגילים. בדוק את החיבור לאינטרנט ונסה שוב.\n' + (e && e.message || e);
-  }).then(function () { takeHash(); draw(); });
-  window.addEventListener('hashchange', function () { if (takeHash() && !busy()) { view.tab = 'today'; draw(); window.scrollTo(0, 0); } });
+  }).then(function () { dropOldLink(); draw(); });
+
 })();
 </script>
-<script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
+<script type="module" src="../shared/cloud.js?v=2d30a3ba"></script>
 <script id="persist-storage">
 /* שמירה קבועה במכשיר: מבקש מהדפדפן לא למחוק את ההתקדמות כשחסר מקום (כמו בשאר הערכות). */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}

@@ -517,34 +517,6 @@
     return best;
   }
 
-  // ---------- המורה (הדף ב-Claude): מה שולחים ומה מקבלים ----------
-  /* עד 8 סוגי טעויות פתוחות, רק אותיות, ספרות ומקפים: kit--art-missing-a-3--sv-does-1. בלי תשובות ובלי פרטים. */
-  function teacherCode(cards) {
-    var n = {};
-    (cards || []).forEach(function (c) { if (c.tag && c.state !== 'ink') n[c.tag] = Math.min(20, (n[c.tag] || 0) + (c.wrongCount || 1)); });
-    var ks = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 8);
-    return ks.length ? 'kit--' + ks.map(function (k) { return k.toLowerCase().replace(/_/g, '-') + '-' + n[k]; }).join('--') : '';
-  }
-  /* הקישור חזרה: #from-teacher=<base64url של {t: מזהה הדף, p: [[en, he]]}. משפטים לדוגמה לא מתקבלים, כדי שטקסט אישי לא יגיע לאתר>. קלט מבחוץ: כל שדה נבדק, ו-null אם משהו לא תקין. */
-  function readTeacher(hash) {
-    var m = /^#from-teacher=([A-Za-z0-9_-]{4,20000})$/.exec(String(hash || '')); if (!m) return null;
-    try {
-      var bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var d = JSON.parse(new TextDecoder().decode(bytes));
-      if (!isObj(d) || !/^[A-Za-z0-9]{10,40}$/.test(d.t)) return null;
-      var str = function (x, n) { return typeof x === 'string' ? x.trim().slice(0, n) : ''; };
-      var ps = (Array.isArray(d.p) ? d.p : []).slice(0, 20).map(function (p) {
-        p = Array.isArray(p) ? p : []; var en = str(p[0], 120); return { en: en, he: str(p[1], 120), context: en };
-      }).filter(function (p) { return /[A-Za-z]/.test(p.en) && p.he; });
-      return { teacher: d.t, phrases: ps };
-    } catch (e) { return null; }
-  }
-  function newPhrases(phrases, vocab) {
-    var have = {}; vocab.forEach(function (v) { have[v.en.toLowerCase()] = 1; });
-    return phrases.filter(function (p) { var k = p.en.toLowerCase(); if (have[k]) return false; have[k] = 1; return true; });
-  }
-
   // ---------- נתונים שמורים: גרסה, עדכון וגיבוי ----------
   /* DATA_V עולה בכל שינוי במבנה הנתונים. migrateData לא זורקת ולא מוחקת:
      ok/migrated = אפשר לעבוד; newer = נשמר בגרסה חדשה יותר (במכשיר אחר), לא נוגעים בו; invalid = לא נתונים של הערכה. */
@@ -568,7 +540,7 @@
     // נוספו 24/12/2026 בלי להעלות גרסה: שדות רשות, וגרסה ישנה של הדף שומרת אותם כמו שהם
     d.extra = Array.isArray(d.extra) ? d.extra.filter(function (x) { return isObj(x) && typeof x.kind === 'string' && typeof x.date === 'number'; }) : [];
     if (!isObj(d.placement)) d.placement = null;
-    delete d.teacher; // הקישור לדף האישי נשמר רק במכשיר, לעולם לא בנתונים שעולים לענן או נכנסים לגיבוי
+    delete d.teacher; // שריד מהחיבור לדף אישי, שהוסר מהאתר
     d.attempts = d.attempts.filter(function (a) { return isObj(a) && typeof a.ex === 'string' && typeof a.date === 'number'; });
     d.vocab = d.vocab.filter(function (x) { return isObj(x) && typeof x.en === 'string'; });
     return { status: v === DATA_V ? 'ok' : 'migrated', data: d };
@@ -598,7 +570,7 @@
     placementItems: placementItems, orderTopics: orderTopics,
     dictationItems: dictationItems, dictationCheck: dictationCheck,
     passageParts: passageParts, correctedText: correctedText, checkFix: checkFix, nextPassage: nextPassage, skillOfDay: skillOfDay,
-    spokenCheck: spokenCheck, teacherCode: teacherCode, readTeacher: readTeacher, newPhrases: newPhrases,
+    spokenCheck: spokenCheck,
     DATA_V: DATA_V, emptyData: emptyData, migrateData: migrateData, makeBackup: makeBackup, readBackup: readBackup,
     startOfDay: startOfDay, addDays: addDays, daysBetween: daysBetween, dayKey: dayKey,
     INTERVALS: INTERVALS, STATE_HE: STATE_HE, SESSION_SIZE: SESSION_SIZE

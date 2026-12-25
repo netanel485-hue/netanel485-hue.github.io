@@ -1,6 +1,7 @@
 /* שמירה בענן עם "קוד משפחה" (13/11/2026).
    בלי חשבון גוגל ובלי מייל: כל מכשיר מתחיל לשמור בענן לבד (קוד נוצר בשקט).
-   כדי לחבר מכשיר נוסף שולחים קישור (#join=CODE) בוואטסאפ או סורקים ברקוד בדף הבית.
+   מכשיר נוסף מתחבר עם קוד זמני שמופיע על המסך (10 דקות, פעם אחת), או עם שם משפחה וסיסמה.
+   הקוד הקבוע לא מוצג ולא נשלח. קישורי #join= ישנים לא מחברים יותר (25/12/2026): קישור קבוע שנשלח בטעות נתן גישה לתמיד.
    מה נשמר: רק מה שהאתר כבר שומר במכשיר (localStorage) — פרופילים, מטבעות, רמות ונקודת עצירה.
    בענן הקוד עצמו לא נשמר, רק "טביעת אצבע" שלו (SHA-256), כך שאי אפשר לנחש משפחות.
    הקובץ נטען כ-module. אם הוא נכשל (בלי אינטרנט, חסימה) — האתר ממשיך לעבוד כרגיל במכשיר.
@@ -96,14 +97,12 @@ function schedule(ms) { if (!code()) return; clearTimeout(timer); timer = setTim
 function locked(fn) { const p = busy.then(fn, fn); busy = p.catch(() => {}); return p; }
 
 // ---- עזר ----
-function newCode() {
-  const b = new Uint8Array(10); crypto.getRandomValues(b);
-  const s = Array.from(b, x => ABC[x % ABC.length]).join('');
-  return s.slice(0, 5) + '-' + s.slice(5);
+function random(n) {
+  const b = new Uint8Array(n); crypto.getRandomValues(b);
+  return Array.from(b, x => ABC[x % ABC.length]).join('');
 }
 function norm(c) {
-  const t = String(c || ''); const m = t.match(/join=([A-Za-z0-9-]+)/);
-  return (m ? m[1] : t).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 function pretty(c) { const n = norm(c); return n.length === 10 ? n.slice(0, 5) + '-' + n.slice(5) : n; }
 async function familyId(c) {
@@ -134,6 +133,34 @@ async function aliasRef(name, pw) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('learning-hubs:login:' + n + '\n' + p));
   const id = Array.from(new Uint8Array(d), x => x.toString(16).padStart(2, '0')).join('');
   return fs.doc(db, 'families', id, 'keys', 'cloud.alias');
+}
+/* קוד זמני: מסמך שמצביע על המשפחה, תחת טביעת אצבע של הקוד. אחרי שימוש, סגירה או 10 דקות הוא נמחק (ערך ריק). */
+const K_PAIR = 'cloud.pair', PAIR_MS = 600000, PAIR_LEN = 12;
+async function pairRef(tok) {
+  const {db, fs} = await connect();
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('learning-hubs:pair:' + tok));
+  return fs.doc(db, 'families', Array.from(new Uint8Array(d), x => x.toString(16).padStart(2, '0')).join(''), 'keys', 'cloud.alias');
+}
+async function blank(tok) { const ref = await pairRef(tok); await api.fs.setDoc(ref, {v: '', t: Date.now()}); }
+async function unpair() {
+  const p = readMap(K_PAIR); if (!p.tok) return;
+  await blank(p.tok);
+  if (readMap(K_PAIR).tok === p.tok) raw.remove.call(LS, K_PAIR);
+}
+/* נסגר לבד גם אם הדף נסגר באמצע: בטעינה הבאה ממשיכים לספור */
+function expirePair() {
+  const p = readMap(K_PAIR); if (!p.tok) return;
+  const left = p.t + PAIR_MS - Date.now();
+  if (left > 0 && left <= PAIR_MS) setTimeout(expirePair, left + 50); else unpair().catch(() => {});
+}
+async function join(c) {
+  if (norm(c).length !== 10) throw new Error('bad-code');
+  const prev = code(); raw.set.call(LS, K_CODE, norm(c));
+  try {
+    const {fs} = await connect(); const snap = await fs.getDocs(await col());
+    if (snap.empty) { if (prev) raw.set.call(LS, K_CODE, prev); else raw.remove.call(LS, K_CODE); throw new Error('not-found'); }
+    forget(); return await sync(true);
+  } catch (e) { if (e.message !== 'not-found') emit('error', {message: String(e && e.message || e)}); throw e; }
 }
 async function col() { const {db, fs} = await connect(); return fs.collection(db, 'families', await familyId(code()), 'keys'); }
 
@@ -241,7 +268,7 @@ window.LHCloud = {
   code: () => pretty(code()),
   lastSync: () => +(LS.getItem(K_LAST) || 0),
   async create() {
-    const c = newCode(); raw.set.call(LS, K_CODE, c);
+    const c = pretty(random(10)); raw.set.call(LS, K_CODE, c);
     forget();
     try {
       /* סימון שהמשפחה קיימת: בלעדיו אי אפשר לחבר מכשיר נוסף לפני שיש התקדמות */
@@ -251,15 +278,6 @@ window.LHCloud = {
     catch (e) { raw.remove.call(LS, K_CODE); emit('error', {message: String(e && e.message || e)}); throw e; }
     return pretty(c);
   },
-  async join(c) {
-    if (norm(c).length !== 10) throw new Error('bad-code');
-    const prev = code(); raw.set.call(LS, K_CODE, norm(c));
-    try {
-      const {fs} = await connect(); const snap = await fs.getDocs(await col());
-      if (snap.empty) { if (prev) raw.set.call(LS, K_CODE, prev); else raw.remove.call(LS, K_CODE); throw new Error('not-found'); }
-      forget(); return await sync(true);
-    } catch (e) { if (e.message !== 'not-found') emit('error', {message: String(e && e.message || e)}); throw e; }
-  },
   // שם משפחה + סיסמה: "כינוי" לקוד המשפחה. בענן נשמר מסמך מצביע תחת טביעת אצבע של השם והסיסמה יחד.
   loginName: () => LS.getItem(K_NAME) || '',
   async login(name, pw) {
@@ -267,7 +285,7 @@ window.LHCloud = {
     const d = await fs.getDoc(ref);
     if (!d.exists() || typeof d.data().v !== 'string') throw new Error('login-not-found');
     if (norm(d.data().v) === norm(code())) { raw.set.call(LS, K_NAME, cleanName(name)); emit('saved'); return 0; }
-    const n = await this.join(d.data().v); raw.set.call(LS, K_NAME, cleanName(name)); return n;
+    const n = await join(d.data().v); raw.set.call(LS, K_NAME, cleanName(name)); return n;
   },
   async setLogin(name, pw) {
     if (!code()) await this.create();
@@ -277,16 +295,35 @@ window.LHCloud = {
     await fs.setDoc(ref, {v: norm(code()), t: Date.now()});
     raw.set.call(LS, K_NAME, cleanName(name)); emit('saved');
   },
-  link: () => code() ? ((location.origin && location.origin !== 'null') ? location.origin : 'https://netanel485-hue.github.io') + '/#join=' + pretty(code()) : '',
-  pendingJoin: () => { const m = location.hash.match(/join=([A-Za-z0-9-]+)/); return m ? norm(m[1]) : ''; },
-  sameFamily: c => norm(c) === norm(code()),
+  oldLink: false,
+  // קוד זמני למכשיר נוסף. מחזיר {code, until}
+  async pair() {
+    if (!code()) await this.create();
+    await unpair();
+    const tok = random(PAIR_LEN), t = Date.now(), ref = await pairRef(tok);
+    raw.set.call(LS, K_PAIR, JSON.stringify({tok, t}));
+    await api.fs.setDoc(ref, {v: norm(code()), t});
+    expirePair();
+    return {code: tok.match(/.{4}/g).join('-'), until: t + PAIR_MS};
+  },
+  unpair,
+  async claim(c) {
+    if (/join=/i.test(c) || norm(c).length === 10) throw new Error('old-link');
+    const tok = norm(c); if (tok.length !== PAIR_LEN) throw new Error('bad-code');
+    const ref = await pairRef(tok), d = await api.fs.getDoc(ref);
+    if (!d.exists() || !d.data().v) throw new Error('pair-gone');
+    const {v, t} = d.data(); await blank(tok);             // לפני החיבור: קוד אחד, שימוש אחד
+    if (Math.abs(Date.now() - t) > PAIR_MS + 300000) throw new Error('pair-gone');  // 5 דקות חסד לשעון לא מדויק
+    if (norm(v) === norm(code())) return 0;
+    return join(v);
+  },
   hasLocalData: () => Object.keys(localStorage).some(own),
   leave() { forget(); dirty.clear(); raw.remove.call(LS, K_CODE); raw.remove.call(LS, K_LAST); raw.remove.call(LS, K_NAME); emit('off'); },
   sync: () => sync(false)
 };
 
 // ---- הפעלה ----
-// אין קוד? יוצרים אחד בשקט — השמירה בענן מתחילה לבד. קישור הצטרפות (#join=) מטופל בדף הבית.
+// אין קוד? יוצרים אחד בשקט — השמירה בענן מתחילה לבד. קישור הצטרפות ישן (#join=) נמחק מהכתובת ולא מחבר.
 function hooks() {
   addEventListener('online', () => sync(false).catch(() => {}));
   document.addEventListener('visibilitychange', () => {
@@ -304,9 +341,10 @@ function start(first) {
   return sync(false).then(() => { try { sessionStorage.setItem('cloud.pulled', String(Date.now())); } catch (e) {} }, () => { scan(); if (dirty.size) schedule(30000); });
 }
 try {
-  const joining = /join=/.test(location.hash);
-  if (code()) { if (!joining) start(true); hooks(); }
-  else if (!joining && navigator.onLine) { window.LHCloud.create().then(hooks, () => emit('off')); }
+  if (/join=/.test(location.hash)) { window.LHCloud.oldLink = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  expirePair();
+  if (code()) { start(true); hooks(); }
+  else if (navigator.onLine) { window.LHCloud.create().then(hooks, () => emit('off')); }
   else emit('off');
 } catch (e) {}
 window.dispatchEvent(new Event('lhcloud-ready'));

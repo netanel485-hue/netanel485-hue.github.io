@@ -253,22 +253,14 @@ async function answer(page, ex, text) {
     await page.click('#done');
     assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).extra.pop().kind, 'say');
 
-    step('המורה: קישור מבחוץ לא שומר כלום בלי אישור, ואחרי אישור הביטויים והקישור נשמרים');
-    const tlink = '#from-teacher=' + Buffer.from(JSON.stringify({ t: 'ABCdef1234567890abcdef', p: [['give up', 'לוותר', '<img src=x onerror=alert(1)>']] })).toString('base64url');
-    assert.equal(await page.locator('#teacher').count(), 0, 'no teacher card before connecting');
-    await page.goto(URL + '?t=1' + tlink); await page.locator('#teacherIn').waitFor();
-    assert.equal(await page.evaluate(() => location.hash), '', 'link is removed from the address');
-    assert.ok(!/ABCdef/.test(await page.evaluate(() => JSON.stringify(localStorage))), 'nothing saved before approval');
-    await page.click('#tYes'); await page.locator('#teacher').waitFor();
-    assert.match(await page.getAttribute('#tGo', 'href'), /^https:\/\/claude\.ai\/artifact\/ABCdef1234567890abcdef#kit--[a-z0-9-]+$/);
-    await page.click('[data-tab="vocab"]'); await page.getByText('לוותר').waitFor();
-    assert.equal(await page.locator('#app img').count(), 0, 'incoming text is not HTML');
-    await page.goto(URL + '?t=2' + tlink); await page.getByText('כבר נמצאים').waitFor();
-    await page.goto(URL); await page.locator('#teacher').waitFor();
-    const where = await page.evaluate(() => Object.keys(localStorage).filter(k => /ABCdef/.test(localStorage[k])));
-    assert.deepEqual(where, ['cloud.here-only.teacher'], 'page id only in the device-only key');
-    assert.ok(!/onerror/.test(await page.evaluate(() => localStorage.getItem('eb.data'))), 'example sentence from outside is not stored');
-    await page.click('#tOff'); await page.getByText('הוסר מהמכשיר').waitFor(); assert.equal(await page.locator('#teacher').count(), 0);
+    step('אין חיבור לחשבון אישי: קישור ישן לא עושה כלום, ושאריות נמחקות');
+    await page.evaluate(() => localStorage.setItem('cloud.here-only.teacher', JSON.stringify('ABCdef1234567890abcdef')));
+    await page.goto(URL + '?t=1#from-teacher=' + Buffer.from(JSON.stringify({ t: 'ABCdef1234567890abcdef', p: [['give up', 'לוותר']] })).toString('base64url')); await page.locator('#nextTask, .page-head').first().waitFor();
+    assert.equal(await page.evaluate(() => location.hash), ''); assert.ok(!/ABCdef|give up/.test(await page.evaluate(() => JSON.stringify(localStorage) + document.getElementById('app').innerHTML)));
+    step('שורת הכניסה: בלי שם מציעה להיכנס, ועם שם מראה אותו כטקסט');
+    assert.match(await page.locator('#acct').innerText(), /כניסה עם שם וסיסמה/); assert.equal(await page.getAttribute('#acct', 'href'), '../#login');
+    await page.evaluate(() => { window.LHCloud = { code: () => 'x', loginName: () => '<img src=x>' }; dispatchEvent(new Event('lhcloud')); });
+    assert.match(await page.locator('#acct').innerText(), /התחברת בשם <img src=x>/); assert.equal(await page.locator('#acct img').count(), 0); assert.ok(await noX(), 'account line: no horizontal scroll');
     const blocked = await page.evaluate(() => new Promise(r => { document.addEventListener('securitypolicyviolation', e => r(e.effectiveDirective), { once: true }); fetch('https://api.anthropic.com/').catch(() => {}); setTimeout(() => r('none'), 2000); }));
     assert.equal(blocked, 'connect-src', 'the browser blocks unlisted hosts');
 
