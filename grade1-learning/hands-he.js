@@ -246,5 +246,5 @@
       HM.learn(host, function (n) { return learnTask(idx, n); }, pg.kind === 'letter');
     } catch (e) {}
   };
-  HM.he = { plan: plan, learnTask: learnTask, ST: ST, trace: tTrace, hunt: tHunt };
+  HM.he = { plan: plan, clear: clear, learnTask: learnTask, ST: ST, trace: tTrace, hunt: tHunt };
 })(window);
