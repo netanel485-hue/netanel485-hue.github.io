@@ -452,11 +452,11 @@
     return { ok: false, right: right, total: total, diff: d };
   }
   /* משפטים מתרגילים שכבר נענו (הדקדוק מוכר, ההאזנה חדשה). קודם מה שעוד לא הוכתב, אחר כך הישן ביותר. קצר לפני ארוך. */
-  function dictationItems(topics, attempts, extra, size) {
+  function dictationItems(topics, attempts, extra, size, kind) {
     size = size || 4;
     var seen = {}, last = {}, used = {}, out = [];
     attempts.forEach(function (a) { seen[a.ex] = 1; });
-    (extra || []).forEach(function (x) { if (x.kind === 'dict') (x.ids || []).forEach(function (id) { last[id] = Math.max(last[id] || 0, x.date); }); });
+    (extra || []).forEach(function (x) { if (x.kind === (kind || 'dict')) (x.ids || []).forEach(function (id) { last[id] = Math.max(last[id] || 0, x.date); }); });
     var pool = [];
     topics.forEach(function (t) {
       t.exercises.forEach(function (e, i) {
@@ -495,15 +495,54 @@
     (extra || []).forEach(function (x) { if (x.kind === 'editor') last[x.id] = Math.max(last[x.id] || 0, x.date); });
     return passages.slice().sort(function (a, b) { return (last[a.id] || 0) - (last[b.id] || 0) || a.level - b.level || (a.id < b.id ? -1 : 1); })[0] || null;
   }
-  /* פעם ביום לכל היותר, משימה אחת מעבר לדקדוק, לסירוגין: טקסט לתיקון או הכתבה. רק מהיום השני. */
+  /* פעם ביום לכל היותר, משימה אחת מעבר לדקדוק, לסירוגין: טקסט לתיקון, הכתבה או דיבור (מה שלא נעשה הכי הרבה זמן). רק מהיום השני. */
   function skillOfDay(can, attempts, extra, now) {
     var today = dayKey(now);
     if ((extra || []).some(function (x) { return x.day === today; })) return null;
     if (!attempts.some(function (a) { return dayKey(a.date) !== today; })) return null;
-    var prev = null;
-    (extra || []).forEach(function (x) { if (!prev || x.date > prev.date) prev = x; });
-    var order = prev && prev.kind === 'editor' ? ['dict', 'editor'] : ['editor', 'dict'];
-    return order.filter(function (k) { return can[k]; })[0] || null;
+    var last = {}, order = ['editor', 'dict', 'say'];
+    (extra || []).forEach(function (x) { last[x.kind] = Math.max(last[x.kind] || 0, x.date); });
+    return order.filter(function (k) { return can[k]; })
+      .sort(function (a, b) { return (last[a] || 0) - (last[b] || 0) || order.indexOf(a) - order.indexOf(b); })[0] || null;
+  }
+
+  // ---------- דיבור: שומעים משפט וחוזרים עליו בקול ----------
+  /* כמה ניסוחים אפשריים מהתמלול: מספיק שאחד מהם תואם. אחרת מחזירים את הקרוב ביותר. */
+  function spokenCheck(heard, target) {
+    var best = null;
+    (heard || []).forEach(function (h) {
+      var r = dictationCheck(h, target); r.heard = h;
+      if (!best || (r.ok && !best.ok) || (r.ok === best.ok && r.right > best.right)) best = r;
+    });
+    return best;
+  }
+
+  // ---------- המורה (הדף ב-Claude): מה שולחים ומה מקבלים ----------
+  /* עד 8 סוגי טעויות פתוחות, רק אותיות, ספרות ומקפים: kit--art-missing-a-3--sv-does-1. בלי תשובות ובלי פרטים. */
+  function teacherCode(cards) {
+    var n = {};
+    (cards || []).forEach(function (c) { if (c.tag && c.state !== 'ink') n[c.tag] = Math.min(20, (n[c.tag] || 0) + (c.wrongCount || 1)); });
+    var ks = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 8);
+    return ks.length ? 'kit--' + ks.map(function (k) { return k.toLowerCase().replace(/_/g, '-') + '-' + n[k]; }).join('--') : '';
+  }
+  /* הקישור חזרה: #from-teacher=<base64url של {t: מזהה הדף, p: [[en, he, context]]}>. קלט מבחוץ: כל שדה נבדק, ו-null אם משהו לא תקין. */
+  function readTeacher(hash) {
+    var m = /^#from-teacher=([A-Za-z0-9_-]{4,20000})$/.exec(String(hash || '')); if (!m) return null;
+    try {
+      var bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var d = JSON.parse(new TextDecoder().decode(bytes));
+      if (!isObj(d) || !/^[A-Za-z0-9]{10,40}$/.test(d.t)) return null;
+      var str = function (x, n) { return typeof x === 'string' ? x.trim().slice(0, n) : ''; };
+      var ps = (Array.isArray(d.p) ? d.p : []).slice(0, 20).map(function (p) {
+        p = Array.isArray(p) ? p : []; var en = str(p[0], 120); return { en: en, he: str(p[1], 120), context: str(p[2], 240) || en };
+      }).filter(function (p) { return /[A-Za-z]/.test(p.en) && p.he; });
+      return { teacher: d.t, phrases: ps };
+    } catch (e) { return null; }
+  }
+  function newPhrases(phrases, vocab) {
+    var have = {}; vocab.forEach(function (v) { have[v.en.toLowerCase()] = 1; });
+    return phrases.filter(function (p) { var k = p.en.toLowerCase(); if (have[k]) return false; have[k] = 1; return true; });
   }
 
   // ---------- נתונים שמורים: גרסה, עדכון וגיבוי ----------
@@ -558,6 +597,7 @@
     placementItems: placementItems, orderTopics: orderTopics,
     dictationItems: dictationItems, dictationCheck: dictationCheck,
     passageParts: passageParts, correctedText: correctedText, checkFix: checkFix, nextPassage: nextPassage, skillOfDay: skillOfDay,
+    spokenCheck: spokenCheck, teacherCode: teacherCode, readTeacher: readTeacher, newPhrases: newPhrases,
     DATA_V: DATA_V, emptyData: emptyData, migrateData: migrateData, makeBackup: makeBackup, readBackup: readBackup,
     startOfDay: startOfDay, addDays: addDays, daysBetween: daysBetween, dayKey: dayKey,
     INTERVALS: INTERVALS, STATE_HE: STATE_HE, SESSION_SIZE: SESSION_SIZE

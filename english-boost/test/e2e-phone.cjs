@@ -49,6 +49,13 @@ async function answer(page, ex, text) {
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     const page = await ctx.newPage();
     await page.addInitScript(() => { try { speechSynthesis.speak = u => { window.__said = u.text; }; } catch (e) {} });
+    // זיהוי דיבור מדומה: מחזיר את מה שהבדיקה שמה ב-__hear
+    await page.addInitScript(() => {
+      window.SpeechRecognition = window.webkitSpeechRecognition = class {
+        start() { window.__recs = (window.__recs || 0) + 1; const h = window.__hear; setTimeout(() => { if (h.error) this.onerror({ error: h.error }); else this.onresult({ results: [[{ transcript: h.text }]] }); this.onend(); }, 30); }
+        abort() {}
+      };
+    });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     page.on('dialog', d => d.accept());
@@ -221,6 +228,42 @@ async function answer(page, ex, text) {
     const ex2 = JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).extra;
     assert.deepEqual(ex2.map(x => [x.kind, x.correct, x.total]), [['editor', P1.fixes.length - 1, P1.fixes.length], ['dict', 4, 4]]);
     await page.evaluate(() => localStorage.removeItem('eb.dayOffset'));
+
+    step('לומר בקול: הסכמה, מיקרופון חסום, ניסיון חלקי, ואז הצלחה');
+    await page.reload(); // skill-of-the-day לא תלוי בזה: פותחים ידנית
+    await page.locator('summary', { hasText: 'לבחור נושא אחר' }).click();
+    await page.click('[data-skill="say"]');
+    await page.getByText('Google או Apple').waitFor();
+    assert.equal(await page.evaluate(() => window.__recs || 0), 0, 'no microphone before consent');
+    await page.click('#micok');
+    await page.evaluate(() => { window.__hear = { error: 'not-allowed' }; });
+    await page.click('#mic'); await page.getByText('אין לדפדפן הרשאה').waitFor();
+    for (let i = 0; i < 4; i++) {
+      const m = await spoken();
+      if (i === 0) {
+        await page.evaluate(t => { window.__hear = { text: t }; }, m.split(' ').slice(1).join(' '));
+        await page.click('#mic'); await page.getByText('מה שהטלפון שמע').waitFor();
+        assert.equal((await page.locator('#app').textContent()).includes(m), false, 'sentence stays hidden after the first try');
+      }
+      await page.evaluate(t => { window.__hear = { text: t }; }, m.toLowerCase().replace(/[.?!]$/, ''));
+      await page.click('#mic'); await page.locator('.fb.ok').waitFor(); await page.click('#snext');
+    }
+    await page.getByText('4 מתוך 4 משפטים').waitFor(); assert.ok(await noX(), 'say: no horizontal scroll');
+    await page.click('#done');
+    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).extra.pop().kind, 'say');
+
+    step('המורה: קישור מבחוץ לא שומר כלום בלי אישור, ואחרי אישור הביטויים והקישור נשמרים');
+    const tlink = '#from-teacher=' + Buffer.from(JSON.stringify({ t: 'ABCdef1234567890abcdef', p: [['give up', 'לוותר', '<img src=x onerror=alert(1)>']] })).toString('base64url');
+    assert.equal(await page.locator('#teacher').count(), 0, 'no teacher card before connecting');
+    await page.goto(URL + '?t=1' + tlink); await page.locator('#teacherIn').waitFor();
+    assert.equal(await page.evaluate(() => location.hash), '', 'link is removed from the address');
+    assert.ok(!JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data'))).teacher, 'nothing saved before approval');
+    await page.click('#tYes'); await page.locator('#teacher').waitFor();
+    assert.match(await page.getAttribute('#tGo', 'href'), /^https:\/\/claude\.ai\/artifact\/ABCdef1234567890abcdef#kit--[a-z0-9-]+$/);
+    await page.click('[data-tab="vocab"]'); await page.getByText('לוותר').waitFor();
+    assert.equal(await page.locator('#app img').count(), 0, 'incoming text is not HTML');
+    await page.goto(URL + '?t=2' + tlink); await page.getByText('כבר נמצאים').waitFor();
+    await page.goto(URL);
 
     step('נתונים מגרסה חדשה יותר לא נדרסים');
     await page.evaluate(() => localStorage.setItem('eb.data', JSON.stringify({ v: 99, attempts: [{ keep: 1 }] })));

@@ -1,6 +1,7 @@
 /* English Boost — פעילויות מעבר לתרגילי הדקדוק (24/12/2026):
      place  = בדיקת פתיחה (מאיפה מתחילים)
      dict   = הכתבה (שומעים משפט וכותבים)
+     say    = דיבור (שומעים משפט, חוזרים עליו בקול, והדפדפן מתמלל)
      editor = "העט האדום אצלך" (מוצאים ומתקנים טעויות בטקסט, ואז שאלת הבנה)
    הכללים ב-engine.js. כאן רק הממשק. הדף (index.html) מעביר ctx עם הפונקציות המשותפות.
    אם הקובץ לא נטען, הערכה ממשיכה לעבוד בלי הפעילויות האלה. */
@@ -17,7 +18,7 @@
     }
     function focus(id) { var e = $(id); if (e) try { e.focus({ preventScroll: true }); } catch (x) {} }
     function speak(slow) { P.speech.speak(A.items[A.i].ex.modelAnswer, { slow: slow }); }
-    function close() { try { P.speech.stop(); } catch (e) {} A = null; ctx.done(); }
+    function close() { try { P.speech.stop(); P.listen.stop(); } catch (e) {} A = null; ctx.done(); }
     function say() { var f = ctx.app.querySelector('.fb'); if (f) ctx.announce(f.textContent); }
     function record(rec) {
       var t = ctx.now(); rec.date = t; rec.day = EB.dayKey(t);
@@ -129,6 +130,76 @@
     }
     function finishDict(exit) {
       record({ kind: 'dict', ids: A.items.slice(0, A.results.length).map(function (x) { return x.ex.id; }), correct: A.results.filter(Boolean).length, total: A.results.length });
+      if (exit) return close();
+      A.phase = 'end'; ctx.draw(); root.scrollTo(0, 0);
+    }
+
+    // ---------- דיבור ----------
+    function sayItems() { return P.listen && P.listen.available && P.speech.hasEnglish() ? EB.dictationItems(ctx.topics(), ctx.state().attempts, ctx.state().extra, 4, 'say') : []; }
+    function startSay() {
+      var items = sayItems(); if (!items.length) return;
+      A = { type: 'say', items: items, i: 0, tries: 0, phase: ctx.state().micOk ? 'ask' : 'intro', res: null, err: '', on: false, results: [] };
+      ctx.draw(); root.scrollTo(0, 0); if (A.phase === 'ask') speak(false);
+    }
+    var MIC_ERR = {
+      denied: 'אין לדפדפן הרשאה למיקרופון. אפשר לאשר אותה בהגדרות האתר, או לעבור לתרגול אחר.',
+      silent: 'לא נקלט דיבור. מקרבים את הטלפון ומנסים שוב.',
+      failed: 'התמלול לא זמין כרגע. הוא דורש אינטרנט, ולפעמים הוא לא עובד באפליקציה מותקנת. אפשר לנסות בדפדפן עצמו.'
+    };
+    function drawSay() {
+      var h = top('לומר בקול');
+      if (A.phase === 'intro') {
+        ctx.render(h + '<div class="card"><p style="margin-top:0">שומעים משפט שכבר תרגלת, ואומרים אותו מהזיכרון. אחר כך רואים אילו מילים הטלפון קלט.</p>'
+          + '<p class="muted small">כדי לתמלל, הדפדפן עשוי לשלוח את ההקלטה לשרתים שלו (Google או Apple). האתר לא שומר הקלטות. זו לא בדיקה של מבטא.</p>'
+          + '<button type="button" class="btn" id="micok">מסכים, להתחיל ←</button><button type="button" class="btn quiet" id="micno" style="margin-top:10px">לא עכשיו</button></div>');
+        on('aexit', close); on('micno', close);
+        on('micok', function () { ctx.state().micOk = true; ctx.save(); A.phase = 'ask'; ctx.draw(); speak(false); focus('mic'); }); return;
+      }
+      if (A.phase === 'end') {
+        var ok = A.results.filter(Boolean).length;
+        ctx.render(h + '<div class="card"><h2 style="margin-top:0">סיכום</h2><p class="big">' + ok + ' מתוך ' + A.results.length + ' משפטים נקלטו במלואם</p>'
+          + '<p class="muted">לומר משפט שלם מהזיכרון מאמן את הדקדוק להגיע מהר, בלי לתרגם בראש.</p>' + endButtons() + '</div>');
+        on('aexit', close); wireEnd(); return;
+      }
+      var ex = A.items[A.i].ex;
+      h += bar(A.i, A.items.length, 'משפט') + '<div class="card"><p class="prompt">מקשיבים, ואז אומרים את המשפט</p>'
+        + '<div class="listen"><button type="button" class="btn sec" id="play">להשמיע שוב</button><button type="button" class="btn sec" id="slow">לאט</button></div>';
+      if (A.phase !== 'shown') h += '<div class="row"><button type="button" class="btn" id="mic"' + (A.on ? ' disabled' : '') + '>' + (A.on ? 'מקשיב לך…' : A.tries ? 'לנסות שוב' : 'לדבר') + '</button></div>';
+      if (A.err) h += '<div class="fb info"><p style="margin:0">' + MIC_ERR[A.err] + '</p></div>';
+      if (A.phase === 'retry' && !A.on) h += '<div class="fb warn"><h3>נקלטו ' + A.res.right + ' מתוך ' + A.res.total + ' מילים</h3><p class="small muted" style="margin:0">מה שהטלפון שמע:</p>' + en(A.res.heard)
+        + '<p class="small" style="margin:6px 0 0">לפעמים הטעות היא של הטלפון. אפשר להקשיב שוב ולנסות פעם נוספת.</p></div>';
+      if (A.phase === 'shown') h += '<div class="fb ' + (A.res && A.res.ok ? 'ok' : 'info') + '"><h3>' + (A.res && A.res.ok ? '✓ כל המילים נקלטו' : 'המשפט המלא') + '</h3>'
+        + (A.res && !A.res.ok ? diff(A.res.diff, false) : '') + '<div class="model">' + en(ex.modelAnswer) + '</div></div>'
+        + '<div class="row"><button type="button" class="btn" id="snext">' + (A.i + 1 < A.items.length ? 'המשך ←' : 'לסיכום ←') + '</button></div>';
+      else if (!A.on) h += '<button type="button" class="btn quiet" id="sshow" style="margin-top:10px">להראות את המשפט</button>';
+      ctx.render(h + '</div>');
+      on('aexit', function () { if (A.results.length) finishSay(true); else close(); });
+      on('play', function () { if (!A.on) speak(false); }); on('slow', function () { if (!A.on) speak(true); });
+      on('sshow', function () { shownSay(false); });
+      on('mic', function () {
+        var mine = A; A.on = true; A.err = '';
+        P.listen.once(function (r) {
+          if (A !== mine) return; // יצאו מהתרגול בזמן ההקלטה
+          A.on = false;
+          if (r.error) { A.err = r.error; ctx.draw(); say(); return focus('mic'); }
+          A.tries++; A.res = EB.spokenCheck(r.heard, ex.modelAnswer);
+          if (A.res.ok || A.tries >= 2) return shownSay(A.res.ok);
+          A.phase = 'retry'; ctx.draw(); say(); focus('mic');
+        });
+        if (A === mine && A.on) ctx.draw();
+      });
+      on('snext', function () {
+        if (A.i + 1 >= A.items.length) return finishSay(false);
+        A.i++; A.tries = 0; A.res = null; A.err = ''; A.phase = 'ask'; ctx.draw(); root.scrollTo(0, 0); speak(false); focus('mic');
+      });
+    }
+    /* תמלול הוא לא מבחן: ניצוץ רק על הצלחה, ובלי "טעות" במחברת */
+    function shownSay(ok) {
+      A.phase = 'shown'; A.err = ''; A.results.push(ok); if (ok) ctx.feedback(true, A.tries === 1);
+      ctx.draw(); say(); focus('snext');
+    }
+    function finishSay(exit) {
+      record({ kind: 'say', ids: A.items.slice(0, A.results.length).map(function (x) { return x.ex.id; }), correct: A.results.filter(Boolean).length, total: A.results.length });
       if (exit) return close();
       A.phase = 'end'; ctx.draw(); root.scrollTo(0, 0);
     }
@@ -246,9 +317,9 @@
 
     return {
       active: function () { return !!A; },
-      draw: function () { return A.type === 'place' ? drawPlacement() : A.type === 'dict' ? drawDict() : drawEditor(); },
-      can: function () { var st = ctx.state(); return { dict: st.skipListen !== EB.dayKey(ctx.now()) && dictItems().length > 0, editor: ctx.passages().length > 0 }; },
-      startPlacement: startPlacement, startDict: startDict, startEditor: startEditor
+      draw: function () { return A.type === 'place' ? drawPlacement() : A.type === 'dict' ? drawDict() : A.type === 'say' ? drawSay() : drawEditor(); },
+      can: function () { var st = ctx.state(); return { dict: st.skipListen !== EB.dayKey(ctx.now()) && dictItems().length > 0, editor: ctx.passages().length > 0, say: sayItems().length > 0 }; },
+      startPlacement: startPlacement, startDict: startDict, startSay: startSay, startEditor: startEditor
     };
   };
 })(window);
