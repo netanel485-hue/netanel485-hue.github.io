@@ -43,9 +43,8 @@
   /* ---------- addition and subtraction ---------- */
   function near(L, R) {
     var r = R.pick(L === 1 ? [100] : [100, 200, 300, 1000]), o = L === 1 ? 1 : R.i(1, 2), pl = R.f() < .5, a = R.i(r + 40, L === 1 ? 480 : r + 3000), n = r - o, b = pl ? a + r : a - r, c = pl ? b - o : b + o, S = pl ? ' + ' : ' − ', T = pl ? ' − ' : ' + ';
-    return fields('g3-near', L, tr('חשבו בדרך קלה: ', 'Calculate the easy way: ') + X(a, S, n), [[X(a, S, r), b], [X(BLANK, T, o), c]], tr(N(n) + ' הוא כמעט ' + N(r) + '. מחשבים עם ' + N(r) + ' ואז מתקנים.', N(n) + ' is almost ' + N(r) + '. Calculate with ' + N(r) + ' and then fix it.'), [X(a, S, r, ' = ', b), X(b, T, o, ' = ', c)]);
+    return fields('g3-near', L, tr('חשבו בדרך קלה: ', 'Calculate the easy way: ') + X(a, S, n), [[X(a, S, r), b], [tr('ומתקנים: ', 'Now fix it: ') + E(M(T.trim() + ' ' + o)), c]], tr(N(n) + ' הוא כמעט ' + N(r) + '. מחשבים עם ' + N(r) + ' ואז מתקנים.', N(n) + ' is almost ' + N(r) + '. Calculate with ' + N(r) + ' and then fix it.'), [X(a, S, r, ' = ', b), X(b, T, o, ' = ', c)]);
   }
-  var BLANK = '…';
   function col(L, R) {
     var sub = R.f() < .5, a, b, c, ok, i = 0;
     do {
@@ -130,7 +129,7 @@
   }
   function chart(L, R) {
     var s = R.pick(U.SETS), n = L === 1 ? 3 : 4, step = L === 1 ? 5 : L === 2 ? 10 : R.pick([20, 50]), nm = s[1].slice(0, n), v = some(R, n, 1, 8, function () { return true; }).map(function (x) { return x * step; });
-    var fig = '<table class="g5-t"><tr>' + nm.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr><tr>' + v.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr></table>';
+    var fig = '<table class="g5-t" dir="ltr"><tr>' + nm.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr><tr>' + v.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr></table>';
     return task('g3-bars', L, tr('בנו דיאגרמה לפי הטבלה: ' + s[0], 'Build a chart from the table: ' + TR.e(s[0])), v, tr('כל עמודה בגובה של המספר בטבלה.', 'Each bar is as tall as the number in the table.'), tr('כל קו הוא ' + M(step) + '. מגביהים עד שהעמודה מגיעה למספר.', 'Each line is ' + M(step) + '. Raise the bar until it reaches the number.'), nm.map(function (x, i) { return tr(x + ': ' + M(v[i]), TR.e(x) + ': ' + M(v[i])); }), { names: nm, step: step, max: 8 * step, fig: fig });
   }
   function steps(L, R) {

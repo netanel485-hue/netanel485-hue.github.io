@@ -72,3 +72,4 @@
 /* clock */
 .m5-clock svg{max-width:250px;border-radius:50%}
 .m5-cbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mw-pv-cols:not(:has(>:nth-child(5))){grid-template-columns:repeat(4,60px);justify-content:center}

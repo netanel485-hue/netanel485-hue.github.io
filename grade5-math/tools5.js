@@ -102,7 +102,7 @@
   }
   function chart(L, R) {
     var s = R.pick(g.SETS), n = L === 1 ? 3 : 4, step = L === 1 ? 1 : L === 2 ? 2 : 5, nm = s[1].slice(0, n), v = some(R, n, 1, 8, function () { return true; }).map(function (x) { return x * step; });
-    var fig = '<table class="g5-t"><tr>' + nm.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr><tr>' + v.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr></table>';
+    var fig = '<table class="g5-t" dir="ltr"><tr>' + nm.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr><tr>' + v.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr></table>';
     return task('g5-bars', L, tr('בנו דיאגרמה לפי הטבלה: ' + s[0], 'Build a chart from the table: ' + TR.e(s[0])), v, tr('כל עמודה בגובה של המספר בטבלה.', 'Each bar is as tall as the number in the table.'), tr('כל קו הוא ' + M(step) + '. מגביהים עד שהעמודה מגיעה למספר.', 'Each line is ' + M(step) + '. Raise the bar until it reaches the number.'), nm.map(function (x, i) { return tr(x + ': ' + M(v[i]), TR.e(x) + ': ' + M(v[i])); }), { names: nm, step: step, max: 8 * step, fig: fig });
   }
   /* a word problem in steps */
