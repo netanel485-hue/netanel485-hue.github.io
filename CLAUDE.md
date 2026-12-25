@@ -5,7 +5,7 @@
 ## איפה מה
 | כיתה | דף | המסלול |
 |---|---|---|
-| א׳ | `grade1-learning/` | `flow.js` (דף הבית והסדר), `hands*.js` (פעילויות) |
+| א׳ | `grade1-learning/` | `flow.js` (דף הבית והסדר), `train.js` (הרכבת שגדלה), `hands*.js` (פעילויות) |
 | ב׳ | `grade2-math/` | `gen2.js` (נושאים ושאלות), `journey.js` (המסע עם השועל), המנוע בתוך `index.html` |
 | ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js`. ג׳: גם `milestones.js` (אבני הדרך) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/`, `grade6-path/`, `grade6-hebrew/` על `shared/path.js` · ו׳: `grade6-path/records.js` (אתגרים, שיאים ומדד מוכנות, גם לעברית) |
