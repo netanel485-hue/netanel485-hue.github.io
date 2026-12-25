@@ -11,7 +11,7 @@ fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
 
-PAGES = sorted(glob.glob('*.html') + glob.glob('*/index.html'))
+PAGES = sorted(glob.glob('*.html') + glob.glob('*/index.html') + glob.glob('*/*/index.html'))
 KID_NAMES = ['עדי', 'איתי', 'אריאל', 'דביר', 'אורי']
 
 def scripts_of(s):

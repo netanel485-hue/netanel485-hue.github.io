@@ -1,0 +1,31 @@
+/* מבחן לדוגמה (shared/testkit.js). נשען על path.css */
+.tk{padding-bottom:110px}
+.tk-hero{text-align:center;padding:6px 0 4px}.tk-hero h2{font-size:25px;margin-top:4px}.tk-hero p{margin:6px 0 0;color:var(--pa-soft);font-size:16px;line-height:1.45}
+.tk-go{display:flex;flex-direction:column;gap:2px;text-align:center;margin-top:12px;padding:12px}.tk-go b{font-size:18px}.tk-go span{color:var(--pa-soft)}
+.tk-tip{text-align:center;color:var(--pa-soft);font-weight:700;margin:14px 0 0}
+.pa .tk-h{font-size:18px;margin:26px 0 10px}
+.tk-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pa .tk-part{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 12px;border-radius:18px;border:2px solid var(--pa-border);background:var(--pa-surface);cursor:pointer;text-align:start;box-shadow:0 4px 0 var(--pa-border);font-size:16px}
+.tk-part>span{font-size:24px}
+.tk-hist{list-style:none;margin:0;padding:0}.tk-hist li{display:flex;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--pa-border)}.tk-hist li>span:first-child{flex:1}.tk-hist b{font-size:19px;min-width:38px;text-align:end}
+.tk-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.tk-h+.tk-links{margin-top:0}
+.tk-links a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 14px;border-radius:14px;border:2px solid var(--pa-border);background:var(--pa-surface);color:inherit;text-decoration:none;font-weight:700}
+.tk-topic{font-size:14px;font-weight:700;color:var(--pa-soft)}
+.tk-nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:2px 0 12px}
+.pa .tk-nav button{height:44px;padding:0;border-radius:10px;border:2px solid var(--pa-border);background:var(--pa-surface);font-size:14px;font-weight:700;cursor:pointer;color:var(--pa-soft)}
+.pa .tk-nav button.on{background:color-mix(in srgb,var(--pa-accent) 16%,#fff);border-color:color-mix(in srgb,var(--pa-accent) 45%,#fff);color:var(--pa-ink)}
+.pa .tk-nav button.cur{border-color:var(--pa-accent);box-shadow:0 0 0 2px var(--pa-accent)}
+.pa .pa-opt.tk-sel{border-color:var(--pa-accent);background:color-mix(in srgb,var(--pa-accent) 13%,#fff);box-shadow:0 0 0 2px var(--pa-accent)}
+.tk-type{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}.tk-type small{color:var(--pa-soft);font-weight:600;font-size:14px}
+.tk-fields{display:flex;align-items:center;gap:10px}
+.tk-in{width:180px;height:60px;border-radius:16px;border:2px solid var(--pa-accent);background:#fff;font:800 24px/1 inherit;font-family:inherit;font-size:24px;font-weight:800;text-align:center;color:var(--pa-ink)}
+.tk-in.w{width:84px;height:76px}.tk-in.n{width:84px;height:50px}.tk-in:focus{outline:3px solid #F59E0B;outline-offset:2px}
+.tk-fr{display:flex;flex-direction:column;gap:7px}.tk-fr i{height:3px;border-radius:2px;background:var(--pa-ink)}
+.tk-move{display:flex;gap:12px;margin-top:20px}.tk-move .pa-btn{flex:1}.tk-move .pa-btn.pa-primary{flex:2}
+.tk-rows div{display:flex;align-items:center;gap:10px;padding:5px 0}.tk-rows span{flex:0 0 46%}.tk-rows i{flex:1;height:12px;border-radius:9px;background:var(--pa-border);overflow:hidden}.tk-rows u{display:block;height:100%;background:var(--pa-good);border-radius:9px}
+.tk-a{border:2px solid var(--pa-border);border-radius:16px;background:var(--pa-surface);margin-bottom:10px;padding:0 14px;font-size:17px;line-height:1.6}
+.tk-a summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;list-style:none}.tk-a summary::-webkit-details-marker{display:none}
+.tk-a summary small{color:var(--pa-soft);font-weight:600}.tk-a.ok summary b{color:var(--pa-good)}.tk-a.bad summary b{color:var(--pa-wrong)}
+.tk-a.bad{border-color:color-mix(in srgb,var(--pa-wrong) 45%,#fff)}
+.tk-a .pa-qtext{font-weight:600}.tk-sol{margin:8px 0 12px;padding-top:6px;border-top:1px solid var(--pa-border)}.tk-sol p{margin:2px 0}.tk-right{font-weight:800;color:var(--pa-good)}.tk-sol ol{margin:6px 0 0;padding-inline-start:22px}
+.tk .viz{max-width:100%;overflow-x:auto}
