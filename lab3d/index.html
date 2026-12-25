@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>מעבדת הנפח — כיתה ו׳</title>
+<style>
+/* DESIGN-TOKENS-START */
+/* ==========================================================================
+   DESIGN TOKENS — מקור אמת אחד לכל מוצרי הלמידה
+   --------------------------------------------------------------------------
+   הפלטה הקנונית היא פלטת grade6 אחרי העיצוב המחודש (8/11/2026):
+   רקע קרם, כרטיסים ירוקים בהירים, טקסט ירוק כהה, מבטא אחד צהוב-כתום.
+   הערכים כאן מועתקים בדיוק מ־grade6 — אין לעצב מחדש בקובץ הזה.
+
+   כלל ברזל: לא עורכים את הבלוק המוזרק בתוך קובץ מוצר.
+   שינוי טוקן נעשה כאן בלבד, ואז מריצים:
+     node ~/workspace/hub-audit/inject-tokens.js <קובץ מוצר>
+   ובודקים סטייה לפני כל פרסום:
+     node ~/workspace/hub-audit/check-tokens-drift.js
+   אין תלות ריצה: אחרי ההזרקה הטוקנים חיים בתוך כל קובץ מוצר.
+   אין פונטים חיצוניים, אין URL-ים, אין תמונות.
+   ========================================================================== */
+
+:root {
+  /* --- צבעי רקע --- */
+  --bg: #FAF6EB;          /* רקע הדף — קרם */
+  --bar: #FFFDF7;         /* סרגל עליון — קרם בהיר יותר */
+  --card: #EAF4E6;        /* כרטיס — ירוק בהיר רך */
+  --card-focus: #FFFFFF;  /* כרטיס במוקד (שאלה פעילה) — לבן */
+
+  /* --- צבעי טקסט --- */
+  --ink: #1E4634;         /* טקסט ראשי — ירוק כהה */
+  --ink-soft: #4F6B5D;    /* טקסט משני — ירוק-אפור */
+  --muted: #7A8B7F;       /* טקסט חלש / כיתוב קטן */
+
+  /* --- קווים וגבולות --- */
+  --line: #D8E4D4;        /* גבול כרטיסים וכפתורים */
+
+  /* --- מבטא — צהוב-כתום אחד בלבד --- */
+  --accent: #F59E0B;      /* מבטא ראשי (מוקד, פס התקדמות) */
+  --accent-deep: #D97706; /* מבטא כהה — כפתורים ראשיים */
+  --accent-soft: #FDF3DC; /* רקע רך למבטא (בחירה, טיפ) */
+
+  /* --- מצבים: הצלחה / שגיאה / אזהרה --- */
+  --good: #2E7D4F;        /* ירוק הצלחה */
+  --good-bg: #DFF0E3;     /* רקע הצלחה */
+  --bad: #B3382E;         /* אדום שגיאה */
+  --bad-bg: #FBE7E3;      /* רקע שגיאה */
+  /* אזהרה: אין גוון חדש בפלטה — משתמשים במשפחת המבטא בלבד */
+  --warn: #D97706;        /* = --accent-deep */
+  --warn-bg: #FDF3DC;     /* = --accent-soft */
+
+  /* --- מצב מושבת (מועתק מחוקי הכפתורים ב־grade6) --- */
+  --disabled-bg: #E7EDE6;
+  --disabled-ink: #8A9A8F;
+
+  /* --- צל --- */
+  --shadow-card: 0 2px 12px rgba(30, 70, 50, .08);
+
+  /* --- רדיוסים (מועתקים מ־grade6) --- */
+  --radius-card: 24px;    /* כרטיס גדול */
+  --radius-md: 20px;      /* כרטיס נושא / חלונית */
+  --radius-btn: 16px;     /* כפתור ואפשרות תשובה */
+  --radius-sm: 12px;      /* שדה קלט / משוב */
+  --radius-pill: 999px;   /* צ'יפ / פס התקדמות */
+
+  /* --- מרווחים (סקאלה, מבוססת על הערכים הנפוצים ב־grade6) --- */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 20px;
+  --sp-xl: 28px;
+}
+
+/* ==========================================================================
+   שפת כפתורים משותפת — class-ים עצמאיים, לא דורסים class-ים קיימים.
+   .btn-primary / .btn-secondary / .btn-ghost / .btn-danger הם שמות חדשים
+   (אין אף מוצר שמגדיר אותם היום), והערכים מועתקים מ־grade6:
+   .btn-primary = .btn-main, .btn-secondary = .btn, .btn-ghost = .btn-ghost.
+   כפתור מסוכן (.btn-danger) חדש — משתמש ב־--bad הקיים, בלי גוון חדש.
+   ========================================================================== */
+
+/* בסיס משותף לכל הכפתורים */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-block;
+  border-radius: var(--radius-btn);
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+/* ראשי — הפעולה החשובה בעמוד (התחל / בדוק / המשך) */
+.btn-primary {
+  background: var(--accent-deep);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 14px 28px;
+}
+
+/* משני — פעולה רגילה (חזרה / דלג / ביטול) */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* שקט — פעולה זניחה, בלי מסגרת בולטת (סגירה / פרטים) */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  padding: 10px 16px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* מסוכן — פעולה הרסנית / בלתי הפיכה (מחיקת פרופיל) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+  border: none;
+}
+
+/* מצב מושבת — זהה לכל הכפתורים */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border: 2px solid var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+/* מוקד מקלדת נראה — אותו כלל כמו ב־grade6 */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* DESIGN-TOKENS-END */
+</style>
+<style id="lab-css">
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,#cv:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}
+.lab{display:grid;height:100dvh;min-height:600px;grid-template:auto minmax(230px,1fr) auto/minmax(0,1fr);max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px 6px}
+.top a,#back{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--card);text-decoration:none;font-size:22px;border:0}
+.top h1{font-size:21px;margin:0;font-weight:900;flex:1;line-height:1.15}
+.modes{display:flex;gap:4px;background:#ECE4F8;border-radius:18px;padding:4px}
+.modes button{border:0;background:none;border-radius:14px;min-height:44px;padding:0 13px;font-weight:800;color:#4A2A86}
+.modes button[aria-pressed=true]{background:#6D3BC8;color:#fff}
+.stage{position:relative;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cv:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+#labels b{position:absolute;left:0;top:0;min-width:32px;text-align:center;padding:3px 9px;border-radius:999px;background:var(--ink);color:#fff;font-size:18px;line-height:1.35;font-weight:900}
+#labels .area{font-size:20px;background-blend-mode:multiply;box-shadow:0 0 0 2px #fff;filter:none}
+#hint{position:absolute;inset-inline:0;bottom:4px;text-align:center;font-weight:700;color:var(--ink-soft);pointer-events:none;margin:0}
+.no3d #cv,.no3d #hint{display:none}.no3d .stage::after{content:"התלת־ממד לא נתמך במכשיר הזה. המספרים למטה עובדים.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-weight:700}
+.panel{background:#fff;border-radius:28px 28px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 24px rgba(60,40,90,.09)}
+#eq{font-size:27px;font-weight:900;text-align:center;margin:0;line-height:1.2;min-height:33px}#eq b{color:#6D3BC8}
+#say{text-align:center;margin:0;font-size:17px;line-height:1.4;min-height:48px;text-wrap:balance}
+.ok{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;font-weight:900}
+#dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st{text-align:center;font-weight:700}.st>span{font-size:15px;color:var(--ink-soft)}
+.st div{direction:ltr;display:flex;align-items:center;justify-content:space-between;background:#F4EFFB;border-radius:18px;padding:2px}
+.st button{width:44px;height:48px;border:0;border-radius:15px;background:#fff;font-size:26px;font-weight:800;line-height:1;box-shadow:0 2px 0 #D9CBF0}
+.st button:disabled{opacity:.35}.st b{font-size:22px;min-width:14px}bdi{white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;font-weight:700}.row input{flex:1;height:44px;accent-color:#6D3BC8;min-width:0}
+.main,#next{border:0;min-height:56px;border-radius:18px;background:#6D3BC8;color:#fff;font-weight:900;font-size:19px;box-shadow:0 4px 0 #4A2A86}
+.main:disabled{opacity:.55}
+#opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+#opts button{min-height:60px;border-radius:18px;border:2px solid #D9CBF0;background:#fff;font-size:24px;font-weight:900}
+#opts .right{background:var(--good);border-color:var(--good);color:#fff}#opts .wrong{background:var(--bad-bg);border-color:var(--bad)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#list button{display:flex;align-items:center;gap:10px;text-align:start;min-height:76px;border:2px solid #E3D8F4;border-radius:20px;background:#FBF9FF;padding:8px 12px;line-height:1.2}
+#list i{font-style:normal;font-size:30px}#list b,#list small{display:block}#list small{font-size:14px;color:var(--ink-soft);margin-top:2px}
+@media(max-width:430px){.top h1{font-size:18px}.modes button{padding:0 10px;font-size:15px}#list i{font-size:26px}#list button{padding:8px}}
+@media(min-width:860px),(orientation:landscape) and (max-height:560px){
+ .lab{grid-template:auto 1fr/minmax(0,1fr) 400px;min-height:0}.top{grid-column:1/-1}.panel{border-radius:28px;margin:8px 0 20px 16px;align-self:center;padding:22px;gap:16px;max-height:calc(100dvh - 80px);overflow:auto}
+}
+@media(orientation:landscape) and (max-height:560px){.lab{grid-template-columns:minmax(0,1fr) 360px}.panel{padding:12px;gap:8px;margin:0 0 6px 6px}#say{min-height:0}}
+</style>
+<script src="../shared/lang.js?v=95f654bd" data-key="g6lang"></script>
+<script>if(window.LH&&LH.mode==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+</head>
+<body>
+<main class="lab">
+<header class="top"><a href="../grade6-path/" aria-label="חזרה למסלול החשבון">🏠</a><h1 data-en="Volume lab">מעבדת הנפח</h1>
+<nav class="modes" aria-label="מצב"><button data-mode="build" data-en="Build">בונים</button><button data-mode="net" data-en="Unfold">פורסים</button><button data-mode="quest" data-en="Quests">אתגרים</button></nav></header>
+<section class="stage"><canvas id="cv" tabindex="0" role="img" aria-label="תיבה בתלת־ממד. גוררים כדי לסובב, או משתמשים בחצים."></canvas><div id="labels" aria-hidden="true"></div><p id="hint" data-en="👆 Drag to turn">👆 גררו כדי לסובב</p></section>
+<section class="panel">
+<h2 id="eq"></h2><p id="say" aria-live="polite"></p>
+<div id="list" hidden></div><div id="opts" hidden></div><div id="dims"></div>
+<label class="row" id="exrow"><span data-en="Separate layers">להפריד שכבות</span><input id="ex" type="range" min="0" max="100" value="0"></label>
+<label class="row" id="unrow" hidden><span data-en="Unfold">לפרוס</span><input id="un" type="range" min="0" max="100" value="0"></label>
+<button class="main" id="go" data-en="How do we count?">איך סופרים?</button>
+<button id="next" data-en="Another one" hidden>עוד אחד</button>
+<button id="back" hidden style="width:auto;font-size:17px;font-weight:800" data-en="All quests">לכל האתגרים</button>
+</section>
+</main>
+<script src="../shared/tr.js?v=feb919e0"></script>
+<script>if(window.TR&&TR.en){document.title='Volume lab, grade 6';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en');});document.querySelector('.top a').setAttribute('aria-label','Back to the math path');document.getElementById('cv').setAttribute('aria-label','A 3D box. Drag to turn it, or use the arrow keys.');}</script>
+<script src="logic.js?v=305058e1"></script>
+<script src="gl.js?v=f71c0a4f"></script>
+<script src="lab.js?v=a5ae9e4e"></script>
+<script type="module" src="../shared/cloud.js?v=7a7fac03"></script>
+</body>
+</html>

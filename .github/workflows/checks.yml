@@ -21,6 +21,8 @@ jobs:
           fi
       - name: שמירה בענן — שני מכשירים וענן מדומה
         run: node tools/cloud_test.js
+      - name: מעבדת הנפח — חישובים
+        run: node tools/lab3d_test.js
       - name: English Boost — בדיקת דפדפן בגודל טלפון
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.49.1
