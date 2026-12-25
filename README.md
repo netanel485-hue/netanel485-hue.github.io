@@ -24,6 +24,7 @@
 | מתמטיקה — שברים | הכנה למבחן בפעולות בשברים (שאלות סגורות, מילוליות ופתוחות) — כיתה ו׳ | https://netanel485-hue.github.io/math-test-fractions/ |
 | מתמטיקה | מסלול השבוע למבחן — כיתה ו׳ | https://netanel485-hue.github.io/math-test-prep/ |
 | חזרה למבדק | חזרה למבדק תחילת שנה — כיתה ד׳ | https://netanel485-hue.github.io/grade4-mivdak/ |
+| אנגלית לכל הכיתות | מסלול לפי רמה עם קפיצת רמה, כיתות א׳ עד ו׳ | https://netanel485-hue.github.io/english/ |
 | משחק אנגלית | משחק אנגלית — אותיות ומילים | https://netanel485-hue.github.io/adi-english-game/ |
 | מלכים א׳ | ערכת למידה — פרקים י״ז–כ״ב | https://netanel485-hue.github.io/dvir-melachim/ |
 | English Boost | חיזוק דקדוק באנגלית למבוגרים: שיעורים, משוב, חזרות מרווחות ואוצר מילים | https://netanel485-hue.github.io/english-boost/ |

@@ -10,6 +10,8 @@
 | ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js`. ג׳: גם `milestones.js` (אבני הדרך) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/`, `grade6-path/`, `grade6-hebrew/` על `shared/path.js` |
 
+אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `app.js` מסכים בשלושה עולמות לפי גיל. דפדפן: `english/test/e2e-phone.cjs`.
+
 משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים.
 
 ## כללים
