@@ -461,7 +461,7 @@
       var live = h('div', 'mw-pv-num'); live.setAttribute('dir', 'ltr'); live.setAttribute('aria-live', 'polite');
       var cols = h('div', 'mw-pv-cols'); cols.setAttribute('dir', 'ltr');
       var cells = [];
-      for (var i = 5; i >= 0; i--) (function (i) {
+      for (var i = (task.cols || 6) - 1; i >= 0; i--) (function (i) {
         var col = h('div', 'mw-pv-col');
         col.appendChild(h('div', 'mw-pv-lab', PL[i].replace(' ', '<br>')));
         var up = btn('mw-pv-btn', '▲', tr('עוד אחד ב' + PL[i], `One more in the ${eO(PL[i])}`));

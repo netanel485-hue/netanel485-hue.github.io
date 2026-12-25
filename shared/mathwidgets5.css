@@ -58,3 +58,17 @@
 .m5-kp .mw-kp-keys{grid-template-columns:repeat(6,1fr);gap:7px;max-width:none}
 .mw .m5-kp .mw-key{min-width:0;padding:0}
 .mw-prompt{text-wrap:balance}
+/* addition and subtraction in columns */
+.m5-colop{position:relative;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;padding-left:34px}
+.m5-cr{display:flex;gap:4px;justify-content:center}
+.m5-cr span{width:44px;height:42px;display:grid;place-items:center}
+.m5-cr.m5-cs span{height:22px;font-size:15px;color:var(--mwa)}
+.m5-cl{border-bottom:3px solid var(--mwi);padding-bottom:2px;margin-bottom:6px}
+.m5-csign{position:absolute;left:4px;top:64px;height:42px;display:grid;place-items:center}
+.m5-ca span{height:48px;border:3px solid var(--mwl);border-radius:12px;background:#fff}
+.m5-ca .m5-cur{border-color:var(--mwa);background:var(--mws)}
+.m5-ca .m5-no{visibility:hidden}
+.mw-shown .m5-ca span{border-color:#0284C7}
+/* clock */
+.m5-clock svg{max-width:250px;border-radius:50%}
+.m5-cbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}

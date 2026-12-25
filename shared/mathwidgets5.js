@@ -18,6 +18,7 @@
   function calc(a, o, b) { return o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : a / b; }
   function strong(o) { return o === '×' || o === '÷'; }
   function isNum(x) { return typeof x === 'number'; }
+  function sg(x) { return x === '÷' && MW.div ? MW.div : x; }      /* grade 3 writes division as : */
   function opsNext(t) {                       /* index of the operation to do now */
     var s = 0, e = t.length, c = t.indexOf(')'), i; if (c >= 0) { e = c; s = t.lastIndexOf('(', c) + 1; }
     for (i = s; i < e; i++) if (strong(t[i])) return i;
@@ -29,7 +30,7 @@
     for (var k = 0; k < r.length - 2; k++) if (r[k] === '(' && r[k + 2] === ')') { r.splice(k + 2, 1); r.splice(k, 1); }
     return r;
   }
-  function opsShow(t) { return LR(M(t.map(function (x) { return isNum(x) ? fmt(x) : x === '(' || x === ')' ? x : ' ' + x + ' '; }).join(''))); }
+  function opsShow(t) { return LR(M(t.map(function (x) { return isNum(x) ? fmt(x) : x === '(' || x === ')' ? x : ' ' + sg(x) + ' '; }).join(''))); }
   K.ops = {
     next: opsNext, apply: opsApply, show: opsShow,
     judge: function (t, v) {
@@ -50,7 +51,7 @@
         var c = cur(); box.innerHTML = '';
         c.forEach(function (x, i) {
           if (isNum(x) || x === '(' || x === ')') { box.appendChild(h('span', isNum(x) ? 'm5-n' : 'm5-b', isNum(x) ? fmt(x) : x)); return; }
-          var b = btn('m5-op', x, tr('לחשב עכשיו: ', 'Do now: ') + (isNum(c[i - 1]) ? c[i - 1] : '') + ' ' + x + ' ' + (isNum(c[i + 1]) ? c[i + 1] : '')); b.disabled = st.locked; b.addEventListener('click', function () { tap(i); }); box.appendChild(b);
+          var b = btn('m5-op', sg(x), tr('לחשב עכשיו: ', 'Do now: ') + (isNum(c[i - 1]) ? c[i - 1] : '') + ' ' + x + ' ' + (isNum(c[i + 1]) ? c[i + 1] : '')); b.disabled = st.locked; b.addEventListener('click', function () { tap(i); }); box.appendChild(b);
         });
         log.innerHTML = st.hist.slice(0, -1).map(function (z) { return '<div>' + opsShow(z) + '</div>'; }).join('');
         msg.innerHTML = st.msg || (c.length > 1 ? tr('הקישו על הפעולה שעושים עכשיו', 'Tap the operation to do now') : '');
@@ -131,7 +132,7 @@
   /* ---------- angle: t.ans degrees, t.tol, t.live (show the number), t.ticks ---------- */
   K.angle = {
     judge: function (t, v) {
-      if (typeof v !== 'number') return { ok: false }; if (Math.abs(v - t.ans) <= (t.tol || 0)) return { ok: true };
+      if (typeof v !== 'number') return { ok: false }; if (t.lo !== undefined) return v >= t.lo && v <= t.hi ? { ok: true } : { ok: false, why: v < t.lo ? tr('הזווית קטנה מדי', 'The angle is too small') : tr('הזווית גדולה מדי', 'The angle is too big') }; if (Math.abs(v - t.ans) <= (t.tol || 0)) return { ok: true };
       return { ok: false, why: v < t.ans ? tr('הזווית קטנה מדי', 'The angle is too small') : tr('הזווית גדולה מדי', 'The angle is too big') };
     },
     build: function (body, t, changed) {
@@ -143,7 +144,7 @@
         var a = st.a === null ? 30 : st.a, s = '', k, p, q; if (t.ticks) for (k = 0; k <= 180; k += 10) { p = P(cx, cy, r + 4, k); q = P(cx, cy, r + (k % 30 ? 10 : 16), k); s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#94A3B8" stroke-width="2"/>'; }
         p = P(cx, cy, r, a); q = P(cx, cy, 34, a);
         s += (a > 0 ? '<path d="M' + cx + ' ' + cy + ' L' + (cx + 34) + ' ' + cy + ' A34 34 0 0 0 ' + q[0] + ' ' + q[1] + ' Z" class="m5-arc"/>' : '') + '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" class="m5-ray"/><line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" class="m5-ray m5-arm"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" class="m5-knob"/><circle cx="' + cx + '" cy="' + cy + '" r="5" class="m5-dot"/>';
-        svg.innerHTML = s; out.innerHTML = t.live && st.a !== null || st.locked ? M(a + '°') : ''; svg.setAttribute('aria-valuenow', a); svg.setAttribute('aria-valuemin', 0); svg.setAttribute('aria-valuemax', 180);
+        svg.innerHTML = s; out.innerHTML = t.lo === undefined && (t.live && st.a !== null || st.locked) ? M(a + '°') : ''; svg.setAttribute('aria-valuenow', a); svg.setAttribute('aria-valuemin', 0); svg.setAttribute('aria-valuemax', 180);
       }
       body.appendChild(box); body.appendChild(out); body.appendChild(h('div', 'mx-help', tr('גררו את העיגול', 'Drag the circle'))); draw();
       return api(st, draw, function () { return st.a; }, function () { st.a = t.ans; }, function () { st.a = null; });
@@ -215,6 +216,60 @@
       function draw() { cs.forEach(function (c, i) { c[0].style.height = st.v[i] / t.max * 100 + '%'; c[1].disabled = st.locked || st.v[i] >= t.max; c[2].disabled = st.locked || !st.v[i]; }); }
       if (t.fig) body.appendChild(h('div', 'viz', t.fig)); body.appendChild(wrap); draw();
       return api(st, draw, function () { return st.v.every(function (x) { return x; }) ? st.v.slice() : null; }, function () { st.v = t.ans.slice(); }, function () { st.v = st.v.map(function () { return 0; }); });
+    }
+  };
+
+  /* ---------- column: t.a + t.b or t.a − t.b, one digit at a time from the ones ---------- */
+  function cols(t) { var o = [], a = t.a, b = t.b, c = 0; if (t.sub && b > a) return o; while (a || b || c) { var x = a % 10, y = b % 10, z = t.sub ? x - c - y : x + y + c; o.push({ x: x, y: y, c: c, more: b > 0 || y > 0, d: ((z % 10) + 10) % 10, out: t.sub ? (z < 0 ? 1 : 0) : (z > 9 ? 1 : 0) }); c = o[o.length - 1].out; a = Math.floor(a / 10); b = Math.floor(b / 10); } while (o.length > 1 && t.sub && !o[o.length - 1].d) o.pop(); return o; }
+  K.column = {
+    cols: cols,
+    judge: function (t, v) {
+      if (v === t.ans) return { ok: true }; var c = cols(t), nm = [tr('היחידות', 'the ones'), tr('העשרות', 'the tens'), tr('המאות', 'the hundreds'), tr('האלפים', 'the thousands')], i;
+      for (i = 0; i < c.length; i++) if (Math.floor(v / Math.pow(10, i)) % 10 !== c[i].d) return { ok: false, why: tr('בדקו שוב את ' + (nm[i] || nm[3]), 'Check ' + T.e(nm[i] || nm[3]) + ' again') };
+      return { ok: false };
+    },
+    build: function (body, t, changed) {
+      var h = ui().h, btn = ui().btn, C = cols(t), W = Math.max(C.length, String(t.a).length), st = { d: [], locked: false }, box = h('div', 'm5-colop'), ask = h('div', 'm5-ask'), keys = h('div', 'm5-digits'), back = btn('m5-mini', tr('↩️ מחיקה', '↩️ Delete')), ks = [], i;
+      box.setAttribute('dir', 'ltr'); keys.setAttribute('dir', 'ltr'); ask.setAttribute('aria-live', 'polite');
+      for (i = 0; i <= 9; i++) (function (i) { var b = btn('mw-key', String(i)); b.addEventListener('click', function () { if (st.locked || st.d.length >= C.length) return; st.d.push(i); draw(); changed(); }); keys.appendChild(b); ks.push(b); })(i);
+      back.addEventListener('click', function () { if (st.d.length && !st.locked) { st.d.pop(); draw(); changed(); } });
+      function row(cls, f) { var s = '', k; for (k = W - 1; k >= 0; k--) s += '<span>' + f(k) + '</span>'; return '<div class="m5-cr ' + cls + '">' + s + '</div>'; }
+      function dig(n, k) { var s = String(n); return k < s.length ? s[s.length - 1 - k] : ''; }
+      function draw() {
+        var n = st.d.length, c = C[n];
+        /* the small digits above: what was carried or borrowed, for the columns that are done */
+        box.innerHTML = row('m5-cs', function (k) { return k > 0 && k <= n && C[k - 1].out ? (t.sub ? '−1' : '1') : ''; }) + row('', function (k) { return dig(t.a, k); }) + '<div class="m5-csign">' + (t.sub ? '−' : '+') + '</div>' + row('m5-cl', function (k) { return dig(t.b, k); }) +
+          '<div class="m5-cr m5-ca">' + (function () { var s = '', k; for (k = W - 1; k >= 0; k--) s += '<span class="' + (k === n && !st.locked && k < C.length ? 'm5-cur' : '') + (k >= C.length ? ' m5-no' : '') + '">' + (st.d[k] === undefined ? '' : st.d[k]) + '</span>'; return s; })() + '</div>';
+        ask.innerHTML = !c || st.locked ? '' : t.sub ? LR(M((c.x - c.c < c.y ? c.x + 10 - c.c : c.x - c.c) + ' − ' + c.y)) + (c.x - c.c < c.y ? tr(' (פורטים 1 מהמקום הבא)', ' (borrow 1 from the next place)') : '') : LR(M(c.x + ' + ' + c.y + (c.c ? ' + 1' : '')));
+        ks.forEach(function (b) { b.disabled = st.locked || n >= C.length; }); back.hidden = st.locked || !n;
+      }
+      body.appendChild(box); body.appendChild(ask); body.appendChild(keys); body.appendChild(back); draw();
+      return api(st, draw, function () { return st.d.length === C.length ? +st.d.slice().reverse().join('') : null; }, function () { st.d = C.map(function (c) { return c.d; }); }, function () { st.d = []; });
+    }
+  };
+
+  /* ---------- clock: turn the long hand, the short hand follows. ans = minutes after 12:00 (0–719) ---------- */
+  K.clock = {
+    judge: function (t, v) {
+      if (typeof v !== 'number') return { ok: false }; if (v === t.ans) return { ok: true };
+      return { ok: false, why: v % 60 === t.ans % 60 ? tr('הדקות נכונות. בדקו את השעה', 'The minutes are right. Check the hour') : Math.floor(v / 60) === Math.floor(t.ans / 60) ? tr('השעה נכונה. בדקו את הדקות', 'The hour is right. Check the minutes') : tr('כל מספר בשעון הוא 5 דקות', 'Each number on the clock is 5 minutes') };
+    },
+    build: function (body, t, changed) {
+      var h = ui().h, btn = ui().btn, st = { v: t.from, moved: false, locked: false }, box = stage('m5-clock', 240, 240, tr('שעון. גררו את המחוג הארוך', 'A clock. Drag the long hand')), svg = box.firstChild, bar = h('div', 'm5-cbar'), C = 120, step = t.step || 5;
+      var dn = btn('m5-mini', tr('שעה אחת אחורה', 'One hour back')), up = btn('m5-mini', tr('שעה אחת קדימה', 'One hour forward'));
+      function go(d) { if (st.locked) return; st.v = ((st.v + d) % 720 + 720) % 720; st.moved = true; draw(); changed(); }
+      track(svg, st, function (x, y) { var a = Math.atan2(x - C, C - y) * 180 / Math.PI, m = Math.round(((a + 360) % 360) / 6 / step) * step % 60, d = m - st.v % 60; if (d > 30) d -= 60; if (d < -30) d += 60; if (d || !st.moved) go(d); });
+      arrows(svg, st, function (d) { go(d * step); }); dn.addEventListener('click', function () { go(-60); }); up.addEventListener('click', function () { go(60); });
+      function draw() {
+        var s = '<circle cx="120" cy="120" r="112" fill="#fff" stroke="var(--mwi)" stroke-width="5"/>', i, p, q, m = st.v % 60;
+        for (i = 0; i < 60; i++) { p = P(C, C, 106, 90 - i * 6); q = P(C, C, i % 5 ? 101 : 95, 90 - i * 6); s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#64748B" stroke-width="' + (i % 5 ? 1.2 : 3) + '"/>'; }
+        for (i = 1; i <= 12; i++) { p = P(C, C, 81, 90 - i * 30); s += '<text x="' + p[0] + '" y="' + (p[1] + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="var(--mwi)">' + i + '</text>'; }
+        p = P(C, C, 50, 90 - st.v / 2); q = P(C, C, 78, 90 - m * 6);
+        svg.innerHTML = s + '<line x1="120" y1="120" x2="' + p[0] + '" y2="' + p[1] + '" stroke="var(--mwi)" stroke-width="9" stroke-linecap="round"/><line x1="120" y1="120" x2="' + q[0] + '" y2="' + q[1] + '" class="m5-ray m5-arm" style="stroke-width:5"/><circle cx="' + q[0] + '" cy="' + q[1] + '" r="13" class="m5-knob"/><circle cx="120" cy="120" r="7" class="m5-dot"/>';
+        svg.setAttribute('aria-valuenow', st.v); svg.setAttribute('aria-valuetext', (Math.floor(st.v / 60) || 12) + ':' + (m < 10 ? '0' : '') + m); dn.disabled = up.disabled = st.locked;
+      }
+      bar.appendChild(dn); bar.appendChild(up); body.appendChild(box); body.appendChild(h('div', 'mx-help', tr('גררו את המחוג הארוך', 'Drag the long hand'))); body.appendChild(bar); draw();
+      return api(st, draw, function () { return st.moved ? st.v : null; }, function () { st.v = t.ans; st.moved = true; }, function () { st.v = t.from; st.moved = false; });
     }
   };
 
