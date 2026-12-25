@@ -193,13 +193,14 @@ body { --c: #7C3AED; }
 <style id="g5-more-css">/* קישורים למבחן ולדפים, רק במפה */
 .g5-more{max-width:560px;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g5-more a{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 12px;border-radius:18px;border:2px solid var(--line);background:#fff;color:inherit;text-decoration:none;font-weight:800;line-height:1.2;box-shadow:0 4px 0 var(--line)}
+.g5-more .lab3d{grid-column:1/-1;background:#F4EFFB;border-color:#D9CBF0;box-shadow:0 4px 0 #D9CBF0}
 .g5-more i{font-style:normal;font-size:24px}
 body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 </style>
 </head>
 <body>
 <div class="path-top"><a href="../grade6-learning/" aria-label="חזרה למרכז הלמידה">🏠</a><div id="langBox"></div></div>
-<div class="g5-more"><a href="test/"><i aria-hidden="true">📝</i><span data-en="Sample test">מבחן לדוגמה</span></a><a href="sheets/"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a></div>
+<div class="g5-more"><a href="test/"><i aria-hidden="true">📝</i><span data-en="Sample test">מבחן לדוגמה</span></a><a href="sheets/"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a><a href="../lab3d/" class="lab3d"><i aria-hidden="true">🧊</i><span data-en="3D volume lab">מעבדת הנפח בתלת־ממד</span></a></div>
 <div id="app"></div>
 <script src="../shared/tr.js?v=feb919e0"></script>
 <script>if(window.TR&&TR.en){document.title="Math path, grade 6";document.querySelector(".path-top a").setAttribute("aria-label","Back to the learning hub");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>

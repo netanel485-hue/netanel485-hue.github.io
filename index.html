@@ -241,7 +241,8 @@ try{
   var off=document.getElementById('offlineNote');
   function net(){off.hidden=navigator.onLine!==false}
   net();window.addEventListener('online',net);window.addEventListener('offline',net);
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){var sw=navigator.serviceWorker,fill=function(){if(sw.controller)sw.controller.postMessage('fill')};
+    sw.addEventListener('controllerchange',fill);sw.register('sw.js').then(fill,function(){})})}
 }catch(e){}
 </script>
 <script type="module" src="shared/cloud.js?v=7a7fac03"></script>
