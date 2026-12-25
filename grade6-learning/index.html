@@ -765,6 +765,16 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
 #hubSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#6D28D9}
 </style>
+<style id="hub-eng-css">
+/* HUB-ENG — כרטיס למסלול האנגלית (english/), 25/12/2026. להסרה: למחוק את הבלוק הזה ואת a#hubEng. */
+#hubEng{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #1D5FA8;box-shadow:0 5px 0 #1D5FA8}
+#hubEng:active{transform:translateY(4px);box-shadow:0 1px 0 #1D5FA8}
+#hubEng:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+#hubEng .hx-em{font-size:30px;line-height:1}
+#hubEng b{display:block;font-size:18px;font-weight:800}
+#hubEng small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
+#hubEng .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
+</style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off" data-sound="off"></script>
 </head>
@@ -789,6 +799,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
 <a id="hubFrac" href="../math-test-fractions/"><span class="hx-em" aria-hidden="true">🍕</span><span><b>מבחן בשברים — הכנה למבחן הקרוב</b><small>חיבור, חיסור, כפל וחילוק · שאלות סגורות, מילוליות ופתוחות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
+<a id="hubEng" href="../english/?g=6"><span class="hx-em" aria-hidden="true">🔤</span><span><b data-en="English path">מסלול האנגלית</b><small data-en="Words, reading and chats, at your own level">מילים, קריאה ושיחות, לפי הרמה של כל ילד</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
+<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubEng [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
 <a id="hubSheets" href="../review-sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בשברים — להדפסה</b><small>להורים · 8 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../math-test-prep/"><span class="hx-em" aria-hidden="true">📐</span><span><b>חזרה למבחן הקודם</b><small>גאומטריה וחישוב · מסלול השבוע</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div class="h-rowbtns" style="justify-content:center;margin-top:16px">

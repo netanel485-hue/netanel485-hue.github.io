@@ -740,6 +740,16 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubMathPath small,#hubMathTest small,#hubMathSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
 #hubMathPath .hx-ar,#hubMathTest .hx-ar,#hubMathSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#0E7C66}
 </style>
+<style id="hub-eng-css">
+/* HUB-ENG — כרטיס למסלול האנגלית (english/), 25/12/2026. להסרה: למחוק את הבלוק הזה ואת a#hubEng. */
+#hubEng{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #1D5FA8;box-shadow:0 5px 0 #1D5FA8}
+#hubEng:active{transform:translateY(4px);box-shadow:0 1px 0 #1D5FA8}
+#hubEng:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+#hubEng .hx-em{font-size:30px;line-height:1}
+#hubEng b{display:block;font-size:18px;font-weight:800}
+#hubEng small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
+#hubEng .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
+</style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
 </head>
@@ -762,6 +772,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div id="hubHomeTop"></div>
 <a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🏙️</span><span><b>בונים עיר</b><small>משחק החשבון: כל נושא מוסיף לעיר שכונה או מגרש</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div id="hubGrid" class="h-grid"></div>
+<a id="hubEng" href="../english/?g=4"><span class="hx-em" aria-hidden="true">🔤</span><span><b data-en="English path">מסלול האנגלית</b><small data-en="Words, reading and chats, at your own level">מילים, קריאה ושיחות, לפי הרמה של כל ילד</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
+<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubEng [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
 <a id="hubMathTest" href="../grade4-math-test/"><span class="hx-em" aria-hidden="true">🔢</span><span><b>מבחן בחשבון וגאומטריה — הכנה למבחן</b><small>מספרים עד מיליון · שטח והיקף · שיעורים, אימון ומבחן</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubMathSheets" href="../grade4-math-test/sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בחשבון — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../grade4-mivdak/"><span class="hx-em" aria-hidden="true">📝</span><span><b>חזרה למבדק</b><small>מבדק תחילת שנה · 250 שאלות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
