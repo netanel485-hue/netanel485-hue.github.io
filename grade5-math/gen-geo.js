@@ -17,7 +17,7 @@
   function angleFig(a, rot, mark) {
     var cx = 130, cy = a > 90 || rot ? 95 : 130, r = 95, p = function (t, q) { var z = (t) * Math.PI / 180; return [cx + q * Math.cos(z), cy - q * Math.sin(z)]; }, A = p(rot, r), B = p(rot + a, r), a1 = p(rot, 30), b1 = p(rot + a, 30);
     var arc = a === 90 && mark ? '' : '<path d="M' + a1[0] + ' ' + a1[1] + ' A30 30 0 0 0 ' + b1[0] + ' ' + b1[1] + '" fill="none" stroke="' + RED + '" stroke-width="3"/>';
-    var ys = [cy, A[1], B[1]], top = Math.min.apply(null, ys) - 12, bot = Math.max.apply(null, ys) + 12, H = Math.max(70, bot - top);
+    var ys = [cy, A[1], B[1]].concat(rot < 90 && rot + a > 90 ? [cy - 32] : []), top = Math.min.apply(null, ys) - 12, bot = Math.max.apply(null, ys) + 12, H = Math.max(70, bot - top);
     var body = '<g transform="translate(0 ' + (-top) + ')">' + line([cx, cy], A) + line([cx, cy], B) + arc + '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + INK + '"/></g>';
     return svg(260, Math.round(H), body, tr('ציור של זווית', 'A drawing of an angle'));
   }
