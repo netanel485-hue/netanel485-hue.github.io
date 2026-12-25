@@ -185,7 +185,7 @@ button{font:inherit;color:inherit}
   <details class="cloud" id="cloudBox">
     <summary>☁️ שמירה בענן <small>להורים</small></summary>
     <div id="cloudOn" hidden>
-      <p class="ok">✓ ההתקדמות נשמרת בענן אוטומטית</p>
+      <p class="ok" id="cloudState" role="status">ההתקדמות נשמרת בענן אוטומטית</p>
       <p id="cloudWho" class="small" hidden></p>
       <p class="lab">להמשיך במכשיר נוסף:</p>
       <button type="button" class="cbtn main" id="cloudShare">📲 שליחת קישור בוואטסאפ</button>
@@ -244,7 +244,7 @@ try{
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 }catch(e){}
 </script>
-<script type="module" src="shared/cloud.js"></script>
+<script type="module" src="shared/cloud.js?v=7a7fac03"></script>
 <script id="home-nudge-js">
 /* תזכורת שמירה (14/11/2026): אחרי שיש התקדמות, ועוד לא נבחרו שם וסיסמה — כרטיס אחד להורה.
    "לא עכשיו" = שוב בעוד 7 ימים; שליחת קישור או בחירת שם וסיסמה = לא מופיע יותר. אם נכשל — פשוט לא מופיע. */
@@ -270,7 +270,11 @@ try{(function(){
   var msg=$('cloudMsg'),busy=false,asked=false;
   function say(t){msg.textContent=t||''}
   function C(){return window.LHCloud}
-  function render(){var c=C()&&C().code();$('cloudOn').hidden=!c;$('cloudOff').hidden=!!c;$('cloudLeave').hidden=!c;
+  /* מצב אמיתי: "נשמר" רק אחרי שהענן אישר */
+  var state='';function when(){var t=C()&&C().lastSync();if(!t)return '';var d=new Date(t),h=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);return d.toDateString()===new Date().toDateString()?'היום ב־'+h:d.getDate()+'.'+(d.getMonth()+1)+' ב־'+h}
+  function paint(){var w=when(),l=w?' שמירה אחרונה: '+w+'.':'';
+    $('cloudState').textContent=state==='error'?'⚠️ השמירה בענן לא הצליחה כרגע. ננסה שוב לבד.'+l:state==='offline'?'אין אינטרנט. ההתקדמות נשמרת במכשיר ותעלה לענן כשיהיה חיבור.'+l:state==='saved'?'✓ נשמר בענן.'+l:'בודקים את השמירה בענן…'+l}
+  function render(){paint();var c=C()&&C().code();$('cloudOn').hidden=!c;$('cloudOff').hidden=!!c;$('cloudLeave').hidden=!c;
     var n=C()&&C().loginName();$('cloudWho').hidden=!n;if(n)$('cloudWho').textContent='שם המשפחה: '+n}
   function err(e){var m=e&&e.message;return m==='bad-code'?'זה לא נראה כמו קישור או קוד תקין.':m==='not-found'?'לא מצאנו את הקוד הזה.':
     m==='bad-name'?'כותבים שם משפחה (לפחות 2 אותיות).':m==='bad-password'?'הסיסמה צריכה לפחות 6 תווים.':m==='login-taken'?'השם והסיסמה האלה כבר בשימוש. בוחרים סיסמה אחרת.':
@@ -296,10 +300,10 @@ try{(function(){
     var clear=function(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
     $('cloudBox').open=true;
     if(c.sameFamily(j)){clear();say('המכשיר הזה כבר מחובר להתקדמות של המשפחה.');return}
-    if(c.hasLocalData()&&!confirm('לחבר את המכשיר הזה להתקדמות של המשפחה? מה שכבר נשמר במכשיר הזה יוחלף.')){clear();return}
+    if(c.hasLocalData()&&!confirm('לחבר את המכשיר הזה להתקדמות של המשפחה? מה שכבר נשמר במכשיר הזה יתמזג איתה.')){clear();return}
     run(null,function(){return c.join(j).then(function(n){clear();return joined(n)})})}
   if(location.hash==='#cloud'){try{$('cloudBox').open=true;setTimeout(function(){$('cloudBox').scrollIntoView({block:'start',behavior:'smooth'})},300)}catch(e){}}
-  addEventListener('lhcloud',function(){render()});
+  addEventListener('lhcloud',function(e){state=e.detail.state;render()});
   addEventListener('lhcloud-ready',function(){render();handleLink()});
   render();handleLink();
 })()}catch(e){}

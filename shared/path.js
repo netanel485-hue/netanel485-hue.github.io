@@ -4,7 +4,7 @@
           <script id="path-js" src="../shared/path.js"></script>
           PathApp.start({course: window.COURSE, root: element, storeKey: "path4V1"})
    קריאות לשכבת המשחק מוגנות ב-window.Play &&, ולמשימות האינטראקטיביות ב-window.MW &&.
-   ההתקדמות נשמרת במכשיר בלבד (localStorage). כל המחלקות מתחילות ב-pa-. */
+   ההתקדמות נשמרת במכשיר (localStorage) ובענן (shared/cloud.js, נטען בדף). כל המחלקות מתחילות ב-pa-. */
 (function () {
   'use strict';
   var TR_ = globalThis.TR || { L: function (h) { return h; }, tr: function (h) { return h; }, e: function (x) { return x; }, num: String, cap: String, stale: function () { return false; } };

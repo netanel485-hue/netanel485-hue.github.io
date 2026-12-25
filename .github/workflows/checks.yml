@@ -19,6 +19,8 @@ jobs:
           else
             python3 tools/check.py
           fi
+      - name: שמירה בענן — שני מכשירים וענן מדומה
+        run: node tools/cloud_test.js
       - name: English Boost — בדיקת דפדפן בגודל טלפון
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.49.1
