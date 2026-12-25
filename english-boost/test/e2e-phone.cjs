@@ -27,8 +27,9 @@ async function waitServer() {
 }
 /* התרגיל שמוצג עכשיו, לפי הטקסט שעל המסך */
 async function currentExercise(page) {
-  const en = await page.locator('.prompt-en').first().textContent().catch(() => null);
   const he = await page.locator('.prompt').first().textContent();
+  // בלי לחכות 30 שניות כשאין בתרגיל שורה באנגלית
+  const en = await page.locator('.prompt-en').count() ? await page.locator('.prompt-en').first().textContent() : null;
   const ex = EXS.find(e => (en && e.promptEn === en.trim()) || (!e.promptEn && e.promptHe === he.trim()));
   assert.ok(ex, `exercise not found for: ${he} ${en || ''}`);
   return ex;
