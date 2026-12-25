@@ -1,0 +1,54 @@
+/* בונים עיר — כיתה ד׳. נטען עם city.js. כל המחלקות מתחילות ב-ct- */
+.ct-sign{margin:4px 0 12px;padding:10px 16px 12px;border-radius:18px;background:#1F5F7A;color:#fff;text-align:center;border:3px solid #fff;box-shadow:0 0 0 3px #1F5F7A}
+.ct-sign small{display:block;font-size:14px;font-weight:700}
+.ct-sign b{font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ct-wait{margin-bottom:12px;border-color:#E09A1F;background:#FFF7E3}
+.ct-map{height:auto}
+.ct-h{margin:18px 0 8px!important;font-size:19px;font-weight:900}
+.ct-block{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;margin:0 -4px;border-radius:22px;background:#6C7684;
+  background-image:linear-gradient(#F4E3A1 55%,transparent 0);background-size:3px 26px;background-repeat:repeat-y;background-position:center 6px}
+.pa .ct-lot{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 6px 8px;border:3px solid #fff;border-radius:16px;background:#EAF6FB;cursor:pointer;touch-action:manipulation}
+.ct-lot:last-child:nth-child(odd){grid-column:1/-1}
+.ct-lot:last-child:nth-child(odd) .ct-art{max-width:170px}
+.ct-lot.is-open,.ct-lot.is-ready{background:#FBF1DC}
+.ct-lot.is-locked{background:#E6E9ED;color:#4A5563}
+.ct-lot.is-now{border-color:#F59E0B;box-shadow:0 0 0 4px #F59E0B}
+.ct-lot:active{transform:translateY(2px)}
+.ct-art{display:block;width:100%;height:auto;direction:ltr}
+.ct-n{position:absolute;top:-10px;inset-inline-start:-8px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;display:grid;place-items:center;background:#1F5F7A;color:#fff;font-size:15px;border:2px solid #fff}
+.ct-t{font-size:15px;font-weight:800;line-height:1.2;text-align:center;margin-top:5px;min-height:2.4em;display:grid;place-items:center;overflow-wrap:anywhere}
+.ct-s{color:#A86400;font-size:17px;line-height:1;letter-spacing:2px}
+.ct-go{position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#B4530A;color:#fff;font-size:15px;font-weight:800;border-radius:12px;padding:4px 10px}
+.ct-lot.is-new .ct-art{animation:ctPop .7s ease-out}
+@keyframes ctPop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:none}}
+.ct-br{margin:4px 0 0;font-weight:800;font-size:17px}
+
+.ct-board{display:flex;justify-content:center;gap:5px;margin:14px 0 4px;padding:12px 6px;border-radius:20px;background:#1F5F7A}
+.ct-col{flex:1 1 0;max-width:62px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center;position:relative}
+.pa .ct-col button,.pa .ct-step button{min-height:46px;border:0;border-radius:12px;background:#fff;color:#1F5F7A;font-size:18px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.ct-col output{background:#FFF7E3;color:#22304A;border-radius:10px;font-size:32px;font-weight:900;line-height:52px;border:3px solid transparent}
+.ct-col.dim output{color:#6F7B8C;background:#D5E2E8}
+.ct-col.bad output{border-color:#F59E0B}
+.ct-col small{color:#fff;font-size:12px;font-weight:700;line-height:1.15}
+.ct-comma{margin-right:9px}
+.ct-comma::after{content:",";position:absolute;right:-11px;top:60px;color:#fff;font-size:34px;font-weight:900;line-height:1}
+.ct-tip{margin:12px 0 4px;font-size:15px;font-weight:700;text-align:center}
+.ct-grid{display:block;width:100%;max-width:440px;margin:0 auto;direction:ltr;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ct-r{fill:#A9D98B}
+.ct-len{font-size:20px;font-weight:900;fill:#7A3705;text-anchor:middle;paint-order:stroke;stroke:#FAF6EB;stroke-width:5px}
+.ct-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.ct-step{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;text-align:center;gap:4px;padding:8px;border-radius:16px;background:#1F5F7A;color:#fff}
+.ct-step span{grid-column:1/-1;font-weight:800;font-size:15px}
+.ct-step output{font-size:26px;font-weight:900}
+.ct-task .pa-fb-box .pa-btn{margin-top:10px}
+
+.ct-win{text-align:center}
+.ct-win h2{outline:0}
+.ct-win p{font-size:18px;font-weight:700;line-height:1.5;margin:10px 0 0}
+.ct-win .ct-up{color:#8A4B00}
+.ct-rise{overflow:hidden;max-width:340px;margin:0 auto 12px;border-radius:20px;background:#EAF6FB;padding:10px}
+.ct-rise .ct-art{animation:ctRise 1.3s cubic-bezier(.2,.9,.3,1)}
+@keyframes ctRise{from{transform:translateY(100%)}to{transform:none}}
+.ct-spin{animation:ctSpin 9s linear infinite}
+@keyframes ctSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ct-spin,.ct-rise .ct-art,.ct-lot.is-new .ct-art{animation:none}}
