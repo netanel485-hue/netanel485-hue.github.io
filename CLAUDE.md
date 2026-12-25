@@ -7,7 +7,7 @@
 |---|---|---|
 | א׳ | `grade1-learning/` | `flow.js` (דף הבית והסדר), `hands*.js` (פעילויות) |
 | ב׳ | `grade2-math/` | `gen2.js` (נושאים ושאלות), `journey.js` (המסע עם השועל), המנוע בתוך `index.html` |
-| ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js` |
+| ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js`. ג׳: גם `milestones.js` (אבני הדרך) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/`, `grade6-path/`, `grade6-hebrew/` על `shared/path.js` |
 
 משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
