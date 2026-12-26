@@ -7,6 +7,7 @@
      ask(t), good(t), hint(t) → html           why(t, v, bug) → {t: כותרת, s: הסבר}
      draw(t, st, ctx)                          מצייר את #stage. st: ask / bad / good. ctx: el, hint, retry
      keep(t, vals) → מה נשאר אחרי טעות (לתרגיל עם הרבה תיבות). t.given: ערכים שכבר כתובים בתיבות
+     after(t) → השאלה כפי שהיא נראית אחרי "להראות לי", כשיש כמה שלבים
      value() → תשובה מהלוח                     solve(t, done) → מראה את הפתרון על הלוח
    })
    המסך: #stage למעלה, #q ו-#act למטה. תיבות תשובה: <i class="blank" data-f="0"></i>, גם ב-#q וגם ב-#stage. */
@@ -87,7 +88,7 @@
     }
     function solve() {
       var my1 = turn; st = 'ask'; clean = false; busy = true; hint = false; if (t.ask === 'num') vals = []; stage(); panel(); $('act').innerHTML = '<p class="hint">👀 ' + tr('מסתכלים על הלוח', 'Watch the board') + '</p>'; show();
-      C.solve(t, function () { if (turn !== my1) return; busy = false; st = 'good'; if (t.ask === 'num') vals = [].concat(t.ans).map(String); stage(); panel({ html: '<p class="big">' + tr('כך פותרים:', 'This is how:') + '</p><p>' + C.good(t) + '</p>', btn: b1('similar', tr('לשאלה דומה', 'A similar one'), 'go') }); });
+      C.solve(t, function () { if (turn !== my1) return; busy = false; st = 'good'; if (t.ask === 'num') vals = [].concat(t.ans).map(String); else if (C.after) t = C.after(t); stage(); panel({ html: '<p class="big">' + tr('כך פותרים:', 'This is how:') + '</p><p>' + C.good(t) + '</p>', btn: b1('similar', tr('לשאלה דומה', 'A similar one'), 'go') }); });
     }
     function check() { if (st !== 'ask' || busy || !fields() || !vals[act]) return; var e = empty(); if (e >= 0) { act = e; return show(); } var v = []; for (var i = 0; i < fields(); i++) v.push(+vals[i]); answer(v.length > 1 ? v : v[0]); }
     function key(d) {
@@ -98,7 +99,7 @@
     }
     function parents() {
       var l = Object.keys(S.bugs).filter(function (k) { return info.bugs[k]; }).sort(function (a, b) { return (S.bugs[b].n - S.bugs[b].ok) - (S.bugs[a].n - S.bugs[a].ok); });
-      $('dlg').innerHTML = '<h2>👪 ' + tr('להורים: טעויות שחזרו', 'For parents: repeated mistakes') + '</h2>' + (l.length ? '<ul>' + l.slice(0, 5).map(function (k) { var x = S.bugs[k], y = info.bugs[k]; return '<li><b>' + y[i0] + '</b><br>' + tr('קרה ' + (x.n === 1 ? 'פעם אחת' : x.n + ' פעמים'), 'Happened ' + (x.n === 1 ? 'once' : x.n + ' times')) + (x.ok ? tr('. אחר כך שאלה דומה נפתרה נכון ' + (x.ok === 1 ? 'פעם אחת.' : x.ok + ' פעמים.'), '. A similar question was solved ' + (x.ok === 1 ? 'once.' : x.ok + ' times.')) : tr('. עוד לא נפתרה שאלה דומה.', '. No similar question solved yet.')) + '<br>🏡 ' + y[i0 + 2] + '</li>'; }).join('') + '</ul>' : '<p>' + tr('עוד אין טעויות להציג. כשילד טועה, המעבדה מזהה איזו טעות זאת ורושמת כאן.', 'No mistakes to show yet. When a child makes one, the lab recognises which kind it is and lists it here.') + '</p>') + '<form method="dialog"><button>' + tr('סגירה', 'Close') + '</button></form>';
+      $('dlg').innerHTML = '<h2>👪 ' + tr('להורים: טעויות שחזרו', 'For parents: repeated mistakes') + '</h2>' + (l.length ? '<ul>' + l.slice(0, 5).map(function (k) { var x = S.bugs[k], y = info.bugs[k]; return '<li><b>' + y[i0] + '</b><br>' + tr('קרה ' + (x.n === 1 ? 'פעם אחת' : x.n + ' פעמים'), 'Happened ' + (x.n === 1 ? 'once' : x.n + ' times')) + (x.ok ? tr('. אחר כך שאלה דומה נפתרה נכון ' + (x.ok === 1 ? 'פעם אחת.' : x.ok + ' פעמים.'), '. A similar question was solved ' + (x.ok === 1 ? 'once.' : x.ok + ' times.')) : tr('. עוד לא נפתרה שאלה דומה.', '. No similar question solved yet.')) + '<br>🏡 ' + y[i0 + 2] + '</li>'; }).join('') + '</ul>' : '<p>' + tr('עוד אין טעויות להציג. כשילד טועה, המעבדה מזהה איזו טעות זאת ורושמת כאן.', 'No mistakes to show yet. When a child makes one, the lab recognises which kind it is and lists it here.') + '</p>') + '<p><a href="../parents/">' + tr('לדף ההורים של כל הכיתות', 'The parents page for all grades') + '</a></p>' + '<form method="dialog"><button>' + tr('סגירה', 'Close') + '</button></form>';
       $('dlg').showModal();
     }
 

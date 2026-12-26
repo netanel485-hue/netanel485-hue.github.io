@@ -5,7 +5,11 @@ const LABS = {
   'tens-lab': { key: 'tensLabV1', g: 2, lang: 'g2lang', topics: ['build', 'add', 'sub', 'fox'],
     board: async (p, a) => { for (const k of ['t', 'u']) { const c = async () => +(await p.innerText(`.c${k} .hd span`)), want = a[k.toUpperCase()]; while (await c() < want) await p.locator('.t' + k).dispatchEvent('click'); while (await c() > want) await p.click(`[data-t=l${k}]`); } } },
   'tiles-lab': { key: 'tilesLabV1', g: 3, lang: 'g3lang', topics: ['split', 'div', 'big', 'same'] },
-  'steps-lab': { key: 'stepsLabV1', g: 4, lang: 'g4lang', topics: ['mul1', 'mul2', 'div', 'spot'], board: (p, a) => p.click(`.blank[data-f="${a}"]`), miss: 1 }
+  'steps-lab': { key: 'stepsLabV1', g: 4, lang: 'g4lang', topics: ['mul1', 'mul2', 'div', 'spot'], board: (p, a) => p.click(`.blank[data-f="${a}"]`), miss: 1 },
+  'percent-lab': { key: 'percentLabV1', g: 6, lang: 'g6lang', topics: ['pct', 'price', 'ratio', 'avg'] },
+  'story-lab': { key: 'storyLabV1', g: 5, lang: 'g5lang', topics: ['diff', 'times', 'frac', 'mix'], steps: 1, board: async (p, a) => {
+    const c = async x => p.click(`[data-t="${x}"]`), n = s => p.locator(s).count(); await c('tag:' + a.tag);
+    if (a.d) { while (await n('.bar .seg') < a.d) await c('d:1'); await c('seg:' + (a.k - 1)); } else for (const r of [0, 1]) { while (await n(`.w${r} .seg:not(.plus)`) < a.u[r]) await c('more:' + r); if (a.e[r]) await c('plus:' + r); } } }
 };
 (async () => {
   const b = await chromium.launch(); let bad = 0; const fail = m => { bad++; console.log('❌', m); }, is = (c, m) => c || fail(m), jobs = [];
@@ -22,7 +26,7 @@ const LABS = {
       if (C.miss && (await st(p)).t.ask === 'board') {   /* שאלת "איפה הטעות": בחירה לא נכונה, ואז תיקון */
         await p.click(`[data-a="tab:${k}"]`); let s = await st(p); await p.click(`.blank[data-f="${s.t.ans ? 0 : 1}"]`); await p.click('[data-a=board]'); is((await st(p)).st === 'bad', `${dir} ${n} בחירה שגויה התקבלה`); await fit(p, n + ' טעות', w); await shot(p, n + '-wrong'); await p.click('[data-a=retry]'); await right(p); await fit(p, n + ' תיקון', w); await shot(p, n + '-solved'); return is((await st(p)).st === 'good', `${dir} ${n} תיקון`);
       }
-      let v; for (let i = 0; i < 40 && v === undefined; i++) { await p.click(`[data-a="tab:${k}"]`); v = await p.evaluate(() => { const s = LAB.state(), t = s.t; if (t.ask === 'pick') { const i = t.picks.findIndex(x => LABINFO[LAB.key].bugs[LAB.judge(t, x[0]).bug]); return i < 0 ? undefined : { pick: i }; } const x = LAB.wrong && LAB.wrong(t); return x ? { v: x[1] } : undefined; }); }
+      let v; for (let i = 0; i < 40 && v === undefined; i++) { await p.click(`[data-a="tab:${k}"]`); if (C.steps) { await C.board(p, (await st(p)).t.ans); await fit(p, n + ' ציור', w); await p.click('[data-a=board]'); await fit(p, n + ' חישוב', w); if (!i) await shot(p, n + '-calc'); } v = await p.evaluate(() => { const s = LAB.state(), t = s.t; if (t.ask === 'pick') { const i = t.picks.findIndex(x => LABINFO[LAB.key].bugs[LAB.judge(t, x[0]).bug]); return i < 0 ? undefined : { pick: i }; } const x = LAB.wrong && LAB.wrong(t); return x ? { v: x[1] } : undefined; }); }
       if (v === undefined) return fail(`${dir} ${n} לא נמצאה טעות`);
       if (v.pick !== undefined) await p.click(`[data-a="v:${v.pick}"]`); else await type(p, v.v); let s = await st(p); const id = s.bug; is(s.st === 'bad' && s.S.bugs[id].n === 1, `${dir} ${n} הטעות לא נרשמה`); await fit(p, n + ' טעות', w); await shot(p, n + '-wrong');
       if (s.t.ask !== 'pick') { await p.click('[data-a=retry]'); await type(p, v.v); } await p.click('[data-a=solve]'); await p.waitForSelector('.msg.good'); await fit(p, n + ' פתרון', w); await shot(p, n + '-solved'); await p.click('[data-a=similar]');

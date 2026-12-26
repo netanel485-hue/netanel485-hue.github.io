@@ -51,5 +51,52 @@ window.LABINFO = {
       tooSmall: ['בוחרים ספרה קטנה מדי בחילוק', 'Picks a digit that is too small when dividing', 'אחרי החיסור שואלים: נשאר פחות מהמחלק?', 'After subtracting ask: is less than the divisor left?'],
       minus: ['טעות בחיסור בתוך החילוק', 'A subtraction mistake inside the division', 'בודקים בחיבור: מה שהורדנו ועוד מה שנשאר.', 'Check by adding: what was taken plus what is left.']
     }
+  },
+  storyLabV1: {
+    grade: 5, icon: '✏️', url: 'story-lab/', name: ['מסיפור לציור', 'Story to drawing'],
+    topics: { diff: ['בכמה?', 'How many more?'], times: ['פי כמה?', 'How many times?'], frac: ['חלק משלם', 'Part of a whole'], mix: ['הכול ביחד', 'All mixed'] },
+    bugs: {
+      revRow: ['מתבלבלים למי יש יותר', 'Mixes up who has more', 'לפני שמחשבים שואלים: למי יש יותר?', 'Before working it out ask: who has more?'],
+      timesAdd: ['מציירים "פי" כמו "עוד"', 'Draws "times" as "more"', 'משווים: פי 3 מ־5, לעומת 3 יותר מ־5.', 'Compare: 3 times 5, and 3 more than 5.'],
+      place: ['כותבים את המספר הידוע במקום לא נכון', 'Puts the known number in the wrong place', 'מצביעים על המספר בסיפור ושואלים: על מה הוא מספר?', 'Point at the number in the story and ask: what does it describe?'],
+      units: ['לא מחלקים את השלם לפי השבר', 'Does not cut the whole by the fraction', 'חותכים פיתה לארבעה חלקים, ולוקחים שלושה.', 'Cut a pita into four parts and take three.'],
+      oneOnly: ['עוצרים אחרי צעד אחד', 'Stops after one step', 'בסוף קוראים שוב רק את השאלה.', 'At the end read only the question again.'],
+      lang: ['המילים "יותר" או "פחות" מבלבלות', 'The words "more" or "fewer" are confusing', 'אומרים את המשפט הפוך: אם לי יש יותר, לך יש פחות.', 'Say it the other way: if I have more, you have fewer.'],
+      half: ['מחלקים ל־2 בלי להוריד את ההפרש', 'Halves without removing the difference', 'מחלקים 10 קלפים כך שלאחד יהיו 2 יותר.', 'Share 10 cards so that one gets 2 more.'],
+      swapFind: ['מוצאים את המספר השני, ולא את מה ששאלו', 'Finds the other number, not the one asked', 'מסמנים בקו את מה ששואלים.', 'Underline what is asked.'],
+      parts: ['שוכחים לספור את הקטע של הקטן', 'Forgets to count the smaller one\'s segment', 'סופרים בקול את כל הקטעים בציור.', 'Count all the segments aloud.'],
+      addTimes: ['מחברים במקום לכפול', 'Adds instead of multiplying', 'פי 3 מצלחת אחת: שמים 3 צלחות.', '3 times one plate: put out 3 plates.'],
+      unit: ['מוצאים חלק אחד ועוצרים', 'Finds one part and stops', 'שואלים: כמה חלקים כאלה צריך?', 'Ask: how many such parts are needed?'],
+      other: ['מוצאים את החלק שנשאר במקום את מה ששאלו', 'Finds the other part instead of the one asked', 'קוראים שוב: כמה קראנו, או כמה נשאר?', 'Read again: how many did we read, or how many are left?'],
+      whole: ['מתקשים למצוא את השלם מתוך החלק', 'Struggles to find the whole from a part', 'אם 2 פרוסות הן 10 שקלים, כמה עולה פיצה של 8?', 'If 2 slices cost 10, how much is a pizza of 8?']
+    }
+  },
+  percentLabV1: {
+    grade: 6, icon: '💯', url: 'percent-lab/', name: ['אחוזים ויחס', 'Percent lab'],
+    topics: { pct: ['אחוזים', 'Percents'], price: ['הנחות', 'Prices'], ratio: ['יחס', 'Ratio'], avg: ['ממוצע', 'Average'] },
+    bugs: {
+      rest: ['מוצאים את מה שנשאר, ולא את האחוז ששאלו', 'Finds what is left, not the percent asked', 'צובעים 10 משבצות, ושואלים: כמה צבועות וכמה לא?', 'Colour some of 10 squares and ask: how many are coloured, how many not?'],
+      minus: ['מחברים או מחסרים את האחוז כמו מספר רגיל', 'Adds or subtracts the percent like a plain number', 'שואלים: 10% מ־200 ו־10% מ־20, זה אותו דבר?', 'Ask: is 10% of 200 the same as 10% of 20?'],
+      divide: ['מחלקים באחוז', 'Divides by the percent', 'מתרגלים קודם 50%, 25% ו־10%, שקל לראות אותם.', 'Practise 50%, 25% and 10% first, they are easy to see.'],
+      ten: ['טעות של פי 10', 'Off by 10 times', 'לפני החישוב מעריכים: יותר מחצי או פחות?', 'Estimate first: more than half or less?'],
+      back: ['לוקחים אחוז מהחלק במקום למצוא את השלם', 'Takes a percent of the part instead of finding the whole', 'שואלים: התשובה צריכה להיות גדולה או קטנה מהחלק?', 'Ask: should the answer be bigger or smaller than the part?'],
+      times: ['כופלים באחוז בלי לחלק', 'Multiplies by the percent without dividing', 'מזכירים: אחוז הוא חלק אחד מתוך 100.', 'Recall: one percent is one part of 100.'],
+      raw: ['כותבים את המספר כאילו הוא האחוז', 'Writes the number as if it were the percent', '15 מתוך 20 במבחן: זה 15%?', '15 out of 20 on a test: is that 15%?'],
+      restPct: ['מוצאים את האחוז של מה שלא שאלו עליו', 'Finds the percent of the other part', 'בודקים שהשניים משלימים ל־100%.', 'Check that the two make 100%.'],
+      stop: ['מוצאים רק את ההנחה או התוספת, ועוצרים', 'Finds only the discount or increase and stops', 'בחנות שואלים: כמה יורד, וכמה משלמים?', 'In a shop ask: how much comes off, and how much do we pay?'],
+      dir: ['מוסיפים כשצריך להוריד, או להפך', 'Adds when it should subtract, or the opposite', 'קודם אומרים: המחיר יעלה או ירד?', 'First say: will the price go up or down?'],
+      backOff: ['מחשבים את ההנחה מהמחיר שאחרי ההנחה', 'Takes the discount from the reduced price', 'בודקים: מורידים את ההנחה מהתשובה, ורואים אם מגיעים למחיר ששילמנו.', 'Check: take the discount off the answer and see if you get the price paid.'],
+      otherShare: ['מוצאים את החלק השני ביחס', 'Finds the other share of the ratio', 'כותבים מעל כל מספר ביחס למה הוא שייך.', 'Write above each number in the ratio what it stands for.'],
+      divPart: ['מחלקים רק בחלק אחד של היחס', 'Divides by only one part of the ratio', 'מחלקים 12 קלפים כך: 1 לך, 2 לי, עד שנגמר.', 'Share 12 cards: 1 for you, 2 for me, until none are left.'],
+      half: ['מחלקים לחצי בלי להתחשב ביחס', 'Halves and ignores the ratio', 'שואלים: מי צריך לקבל יותר?', 'Ask: who should get more?'],
+      unit: ['עוצרים אחרי שמצאו חלק אחד', 'Stops after finding one part', 'שואלים: זה קטע אחד. כמה קטעים צריך?', 'Ask: that is one segment. How many are needed?'],
+      additive: ['מוסיפים לשניהם אותו מספר במקום לכפול', 'Adds the same number instead of multiplying', 'מכפילים מתכון אמיתי, ורואים מה קורה לכל מצרך.', 'Double a real recipe and see what happens to each item.'],
+      sameAmount: ['לא משתמשים ביחס בין הכמויות', 'Does not use the ratio between the amounts', 'מציירים 2 כוסות של דבר אחד ו־5 של השני, ומעתיקים את הציור.', 'Draw 2 cups of one thing and 5 of another, then copy the drawing.'],
+      sumOnly: ['מחברים ולא מחלקים', 'Adds but does not divide', 'שואלים: ייתכן שהממוצע גדול מכל המספרים?', 'Ask: can the average be bigger than all the numbers?'],
+      count: ['מחלקים במספר לא נכון', 'Divides by the wrong number', 'סופרים כמה מספרים יש לפני שמחלקים.', 'Count how many numbers there are before dividing.'],
+      middle: ['לוקחים את המספר שבאמצע במקום ממוצע', 'Takes the middle number instead of the average', 'משווים: 1, 2, 9. מה באמצע, ומה הממוצע?', 'Compare: 1, 2, 9. What is in the middle, and what is the average?'],
+      avgAns: ['עונים את הממוצע במקום את המספר החסר', 'Answers the average instead of the missing number', 'בודקים: מציבים את התשובה, ומחשבים ממוצע מחדש.', 'Check: put the answer in and work out the average again.'],
+      knownAvg: ['מחשבים ממוצע רק של המספרים הידועים', 'Averages only the known numbers', 'שואלים: מה צריך להיות הסכום של כולם?', 'Ask: what should the total be?']
+    }
   }
 };
