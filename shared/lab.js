@@ -6,6 +6,7 @@
      judge(t, v) → {ok, bug, soft, next}       next: השאלה ממשיכה לשלב הבא
      ask(t), good(t), hint(t) → html           why(t, v, bug) → {t: כותרת, s: הסבר}
      draw(t, st, ctx)                          מצייר את #stage. st: ask / bad / good. ctx: el, hint, retry
+     keep(t, vals) → מה נשאר אחרי טעות (לתרגיל עם הרבה תיבות). t.given: ערכים שכבר כתובים בתיבות
      value() → תשובה מהלוח                     solve(t, done) → מראה את הפתרון על הלוח
    })
    המסך: #stage למעלה, #q ו-#act למטה. תיבות תשובה: <i class="blank" data-f="0"></i>, גם ב-#q וגם ב-#stage. */
@@ -59,7 +60,7 @@
       var g = D.querySelector('[data-a=check]'); if (g) { g.textContent = empty() >= 0 && vals[act] ? tr('לתיבה הבאה', 'Next box') : tr('בדיקה', 'Check'); g.disabled = !vals[act]; }
     }
     function empty() { for (var i = 1; i <= fields(); i++) { var j = (act + i) % fields(); if (j !== act && !vals[j]) return j; } return -1; }
-    function fresh() { vals = []; act = t.start || 0; busy = false; }
+    function fresh() { vals = t.given ? t.given.slice() : []; act = t.start || 0; busy = false; }
     function next(trap) {
       turn++; follow = trap || null;
       for (var i = 0; i < 60; i++) { t = C.make(tab, Math.min(2, Math.floor(n(tab) / 2)), trap); if (t && JSON.stringify(t) !== last) break; }
@@ -102,9 +103,9 @@
       var f = e.target.closest('.blank'); if (f) { if (st === 'ask' && !busy) { act = +f.dataset.f; show(); } return; }
       if (e.target.closest('#par')) return parents(); if (e.target.closest('#say')) return say(st === 'ask' ? $('q').innerHTML : D.querySelector('.msg').innerHTML);
       var b = e.target.closest('[data-a]'); if (!b || b.disabled) return; var a = b.dataset.a.split(':');
-      if (a[0] === 'd') key(a[1]); else if (a[0] === 'del') key('del'); else if (a[0] === 'check') check(); else if (a[0] === 'v') answer(t.picks[+a[1]][0]); else if (a[0] === 'board') answer(C.value());
+      if (a[0] === 'd') key(a[1]); else if (a[0] === 'del') key('del'); else if (a[0] === 'check') check(); else if (a[0] === 'v') answer(t.picks[+a[1]][0]); else if (a[0] === 'board') { var w = C.value(); if (w !== null) answer(w); }
       else if (a[0] === 'tab') { tab = a[1]; tabs(); next(); } else if (a[0] === 'next') next(bug); else if (a[0] === 'similar') next(bug || t.trap); else if (a[0] === 'solve') solve();
-      else if (a[0] === 'retry') { st = 'ask'; hint = hint || tries > 1; fresh(); stage(); panel(); } else if (a[0] === 'hint') { hint = true; stage(); panel(); }
+      else if (a[0] === 'retry') { st = 'ask'; hint = hint || tries > 1; var old = vals; fresh(); if (C.keep) { vals = C.keep(t, old); act = vals.length; } stage(); panel(); } else if (a[0] === 'hint') { hint = true; stage(); panel(); }
     });
     addEventListener('keydown', function (e) {
       if ($('dlg').open) return; var f = e.target.closest && e.target.closest('.blank'); if (f && e.key === ' ') { e.preventDefault(); act = +f.dataset.f; return show(); }
@@ -114,7 +115,7 @@
     var hash = location.hash.slice(1); tab = TABS.indexOf(hash) >= 0 ? hash : TABS.filter(function (k) { return n(k) < MAX; })[0] || TABS[0];
     tabs(); next();
     LAB.key = C.key; LAB.judge = C.judge; LAB.wrong = C.wrong;   /* לבדיקות */
-    LAB.state = function () { return { tab: tab, t: t, st: st, follow: follow, S: S, vals: vals, bug: bug, busy: busy }; };
+    LAB.state = function () { return { tab: tab, t: t, st: st, act: act, follow: follow, S: S, vals: vals, bug: bug, busy: busy }; };
     LAB.put = function (x) { turn++; t = x; st = 'ask'; tries = 0; clean = true; follow = null; hint = false; fresh(); stage(); panel(); };
   }
   var LAB = W.LAB = { start: start, tr: tr, en: EN, say: say, ex: function (s) { return '<bdi class="ex" dir="ltr">' + s + '</bdi>'; }, blank: function (i) { return '<i class="blank" data-f="' + (i || 0) + '"></i>'; } };

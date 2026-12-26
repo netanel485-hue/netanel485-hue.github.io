@@ -104,7 +104,7 @@
       if (U(q.b)) add(function () { on('u').slice(-U(q.b)).forEach(function (p) { p.off = ++uid; }); }, tr('מורידים ' + ones(U(q.b)) + '.', 'Take away ' + ones(U(q.b)) + '.'));
       if (T(q.b)) add(function () { on('t').slice(-T(q.b)).forEach(function (p) { p.off = ++uid; }); }, tr('מורידים ' + tens(T(q.b)) + '.', 'Take away ' + tens(T(q.b)) + '.')); add(null, tr('נשארו ' + q.ans + '.', q.ans + ' are left.'));
     }
-    paint(); i = 0; (function go() { if (me !== live) return; if (i === steps.length) { note = ''; return done(); } var s = steps[i++]; note = s[1]; if (s[0] === 'tie') tie(); else if (s[0] === 'join') join(); else if (s[0] === 'smash') smash(); else { if (s[0]) s[0](); paint(); } setTimeout(go, window.TENS_FAST || 2300); })();
+    paint(); i = 0; (function go() { if (me !== live) return; if (i === steps.length) { note = ''; return done(); } var s = steps[i++]; note = s[1]; if (s[0] === 'tie') tie(); else if (s[0] === 'join') join(); else if (s[0] === 'smash') smash(); else { if (s[0]) s[0](); paint(); } setTimeout(go, window.LAB_FAST || 2300); })();
   }
 
   /* ---------- ניסוחים ---------- */

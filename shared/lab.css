@@ -12,7 +12,7 @@ button:focus-visible,a:focus-visible,.blank:focus-visible{outline:3px solid #F59
 #tabs button{border:2px solid var(--line);border-radius:16px;background:#fff;min-height:54px;padding:4px 2px;font-weight:800;font-size:14px;line-height:1.15}
 #tabs small{display:block;font-size:11px;letter-spacing:1px;color:#B9C6B8}#tabs small b{color:#D98A00}
 #tabs button[aria-pressed=true]{background:var(--lab,var(--ink));border-color:var(--lab,var(--ink));color:#fff}#tabs button[aria-pressed=true] small{color:#fff8}#tabs button[aria-pressed=true] small b{color:#FFD15C}
-#stage{padding:6px 14px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;max-width:680px;width:100%;margin:0 auto}
+#stage{padding:6px 14px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;max-width:680px;width:100%;margin:0 auto;overflow-x:clip}
 .panel{background:#fff;border-radius:26px 26px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 24px rgba(30,70,50,.1);max-width:680px;width:100%;margin:0 auto;z-index:2}
 .ask{display:flex;align-items:center;gap:6px}#q{flex:1;display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;font-size:19px;font-weight:700;line-height:1.35;text-align:center;min-height:52px}
 #q p{margin:0;width:100%}#q .tag{font-size:14px;color:#9A5B00;font-weight:800}#say{width:48px;height:48px;flex:none;border:0;border-radius:16px;background:var(--card);font-size:20px}

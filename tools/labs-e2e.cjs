@@ -2,14 +2,15 @@
    הרצה: python3 -m http.server 8123 ואז node tools/labs-e2e.cjs [שם מעבדה] [תיקייה לצילומים] */
 const { chromium } = require('playwright'), only = process.argv[2] || '', out = process.argv[3], U = 'http://localhost:8123/';
 const LABS = {
-  'tens-lab': { key: 'tensLabV1', g: 2, lang: 'g2lang', topics: ['build', 'add', 'sub', 'fox'], fast: 'TENS_FAST',
-    board: async (p, a) => { for (const k of ['t', 'u']) { const c = async () => +(await p.innerText(`.c${k} .hd span`)), want = a[k.toUpperCase()]; while (await c() < want) await p.locator('.t' + k).dispatchEvent('click'); while (await c() > want) await p.click(`[data-t=l${k}]`); } } }
+  'tens-lab': { key: 'tensLabV1', g: 2, lang: 'g2lang', topics: ['build', 'add', 'sub', 'fox'],
+    board: async (p, a) => { for (const k of ['t', 'u']) { const c = async () => +(await p.innerText(`.c${k} .hd span`)), want = a[k.toUpperCase()]; while (await c() < want) await p.locator('.t' + k).dispatchEvent('click'); while (await c() > want) await p.click(`[data-t=l${k}]`); } } },
+  'tiles-lab': { key: 'tilesLabV1', g: 3, lang: 'g3lang', topics: ['split', 'div', 'big', 'same'] }
 };
 (async () => {
   const b = await chromium.launch(); let bad = 0; const fail = m => { bad++; console.log('❌', m); }, is = (c, m) => c || fail(m), jobs = [];
   for (const [dir, C] of Object.entries(LABS)) {
     if (only && !dir.includes(only)) continue;
-    const open = async (h, w, ht, init) => { const c = await b.newContext({ viewport: { width: w, height: ht }, serviceWorkers: 'block' }), p = await c.newPage(); await c.route(/^(?!http:\/\/localhost|data:|blob:)/, r => r.abort()); await c.addInitScript(`window.${C.fast}=60;` + (init || '')); p.setDefaultTimeout(8000); p.on('pageerror', e => fail(dir + h + ' ' + e.message)); await p.goto(U + dir + '/' + h); return p; };
+    const open = async (h, w, ht, init) => { const c = await b.newContext({ viewport: { width: w, height: ht }, serviceWorkers: 'block' }), p = await c.newPage(); await c.route(/^(?!http:\/\/localhost|data:|blob:)/, r => r.abort()); await c.addInitScript(`window.LAB_FAST=60;` + (init || '')); p.setDefaultTimeout(8000); p.on('pageerror', e => fail(dir + h + ' ' + e.message)); await p.goto(U + dir + '/' + h); return p; };
     const st = p => p.evaluate(() => LAB.state()), shot = async (p, n) => { if (out) { await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${dir}-${n}.png` }); } };
     const fit = async (p, n, w) => { const r = await p.evaluate(() => { const w = innerWidth, x = [...document.querySelectorAll('.lab *')].find(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > w + 1 || q.left < -1); }), cut = [...document.querySelectorAll('.lab button,.lab h1')].find(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2); return [document.documentElement.scrollWidth - w, x && (x.id || x.className), cut && cut.textContent, document.documentElement.scrollHeight - innerHeight]; }); is(r[0] <= 0 && !r[1] && !r[2], `${dir} ${n} רוחב ` + r); if (w > 350) is(r[3] <= 0, `${dir} ${n} צריך לגלול ` + r[3]); };
     const type = async (p, v) => { const l = [].concat(v); for (let i = 0; i < l.length; i++) { for (const c of String(l[i])) await p.click(`[data-a="d:${c}"]`); if (i < l.length - 1 && !(await p.evaluate(() => LAB.state().t.len === 1))) await p.click('[data-a=check]'); } await p.click('[data-a=check]'); };

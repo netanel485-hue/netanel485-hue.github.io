@@ -17,5 +17,22 @@ window.LABINFO = {
       lostTen: ['מורידים עשרת אחת יותר מדי', 'Takes away one ten too many', 'בודקים בחיבור: התשובה ועוד מה שהורדנו צריכים לתת את המספר הראשון.', 'Check by adding: the answer plus what was taken gives the first number.'],
       op: ['מתבלבלים בין חיבור לחיסור', 'Mixes up adding and subtracting', 'לפני שפותרים, אומרים בקול אם התשובה תהיה גדולה יותר או קטנה יותר.', 'Before solving, say if the answer will be bigger or smaller.']
     }
+  },
+  tilesLabV1: {
+    grade: 3, icon: '🟧', url: 'tiles-lab/', name: ['כפל באריחים', 'Tile lab'],
+    topics: { split: ['מפרקים', 'Split'], div: ['חילוק', 'Divide'], big: ['כפל גדול', 'Big products'], same: ['מה שווה?', 'What is equal?'] },
+    bugs: {
+      near: ['טועים בקפיצה אחת בלוח הכפל', 'Off by one jump in the times table', 'סופרים בקפיצות בקול: 7, 14, 21, 28.', 'Skip count aloud: 7, 14, 21, 28.'],
+      sum: ['מחברים במקום לכפול', 'Adds instead of multiplying', 'מסדרים 3 שורות של 4 כפתורים, וסופרים את כולם.', 'Lay 3 rows of 4 buttons and count them all.'],
+      half: ['מפרקים לשני חלקים, וכופלים רק אחד', 'Splits into two parts and multiplies only one', 'אחרי הפירוק שואלים: ומה עם החלק השני?', 'After splitting, ask: what about the other part?'],
+      digit: ['כופלים את ספרת העשרות כאילו היא יחידות', 'Multiplies the tens digit as if it were ones', 'אומרים את המספר בקול: 14 הוא עשר ועוד ארבע.', 'Say the number: 14 is ten and four.'],
+      glue: ['כותבים את שני החלקים זה ליד זה במקום לחבר', 'Writes the two parts side by side instead of adding', 'שואלים קודם בערך כמה יצא: יותר מ־100 או פחות?', 'First ask roughly how much: more or less than 100?'],
+      ten: ['טועים ב־10 בחיבור של שני החלקים', 'Off by 10 when adding the two parts', 'מתרגלים חיבור של עשרות: 35 ועוד 21.', 'Practise adding tens: 35 plus 21.'],
+      swap: ['מתבלבלים בין מספר השורות לגודל השורה', 'Mixes up the number of rows and the row size', 'מחלקים 12 קלפים לערימות של 3, וסופרים כמה ערימות יצאו.', 'Deal 12 cards into piles of 3 and count the piles.'],
+      minus: ['מחסרים במקום לחלק', 'Subtracts instead of dividing', 'שואלים: כמה פעמים אפשר להוריד 6 מ־24 עד שנגמר?', 'Ask: how many times can you take 6 from 24 until nothing is left?'],
+      both: ['כשמפרקים מספר אחד, משנים גם את השני', 'Changes the other number when splitting one', 'גוזרים דף משבצות לשני חלקים, וסופרים שורות בכל חלק.', 'Cut squared paper in two and count the rows in each part.'],
+      mixed: ['כשמפרקים, מערבבים בין המספרים', 'Mixes the numbers up when splitting', 'גוזרים דף משבצות לשני חלקים, וכותבים תרגיל על כל חלק.', 'Cut squared paper in two and write an exercise on each part.'],
+      dbl: ['מכפילים את שני המספרים, או משנים רק אחד', 'Doubles both numbers, or changes only one', 'מקפלים דף של 4 שורות לחצי, ופורסים אותו כשורות ארוכות יותר.', 'Fold a sheet of 4 rows in half and lay it out as longer rows.']
+    }
   }
 };
