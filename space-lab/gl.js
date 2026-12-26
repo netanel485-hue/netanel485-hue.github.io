@@ -63,8 +63,8 @@
       'vec3 lin(vec3 c){return pow(c,vec3(2.2));}void main(){vec3 q=normalize(O),n=normalize(N),v=normalize(E-W),c;float l=dot(n,L),r=1.-max(dot(n,v),0.);' +
       'if(K==5){o=vec4(A,1.);return;}' +
       'if(K==2){float f=fbm(q*5.+T*.15),g=fbm(q*14.-T*.1);c=mix(vec3(1.,.42,.05),vec3(1.,.86,.38),smoothstep(.25,.7,f*.7+g*.4));c=mix(c,vec3(1.,.97,.8),pow(1.-r,2.)*.6);o=vec4(c,1.);return;}' +
-      'if(K==0){vec3 d=lin(map(D,q).rgb);float sea=smoothstep(.02,.14,d.b-d.r);float day=smoothstep(-.10,.16,l);float cl=smoothstep(.50,.74,fbm(vec3(q.xy*2.6,q.z*4.6)+vec3(0.,T*.02,3.)))*.8;' +
-        'float sp=pow(max(dot(n,normalize(L+v)),0.),140.)*sea*.22*(1.-cl);c=mix(d,vec3(.93),cl)*(max(l,0.)*1.15+.05)*day+sp*vec3(1.,.9,.7);c+=lin(map(Q,q).rgb)*2.2*(1.-day)*(1.-cl*.6);c+=d*vec3(.05,.07,.13)*(1.-day);' +
+      'if(K==0){bool nr=B.x>1.5;vec3 q0=q;if(nr){vec3 y=q*42.,w=vec3(ns(y),ns(y+11.),ns(y+23.))-.5+.5*(vec3(ns(y*2.3),ns(y*2.3+5.),ns(y*2.3+17.))-.5);q=normalize(q+w*.017);}vec3 d=lin(map(D,q).rgb);float sea=smoothstep(.02,.14,d.b-d.r);float day=smoothstep(-.10,.16,l);if(nr){float r1=fbm(q0*70.),r2=fbm(q0*190.);d*=mix(.55+.9*r1*(.6+.8*r2),1.,sea*.8);d=mix(d,d*d*1.6,.35*(1.-sea));}float cl;if(!nr)cl=smoothstep(.50,.74,fbm(vec3(q.xy*2.6,q.z*4.6)+vec3(0.,T*.02,3.)))*.8;else{float a=fbm(q0*vec3(9.,9.,14.)+vec3(T*.02)),e=fbm(q0*46.+a*2.5);cl=smoothstep(.50,.78,a*.62+e*.42)*.92;}' +
+        'float sp=pow(max(dot(n,normalize(L+v)),0.),140.)*sea*.22*(1.-cl);c=mix(d,vec3(.93),cl)*(max(l,0.)*1.15+.05)*day+sp*vec3(1.,.9,.7);vec3 ct=lin(map(Q,q).rgb);if(nr&&day<1.)ct*=smoothstep(.42,.72,fbm(q0*210.))*3.;c+=ct*2.2*(1.-day)*(1.-cl*.6);c+=d*vec3(.05,.07,.13)*(1.-day);' +
         'c+=vec3(.9,.35,.12)*.022*smoothstep(.14,.0,abs(l-.02));c+=vec3(.22,.5,1.)*pow(r,2.6)*.95*smoothstep(-.25,.45,l);' +
         'if(C.x<0.){float w=max(fwidth(q.z)*1.3,.012);c=mix(c,vec3(1.,.62,.05),1.-smoothstep(w*.6,w,abs(q.z-C.y)));c=mix(c,vec3(.9),1.-smoothstep(w*.6,w,abs(q.z-C.z)));}}' +
       'else if(K==1){float e=.012;vec3 t=normalize(cross(vec3(0,0,1),q)+1e-5),u=cross(q,t);float h=map(D,q).r,x=map(D,normalize(q+t*e)).r-h,y=map(D,normalize(q+u*e)).r-h;' +
@@ -118,13 +118,13 @@
       onrestore: null, lost: function () { return gl.isContextLost(); },
       /* cam {eye, at, fov}; rect = [שמאל, למעלה, רוחב, גובה] בפיקסלים של הדף, או כלום לכל המסך */
       frame: function (cam, rect) {
-        var dpr = Math.min(G.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+        var dpr = Math.min(G.devicePixelRatio || 1, cam.dpr || 2), w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         var q = rect ? [rect[0] * dpr, h - (rect[1] + rect[3]) * dpr, rect[2] * dpr, rect[3] * dpr].map(Math.round) : [0, 0, w, h];
         gl.viewport(q[0], q[1], q[2], q[3]); gl.scissor(q[0], q[1], q[2], q[3]); gl.depthMask(true); gl.clearColor(.016, .024, .075, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         cur = { VP: mul(persp(cam.fov, q[2] / q[3], .05, 200), look(cam.eye, cam.at)), eye: cam.eye, at: cam.at, fov: cam.fov, w: q[2] / dpr, h: q[3] / dpr, dpr: dpr };
         if (cam.shift) { cur.VP = mul([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, cam.shift[0], cam.shift[1], 0, 1], cur.VP); }
-        blend(true); var u = use(P.star); v3(u.E, cam.eye); gl.uniform1f(u.R, dpr * (rect ? 1 : 1.8)); gl.bindVertexArray(buf.star.a); gl.drawArrays(gl.POINTS, 0, buf.star.n); blend(false);
+        blend(true); var u = use(P.star); v3(u.E, cam.eye); gl.uniform1f(u.R, dpr * (rect ? 1 : 1.8)); gl.bindVertexArray(buf.star.a); gl.drawArrays(gl.POINTS, 0, buf.star.n); blend(false); return cur;
       },
       ball: function (o) {
         var u = use(P.ball, model(o)); v3(u.E, cur.eye); v3(u.L, o.L || [1, 0, 0]); v3(u.A, o.A || [1, 1, 1]); v3(u.B, o.B || [1, 1, 1]); v3(u.C, o.C || [1, 1, 1]); gl.uniform1i(u.K, KIND[o.k]); gl.uniform1f(u.T, o.t || 0);
