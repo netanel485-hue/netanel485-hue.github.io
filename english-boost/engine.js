@@ -540,6 +540,9 @@
     // נוספו 24/12/2026 בלי להעלות גרסה: שדות רשות, וגרסה ישנה של הדף שומרת אותם כמו שהם
     d.extra = Array.isArray(d.extra) ? d.extra.filter(function (x) { return isObj(x) && typeof x.kind === 'string' && typeof x.date === 'number'; }) : [];
     if (!isObj(d.placement)) d.placement = null;
+    // נוספו 26/12/2026: תוצאת "מאיפה באות הטעויות" וטיוטה שלה. שדות רשות (roots.js)
+    if ('roots' in d && !(isObj(d.roots) && isObj(d.roots.map) && typeof d.roots.date === 'number')) delete d.roots;
+    if ('rootsDraft' in d && !(isObj(d.rootsDraft) && isObj(d.rootsDraft.warm) && typeof d.rootsDraft.date === 'number')) delete d.rootsDraft;
     delete d.teacher; // שריד מהחיבור לדף אישי, שהוסר מהאתר
     d.attempts = d.attempts.filter(function (a) { return isObj(a) && typeof a.ex === 'string' && typeof a.date === 'number'; });
     d.vocab = d.vocab.filter(function (x) { return isObj(x) && typeof x.en === 'string'; });

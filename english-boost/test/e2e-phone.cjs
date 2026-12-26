@@ -277,6 +277,31 @@ async function answer(page, ex, text) {
     const kept = JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data')));
     assert.equal(kept.v, 99, 'newer data left untouched');
 
+    step('מאיפה באות הטעויות: משפטים, עצירה והמשך, בדיקת השערה, מסקנה, תרגול ומחברת');
+    const R = require('../roots.js'), shot = async n => { if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${n}.png`, fullPage: true }); };
+    const root = async (n, t) => { assert.match(await page.locator('.small').filter({ hasText: 'משפט' }).first().textContent(), new RegExp(`משפט ${n + 1} מתוך`)); if (t === null) await page.click('#rskip'); else { await page.fill('#rans2', t); await page.click('#rnext'); } };
+    await page.evaluate(ex => { localStorage.clear(); const n = Date.now() - 3 * 86400000; localStorage.setItem('eb.data', JSON.stringify({ v: 1, progress: {}, vocab: [], extra: [], placement: { date: n, results: null }, attempts: Array.from({ length: 10 }, (_, i) => ({ ex: ex, topic: 'articles', answer: 'x', outcome: 'correct', tag: null, date: n + i, day: '2026-01-01', prod: true })) })); }, EXS[0].id);
+    await page.goto(URL); await page.getByText('מאיפה באות הטעויות', { exact: true }).first().waitFor(); await shot('r0');
+    await page.click('#nextTask'); await page.click('#ago');
+    // טעויות של עברית ב-WHEN וב-BE, כלל לא יושב ב-SINCE, וכל השאר נכון
+    const badW = ['BE', 'SINCE', 'WHEN'], W = R.WARM.map(w => Object.keys(w[2]).some(k => badW.includes(k)) ? w[3] : w[1]);
+    W[0] = "I tired, and I'm driving now";
+    for (let i = 0; i < 6; i++) { if (i === 1) { assert.ok(await noX()); await shot('r1'); } await root(i, W[i]); }
+    await page.reload(); await page.click('[data-tab="mistakes"]'); await page.click('#rootsGo'); await page.getByText('נעצרת באמצע').waitFor(); await page.click('#ago');
+    for (let i = 6; i < W.length; i++) await root(i, W[i]);
+    await page.getByText('עכשיו בודקים את הסיבה').waitFor(); await shot('r2'); await page.click('#ago');
+    const probe = he => { for (const [k, r] of Object.entries(R.ROOTS)) { const p = [...r.pull, r.neu].find(x => x[0] === he); if (p) return [k, p === r.neu, p]; } };
+    for (let i = 0; i < 9; i++) { const [k, neu, p] = probe((await page.locator('.prompt').textContent()).trim()); assert.ok(badW.includes(k)); await root(i, k === 'SINCE' || !neu ? p[4] : p[1]); }
+    await page.getByText('אלה השורשים של הטעויות שלך').waitFor(); assert.ok(await noX()); await shot('r3');
+    const sr = JSON.parse(await page.evaluate(() => localStorage.getItem('eb.data')));
+    assert.deepEqual(Object.fromEntries(Object.entries(sr.roots.map).map(([k, v]) => [k, v.st])), { BE: 'heb', SINCE: 'gap', WHEN: 'heb' }); assert.ok(!sr.rootsDraft);
+    await page.click('#rgo'); assert.equal(await page.locator('.ctr').count(), 2); await shot('r4'); await page.click('#go');
+    for (let i = 0; i < 6; i++) { const e2 = await currentExercise(page); assert.ok(e2.errors.some(x => ['BE', 'SINCE', 'WHEN'].includes(R.rootOf(x.tag)))); await answer(page, e2, e2.tests.accept[0]); await page.locator('.fb.ok').waitFor(); await page.click('#next'); }
+    await page.getByRole('heading', { name: 'סיכום' }).waitFor(); await page.click('#done');
+    await page.click('[data-tab="mistakes"]'); await page.locator('summary', { hasText: 'השורשים שלי (3 פתוחים)' }).click();
+    assert.equal(await page.locator('.root .dots i.on').count(), 2, 'one proof day for each trained root'); assert.ok(await noX()); await shot('r5');
+    await page.emulateMedia({ colorScheme: 'dark' }); await shot('r6'); await page.emulateMedia({ colorScheme: 'light' });
+
     step('כלי פיתוח עם ?dev');
     await page.evaluate(() => localStorage.clear());
     await page.goto(URL + '?dev');

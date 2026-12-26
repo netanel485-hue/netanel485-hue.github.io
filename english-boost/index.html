@@ -258,6 +258,9 @@ body.eb-busy main{padding-top:env(safe-area-inset-top);padding-bottom:32px}
 .opt.he{direction:rtl;text-align:right;font-family:inherit;font-size:17px}
 .first-topics{margin:0 0 10px;padding-inline-start:24px}.first-topics li{margin:6px 0;font-weight:700}
 .top h1:focus{outline:none}
+.root h3{margin:0 0 6px;font-size:19px}.root p{margin:8px 0}.card .card.root{border-width:0 0 1px!important;border-radius:0;padding:14px 0;margin:0}
+.ctr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;margin:10px 0}
+.ctr span{font-size:14px;color:var(--ink-soft)}.ctr .en{font-family:var(--serif);font-size:18px;text-align:right}.ctr .no{color:var(--st-open);text-decoration:line-through}.ctr .yes{color:var(--st-proof)}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-hud="off"></script>
@@ -285,8 +288,9 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
   <button type="button" data-tab="vocab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6M17 11v8M14 15h6"/></svg></span>מילים</button>
 </nav>
 <script src="platform.js?v=ebceecf1"></script>
-<script src="engine.js?v=13636bea"></script>
-<script src="activities.js?v=edcf5cba"></script>
+<script src="engine.js?v=ab57d68e"></script>
+<script src="roots.js?v=593cc51f"></script>
+<script src="activities.js?v=f4ad8293"></script>
 <script>
 /* English Boost — הממשק (17–18/11/2026). המנוע והכללים ב-engine.js, כל מה שתלוי במכשיר ב-platform.js.
    הנתונים נשמרים במפתח אחד (eb.data) דרך Platform.storage, ו-shared/cloud.js מגבה אותו לענן כמו בשאר האתר. */
@@ -334,7 +338,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       topics: function () { return topics; }, passages: function () { return passages; }, state: function () { return S; },
       hasNext: function () { return todayQueue().length > 0; }, next: nextTask,
       done: function () { draw(); window.scrollTo(0, 0); },
-      announce: announce, sayBtn: sayBtn,
+      announce: announce, sayBtn: sayBtn, roots: roots, rootCard: rootCard, trainRoots: startRootPractice,
       feedback: function (ok, first) { P.haptics.tap(ok ? 'ok' : 'error'); spark(ok, first); }
     });
   } catch (e) { ACT = null; }
@@ -415,6 +419,35 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     var cards = EB.mistakeCards(S.attempts, topics, t).filter(function (c) { return EX[c.last.ex]; });
     return { cards: cards, queue: EB.mistakePractice(cards, topics, S.attempts, t, 6) };
   }
+  // ---------- שורשים: מאיפה באות הטעויות (roots.js) ----------
+  var RT = window.EBRoots || null;
+  function roots() { return RT ? RT.status(S.roots, S.attempts, EX) : []; }
+  var ROOT_ST = {
+    heb: ['כנראה בא מהעברית', 'טעית במשפטים שבהם העברית מושכת לטעות, והצלחת כשהיא לא מפריעה.'],
+    gap: ['הכלל עוד לא יושב', 'הטעות הופיעה גם במקום שהעברית לא מפריעה בו. כדאי לתרגל את הכלל עצמו.'],
+    slip: ['מעידה, לא בעיה', 'בבדיקה החוזרת זה יצא נכון. הכלל מוכר, ומספיק לקרוא שוב לפני ששולחים.'],
+    open: ['עוד לא ברור', 'לא היו מספיק תשובות חד־משמעיות כדי לקבוע את הסיבה.']
+  };
+  function contrast(r) {
+    return '<div class="ctr"><span>בעברית</span><b>' + esc(r.he) + '</b><span>מילה במילה</span>' + en(r.lit, 'b').replace('class="en"', 'class="en no"') + '<span>באנגלית</span>' + en(r.en, 'b').replace('class="en"', 'class="en yes"') + '</div>';
+  }
+  function rootCard(c) {
+    var r = RT.ROOTS[c.key], v = ROOT_ST[c.st] || ROOT_ST.open, dots = '';
+    if (c.st === 'gap' && !r.src) v = ['לא מהעברית', 'זו צורה שצריך לתרגל עד שהיא יוצאת לבד.'];
+    for (var i = 0; i < RT.PROOF_DAYS; i++) dots += '<i class="' + (i < c.days ? 'on' : '') + '"></i>';
+    return '<div class="card root"><h3>' + bidi(r.n) + '</h3><p><b>' + v[0] + '.</b> ' + v[1] + '</p>'
+      + (c.said ? '<div class="mist st-' + (c.closed ? 'ink' : 'open') + '"><div class="yours">' + en(c.said) + '</div><div class="right">' + en(c.better) + '</div></div>' : '')
+      + contrast(r) + '<p>' + bidi(r.why) + '</p><p><b>לשאול את עצמך:</b> ' + bidi(r.q) + '</p>'
+      + (c.st === 'slip' ? '' : '<div class="nb-next"><span class="dots">' + dots + '</span><span class="small">' + (c.closed ? 'השורש נסגר.' : 'נסגר אחרי תשובה נכונה ב-' + RT.PROOF_DAYS + ' ימים שונים. ' + c.days + ' מתוך ' + RT.PROOF_DAYS + '.') + '</span></div>') + '</div>';
+  }
+  function rootItems() { return RT ? RT.practice(roots(), topics, S.attempts, now(), 6) : []; }
+  function startRootPractice() {
+    var items = rootItems(); if (!items.length) { L = null; view.tab = 'today'; return draw(); }
+    L = newLesson('roots', items); L.phase = 'rule'; L.roots = roots().filter(function (c) { return !c.closed; }).slice(0, 2);
+    draw(); window.scrollTo(0, 0);
+  }
+  /* שורה אחת במחברת ובמשוב: הסיבה לטעות, לפי התג שלה */
+  function rootWhy(tag) { var k = RT && tag && RT.rootOf(tag); return k ? '<p class="small"><b>מאיפה זה בא:</b> ' + bidi(RT.ROOTS[k].why) + '</p>' : ''; }
   function openMistakes() { return notebook().queue; }
   var CARD_HE = { open: 'פתוחה', fixing: 'בתיקון', proving: 'בהוכחה', ink: 'בדיו' };
   function cardPill(c) {
@@ -512,6 +545,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
   var SKILLS = {
     editor: { title: 'העט האדום אצלך', reason: 'טקסט קצר עם טעויות. הפעם אתה המורה: למצוא ולתקן.', ic: '🖍️', cls: 'k0', start: function () { ACT.startEditor(); } },
     dict: { title: 'הכתבה', reason: 'לשמוע משפטים שכבר תרגלת, ולכתוב אותם.', ic: '🎧', cls: 'k1', start: function () { ACT.startDict(); } },
+    roots: { title: 'מאיפה באות הטעויות', reason: 'כמה משפטים בכתיבה, ואז הסיבה לכל טעות: העברית, או כלל שעוד לא יושב.', ic: '🌱', cls: 'kx', roots: true, start: function () { ACT.startRoots(); } },
     say: { title: 'לומר בקול', reason: 'לשמוע משפטים שכבר תרגלת, ולומר אותם מהזיכרון.', ic: '🎙️', cls: 'k1', start: function () { ACT.startSay(); } }
   };
   function todayQueue() {
@@ -521,18 +555,26 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     var nbq = S.nbDay === EB.dayKey(t) ? [] : notebook().queue; // המחברת נכנסת לתור פעם ביום, כדי ש"המשך" לא יחזור לאותו משפט
     var mixed = S.mixedDay === EB.dayKey(t) ? [] : EB.mixedReview(topics, S.progress, S.attempts, t);
     var due = S.vocab.filter(function (v) { return v.nextDue <= t; });
+    /* האבחון מגיע אחרי כמה תשובות ראשונות, ושוב אחרי חודש (אז בסוף התור). "לא עכשיו" דוחה בשבוע. */
+    var diagDue = ACT && RT && S.attempts.length >= 10 && !(S.rootsLater > t) && RT.due(S.roots, t);
+    if (diagDue && !S.roots) q.push(SKILLS.roots);
     function planItem(it) {
       return { title: it.topic.titleHe, reason: it.reasonHe, ic: KIND_IC[it.kind], cls: 'k' + it.kind,
         start: function () { startLesson(it.topic, it.focusTag); } };
     }
     plan.filter(function (it) { return it.kind === 0; }).forEach(function (it) { q.push(planItem(it)); });
     if (nbq.length) q.push({ title: 'המחברת שלי', reason: nbq.length + (nbq.length === 1 ? ' משפט' : ' משפטים') + ': לתקן טעויות ולהוכיח כללים במשפטים חדשים.', ic: '📓', cls: 'k0', start: startMistakePractice });
+    if (RT && S.roots && S.rootDay !== EB.dayKey(t)) {
+      var openR = roots().filter(function (c) { return !c.closed; });
+      if (openR.length && rootItems().length) q.push({ title: 'השורשים שלי', reason: 'תרגול קצר על: ' + openR.slice(0, 2).map(function (c) { return RT.ROOTS[c.key].n; }).join(', ') + '.', ic: '🌱', cls: 'k0', start: startRootPractice });
+    }
     plan.filter(function (it) { return it.kind === 1; }).forEach(function (it) { q.push(planItem(it)); });
     plan.filter(function (it) { return it.kind === 2; }).forEach(function (it) { q.push(planItem(it)); });
     if (mixed.length) q.push({ title: 'חזרה מעורבת', reason: mixed.length + ' תרגילים מכמה נושאים, בלי לדעת מראש איזה כלל.', ic: '🔀', cls: 'kx', start: function () { startMixed(mixed, 'mixed'); } });
     var can = ACT ? ACT.can() : {}; can.say = can.say && !!S.micOk; // דיבור נכנס לתור לבד רק אחרי שאישרו מיקרופון
     var sk = ACT ? EB.skillOfDay(can, S.attempts, S.extra, t) : null;
     if (sk) q.push(SKILLS[sk]);
+    if (diagDue && S.roots) q.push(SKILLS.roots);
     if (due.length) q.push({ title: 'מילים לחזרה', reason: due.length + (due.length === 1 ? ' ביטוי' : ' ביטויים') + ': רואים בעברית, כותבים באנגלית.', ic: '📒', cls: 'k1', start: startReview });
     return q;
   }
@@ -550,7 +592,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
         + '<div class="next-t"><span class="ic" aria-hidden="true">' + it.ic + '</span><b>' + bidi(it.title) + '</b></div>'
         + '<p class="muted" style="margin:4px 0 12px">' + bidi(it.reason) + '</p>'
         + '<button type="button" class="btn" id="nextTask">' + (practicedToday() ? 'המשך' : 'להתחיל') + ' ←</button>'
-        + (it.placement ? '<button type="button" class="btn quiet" id="skipPlace" style="margin-top:10px">לדלג ולהתחיל ללמוד</button>' : '') + '</div>';
+        + (it.placement ? '<button type="button" class="btn quiet" id="skipPlace" style="margin-top:10px">לדלג ולהתחיל ללמוד</button>' : '') + (it.roots ? '<button type="button" class="btn quiet" id="laterRoots" style="margin-top:10px">לא עכשיו</button>' : '') + '</div>';
       if (q.length > 1) h += '<p class="small muted then">אחר כך: עוד ' + (q.length - 1 === 1 ? 'משימה אחת' : (q.length - 1) + ' משימות') + '. לוחצים "המשך" וממשיכים.</p>';
       if (!S.attempts.length) h += '<p class="small muted then">כל יום יחכה כאן אימון קצר. הטעויות שלך נשמרות במחברת וחוזרות עד שהן נסגרות.</p>';
     } else if (!loadError) {
@@ -558,8 +600,8 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
         + '<p class="muted" style="margin:4px 0 0">מחר יחכו כאן חזרות ומשפטים חדשים. רוצה עוד? אפשר לבחור נושא למטה.</p></div>';
     }
     h += '<details class="card pick"><summary><b>לבחור נושא אחר</b></summary>';
-    var can = ACT ? ACT.can() : {};
-    ['editor', 'dict', 'say'].forEach(function (k) {
+    var can = ACT ? ACT.can() : {}; can.roots = !!(ACT && RT && topics.length);
+    ['roots', 'editor', 'dict', 'say'].forEach(function (k) {
       if (can[k]) h += '<div class="kv"><span>' + SKILLS[k].ic + ' ' + SKILLS[k].title + '</span><button type="button" class="btn sec" style="width:auto;min-height:44px;padding:4px 14px" data-skill="' + k + '">תרגול</button></div>';
     });
     topics.forEach(function (tp) {
@@ -572,6 +614,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     render(h); paintAccount();
     var nt = document.getElementById('nextTask'); if (nt) nt.onclick = function () { q[0].start(); };
     var sp = document.getElementById('skipPlace'); if (sp) sp.onclick = function () { S.placement = { date: now(), results: null, skipped: true }; save(); nextTask(); };
+    var lr = document.getElementById('laterRoots'); if (lr) lr.onclick = function () { S.rootsLater = EB.addDays(7, now()); save(); draw(); };
     app.querySelectorAll('[data-skill]').forEach(function (b) { b.onclick = function () { SKILLS[b.dataset.skill].start(); }; });
     app.querySelectorAll('[data-free]').forEach(function (b) { b.onclick = function () { startLesson(topicById(b.dataset.free), null); }; });
     var ib = document.getElementById('installBtn'); if (ib) ib.onclick = function () { P.install.prompt().then(draw); };
@@ -618,13 +661,16 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       i: 0, answer: '', wrongOpts: [], tries: 0, phase: 'answering', fb: null, attempt: null, results: [], summary: null };
   }
   function cur() { return L.items[L.i]; }
-  function lessonTitle() { return L.kind === 'mixed' ? 'חזרה מעורבת' : L.kind === 'mistakes' ? 'המחברת שלי' : L.topic.titleHe; }
+  function lessonTitle() { return L.kind === 'mixed' ? 'חזרה מעורבת' : L.kind === 'mistakes' ? 'המחברת שלי' : L.kind === 'roots' ? 'השורשים שלי' : L.topic.titleHe; }
   function exitLesson() { L = null; draw(); window.scrollTo(0, 0); }
   function canAnswer() { return L.phase === 'answering' || (L.phase === 'error' && L.tries < 2); }
 
   function drawLesson() {
     var h = '<div class="top"><h1>' + bidi(lessonTitle()) + '</h1><button type="button" class="x" id="exit" aria-label="יציאה">✕</button></div>';
-    if (L.phase === 'rule') {
+    if (L.phase === 'rule' && L.kind === 'roots') {
+      h += L.roots.map(function (c) { var r = RT.ROOTS[c.key]; return '<div class="card root"><h3>' + bidi(r.n) + '</h3>' + contrast(r) + '<p>' + bidi(r.why) + '</p><p style="margin-bottom:0"><b>לשאול את עצמך:</b> ' + bidi(r.q) + '</p></div>'; }).join('')
+        + '<button type="button" class="btn" id="go">להתחיל (' + L.items.length + ' תרגילים) ←</button>';
+    } else if (L.phase === 'rule') {
       var t = L.topic;
       if (L.focusTag) h += '<p><span class="pill">היום מתמקדים ב: ' + bidi(t.tags[L.focusTag] || L.focusTag) + '</span></p>';
       h += '<div class="card rule"><h2 style="margin-top:0">הכלל</h2>' + t.ruleHe.map(function (l) { return '<p>' + ruleLine(l) + '</p>'; }).join('')
@@ -640,6 +686,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
           if (s.repeatedTag) h += '<div class="fb warn">שים לב: ' + bidi(L.topic.tags[s.repeatedTag] || s.repeatedTag) + ' חזרה כמה פעמים. נחזור אליה מחר במשפטים חדשים.</div>';
         } else {
           if (L.kind === 'mistakes') h += '<p class="muted" style="margin:0">ההתקדמות של כל טעות מופיעה במחברת.</p>';
+          if (L.kind === 'roots') h += '<p class="muted" style="margin:0">שורש נסגר אחרי תשובה נכונה ב-' + RT.PROOF_DAYS + ' ימים שונים. מחר יחכו משפטים אחרים.</p>';
         }
       } else h += '<p>אין כרגע תרגילים כאן.</p>';
       var nq = todayQueue();
@@ -717,6 +764,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
           + (prod && L.tries >= 2 ? titled('התיקון:', diffHtml(L.answer, ex, 'full')) : '')
           + (L.tries < 2 ? '<p style="margin:0"><b>' + (f.isHint ? 'רמז:' : 'סוג הטעות:') + '</b> ' + bidi(f.hintHe) + '</p>' : '<p style="margin:0">' + ruleLine(f.explainHe) + '</p>')
           + (f.isRepeat && L.tries >= 2 && L.kind !== 'mistakes' ? '<p class="small muted">זו טעות שחוזרת. הנושא יחזור מחר בתרגילים אחרים.</p>' : '')
+          + (f.isRepeat && L.tries >= 2 ? rootWhy(f.tag) : '')
           + (L.tries < 2 ? '<p class="small muted">' + (ex.type === 'choose' ? 'אפשר לבחור תשובה אחרת.' : 'מתקנים את התשובה ולוחצים "בדיקה".') + '</p></div>'
             : modelBlock(ex, 'התשובה הנכונה') + vocabButtons(ex) + topicNote(it) + '</div>' + nextBtn());
       case 'unknown':
@@ -742,7 +790,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       var t = now(), mine = L.attempt;
       var isRepeat = S.attempts.some(function (a) { return a !== mine && a.topic === it.topicId && a.tag === r.tag && EB.daysBetween(a.date, t) < 7; });
       if (L.tries === 1) record(it, 'error', r.tag);
-      L.fb = { explainHe: r.explainHe, hintHe: r.hintHe || tagName(it.topicId, r.tag), isHint: !!r.hintHe, isRepeat: isRepeat };
+      L.fb = { explainHe: r.explainHe, hintHe: r.hintHe || tagName(it.topicId, r.tag), isHint: !!r.hintHe, isRepeat: isRepeat, tag: r.tag };
       L.wrongOpts.push(L.answer); L.phase = 'error'; P.haptics.tap('error');
     } else {
       L.phase = L.tries === 1 ? 'unknown' : 'revealed';
@@ -779,6 +827,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
       // חזרה מעורבת ותרגול טעויות לא משנים את לוח החזרות; התשובות נשמרות ונספרות בדיוק ובמחברת.
       if (L.kind === 'mixed') S.mixedDay = EB.dayKey(now());
       if (L.kind === 'mistakes') S.nbDay = EB.dayKey(now());
+      if (L.kind === 'roots') S.rootDay = EB.dayKey(now());
       var by = {}, answered = L.items.slice(0, L.results.length);
       answered.forEach(function (it, k) {
         var b = by[it.topicId] || (by[it.topicId] = { title: (topicById(it.topicId) || {}).titleHe || it.topicId, correct: 0, total: 0 });
@@ -793,17 +842,21 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
 
   // ---------- מחברת טעויות ----------
   function drawMistakes() {
-    var nb = notebook(), cards = nb.cards, h = '<h2>המחברת שלי</h2>';
+    var nb = notebook(), cards = nb.cards, h = '<h2>המחברת שלי</h2>', rs = roots();
+    var again = ACT && RT && topics.length ? '<button type="button" class="btn ' + (rs.length ? 'quiet' : 'sec') + '" id="rootsGo" style="margin-bottom:12px">' + (S.roots ? 'לבדוק שוב מאיפה הטעויות באות' : 'לבדוק מאיפה הטעויות באות') + '</button>' : '';
+    var wireRoots = function () { var b = document.getElementById('rootsGo'); if (b) b.onclick = function () { ACT.startRoots(); }; };
+    var rootsHtml = rs.length ? '<details class="card"><summary><b>השורשים שלי (' + rs.filter(function (c) { return !c.closed; }).length + ' פתוחים)</b></summary>' + rs.map(rootCard).join('') + again + '</details>' : again;
     if (!cards.length) {
       h += '<div class="card muted">עוד אין טעויות. כל טעות תיכנס לכאן עם התיקון שלה, ותעבור מאדום לדיו: '
         + 'קודם מתקנים את המשפט, ואחר כך מוכיחים את הכלל ב-' + EB.PROOFS_NEEDED + ' משפטים חדשים בימים שונים.</div>';
-      return render(h);
+      render(h + rootsHtml); return wireRoots();
     }
     h += nb.queue.length
       ? '<button type="button" class="btn" id="practice">תרגול ' + (nb.queue.length === 1 ? 'משפט אחד' : nb.queue.length + ' משפטים') + ' ←</button>'
       : '<div class="card"><b>אין מה לתרגל כרגע</b><p class="small muted" style="margin:4px 0 0">הוכחה נספרת רק ביום אחר מהטעות, כדי לבדוק שזה נשאר. נתראה מחר.</p></div>';
     h += '<details class="small muted nb-how"><summary>איך זה עובד</summary><p>אדום = טעות פתוחה. כתום = תיקנת את המשפט. ירוק = הוכחת את הכלל במשפט חדש ביום אחר. '
       + 'כחול-דיו = ' + EB.PROOFS_NEEDED + ' הוכחות בימים שונים, והטעות סגורה. טעות חדשה מאותו סוג מחזירה את הכרטיס לאדום.</p></details>';
+    h += rootsHtml;
     var groups = [['open', 'פתוחות'], ['fixing', 'בתיקון'], ['proving', 'בהוכחה'], ['ink', 'בדיו']];
     var firstG = (groups.filter(function (g) { return cards.some(function (c) { return c.state === g[0]; }); })[0] || [])[0];
     groups.forEach(function (g) {
@@ -822,7 +875,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
                 + '<details class="reveal"><summary class="small">להציג את התשובה</summary><div class="right">' + enS(ex.modelAnswer) + '</div></details>'
               : (ex.type !== 'choose' && a.answer ? diffHtml(a.answer, ex, 'full') || '<div class="yours">' + en(a.answer) + '</div>' : '<div class="yours">' + en(a.answer || '—') + '</div>')
                 + '<div class="right">' + enS(ex.modelAnswer) + '</div>'))
-          + '<div class="nb-next">' + proofDots(c) + '<span class="small">' + esc(cardNext(c)) + '</span></div></div>';
+          + (c.state === 'ink' ? '' : rootWhy(c.tag)) + '<div class="nb-next">' + proofDots(c) + '<span class="small">' + esc(cardNext(c)) + '</span></div></div>';
       });
       h += g[0] !== 'open'
         ? '<details class="card"' + (g[0] === firstG ? ' open' : '') + '><summary><b>' + g[1] + ' (' + list.length + ')</b></summary>' + inner + '</details>'
@@ -830,6 +883,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var r=document.getEl
     });
     render(h);
     var pr = document.getElementById('practice'); if (pr) pr.onclick = startMistakePractice;
+    wireRoots();
   }
 
   // ---------- התקדמות ----------
