@@ -2,6 +2,7 @@
      place  = בדיקת פתיחה (מאיפה מתחילים)
      dict   = הכתבה (שומעים משפט וכותבים)
      say    = דיבור (שומעים משפט, חוזרים עליו בקול, והדפדפן מתמלל)
+     roots  = מאיפה באות הטעויות (משפטים בלי משוב, בדיקת השערה, ומסקנה; הלוגיקה ב-roots.js)
      editor = "העט האדום אצלך" (מוצאים ומתקנים טעויות בטקסט, ואז שאלת הבנה)
    הכללים ב-engine.js. כאן רק הממשק. הדף (index.html) מעביר ctx עם הפונקציות המשותפות.
    אם הקובץ לא נטען, הערכה ממשיכה לעבוד בלי הפעילויות האלה. */
@@ -71,6 +72,66 @@
           ctx.draw(); root.scrollTo(0, 0); var h1 = ctx.app.querySelector('h1'); if (h1) h1.focus({ preventScroll: true });
         };
       });
+    }
+
+    // ---------- מאיפה באות הטעויות ----------
+    /* טיוטה נשמרת אחרי כל משפט, כדי שאפשר יהיה לעצור ולהמשיך. התשובות נשמרות כאובייקט עם מספרים (כלל המיזוג בענן). */
+    var RT = root.EBRoots || null;
+    function startRoots() {
+      if (!RT) return;
+      var d = ctx.state().rootsDraft, items = RT.WARM.map(function (w) { return { it: w }; });
+      A = { type: 'roots', phase: 'intro', items: items, i: 0, warm: {}, deep: {}, list: null, answer: '' };
+      if (d && d.i > 0 && d.warm && EB.daysBetween(d.date, ctx.now()) < 7) {
+        A.warm = d.warm; A.i = d.i; A.resume = true;
+        if (d.stage === 2) { A.i = items.length; toDeep(); A.deep = d.deep || {}; A.i = Math.min(d.i, A.items.length - 1); A.phase = 'intro'; }
+        else A.i = Math.min(d.i, items.length - 1);
+      }
+      ctx.draw(); root.scrollTo(0, 0);
+    }
+    function toDeep() {
+      A.list = RT.suspects(A.warm, ctx.state().attempts, ctx.now()); A.items = RT.probes(A.list); A.i = 0;
+      A.phase = A.items.length ? 'mid' : 'end';
+    }
+    function saveDraft() { ctx.state().rootsDraft = { date: ctx.now(), stage: A.list ? 2 : 1, i: A.i, warm: A.warm, deep: A.deep }; ctx.save(); }
+    function answerRoot(text) {
+      (A.list ? A.deep : A.warm)[A.i] = String(text).trim().slice(0, 300); A.answer = ''; A.i++;
+      if (A.i >= A.items.length) { if (!A.list) toDeep(); else A.phase = 'end'; }
+      if (A.phase === 'end') {
+        var t = ctx.now(), map = RT.conclude(A.list, A.items, A.deep);
+        ctx.state().roots = { date: t, map: map }; ctx.state().rootsDraft = null; ctx.save();
+      } else saveDraft();
+      ctx.draw(); root.scrollTo(0, 0); if (A.phase === 'ask') focus('rans2'); else { var h1 = ctx.app.querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
+    }
+    function drawRoots() {
+      var h = top('מאיפה באות הטעויות');
+      if (A.phase === 'intro') {
+        h += '<div class="card"><p style="margin-top:0">' + (A.resume ? 'נעצרת באמצע. אפשר להמשיך מאותו משפט.' : 'כותבים באנגלית ' + RT.WARM.length + ' משפטים קצרים. אחר כך עוד כמה, לפי מה שיצא, כדי לבדוק מאיפה כל טעות באה.') + '</p>'
+          + '<p class="muted">בלי תיקונים באמצע ובלי תרגום אוטומטי. לא יודעים? לוחצים "לא יודע". אפשר לעצור ולחזור.</p><button type="button" class="btn" id="ago">' + (A.resume ? 'להמשיך' : 'להתחיל') + ' ←</button></div>';
+      } else if (A.phase === 'mid') {
+        h += '<div class="card"><h2 style="margin-top:0">עכשיו בודקים את הסיבה</h2><p>יש כאן דפוס. עוד ' + A.items.length + ' משפטים קצרים: בחלקם העברית מושכת לטעות, ובחלקם לא. ההבדל יראה מאיפה הטעות באה.</p>'
+          + '<button type="button" class="btn" id="ago">המשך ←</button></div>';
+      } else if (A.phase === 'end') {
+        var list = ctx.roots(), open = list.filter(function (c) { return !c.closed; });
+        h += '<div class="card"><h2 style="margin-top:0">' + (list.length ? 'אלה השורשים של הטעויות שלך' : 'לא נמצא דפוס חוזר') + '</h2>'
+          + '<p class="muted" style="margin:0">' + (list.length ? 'הם נשמרו במחברת. כל יום יחכה תרגול קצר על הפתוחים.' : 'במשפטים האלה לא נמצאה טעות שהבדיקה מכירה. היא בודקת נקודות מסוימות ולא כל משפט מכל הצדדים.') + '</p></div>'
+          + list.map(ctx.rootCard).join('')
+          + (open.length ? '<button type="button" class="btn" id="rgo">להתאמן על השורשים ←</button><button type="button" class="btn quiet" id="done" style="margin-top:10px">מספיק להיום</button>' : endButtons());
+      } else {
+        h += bar(A.i, A.items.length, 'משפט') + '<div class="card"><p class="prompt">' + bidi(A.items[A.i].it[0]) + '</p>'
+          + '<label class="small muted" for="rans2">איך אומרים את זה באנגלית?</label>'
+          + '<textarea id="rans2" dir="ltr" lang="en" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">' + esc(A.answer) + '</textarea>'
+          + '<div class="row"><button type="button" class="btn" id="rnext">המשך ←</button></div><button type="button" class="btn quiet" id="rskip" style="margin-top:10px">לא יודע</button></div>';
+      }
+      ctx.render(h);
+      on('aexit', close); on('ago', function () { A.phase = 'ask'; ctx.draw(); focus('rans2'); });
+      on('rgo', function () { A = null; ctx.trainRoots(); }); wireEnd();
+      on('rskip', function () { answerRoot(''); });
+      var ta = $('rans2'), nx = $('rnext');
+      if (ta) {
+        ta.oninput = function () { A.answer = ta.value; nx.disabled = !ta.value.trim(); }; ta.oninput();
+        var go = function () { if (ta.value.trim()) answerRoot(ta.value); };
+        ta.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } }; nx.onclick = go;
+      }
     }
 
     // ---------- הכתבה ----------
@@ -317,9 +378,9 @@
 
     return {
       active: function () { return !!A; },
-      draw: function () { return A.type === 'place' ? drawPlacement() : A.type === 'dict' ? drawDict() : A.type === 'say' ? drawSay() : drawEditor(); },
+      draw: function () { return A.type === 'place' ? drawPlacement() : A.type === 'roots' ? drawRoots() : A.type === 'dict' ? drawDict() : A.type === 'say' ? drawSay() : drawEditor(); },
       can: function () { var st = ctx.state(); return { dict: st.skipListen !== EB.dayKey(ctx.now()) && dictItems().length > 0, editor: ctx.passages().length > 0, say: sayItems().length > 0 }; },
-      startPlacement: startPlacement, startDict: startDict, startSay: startSay, startEditor: startEditor
+      startPlacement: startPlacement, startRoots: startRoots, startDict: startDict, startSay: startSay, startEditor: startEditor
     };
   };
 })(window);

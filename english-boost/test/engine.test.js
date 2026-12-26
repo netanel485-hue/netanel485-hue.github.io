@@ -378,7 +378,7 @@ test('spoken check: any matching transcript passes, otherwise the closest one is
   assert.ok(!r.ok); assert.equal(r.heard, 'i lived here for ten years');
 });
 test('the kit has no link to a personal Claude account, and drops leftovers of the old one', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), js = ['engine.js', 'activities.js', 'platform.js'].map(f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), js = ['engine.js', 'roots.js', 'activities.js', 'platform.js'].map(f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('');
   assert.ok(!/claude\.ai|anthropic\.com/.test(html + js)); assert.equal(EB.readTeacher, undefined); assert.equal(EB.teacherCode, undefined);
   const m = EB.migrateData({ v: 1, attempts: [], vocab: [], teacher: 'ABCdef1234567890abcdef' });
   assert.equal(m.status, 'ok'); assert.ok(!('teacher' in m.data));
