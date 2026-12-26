@@ -751,7 +751,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubEng .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
-<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off"></script>
+<script id="play-js" src="../shared/play.js?v=2417dced" defer data-hud="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -3877,6 +3877,12 @@ function buildBank(def){
     }
     bank.push(lvl);
   }
+  // נושא עם מעט שאלות שונות (סימטריה) נגמר ברמות הנמוכות: רמה ריקה תקעה את האימון ואת המבחן (26/12/2026). משלימים מכל שאלות הנושא.
+  const all=[].concat(...bank);
+  bank.forEach((lvl,L)=>{
+    const have=new Set(lvl.map(qkey));
+    for(const i of shuffled(all.length)){if(lvl.length>=24)break;const q=all[i];if(!have.has(qkey(q))){have.add(qkey(q));lvl.push(Object.assign({},q,{level:L}));}}
+  });
   return bank;
 }
 const BANKS={}; // lazy per-topic banks
@@ -4889,6 +4895,7 @@ function newTest(){
   // (missing-value / unknown questions are training-only, never in tests)
   let pool=bank[NUM_LEVELS-2].concat(bank[NUM_LEVELS-1]).filter(q=>!TEST_EXCLUDE.has(q.gen));
   if(pool.length<12)pool=pool.concat(bank[NUM_LEVELS-3].filter(q=>!TEST_EXCLUDE.has(q.gen)));
+  const once=new Set();pool=pool.filter(q=>!once.has(qkey(q))&&once.add(qkey(q)));
   const prev=new Set(lastTestKeys[sessKey()]||[]);
   let cands=pool.filter(q=>!prev.has(qkey(q)));
   if(cands.length<10)cands=pool.slice(); // reuse only if the pool is exhausted

@@ -88,7 +88,7 @@ table.ptable td,table.ptable th{border-bottom:1px solid #eee;padding:7px 4px;tex
 .bar{height:12px;background:#eee9ff;border-radius:6px;overflow:hidden}
 .bar>div{height:100%;background:var(--good)}
 .note{font-size:13px;color:#5b5480}
-.objs{font-size:38px;text-align:center;line-height:1.35;letter-spacing:2px}
+.objs{overflow-wrap:anywhere;font-size:38px;text-align:center;line-height:1.35;letter-spacing:2px}
 .eq{font-size:42px;font-weight:800;text-align:center;margin:8px 0;direction:ltr}
 .gone{filter:grayscale(1);opacity:.35}
 .shpbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:4px}
@@ -959,7 +959,7 @@ function genMathQuestions(pg) {
   function qComparePiles() {
     var a = ri(2, 10), b = ri(2, 10); if (a === b) b = b === 10 ? 9 : b + 1;
     var e1 = EM[ri(0, EM.length - 1)], e2 = EM[ri(0, EM.length - 1)];
-    push({inst: 'min|more', seq: ['min|more'], promptHtml: '<div style="display:flex;justify-content:space-around;gap:8px"><div>' + objs(e1, a) + '</div><div>' + objs(e2, b) + '</div></div>', options: shuffle([String(a), String(b)]), correct: String(Math.max(a, b)), optClass: 'small', itemKey: 'M:more:' + a + 'v' + b});
+    push({inst: 'min|more', seq: ['min|more'], promptHtml: '<div style="display:flex;justify-content:space-around;gap:8px"><div style="flex:1;min-width:0">' + objs(e1, a) + '</div><div style="flex:1;min-width:0">' + objs(e2, b) + '</div></div>', options: shuffle([String(a), String(b)]), correct: String(Math.max(a, b)), optClass: 'small', itemKey: 'M:more:' + a + 'v' + b});
   }
   function qShape() {
     var t = SHAPES[ri(0, SHAPES.length - 1)];
