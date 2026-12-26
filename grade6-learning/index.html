@@ -776,7 +776,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubEng .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
-<script id="play-js" src="../shared/play.js?v=90b46a96" defer data-hud="off" data-sound="off"></script>
+<script id="play-js" src="../shared/play.js?v=2417dced" defer data-hud="off" data-sound="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -2250,8 +2250,21 @@ function hubDeleteProfile(id){
 }
 function hubMissCount(tid){const m=hubMiss[tid];return m?Object.keys(m).length:0;}
 function hubDueCount(tid){const m=hubMiss[tid];if(!m)return 0;const now=Date.now();let n=0;for(const q in m)if((m[q].due||0)<=now)n++;return n;}
-function hubAddMiss(tid,qtext){if(!hubMiss[tid])hubMiss[tid]={};const it=hubMiss[tid][qtext];const tmr=hubDayPlusMs(1);
-  if(it){it.n++;it.due=Math.min(it.due||tmr,tmr);}else hubMiss[tid][qtext]={n:1,st:0,due:tmr,ld:''};}
+// נושאים עם מחולל (אנגלית): לשאלות רבות אותו נוסח ("Which sentence is correct?"), והן נבנות מחדש בכל כניסה.
+// לכן שם המפתח הוא הנוסח + התשובה, והשאלה עצמה נשמרת לצד הטעות (26/12/2026).
+function hubMissKey(tid,q){const f=hubFindTopic(tid);return f&&f.topic.gens?q.q+'|'+q.opts[q.a]:q.q;}
+function hubMissSnap(q){return {lvl:q.lvl,type:q.type,q:q.q,opts:q.opts,a:q.a,exp:q.exp};}
+function hubMissQs(t){const m=hubMiss[t.id]||{};return t.gens?Object.keys(m).filter(k=>m[k].q).map(k=>m[k].q):hubBuildPool(t).all.filter(q=>m[q.q]);}
+function hubMissFix(t){ // טעויות שנשמרו לפני התיקון, בלי השאלה: מחליפים בשאלה עם אותו נוסח, ומה שאי אפשר להציג יורד מהמונה
+  const m=t.gens&&hubMiss[t.id];if(!m)return;
+  const old=Object.keys(m).filter(k=>!m[k].q);if(!old.length)return;
+  const all=hubBuildPool(t).all;
+  for(const k of old){const v=m[k];delete m[k];const q=all.find(x=>x.q===k);if(q){v.q=hubMissSnap(q);m[hubMissKey(t.id,q)]=v;}}
+  if(!Object.keys(m).length)delete hubMiss[t.id];
+  hubSave();
+}
+function hubAddMiss(tid,q){if(!hubMiss[tid])hubMiss[tid]={};const k=hubMissKey(tid,q);const it=hubMiss[tid][k];const tmr=hubDayPlusMs(1);
+  if(it){it.n++;it.due=Math.min(it.due||tmr,tmr);}else{hubMiss[tid][k]={n:1,st:0,due:tmr,ld:''};if(k!==q.q)hubMiss[tid][k].q=hubMissSnap(q);}}
 function hubReviewSuccess(tid,qtext){const m=hubMiss[tid];if(!m||!m[qtext])return;const it=m[qtext];const td=hubToday();
   if(it.ld===td)return; // same-day repeats do not advance the stage — real spacing
   it.ld=td;it.st=(it.st||0)+1;
@@ -2406,7 +2419,7 @@ function hubOpenSubject(id){
 function hubSetBook(i){hubBookIdx=i;hubRenderSubject();}
 function hubBook(){return hubSubj.books[hubBookIdx];}
 function hubRenderSubject(){
-  const b=hubBook();
+  const b=hubBook();b.topics.forEach(hubMissFix);
   hEl('hubSubjTitle').textContent=hubSubj.emoji+' '+hubSubj.name;
   hEl('hubSubjBook').textContent=b.book||'';
   const tabs=hEl('hubBookTabs');
@@ -2533,9 +2546,9 @@ function hubStart(mode){
   const lvl=parseInt(hEl('hubLvlSel').value,10)||1;
   let qs=[],label='',testTop=0;
   if(mode==='review'){
-    const P=hubBuildPool(t);const miss=hubMiss[t.id]||{};
-    qs=P.all.filter(q=>miss[q.q]);
-    qs.sort((a,b)=>((miss[a.q].due||0)-(miss[b.q].due||0)));
+    const miss=hubMiss[t.id]||{};const due=q=>(miss[hubMissKey(t.id,q)]||{}).due||0;
+    qs=hubMissQs(t);
+    qs.sort((a,b)=>due(a)-due(b));
     qs=qs.slice(0,10);
     label='חיזוק · '+qs.length+' שאלות ששווה לראות שוב';
     if(!qs.length){hEl('hubTopicDesc').innerHTML='<div class="center">'+HUB_ART_EMPTY+'<div>🎉 אין שאלות לחיזוק — הכול הושלם!</div></div>';window.scrollTo(0,0);return;}
@@ -2705,8 +2718,8 @@ function hubCheck(){
   }
   S.answers.push({q,topic:q._topic||S.topic,ok,sel:S.selected});
   hubRoundSave();
-  if(!ok){if(S.mode==='review')hubReviewFail((q._topic||S.topic).id,q.q);else hubAddMiss((q._topic||S.topic).id,q.q);}
-  if(ok&&S.mode==='review')hubReviewSuccess((q._topic||S.topic).id,q.q);
+  if(!ok){if(S.mode==='review')hubReviewFail((q._topic||S.topic).id,hubMissKey((q._topic||S.topic).id,q));else hubAddMiss((q._topic||S.topic).id,q);}
+  if(ok&&S.mode==='review')hubReviewSuccess((q._topic||S.topic).id,hubMissKey((q._topic||S.topic).id,q));
   const opts=hEl('hubOpts').children;
   for(let k=0;k<opts.length;k++){
     opts[k].disabled=true;
@@ -2955,7 +2968,7 @@ let hubC=null;
 function hubOpenCards(){
   const t=hubCurTopic();if(!t)return;
   const lvl=parseInt(hEl('hubLvlSel').value,10)||1;
-  const P=hubBuildPool(t);const miss=P.all.filter(q=>(hubMiss[t.id]||{})[q.q]);
+  const miss=hubMissQs(t);
   const first=hShuffle(miss).slice(0,5);
   const rest=hubDraw(t,[lvl],10,new Set(first.map(q=>q.q)));
   const qs=first.concat(rest).slice(0,10);if(!qs.length){hEl('hubTopicDesc').textContent='⚠️ אין עדיין שאלות במצב הזה בנושא הזה — נסו רמה אחרת או מצב אחר.';window.scrollTo(0,0);return;}
@@ -2993,8 +3006,8 @@ function hubCardWhy(){
 }
 function hubMarkCard(known){
   const C=hubC,q=C.qs[C.idx];
-  if(known){C.known++;hubReviewSuccess(C.topic.id,q.q);}
-  else hubAddMiss(C.topic.id,q.q);
+  if(known){C.known++;hubReviewSuccess(C.topic.id,hubMissKey(C.topic.id,q));}
+  else hubAddMiss(C.topic.id,q);
   hubSave();
   if(C.idx<C.qs.length-1){C.idx++;hubRenderCard();}
   else{const delta=hubBank.coins-(C._c0||0);

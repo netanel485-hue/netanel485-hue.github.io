@@ -38,6 +38,11 @@ for p in PAGES:
         if not m: fail(f'{p}: שומר התקדמות אבל לא טוען את shared/cloud.js')
         elif m.group(1) != CLOUD_V: fail(f'{p}: גרסה ישנה של shared/cloud.js — להריץ python3 tools/version_cloud.py')
     if 'name="robots" content="noindex' not in s: fail(f'{p}: חסר <meta name="robots" content="noindex, nofollow">')
+    # 1א. ?v= של קובצי JS ו-CSS תואם לתוכן (26/12/2026: שבעה דפים טענו play.js עם גרסה ישנה)
+    for ref, v in re.findall(r'(?:src|href)="([^":?]+\.(?:js|css))\?v=(\w+)"', s):
+        fp = os.path.normpath(os.path.join(os.path.dirname(p), ref))
+        if not os.path.exists(fp): fail(f'{p}: טוען קובץ שלא קיים, {ref}')
+        elif hashlib.sha1(open(fp, 'rb').read()).hexdigest()[:8] != v: fail(f'{p}: גרסה ישנה (?v=) של {ref}')
     # 2. no kids names in <title>
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     if t and any(n in t.group(1) for n in KID_NAMES): fail(f'{p}: שם של ילד בכותרת הדף: {t.group(1)}')
