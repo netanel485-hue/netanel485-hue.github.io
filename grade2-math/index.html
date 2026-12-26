@@ -517,7 +517,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
         הערכה בנויה לפי ספר <b>שבילים פלוס 4</b> (הספר הראשון של כיתה ב׳) — לפי היקף תחילת השנה הסטנדרטי: מספרים עד 100, חיבור וחיסור עד 100 בלי ועם המרה, בעיות מילוליות, סדרות ואומדן. כשתגיע תמונת תוכן העניינים המדויקת של הספר, הנושאים יותאמו אליה.
         בכל אחד מ־12 הנושאים יש מאגר של <b>150 שאלות</b> — <b>1,800 שאלות</b> בסך הכול, מחוללות אוטומטית (לא רשימה קבועה). בכל נושא: 📖 למידה קצרה עם דוגמאות, 🏋️ אימון ב־3 רמות (5 כוכבים מעלים רמה, 3 נכונות ברצף מעלות מיד), 📝 מבחן של 10 שאלות עם ניסיון חוזר אחד ופתרון מודרך.
         <b>המסע עם השועל</b> הוא המפה בדף הבית: תחנה מסתיימת אחרי 8 שאלות שונות שנענו נכון, או אחרי סיום 3 הרמות. שער נפתח עם 4 תשובות נכונות מתוך 5, ואפשר לנסות אותו גם בלי לסיים את התחנות. ב"כל הנושאים" הכול פתוח תמיד.<br>
-        <b>מסלול השבוע</b> מתאים למי שרוצה תוכנית יומית: אבחון פתיחה של 12 שאלות, ואז שיעור מובנה אחד ביום (~20–25 דקות) הבנוי על פי מדעי הלמידה — חזרה מרווחת, למידה מעורבבת בין נושאים, ודוגמאות שצעדיהן נמוגים בהדרגה.
+        <b>מסלול השבוע</b> מתאים למי שרוצה תוכנית יומית: אבחון פתיחה של 12 שאלות, ואז שיעור מובנה אחד ביום (~20–30 דקות) הבנוי על פי מדעי הלמידה — חזרה מרווחת, למידה מעורבבת בין נושאים, ודוגמאות שצעדיהן נמוגים בהדרגה.
         נושא נחשב "שולט" 🟢 רק אם עבר מבחן יציאה וגם בדיקה חוזרת ביום אחר. כל טעות חוזרת שוב ושוב עד שנענתה נכון בשני ימים נפרדים.
         ההתקדמות נשמרת במכשיר עצמו — אין צורך בהתחברות, ואין שיתוף נתונים. אין בערכה כפל, חילוק, שברים או מספרים שליליים — רק מה שבהיקף הספר.
       </div>
@@ -1417,15 +1417,15 @@ function renderPlanSetup(){
     <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planSetupCard').innerText)" title="השמעת ההסבר" aria-label="השמעת ההסבר">🔊</button></div>
     <div style="line-height:1.75">
       1️⃣ <b>אבחון פתיחה</b> — 12 שאלות קצרות, אחת מכל נושא. ככה נדע בדיוק מה חזק ומה צריך חיזוק.<br>
-      2️⃣ <b>שיעור אחד ביום</b> (~20–25 דקות): חימום חוזר על טעויות ועל שאלות שהגיע זמנן, נושאי היום עם דוגמאות שצעדיהן נמוגים,
-      סט מעורב מכל מה שנלמד, ומיני־מבחן יציאה.<br>
+      2️⃣ <b>שיעור אחד ביום</b> (~20–30 דקות במסלול של שבוע): חימום חוזר על טעויות ועל שאלות שהגיע זמנן, נושאי היום עם דוגמאות שצעדיהן נמוגים,
+      חזרה על נושאים שכבר נלמדו, ומיני־מבחן יציאה.<br>
       3️⃣ <b>נושא נהיה 🟢 "שולט"</b> רק כשעוברים מבחן יציאה — וגם בדיקה חוזרת ביום אחר.<br>
       4️⃣ <b>יום לפני אחרון</b>: מבחן מסכם + תיקון נקודות תורפה. <b>יום הסיום</b>: רק טעויות עבר והצלחות — קצר וקליל.
     </div>
     <div style="margin-top:14px">
       <label style="font-weight:700">מתי מסיימים את המסלול? </label>
       <input type="date" id="examDateInput" class="dateinput" value="${def}">
-      <div style="color:#5a6b7d;font-size:14px;margin-top:4px">ברירת המחדל: בעוד שבוע. אם נשארו פחות ימים — התוכנית תתכווץ בלי לדלג על אף נושא.</div>
+      <div style="color:#5a6b7d;font-size:14px;margin-top:4px">ברירת המחדל: בעוד שבוע. אם נשארו פחות ימים, התוכנית תתכווץ בלי לדלג על אף נושא, והשיעורים יהיו ארוכים יותר.</div>
     </div>
     <div class="center" style="margin-top:16px"><button class="btn btn-main" onclick="beginDiagnostic()">🔍 התחילי אבחון פתיחה (12 שאלות)</button></div>
   </div>`;
@@ -1543,49 +1543,64 @@ function dueLeitner(limit){
 function learnCardHtml(t){
   return `<b>${t.emoji} ${t.name} — נזכרים בקצרה:</b>` + t.learn.map(c=>`<div style="margin-top:8px"><b>${c.t}:</b> ${c.x}${c.e? `<br>💡 <i>${c.e}</i>`:""}</div>`).join("");
 }
+/* אורך השיעור (26/12/2026): יום רגיל, 2 עד 3 נושאים, צריך להישאר סביב 20–30 דקות לילד בכיתה ב׳.
+   לכן: עד 3 שאלות חימום, עד 2 בדיקות חוזרות ביום של נושאים חדשים (השאר נדחות), ומבחנים קצרים של 4 שאלות.
+   כשנשארו מעט ימים ויש הרבה נושאים ליום, הסט המעורב והדוגמה הפתורה מתקצרים. */
+const WARM_MAX=3, RECHECK_TOPICS=2, TEST_N=4, TEST_PASS=3, REPAIR_N=2;
+function sessMinutes(blocks){   /* הערכה: קריאה של 45 מילים בדקה, ועוד כ־19 שניות לחישוב ולמעבר */
+  const w=h=> stripTags(String(h||"")).split(/\s+/).filter(Boolean).length;
+  let sec=0;
+  blocks.forEach(b=>{ sec+= b.type==="card"? w(b.html)/45*60+4 : (w(b.ref.q.text)+b.ref.q.opts.reduce((n,o)=>n+w(o),0)+.3*w(b.ref.q.why))/45*60+19; });
+  return Math.max(5, Math.round(sec/60/5)*5);
+}
 function buildSessionBlocks(day){
   const plan=store.plan, kind=planDayKind(plan, day);
   const B=[];
   const card=(html)=> B.push({type:"card", html});
   /* A. warm-up: unresolved errors first, then Leitner-due reviews */
   const warm=[];
-  Object.values(store.errors).filter(e=>!e.resolved).slice(0,4).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"warmup",{tag:"🔁 חימום — שאלה שפעם טעינו בה"}); if(s) warm.push(s); });
-  dueLeitner(4).forEach(r=>{ const s=sessRefItem(r.tid,r.idx,"warmup",{tag:"🔁 חימום חוזר — הגיע זמנה של השאלה"}); if(s) warm.push(s); });
+  Object.values(store.errors).filter(e=>!e.resolved).slice(0,WARM_MAX).forEach(e=>{ const s=sessRefItem(e.tid,e.idx,"warmup",{tag:"🔁 חימום — שאלה שפעם טעינו בה"}); if(s) warm.push(s); });
+  dueLeitner(WARM_MAX).forEach(r=>{ if(warm.length>=WARM_MAX) return; const s=sessRefItem(r.tid,r.idx,"warmup",{tag:"🔁 חימום חוזר — הגיע זמנה של השאלה"}); if(s) warm.push(s); });
   if(warm.length){ card(`<b>🔁 חימום חוזר</b> — מתחילים משאלות שחוזרות מהזיכרון. דווקא המאמץ להיזכר הוא מה שמעביר את החומר לזיכרון ארוך־טווח.`); B.push(...warm); }
   /* B. mastery re-checks: topics whose exit passed on an EARLIER plan day */
-  const recheckTopics=TOPICS.filter(t=>{ const s=plan.topicState[t.id]; return s.exitPass && !s.recheckPass && s.exitDay < day; }).map(t=>t.id);
+  const recheckTopics=TOPICS.filter(t=>{ const s=plan.topicState[t.id]; return s.exitPass && !s.recheckPass && s.exitDay < day; }).map(t=>t.id)
+    .sort((a,b)=> plan.topicState[a].exitDay-plan.topicState[b].exitDay);
+  /* ביום של נושאים חדשים עד שתי בדיקות (ובלעדיהן כשהיום עמוס). בימים שאחר כך מחלקים את מה שנשאר, כדי שכל נושא יספיק להיבדק */
+  const room = kind==="coverage"? ((plan.assignments.byDay[day]||[]).length>3? 0 : RECHECK_TOPICS) : Math.min(6, Math.max(RECHECK_TOPICS, Math.ceil(recheckTopics.length/(plan.totalDays-day+1))));
+  recheckTopics.length=Math.min(recheckTopics.length, room);
   for(const tid of recheckTopics){
-    card(`<b>🔂 בדיקת זיכרון חוזרת: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>הנושא עבר מבחן יציאה ביום ${plan.topicState[tid].exitDay}. אם גם כאן יהיו 4 מתוך 5 נכונות — הנושא נהיה 🟢 שולט באופן רשמי!`);
-    for(let i=0;i<5;i++){ const s=sessTake(tid, i%2?3:2, "recheck", {exitTid:tid}); if(s) B.push(s); }
+    card(`<b>🔂 בדיקת זיכרון חוזרת: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>הנושא עבר מבחן יציאה ביום ${plan.topicState[tid].exitDay}. אם גם כאן יהיו ${TEST_PASS} מתוך ${TEST_N} נכונות — הנושא נהיה 🟢 שולט באופן רשמי!`);
+    for(let i=0;i<TEST_N;i++){ const s=sessTake(tid, i%2?3:2, "recheck", {exitTid:tid}); if(s) B.push(s); }
   }
   /* C. topic blocks (coverage days) */
   if(kind==="coverage" || kind==="combined"){
     const todays = kind==="combined"? TOPICS.map(t=>t.id) : (plan.assignments.byDay[day]||[]);
     const extras = kind==="combined"? [] : (plan.assignments.extra[day]||[]).filter(tid=> !todays.includes(tid));
+    const packed = todays.length>3;
     for(const tid of todays){
       const t=TOPIC_BY_ID[tid];
       card(learnCardHtml(t));
       if(kind!=="combined"){
-        const ex1=sessTake(tid,1,"exampleFull"); if(ex1) B.push(ex1);
+        if(!packed){ const ex1=sessTake(tid,1,"exampleFull"); if(ex1) B.push(ex1); }
         const ex2=sessTake(tid,2,"exampleFade"); if(ex2){ ex2.preSteps=stepsOf(ex2.ref.q).slice(0,-1); B.push(ex2); }
-        for(let i=0;i<4;i++){ const s=sessTake(tid, i<2?2:3, "practice"); if(s) B.push(s); }
+        if(!packed){ const s=sessTake(tid, 2, "practice"); if(s) B.push(s); }
       } else {
         for(let i=0;i<2;i++){ const s=sessTake(tid,2,"practice"); if(s) B.push(s); }
       }
     }
     for(const tid of extras){
       card(`<b>🔁 חיזוק נוסף: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b> — נושא שסומן באבחון כטעון חיזוק מקבל היום סיבוב נוסף.`);
-      for(let i=0;i<3;i++){ const s=sessTake(tid,2,"practice"); if(s) B.push(s); }
+      for(let i=0;i<2;i++){ const s=sessTake(tid,2,"practice"); if(s) B.push(s); }
     }
     if(kind!=="combined"){
       const covered=coveredTopicsUpTo(plan, day);
-      if(covered.length>1){
+      if(!packed && !recheckTopics.length && covered.length>1){
         card(`<b>🔀 סט מעורב</b> — שאלות מכל הנושאים שלמדנו עד עכשיו, מעורבבות כמו במבחן האמיתי.`);
-        for(let i=0;i<6;i++){ const s=sessTake(covered[i%covered.length], 0, "mixed"); if(s) B.push(s); }
+        for(let i=0;i<3;i++){ const s=sessTake(covered[i%covered.length], 0, "mixed"); if(s) B.push(s); }
       }
       for(const tid of todays){
-        card(`<b>📝 מיני־מבחן יציאה: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>5 שאלות. 4 נכונות ומעלה = הנושא "נלמד" היום — וביום אחר תהיה בדיקה חוזרת שתהפוך אותו ל־🟢 שולט.`);
-        for(let i=0;i<5;i++){ const s=sessTake(tid, i%2?3:2, "exit", {exitTid:tid}); if(s) B.push(s); }
+        card(`<b>📝 מיני־מבחן יציאה: ${TOPIC_BY_ID[tid].emoji} ${TOPIC_BY_ID[tid].name}</b><br>${TEST_N} שאלות. ${TEST_PASS} נכונות ומעלה = הנושא "נלמד" היום — וביום אחר תהיה בדיקה חוזרת שתהפוך אותו ל־🟢 שולט.`);
+        for(let i=0;i<TEST_N;i++){ const s=sessTake(tid, i%2?3:2, "exit", {exitTid:tid}); if(s) B.push(s); }
       }
     }
   }
@@ -1615,6 +1630,7 @@ function startSession(day){
   sess={ day, pos:0, used:new Set(), exitScores:{}, recheckScores:{}, missed:[], missedKeys:new Set(),
          mockMisses:{}, endRetryDone:false, repairsAdded:new Set(), mockRepairDone:false };
   sess.blocks=buildSessionBlocks(day);
+  sess.minutes=sessMinutes(sess.blocks);
   renderSessStep();
   window.scrollTo({top:0});
 }
@@ -1631,7 +1647,7 @@ function renderSessStep(){
   }
   const step=sess.blocks[sess.pos];
   const total=sess.blocks.length;
-  host.innerHTML=`<div class="sessbar"><span>📅 שיעור יום ${sess.day} · צעד ${sess.pos+1} מתוך ${total}</span><span class="blocktag">${step.type==="card"? "📖 הסבר" : (PURPOSE_LBL[step.purpose]||"")}</span></div><div class="progress"><div style="width:${Math.round(100*sess.pos/total)}%"></div></div><div id="sessQ"></div><div id="sessNav" class="center" style="margin:12px 0"></div>`;
+  host.innerHTML=`<div class="sessbar"><span>📅 שיעור יום ${sess.day} · צעד ${sess.pos+1} מתוך ${total}${sess.pos===0? ` · בערך ${sess.minutes} דקות`:""}</span><span class="blocktag">${step.type==="card"? "📖 הסבר" : (PURPOSE_LBL[step.purpose]||"")}</span></div><div class="progress"><div style="width:${Math.round(100*sess.pos/total)}%"></div></div><div id="sessQ"></div><div id="sessNav" class="center" style="margin:12px 0"></div>`;
   if(step.type==="card"){
     $("sessQ").innerHTML=`<div class="card learncard"><div class="lx">${step.html}</div></div>`;
     const spk=ttsBtnFor(()=>stripTags(step.html), "השמעת ההסבר");
@@ -1678,13 +1694,13 @@ function onSessAnswer(step, firstTry, finalCorrect){
   if(step.purpose==="recheck" && step.exitTid){
     const s=(sess.recheckScores[step.exitTid] = sess.recheckScores[step.exitTid]||{a:0,c:0});
     s.a++; if(finalCorrect) s.c++;
-    if(s.a===5){
+    if(s.a===TEST_N){
       const plan=store.plan, ts=plan.topicState[step.exitTid];
-      if(s.c>=4){ ts.recheckPass=true; ts.status="green"; }
+      if(s.c>=TEST_PASS){ ts.recheckPass=true; ts.status="green"; }
       else if(!sess.repairsAdded.has(step.exitTid)){
         sess.repairsAdded.add(step.exitTid);
-        sess.blocks.push({type:"card", html:`<b>🔧 הבדיקה החוזרת ב${TOPIC_BY_ID[step.exitTid].name} לא עברה הפעם — לא נורא!</b> עושים עכשיו תיקון קצר של 4 שאלות, והנושא ייבדק שוב ביום הבא.`});
-        for(let i=0;i<4;i++){ const r=sessTake(step.exitTid, 2, "repair"); if(r) sess.blocks.push(r); }
+        sess.blocks.push({type:"card", html:`<b>🔧 הבדיקה החוזרת ב${TOPIC_BY_ID[step.exitTid].name} לא עברה הפעם — לא נורא!</b> עושים עכשיו תיקון קצר של ${REPAIR_N} שאלות, והנושא ייבדק שוב ביום הבא.`});
+        for(let i=0;i<REPAIR_N;i++){ const r=sessTake(step.exitTid, 2, "repair"); if(r) sess.blocks.push(r); }
       }
       saveStore();
     }
@@ -1697,7 +1713,7 @@ function onSessAnswer(step, firstTry, finalCorrect){
       const missTopics=Object.keys(sess.mockMisses).slice(0,3);
       if(missTopics.length){
         sess.blocks.push({type:"card", html:`<b>🔧 תיקון נקודות תורפה מהמבחן המסכם</b> — נתרגל עכשיו בקצרה את הנושאים שנפלו: ${missTopics.map(id=> TOPIC_BY_ID[id].emoji+" "+TOPIC_BY_ID[id].name).join(", ")}.`});
-        missTopics.forEach(mt=>{ for(let i=0;i<4;i++){ const r=sessTake(mt, 2, "repair"); if(r) sess.blocks.push(r); } });
+        missTopics.forEach(mt=>{ for(let i=0;i<REPAIR_N;i++){ const r=sessTake(mt, 2, "repair"); if(r) sess.blocks.push(r); } });
       }
     }
   }
@@ -1707,11 +1723,11 @@ function finishSession(){
   const lines=[];
   for(const tid of Object.keys(sess.exitScores)){
     const s=sess.exitScores[tid], ts=plan.topicState[tid];
-    const pass = s.a>=4 && s.c>=Math.ceil(0.8*s.a) && s.c>=4;
+    const pass = s.a>=TEST_N && s.c>=TEST_PASS;
     if(pass && !ts.exitPass){ ts.exitPass=true; ts.exitDay=day; if(ts.status!=="green") ts.status="learned"; }
     if(pass) lines.push(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן היציאה עבר (${s.c}/${s.a}) — ${ts.status==="green"? "🟢 שולט" : "נלמד! ביום אחר תהיה בדיקה חוזרת לסגירת ה־🟢"}`);
     else {
-      lines.push(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן יציאה ${s.c}/${s.a} — עדיין לא 80%. הנושא יחזור לתרגול נוסף.`);
+      lines.push(`📝 <b>${TOPIC_BY_ID[tid].name}</b>: מבחן יציאה ${s.c}/${s.a} — עוד לא עבר. הנושא יחזור לתרגול נוסף.`);
       const nd=day+1;
       if(nd<=coverageDaysCount(plan) && planDayKind(plan, nd)==="coverage"){ (plan.assignments.extra[nd]=plan.assignments.extra[nd]||[]); if(!plan.assignments.extra[nd].includes(tid)) plan.assignments.extra[nd].push(tid); }
     }
