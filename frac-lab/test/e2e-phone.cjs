@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), out = process.argv[2], U = 'http://l
   };
   const st = p => p.evaluate(() => FRACLAB.state()), shot = async (p, n) => { if (out) { await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${n}.png` }); } };
   const fit = async (p, n) => { const r = await p.evaluate(() => { const w = innerWidth, bad = [...document.querySelectorAll('.fl *')].find(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > w + 1 || q.left < -1); }), cut = [...document.querySelectorAll('#tabs button,.row button,.pick button,.head')].find(e => e.scrollWidth > e.clientWidth + 1); return [document.documentElement.scrollWidth - w, bad && bad.className, cut && cut.textContent, document.documentElement.scrollHeight - innerHeight]; }); is(r[0] <= 0 && !r[1] && !r[2], n + ' רחב מהמסך ' + r); return r[3]; };
-  const type = async (p, v) => { for (const c of String(v)) await p.click(`[data-a="d:${c}"]`); };
+  const type = async (p, v) => { for (const c of String(typeof v === 'number' ? +v.toFixed(6) : v)) await p.click(`[data-a="d:${c}"]`); };
   const give = async (p, v) => { if (typeof v === 'string') return p.click(`[data-a="v:${v}"]`); await type(p, Array.isArray(v) ? v[0] : v); await p.click('[data-a=check]'); if (Array.isArray(v)) { await type(p, v[1]); await p.click('[data-a=check]'); } };
   const topic = async (g, k, o) => {   /* חמש תשובות נכונות = חמישה כוכבים, ואז טעות ושאלה דומה */
     const p = await open(`?g=${g}#${k}`, o), n = `${g}-${k}` + (o ? '-' + o.w : ''); let over = 0;
