@@ -96,7 +96,8 @@ for dj in sorted(glob.glob('*/data/*.json')):
 for dj in ('grade6-learning/data/data_mishna.json', 'grade6-learning/data/en/data_mishna.json',
            'grade6-learning/data/data_halacha.json', 'grade6-learning/data/en/data_halacha.json',
            'grade6-learning/data/data_history.json', 'grade6-learning/data/en/data_history.json',
-           'grade6-learning/data/data_science.json', 'grade6-learning/data/en/data_science.json'):
+           'grade6-learning/data/data_science.json', 'grade6-learning/data/en/data_science.json',
+           'grade6-learning/data/data_torah.json', 'grade6-learning/data/en/data_torah.json'):
     for tid, t in json.load(open(dj, encoding='utf-8')).items():
         qs = t.get('questions') if isinstance(t, dict) else None
         if not qs: continue
