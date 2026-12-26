@@ -1,0 +1,18 @@
+/* בעיה הופכת לציור (26/12/2026). המסגרת ב-shared/lab.css */
+:root{--lab:#8A3F9C;--r:#E4572E;--r2:#B63F1C;--b:#2F6FD0;--b2:#2458A8}
+.pic{direction:rtl;background:#fff;border-radius:20px;padding:12px;box-shadow:0 0 0 2px var(--line),0 6px 14px #1E46341a}html[lang=en] .pic{direction:ltr}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px}.rows{display:grid;gap:12px}.nm{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:15px;min-height:24px;margin-bottom:4px;gap:4px;flex-wrap:wrap}.w0 .nm>span:first-child{color:var(--r2)}.w1 .nm>span:first-child{color:var(--b2)}
+.ed{display:flex;gap:4px;direction:ltr}.ed button,.cut button{min-width:38px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:14px;padding:0 7px}.ed .ext{border-color:#F5A524;background:#FFF3D6}.ed button:disabled,.cut button:disabled{opacity:.3}html[lang=he] .ed button,html[lang=he] .ed{direction:rtl}
+.ln{display:flex;align-items:center;gap:6px}.ln .bar{flex:1;min-width:0}.bar{display:flex;height:42px}
+.seg{display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;color:#fff;border:2px solid #fff;border-radius:9px;background:linear-gradient(#fff4,#fff0 50%),var(--c);box-shadow:inset 0 -4px 0 var(--d);padding:0;min-width:0;transition:width .3s;animation:segin .3s}@keyframes segin{from{opacity:.2;transform:scaleX(.5)}}
+.w0{--c:var(--r);--d:var(--r2)}.w1{--c:var(--b);--d:var(--b2)}.seg.plus{--c:#F5A524;--d:#B87408;color:#3B2500}
+.both{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:800;font-size:13px;position:relative;padding-inline-start:12px}.both i{position:absolute;inset-block:22px 6px;inset-inline-start:0;width:10px;border:solid var(--ink);border-width:3px 0;border-inline-end-width:3px;border-start-end-radius:8px;border-end-end-radius:8px}
+.spot{display:grid;place-items:center;min-width:48px;height:42px;border-radius:12px;font-weight:900;font-size:17px;padding:0 5px;direction:ltr}button.spot{border:2px dashed #B58CC2;background:#FBF4FD;color:#8A3F9C}.spot.on{border:2px solid var(--lab)!important;background:#F1E0F5;color:#5E2A6B}.spot.q{border:2px solid #D97706;background:#FFF3D6}.spot.no{min-width:0;padding:0;width:0}
+.top{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:900}.brace{height:10px;border:solid var(--ink);border-width:3px 3px 0;border-radius:9px 9px 0 0;margin:4px 2px}.bar.one{height:54px;--c:#D9D2BF;--d:#BDB290}.bar.one .seg{flex:1;color:#4b4534}.bar.one .fill{--c:#36A56A;--d:#1F7A48;color:#fff}
+.legs{display:flex;justify-content:space-around;margin-top:8px;font-weight:800;font-size:15px}.leg{display:flex;align-items:center;gap:7px}.leg.p{color:#1F7A48}
+.cut{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-weight:800;font-size:15px}
+.note{margin:0;text-align:center;font-weight:800;min-height:24px;font-size:15px;line-height:1.35}
+#q .story{font-size:18px;line-height:1.5;font-weight:600}.story b{font-weight:900;color:#5E2A6B}.story u{text-decoration-color:#F5A524;text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800}
+@media(max-height:760px) and (max-width:899px){.pic{padding:8px 10px}.rows{gap:6px}.bar{height:34px}.bar.one{height:42px}.spot{height:36px}.ed button,.cut button{min-height:36px}.note{font-size:14px;min-height:19px}#q .story{font-size:16px;line-height:1.4}}
+@media(max-width:350px){.two{grid-template-columns:minmax(0,1fr) 62px}.nm{font-size:13px}.ed button{min-width:32px;font-size:12px;padding:0 4px}.legs{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none;animation:none}}

@@ -1,0 +1,19 @@
+/* סדנת העשרות (26/12/2026): לוח עץ, מקלות וקוביות. המסגרת ב-shared/lab.css */
+:root{--lab:#5A3FB0;--t1:#3E7BE0;--t1d:#2756AE;--t2:#F08A3C;--t2d:#BF5F17;--t3:#36A56A;--t3d:#1F7A48}
+.mat{position:relative;border-radius:20px;background:#FFF9EA;border:3px solid #D9B778;box-shadow:inset 0 0 0 4px #FFF,0 5px 0 #C29B57;overflow:hidden;direction:ltr;user-select:none;-webkit-user-select:none}
+.col{position:absolute;inset-block:0}.ct{left:0;width:var(--split);background:#EAF1FF}.cu{left:var(--split);right:0;background:#FFF3DC;border-left:3px dashed #D9B778}
+.hd{display:block;text-align:center;font-size:15px;font-weight:900;padding-top:7px;direction:rtl;unicode-bidi:isolate}html[lang=en] .hd{direction:ltr}.hd span{display:inline-block;min-width:26px;padding:0 6px;border-radius:9px;background:var(--ink);color:#fff}
+.frames u{position:absolute;border:2px solid #E3C88F;border-radius:7px;background:#fff8}.frames .full{border-color:#36A56A;background:#DFF5E5;animation:glow 1s infinite alternate}@keyframes glow{to{box-shadow:0 0 0 5px #36A56A55}}
+.bits i{position:absolute;left:0;top:0;width:var(--c);height:var(--c);border-radius:4px;background:linear-gradient(#fff6,#fff0 50%),var(--p);box-shadow:inset 0 0 0 1px var(--d),inset 0 -3px 0 var(--d);transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .3s}
+.bits .t{height:calc(var(--c)*10);background:repeating-linear-gradient(#0000 0 calc(var(--c) - 1.5px),var(--d) calc(var(--c) - 1.5px) var(--c)),linear-gradient(90deg,#fff6,#fff0 60%),var(--p)}
+.bits .g0{--p:var(--t1);--d:var(--t1d)}.bits .g1{--p:var(--t2);--d:var(--t2d)}.bits .g2{--p:var(--t3);--d:var(--t3d)}
+.bits .off{opacity:.22;filter:grayscale(1)}.bits .new{animation:drop .3s}@keyframes drop{from{opacity:0;margin-top:-24px}}
+.tap{position:absolute;top:0;bottom:0;border:0;background:none;padding:0}.tt{left:0;width:var(--split)}.tu{left:var(--split);right:0}.tap:active{background:#5A3FB018}.tap:focus-visible{outline-offset:-5px}
+.do{position:absolute;left:var(--split);right:0;top:34px;display:flex;flex-direction:column;gap:5px;align-items:stretch;padding:0 6px;pointer-events:none}
+.do button{pointer-events:auto;min-height:44px;border:0;border-radius:13px;background:var(--lab);color:#fff;font-weight:900;font-size:14px;line-height:1.1;padding:3px 4px;box-shadow:0 3px 0 #3B2580;direction:rtl}html[lang=en] .do button{direction:ltr}.do button:active{transform:translateY(2px);box-shadow:0 1px 0 #3B2580}
+.do [data-t=undo]{position:absolute;right:calc(100% + var(--split) - 50px);top:0;width:44px;background:#fff;box-shadow:0 2px 0 #D9B778}
+.do .lt,.do .lu{position:absolute;top:0;width:44px;font-size:24px;background:#fff;color:var(--ink);box-shadow:0 2px 0 #D9B778}.do .lt{right:calc(100% + var(--split) - 50px)}.do .lu{right:6px}.do button:disabled{opacity:.35}.do:has(.lu) [data-t=tie]{margin-right:50px;font-size:12px}
+.note{margin:0;text-align:center;font-weight:800;min-height:24px;font-size:16px}.note .a{color:var(--t1d);font-size:20px}.note .b{color:var(--t2d);font-size:20px}.note.no{color:var(--bad)}
+.big-n{font-size:32px;vertical-align:-3px}.fox{font-size:34px;vertical-align:-6px}
+@media(max-height:760px) and (max-width:899px){.note{font-size:14px;min-height:20px}.do button{min-height:40px;font-size:13px}.big-n{font-size:26px}.fox{font-size:26px}.do{gap:3px}}
+@media(prefers-reduced-motion:reduce){.bits i,.bits .new,.frames .full{transition:none;animation:none}}
