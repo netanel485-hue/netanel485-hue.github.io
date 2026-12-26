@@ -27,4 +27,9 @@ eq(S.phase(S.moonAngle(1)), 'new', 'א׳ בחודש'); eq(S.phase(S.moonAngle(8)
 n++; A.ok([22, 23].some(d => S.phase(S.moonAngle(d)) === 'last')); near(S.lit(S.moonAngle(15)), 1, .01, 'מלא'); near(S.lit(90), .5, 1e-9, 'רבע');
 // קפלר: ככל שרחוקים יותר מהשמש, השנה ארוכה יותר
 S.PLANETS.reduce((a, b) => { n++; A.ok(b.yr > a.yr); return b; });
+// מפת היבשות: נקודות ידועות ביבשה ובים (פעם קו 180 מתח פס יבשה לרוחב כל הים)
+{ global.window = {}; require('../world.js'); const rings = window.WORLD.split(';').map(r => { const a = r.split(' ').map(Number), p = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; p.push([x / 5, y / 5]); } return p; });
+  const land = (lo, la) => rings.reduce((s, r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > la !== r[j][1] > la && lo < (r[j][0] - r[i][0]) * (la - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) s = !s; return s; }, false);
+  for (const [lo, la] of [[35.2, 31.5], [20, 5], [-100, 40], [-60, -10], [134, -25], [100, 60], [-42, 75], [139, 36.3], [0, -80], [178, 68], [-178, 67], [40, 67], [26, 67.5]]) eq(land(lo, la), true, `יבשה ${lo},${la}`);
+  for (const [lo, la] of [[-30, 0], [-30, -16.5], [70, -16.5], [-150, 0], [33, 34.3], [0, 71.2], [0, 67.5], [-5, 68.5], [80, -40], [-140, 30], [51, 40]]) eq(land(lo, la), false, `ים ${lo},${la}`); }
 console.log('מעבדת החלל:', n, 'בדיקות, 0 כשלים');

@@ -30,7 +30,7 @@
     var n = x.createLinearGradient(0, py(78), 0, py(62)); n.addColorStop(0, 'rgba(240,246,250,1)'); n.addColorStop(1, 'rgba(240,246,250,0)'); x.fillStyle = n; x.fillRect(0, 0, W, py(62));
     blob(-41, 73, 26, 14, 'rgba(244,249,252,1)'); x.fillStyle = '#F1F7FB'; x.fillRect(0, py(-60), W, H);
     x.restore();
-    blob(0, 90, 400, 9, 'rgba(236,244,250,.9)');
+    blob(0, 90, 400, 9, 'rgba(236,244,250,.9)'); x.fillStyle = '#F1F7FB'; x.fillRect(0, py(-83), W, H);
     var q = rnd(7), d = x.getImageData(0, 0, W, H), a = d.data;
     for (var i = 0; i < a.length; i += 4) { var v = (q() - .5) * 14; a[i] += v; a[i + 1] += v; a[i + 2] += v; }
     x.putImageData(d, 0, 0);

@@ -129,7 +129,7 @@
   function earth(p, r, ax, L, places, axis, lines) {
     g.ball({ k: 'earth', p: p, r: r, ax: ax, L: L, t: clock, C: lines ? LINES : null });
     if (axis) g.ball({ k: 'flat', p: p, r: [r * .013, r * .013, r * 1.32], ax: ax, A: [1, .62, .2] });
-    (places || []).forEach(function (k) { var n = S.onEarth(ax, S.PLACE[k][0], S.PLACE[k][1]), q = add(p, n, r); g.ball({ k: 'flat', p: q, r: r * .026, A: k === 'il' ? [1, .8, .2] : [1, 1, 1] }); label(k, add(p, n, r * 1.02), NAMES[k], k === 'il' ? '#FFD86B' : '#fff', n); });
+    (places || []).forEach(function (k) { var n = S.onEarth(ax, S.PLACE[k][0], S.PLACE[k][1]), q = add(p, n, r); if (V.dot(n, add(labels.cam.eye, q, -1)) > .02) g.ball({ k: 'flat', p: q, r: r * .026, A: k === 'il' ? [1, .8, .2] : [1, 1, 1] }); label(k, add(p, n, r * 1.02), NAMES[k], k === 'il' ? '#FFD86B' : '#fff', n); });
   }
   function sun(p, r) { g.ball({ k: 'sun', p: p, r: r, t: clock }); g.glow(p, r * 3.1); }
   /* השמש רחוקה ולכן לרוב מחוץ למסך: שלט בקצה מראה מאיפה מגיע האור */
