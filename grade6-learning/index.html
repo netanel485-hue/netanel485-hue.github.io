@@ -5240,21 +5240,6 @@ try{(function(){
 })()}catch(e){}
 </script>
 <script type="module" src="../shared/cloud.js?v=2d30a3ba"></script>
-<script src="../grade6-station/rules.js?v=8ae19dc1"></script>
-<script id="hub-station-js">(function(){
-  var R=window.STATION,EN=!!(window.LH&&LH.mode==='en'),A=document.getElementById('hubStation');if(!R||!A)return;
-  if(EN)A.querySelector('b').textContent=A.querySelector('b').dataset.en;
-  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-  function who(){try{return JSON.parse(get('hubProgV1:profiles')).active||null;}catch(e){return null;}}
-  function look(){var pid=window.hubGuest?null:who();if(!pid)return null;var s=R.load(get('station6V1:'+pid));return{n:R.rooms(s),w:R.waiting(s,R.points(get,pid)).length};}
-  function say(w){return EN?(w===1?'📦 A part is waiting for your station':'📦 '+w+' parts are waiting for your station'):(w===1?'📦 חלק אחד מחכה לתחנה שלכם':'📦 '+w+' חלקים מחכים לתחנה שלכם');}
-  function paint(){try{var x=look(),t=A.querySelector('small');A.classList.toggle('h-hidden',!!window.hubGuest);t.className=x&&x.w?'new':'';t.textContent=x&&x.w?say(x.w):x&&x.n?(EN?x.n+' of 11 rooms built':'בניתם '+x.n+' מתוך 11 חדרים'):(EN?'Every subject you learn adds a room':'כל מקצוע שלומדים מוסיף לה חדר');}catch(e){}}
-  /* מתעדכן כשחוזרים לדף הבית, ומודיע בסוף סבב שנפתח חלק חדש */
-  window.hubOnShow=function(v){if(v==='hubHome')paint();if(v==='hubEnd'){try{var x=look();if(x&&x.w)document.getElementById('hubEndTips').insertAdjacentHTML('afterbegin','<a class="h-tip" style="display:block;background:#0B1230;border-color:#0B1230;color:#FFC24B;font-weight:800;text-decoration:none" href="../grade6-station/">'+say(x.w)+(EN?'. Build it!':'. בונים!')+'</a>');}catch(e){}}};
-  paint();addEventListener('pageshow',paint);
-  var m=/#subj=([a-z-]+)/.exec(location.hash);if(m&&R.BY[m[1]]&&m[1]!=='math'&&(who()||window.hubGuest)){try{history.replaceState(null,'',location.pathname);window.hubOpenSubject(m[1]);}catch(e){}}
-})();</script>
-<script id="hub-recs-js">(function(){function f(){document.querySelectorAll('#hubRecs a').forEach(function(a){try{a.querySelector('i').textContent=(JSON.parse(localStorage.getItem(a.dataset.k))||{}).ready||0;}catch(e){}});}f();addEventListener('pageshow',f);addEventListener('focus',f);})();</script>
 <script id="hub-data-loader">
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
@@ -5295,5 +5280,20 @@ try{(function(){
 })();
 </script>
 <script id="hub-lang-init">if(window.LH){LH.init({"vocab":{"hal_weekly":"vocab/hal_weekly.json?v=fd4ea655","halacha":"vocab/halacha.json?v=99904bee","history":"vocab/history.json?v=2c0ef476","math":"vocab/math.json?v=fa38263a","mishna":"vocab/mishna.json?v=7a1996c1","navi":"vocab/navi.json?v=8910175d","science":"vocab/science.json?v=25c14fa7","tefilla":"vocab/tefilla.json?v=962b8b4f","torah":"vocab/torah.json?v=39e5cbba","torah2":"vocab/torah2.json?v=d00019e8"},"data":{"science":{"he":"data/data_science.json?v=8f2ea568","en":"data/en/data_science.json?v=d3608f45"},"history":{"he":"data/data_history.json?v=7908bfc2","en":"data/en/data_history.json?v=d49b735c"},"torah":{"he":"data/data_torah.json?v=ff9e96e5","en":"data/en/data_torah.json?v=f2e8eb5a"},"torah2":{"he":"data/data_torah2.json?v=0acc5914","en":"data/en/data_torah2.json?v=f5170a92"},"navi":{"he":"data/data_navi.json?v=311ad4a8","en":"data/en/data_navi.json?v=9b6cd5c6"},"mishna":{"he":"data/data_mishna.json?v=95d1333f","en":"data/en/data_mishna.json?v=f8d11df1"},"halacha":{"he":"data/data_halacha.json?v=23de3717","en":"data/en/data_halacha.json?v=4cad2d2b"},"hal_weekly":{"he":"data/data_hal_weekly.json?v=975caccd","en":"data/en/data_hal_weekly.json?v=0da8ab64"},"tefilla":{"he":"data/data_tefilla.json?v=612acbb9","en":"data/en/data_tefilla.json?v=56781360"}},"gloss":{"history":"gloss/history.json?v=715767bb","math":"gloss/math.json?v=e1acf500","science":"gloss/science.json?v=6b0efd77"}});[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>
+<script src="../grade6-station/rules.js?v=8ae19dc1"></script>
+<script id="hub-station-js">(function(){
+  var R=window.STATION,EN=!!(window.LH&&LH.mode==='en'),A=document.getElementById('hubStation');if(!R||!A)return;
+  if(EN)A.querySelector('b').textContent=A.querySelector('b').dataset.en;
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function who(){try{return JSON.parse(get('hubProgV1:profiles')).active||null;}catch(e){return null;}}
+  function look(){var pid=window.hubGuest?null:who();if(!pid)return null;var s=R.load(get('station6V1:'+pid));return{n:R.rooms(s),w:R.waiting(s,R.points(get,pid)).length};}
+  function say(w){return EN?(w===1?'📦 A part is waiting for your station':'📦 '+w+' parts are waiting for your station'):(w===1?'📦 חלק אחד מחכה לתחנה שלכם':'📦 '+w+' חלקים מחכים לתחנה שלכם');}
+  function paint(){try{var x=look(),t=A.querySelector('small');A.classList.toggle('h-hidden',!!window.hubGuest);t.className=x&&x.w?'new':'';t.textContent=x&&x.w?say(x.w):x&&x.n?(EN?x.n+' of 11 rooms built':'בניתם '+x.n+' מתוך 11 חדרים'):(EN?'Every subject you learn adds a room':'כל מקצוע שלומדים מוסיף לה חדר');}catch(e){}}
+  /* מתעדכן כשחוזרים לדף הבית, ומודיע בסוף סבב שנפתח חלק חדש */
+  window.hubOnShow=function(v){if(v==='hubHome')paint();if(v==='hubEnd'){try{var x=look();if(x&&x.w)document.getElementById('hubEndTips').insertAdjacentHTML('afterbegin','<a class="h-tip" style="display:block;background:#0B1230;border-color:#0B1230;color:#FFC24B;font-weight:800;text-decoration:none" href="../grade6-station/">'+say(x.w)+(EN?'. Build it!':'. בונים!')+'</a>');}catch(e){}}};
+  paint();addEventListener('pageshow',paint);
+  var m=/#subj=([a-z-]+)/.exec(location.hash);if(m&&R.BY[m[1]]&&m[1]!=='math'&&(who()||window.hubGuest)){try{history.replaceState(null,'',location.pathname);window.hubOpenSubject(m[1]);}catch(e){}}
+})();</script>
+<script id="hub-recs-js">(function(){function f(){document.querySelectorAll('#hubRecs a').forEach(function(a){try{a.querySelector('i').textContent=(JSON.parse(localStorage.getItem(a.dataset.k))||{}).ready||0;}catch(e){}});}f();addEventListener('pageshow',f);addEventListener('focus',f);})();</script>
 </body>
 </html>
