@@ -171,6 +171,7 @@
     cards.appendChild(startCard('he', '📖', tr('קוראים', 'Read'), r < 0 ? tr('בוחרים איפה אנחנו בכיתה', 'Choose where we are in class') : DATA.PAGES[r].title, function () { go(nextRead()); }));
     cards.appendChild(startCard('ma', '🔢', tr('חשבון', 'Math'), DATA.PAGES[m].title, function () { go(nextMath()); }));
     var en = h('a', 'fl-card en', '<span class="fl-i" aria-hidden="true">🔤</span><span class="fl-t"><b>' + tr('אנגלית', 'English') + '</b><small>' + tr('שומעים, מדברים ומשחקים', 'Listen, speak and play') + '</small></span><span class="fl-go" aria-hidden="true">▶</span>'); en.href = '../english/?g=1'; cards.appendChild(en);
+    var pz = h('a', 'fl-card en', '<span class="fl-i" aria-hidden="true">🧩</span><span class="fl-t"><b>' + tr('חידות למתקדמים', 'Puzzles for advanced children') + '</b><small>' + tr('למי שרוצה לחשוב עוד', 'For those who want to think more') + '</small></span><span class="fl-go" aria-hidden="true">▶</span>'); pz.href = '../puzzles/?g=1'; cards.appendChild(pz);
     if (r >= 0) { var p = h('button', 'fl-link', tr('📍 שינוי המקום שלנו בכיתה', '📍 Change where we are in class')); p.onclick = openPlace; cards.appendChild(p); }
     /* "לומדים עכשיו בכיתה" מוצג רק אם הורה בחר בו שיעורים */
     [].forEach.call(document.querySelectorAll('.focusbox'), function (x) { if (!focus[x.getAttribute('data-tab')].length) x.remove(); });
