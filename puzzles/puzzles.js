@@ -13,7 +13,7 @@
   function n(id) { return (my[id] || {}).n || 0; }
   function level(id) { return Math.min(2, Math.max(Math.floor(n(id) / 3), (my[id] || {}).up || 0)); }
   function name(t) { return EN ? t[3] : t[2]; }
-  var WORLD = { 1: ['🚂', 'חִידוֹת לָרַכֶּבֶת', 'Train puzzles', 'לֹא מְמַהֲרִים. מֻתָּר לִטְעוֹת וּלְנַסּוֹת שׁוּב.'], 2: ['🦊', 'החידות של השועל', 'Fox puzzles'], 3: ['⛰️', 'חידות הפסגה', 'Summit puzzles'], 4: ['🏙️', 'חידות העיר', 'City puzzles'], 5: ['🕵️', 'חידות הבלש', 'Detective puzzles'], 6: ['🚀', 'חידות לאלופים', 'Champion puzzles'] }[G];
+  var WORLD = { 1: ['🚂', 'חִידוֹת הָרַכֶּבֶת', 'Train puzzles', 'לֹא מְמַהֲרִים. מֻתָּר לִטְעוֹת וּלְנַסּוֹת שׁוּב.'], 2: ['🦊', 'החידות של השועל', 'Fox puzzles'], 3: ['⛰️', 'חידות הפסגה', 'Summit puzzles'], 4: ['🏙️', 'חידות העיר', 'City puzzles'], 5: ['🕵️', 'חידות הבלש', 'Detective puzzles'], 6: ['🚀', 'חידות לאלופים', 'Champion puzzles'] }[G];
   document.body.className = 'g' + G; document.title = tr('חידות למתקדמים', 'Puzzles for advanced children');
   document.querySelector('.path-top h1').textContent = tr(WORLD[1], WORLD[2]);
   $('home').href = '../' + { 1: 'grade1-learning', 2: 'grade2-math', 3: 'grade3-math', 4: 'grade4-learning', 5: 'grade5-math', 6: 'grade6-learning' }[G] + '/'; if (EN) $('home').setAttribute('aria-label', 'Back to the grade');
@@ -63,7 +63,7 @@
   }
   function ready() { return p.type === 'num' ? !!v : p.type === 'fill' ? v.indexOf(null) < 0 : p.type === 'order' || p.type === 'tiles' ? v.length === p.ans.length : false; }
   function draw() {
-    var L = p.L, ask = st === 'ask', h = '<div class="top">' + b1('home', tr('כל החידות', 'All puzzles')) + '<span>' + name(tp) + '</span>' + (P.bank(tp[0]) || L > 1 || !ask ? stars(n(tp[0])) : b1('harder', tr('קשה יותר ⬆️', 'Harder ⬆️'))) + '</div>';
+    var L = p.L, ask = st === 'ask', h = '<div class="top">' + b1('home', tr('כל החידות', 'All puzzles')) + '<div class="ttl">' + name(tp) + stars(n(tp[0])) + '</div>' + (P.bank(tp[0]) || L > 1 || !ask ? '' : b1('harder', tr('קשה יותר ⬆️', 'Harder ⬆️'))) + '</div>';
     h += '<div class="q">' + p.q + (G < 3 && voice && !EN ? b1('say', '🔊', 'say', false, 'להקריא') : '') + '</div>' + (p.pic ? '<div class="pic">' + p.pic + '</div>' : '') + body() + '<div class="foot">';
     if (msg) h += '<div class="msg ' + (msg.c || '') + '" role="status">' + msg.h + '</div>';
     h += '<div class="row">';

@@ -774,13 +774,13 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 </style>
 <style id="hub-eng-css">
 /* HUB-ENG — כרטיס למסלול האנגלית (english/), 25/12/2026. להסרה: למחוק את הבלוק הזה ואת a#hubEng. */
-#hubEng{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #1D5FA8;box-shadow:0 5px 0 #1D5FA8}
-#hubEng:active{transform:translateY(4px);box-shadow:0 1px 0 #1D5FA8}
-#hubEng:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
-#hubEng .hx-em{font-size:30px;line-height:1}
-#hubEng b{display:block;font-size:18px;font-weight:800}
-#hubEng small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubEng .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
+#hubEng,#hubPuz{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #1D5FA8;box-shadow:0 5px 0 #1D5FA8}
+#hubEng:active,#hubPuz:active{transform:translateY(4px);box-shadow:0 1px 0 #1D5FA8}
+#hubEng:focus-visible,#hubPuz:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+#hubEng .hx-em,#hubPuz .hx-em{font-size:30px;line-height:1}
+#hubEng b,#hubPuz b{display:block;font-size:18px;font-weight:800}
+#hubEng small,#hubPuz small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
+#hubEng .hx-ar,#hubPuz .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-hud="off" data-sound="off"></script>
@@ -809,8 +809,9 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div id="hubRecs"><h2>🏆 אתגרים ושיאים</h2>
     <a href="../grade6-path/" data-k="rec6V1"><b>חשבון</b><small>מדד מוכנות</small><i>0</i></a><a href="../grade6-hebrew/" data-k="rec6hV1"><b>עברית</b><small>מדד מוכנות</small><i>0</i></a></div>
 <a id="hubFrac" href="../math-test-fractions/"><span class="hx-em" aria-hidden="true">🍕</span><span><b>מבחן בשברים — הכנה למבחן הקרוב</b><small>חיבור, חיסור, כפל וחילוק · שאלות סגורות, מילוליות ופתוחות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
+<a id="hubPuz" href="../puzzles/?g=6" style="border-color:#D97706;box-shadow:0 5px 0 #D97706"><span class="hx-em" aria-hidden="true">🧩</span><span><b data-en="Puzzles for advanced children">חידות למתקדמים</b><small data-en="Logic, numbers and careful thinking, no clock">היגיון, מספרים וחשיבה זהירה, בלי שעון</small></span><i class="hx-ar" aria-hidden="true" style="color:#D97706">←</i></a>
 <a id="hubEng" href="../english/?g=6"><span class="hx-em" aria-hidden="true">🔤</span><span><b data-en="English path">מסלול האנגלית</b><small data-en="Words, reading and chats, at your own level">מילים, קריאה ושיחות, לפי הרמה של כל ילד</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
-<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubEng [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
+<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubEng [data-en],#hubPuz [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
 <a id="hubSheets" href="../review-sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בשברים — להדפסה</b><small>להורים · 8 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
 <a id="hubExtra" href="../math-test-prep/"><span class="hx-em" aria-hidden="true">📐</span><span><b>חזרה למבחן הקודם</b><small>גאומטריה וחישוב · מסלול השבוע</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div class="h-rowbtns" style="justify-content:center;margin-top:16px">
