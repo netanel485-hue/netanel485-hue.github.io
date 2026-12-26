@@ -12,7 +12,7 @@ const { chromium } = require('playwright'), U = 'http://localhost:8123/';
   };
   const hub = async g => {
     const p = await open(`grade${g}-learning/`);
-    await p.fill('input[placeholder*="השם"]', 'בדיקה'); await p.click('text=מתחילים'); await p.waitForTimeout(400);
+    await p.fill('input[placeholder*="השם"]', 'בדיקה'); await p.click('text=מתחילים'); await p.waitForTimeout(400); await p.waitForFunction(() => typeof BOOKLETS !== 'undefined' && typeof hubMathStartTopic === 'function');
     const r = await p.evaluate(() => {
       const out = [], ids = Object.values(BOOKLETS).flatMap(b => b.topics.map(t => t.id));
       for (const id of ids) {
