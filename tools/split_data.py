@@ -72,6 +72,12 @@ def find_data(s):
             yield m.group(1), m.end(), end, obj
 
 
+def put(s, sid, block):
+    """מחליף את הסקריפט במקומו. רק אם הוא עוד לא קיים, מוסיף לפני </body>: סקריפטים אחרים תלויים בסדר."""
+    rx = re.compile(r'<script id="%s">.*?</script>\n' % sid, re.S)
+    return rx.sub(lambda m: block, s, count=1) if rx.search(s) else s.replace('</body>', block + '</body>', 1)
+
+
 def split(hub):
     p = os.path.join(ROOT, hub, 'index.html')
     s = open(p, encoding='utf-8').read()
@@ -103,10 +109,9 @@ def split(hub):
     out.append(s[pos:])
     s = ''.join(out)
     # loader (replace previous copy)
-    s = re.sub(r'<script id="hub-data-loader">.*?</script>\n', '', s, flags=re.S)
     js_files = '{' + ','.join('%s:{file:%s,%sget:function(){try{return %s}catch(e){return null}}}' % (n, json.dumps(f), ('en:%s,' % json.dumps(en_files[n])) if n in en_files else '', n) for n, f in files.items()) + '}'
     loader = LOADER.replace('__FILES__', js_files)
-    s = s.replace('</body>', loader + '</body>', 1)
+    s = put(s, 'hub-data-loader', loader)
     # language layer (shared/lang.js): version the shared files and init with this hub's vocab + data
     extra = []
     for sh in ('lang.js', 'lang.css'):
@@ -115,7 +120,6 @@ def split(hub):
             v = hashlib.sha1(open(shp, 'rb').read()).hexdigest()[:8]
             s = re.sub(r'\.\./shared/' + re.escape(sh) + r'(\?v=[0-9a-f]+)?"', '../shared/%s?v=%s"' % (sh, v), s)
             extra.append("'../shared/%s?v=%s'" % (sh, v))
-    s = re.sub(r'<script id="hub-lang-init">.*?</script>\n', '', s, flags=re.S)
     vdir = os.path.join(ROOT, hub, 'vocab')
     if '../shared/lang.js' in s:
         vocab = {}
@@ -134,7 +138,7 @@ def split(hub):
         extra += ["'%s'" % v for v in vocab.values()]
         init = ('<script id="hub-lang-init">if(window.LH){LH.init(%s);'
                 "[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>\n") % json.dumps({'vocab': vocab, 'data': data, 'gloss': gloss}, separators=(',', ':'))
-        s = s.replace('</body>', init + '</body>', 1)
+        s = put(s, 'hub-lang-init', init)
     open(p, 'w', encoding='utf-8').write(s)
     # service worker: precache the data files, new cache name
     swp = os.path.join(ROOT, hub, 'sw.js')
