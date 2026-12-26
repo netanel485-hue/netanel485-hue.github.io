@@ -23,9 +23,16 @@ const { chromium } = require('playwright'), out = process.argv[2], fs = require(
     await snap('unit-done'); const st = await p.evaluate(() => EnglishApp.state()); const id = `L${g}u1`; if (!st.u[id] || st.u[id].s !== 3) fail(g + ' היחידה לא הושלמה ' + JSON.stringify(st.u));
     const j = await p.$('[data-a=jump]'); if (!j && g < 7) fail(g + ' אין הצעת קפיצה'); if (j) { await j.click(); await play(false); await snap('jumped'); const L = await p.evaluate(() => ENGR.levelNow(EnglishApp.state())); if (L !== g + 1) fail(`${g} קפיצה הגיעה לרמה ${L}`); }
     await p.reload(); await p.waitForTimeout(300); await snap('home2'); await p.click(`[data-a=lv][data-i="${g}"]`); await p.waitForTimeout(100); if (out) await p.screenshot({ path: `${out}/g${g}-home-done.png`, fullPage: true });
-    await p.click('.par summary'); await snap('parents');
-    await p.click('.par [data-a=place]'); await play(false); await snap('placed');
+    await p.click('.pr summary'); await snap('parents');
+    await p.click('.pr [data-a=place]'); await play(false); await snap('placed');
     console.log('כיתה', g, 'נבדקה'); await c.close();
   }).map(x => x.catch(e => fail(e.message.split('\n').slice(0, 3).join(' ')))));
+  /* אין קול: המכשיר לא מתחיל להקריא, ואז מופיעה עזרה בתוך השאלה. */
+  { const c = await b.newContext({ viewport: { width: 375, height: 812 } }), p = await c.newPage();
+    await c.addInitScript(() => { Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [], cancel() {}, speak() {}, addEventListener() {} } }); Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } }); });
+    await p.goto('http://localhost:8123/english/?g=5'); await p.click('.nosnd summary'); if (!await p.isVisible('.nosnd [data-a=say]')) fail('אין בדיקת קול בדף הבית');
+    await p.click('[data-a=go]'); await p.waitForTimeout(4600); if (!await p.isVisible('main .nosnd')) fail('אין עזרה כשהמכשיר שותק');
+    if (await p.evaluate(() => navigator.audioSession.type) !== 'playback') fail('לא ביקשנו השמעה במצב שקט'); const w = await p.evaluate(() => document.documentElement.scrollWidth); if (w > 375) fail('עזרת קול רחבה ' + w);
+    if (out) await p.screenshot({ path: out + '/no-sound.png' }); await c.close(); }
   await b.close(); console.log(bad ? bad + ' כשלים' : 'הכול עבר'); process.exit(bad ? 1 : 0);
 })();

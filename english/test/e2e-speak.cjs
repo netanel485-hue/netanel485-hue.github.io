@@ -23,14 +23,14 @@ const { chromium } = require('playwright'), out = process.argv[2];
   let p = await open('none', 3); await p.click('[data-a=talk]'); ok(!await p.$('.mic'), 'none: אין כפתור הקשבה'); ok(await p.$('[data-a=rec]'), 'none: נשארת הקלטה להשוואה');
 
   p = await open('cloud', 4); await p.click('[data-a=talk]'); ok(!await p.$('.mic'), 'cloud: כבוי בלי אישור'); await shot(p, 'cloud-off');
-  await p.click('[data-a=home]'); await p.click('.par summary'); await shot(p, 'parents'); await p.click('[data-a=micon]'); ok(await p.$('[data-a=micoff]'), 'cloud: נדלק');
+  await p.click('[data-a=home]'); await p.click('.pr summary'); await shot(p, 'parents'); await p.click('[data-a=micon]'); ok(await p.$('[data-a=micoff]'), 'cloud: נדלק');
   await p.click('[data-a=talk]'); ok(/הבנתי הכול/.test(await answer(p, { text: await say(p) })), 'cloud: הצלחה'); ok((await p.evaluate(() => window.__starts)).join() === 'false', 'cloud: הופעל פעם אחת');
-  await p.click('[data-a=home]'); await p.click('.par summary'); await p.click('[data-a=micoff]'); await p.click('[data-a=talk]'); ok(!await p.$('.mic'), 'cloud: אפשר לכבות');
+  await p.click('[data-a=home]'); await p.click('.pr summary'); await p.click('[data-a=micoff]'); await p.click('[data-a=talk]'); ok(!await p.$('.mic'), 'cloud: אפשר לכבות');
 
-  p = await open('dl', 5); ok(await p.evaluate(() => window.__probes) === 0, 'dl: אין בדיקה בטעינה'); await p.click('.par summary'); await p.click('[data-a=dl]'); await p.waitForTimeout(200); ok(/פועלת, והקול נשאר במכשיר/.test(await p.textContent('.par')), 'dl: החבילה הופעלה'); await p.click('[data-a=micoff]'); ok(await p.$('[data-a=dl]'), 'dl: אפשר לכבות');
-  p = await open('nolocal', 5); await p.click('.par summary'); await p.click('[data-a=dl]'); await p.waitForTimeout(200); ok(await p.$('[data-a=micon]') && !await p.$('[data-a=micoff]'), 'nolocal: לא עובר לשרת בלי אישור נפרד');
-  p = await open('slow', 5); await p.clock.install(); await p.click('.par summary'); await p.click('[data-a=dl]'); await p.clock.runFor(61000); ok(/לנסות שוב/.test(await p.textContent('.par')) && !await p.$('[data-a=micon]'), 'slow: אפשר לנסות שוב');
-  p = await open('crash', 5); await p.click('.par summary'); await p.click('[data-a=dl]'); await p.reload(); await p.waitForTimeout(200); ok(await p.evaluate(() => window.__probes) === 0, 'crash: לא מנסים שוב'); ok(await p.$('[data-a=micon]'), 'crash: נשארת הבחירה להורה');
+  p = await open('dl', 5); ok(await p.evaluate(() => window.__probes) === 0, 'dl: אין בדיקה בטעינה'); await p.click('.pr summary'); await p.click('[data-a=dl]'); await p.waitForTimeout(200); ok(/פועלת, והקול נשאר במכשיר/.test(await p.textContent('.pr')), 'dl: החבילה הופעלה'); await p.click('[data-a=micoff]'); ok(await p.$('[data-a=dl]'), 'dl: אפשר לכבות');
+  p = await open('nolocal', 5); await p.click('.pr summary'); await p.click('[data-a=dl]'); await p.waitForTimeout(200); ok(await p.$('[data-a=micon]') && !await p.$('[data-a=micoff]'), 'nolocal: לא עובר לשרת בלי אישור נפרד');
+  p = await open('slow', 5); await p.clock.install(); await p.click('.pr summary'); await p.click('[data-a=dl]'); await p.clock.runFor(61000); ok(/לנסות שוב/.test(await p.textContent('.pr')) && !await p.$('[data-a=micon]'), 'slow: אפשר לנסות שוב');
+  p = await open('crash', 5); await p.click('.pr summary'); await p.click('[data-a=dl]'); await p.reload(); await p.waitForTimeout(200); ok(await p.evaluate(() => window.__probes) === 0, 'crash: לא מנסים שוב'); ok(await p.$('[data-a=micon]'), 'crash: נשארת הבחירה להורה');
 
   for (const g of [1, 3, 6]) {
     p = await open('local', g); const before = await p.evaluate(() => JSON.stringify(EnglishApp.state())); await p.click('[data-a=talk]');
