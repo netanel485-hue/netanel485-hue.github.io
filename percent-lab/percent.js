@@ -52,7 +52,7 @@
   var cur = null;
   function ask(q) {
     cur = q; var k = q.kind, I = bl(), P = pc(q.p);
-    if (k === 'of') return '<span>' + tr('כמה הם ', 'What is ') + P + tr(' מ־', ' of ') + q.w + '?</span>' + I; if (k === 'whole') return '<p>' + P + tr(' מהכיתה הם ', ' of the group is ') + q.v + tr(' ילדים. כמה ילדים יש בסך הכול?', ' children. How many children are there?') + '</p>' + I;
+    if (k === 'of') return '<span>' + tr('כמה הם ', 'What is ') + P + tr(' מ־', ' of ') + q.w + '?</span>' + I; if (k === 'whole') return '<p>' + P + tr(' מהילדים בקייטנה הם ', ' of the children at camp is ') + q.v + tr(' ילדים. כמה ילדים יש בקייטנה?', ' children. How many children are at camp?') + '</p>' + I;
     if (k === 'what') return '<p>' + tr('הבקיעו ' + q.v + ' זריקות מתוך ' + q.w + '. כמה אחוזים הבקיעו?', q.v + ' out of ' + q.w + ' shots went in. What percent went in?') + '</p><span class="ex" dir="ltr">' + I + '%</span>';
     if (k === 'off') return '<p>' + tr('חולצה עולה ' + q.w + ' ₪. יש הנחה של ', 'A shirt costs ' + q.w + '. There is a discount of ') + P + tr('. כמה משלמים?', '. How much do we pay?') + '</p>' + I; if (k === 'up') return '<p>' + tr('כרטיס עלה ' + q.w + ' ₪, והתייקר ב־', 'A ticket cost ' + q.w + ' and went up by ') + P + tr('. כמה הוא עולה עכשיו?', '. What does it cost now?') + '</p>' + I;
     if (k === 'orig') return '<p>' + tr('אחרי הנחה של ', 'After a discount of ') + P + tr(' משלמים ' + (q.w - q.v) + ' ₪. מה היה המחיר לפני ההנחה?', ' we pay ' + (q.w - q.v) + '. What was the price before?') + '</p>' + I;
