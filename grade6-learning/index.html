@@ -867,6 +867,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <div id="hubTopicGrid" class="h-tgrid"></div>
     <div id="hubTopicDesc" class="h-ssub" style="font-size:14px;margin-top:6px"></div>
     <div id="hubTopicStars" style="margin-top:4px"></div>
+    <a id="hubLab" class="h-hidden" href="../space-lab/" style="display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:18px;background:#10162F;color:#fff;text-decoration:none;line-height:1.3"><span style="font-size:30px" aria-hidden="true">🪐</span><span><b style="font-size:17px" data-en="Space lab in 3D">מעבדת החלל בתלת־ממד</b><br><small style="font-size:14px;color:#C9D2F5" data-en="Turn Earth, change the seasons and move the Moon">מסובבים את כדור הארץ, מחליפים עונות ומזיזים את הירח</small></span></a>
+    <script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubLab [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
     <div class="h-lab">רמת אימון: <span style="font-weight:400;font-size:13px">(המבחן שואב מהרמות הגבוהות שנפתחו)</span></div>
     <select id="hubLvlSel" class="h-sel">
       <option value="1">🌱 רמה 1 — מתחילים</option><option value="2">🌿 רמה 2 — צומחים</option>
@@ -2457,6 +2459,7 @@ function hubTopicChanged(){
   const p=hubTopicProg(t.id);
   hEl('hubMixedBtn').classList.toggle('h-hidden',p.mastery===0); // stage 3.1: mixed == train while mastery is 0, so it is not offered
   hEl('hubTopicDesc').textContent=t.desc||'';
+  hEl('hubLab').classList.toggle('h-hidden',t.id!=='sci-earth');
   hEl('hubTopicTips').innerHTML=t.tips||'';
   hEl('hubTopicStars').innerHTML=hStars(p.mastery);
   const startLvl=Math.min(8,p.mastery+1);

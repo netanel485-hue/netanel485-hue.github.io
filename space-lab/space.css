@@ -1,0 +1,44 @@
+/* מעבדת החלל (26/12/2026) */
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:#040613;color:#EEF2FF;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,#cv:focus-visible{outline:3px solid #FFC94A;outline-offset:2px}
+.sky{display:grid;height:100dvh;min-height:620px;grid-template:auto auto minmax(250px,1fr) auto/minmax(0,1fr);max-width:1280px;margin:0 auto}
+.path-top{display:flex;align-items:center;gap:8px;padding:8px 12px 6px}
+.path-top a{width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:16px;background:#EAF4E6;text-decoration:none;font-size:22px}
+.path-top h1{flex:1;font-size:21px;font-weight:900;margin:0;line-height:1.1}
+#stars{font-weight:900;font-size:17px;background:#1A2145;border-radius:999px;padding:8px 12px;white-space:nowrap}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 12px 6px}
+#tabs button{border:0;border-radius:16px;background:#141A38;color:#C9D2F5;min-height:54px;padding:4px 2px;font-weight:800;font-size:14px;line-height:1.15}
+#tabs i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+#tabs button[aria-pressed=true]{background:#FFC94A;color:#241A00}
+.stage{position:relative;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cv:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+#labels b{position:absolute;left:0;top:0;padding:2px 9px;border-radius:999px;background:rgba(10,15,40,.78);border:1.5px solid currentColor;font-size:14px;line-height:1.4;font-weight:800;white-space:nowrap}
+#inset{position:absolute;border:2px solid #5F6EB8;border-radius:12px;pointer-events:none}
+#inset b{position:absolute;inset-inline:-2px;top:100%;margin-top:3px;text-align:center;font-size:14px;line-height:1.2;font-weight:800;text-shadow:0 0 6px #040613,0 0 6px #040613}
+#hint{position:absolute;inset-inline:0;bottom:3px;text-align:center;font-size:13px;color:#A9B4E0;pointer-events:none;margin:0}
+.no3d #cv,.no3d #hint,.no3d #inset{display:none}.no3d .stage::after{content:"התלת־ממד לא נתמך במכשיר הזה. המספרים והמשימות למטה עובדים.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-weight:700}
+.no3d:lang(en) .stage::after{content:"3D is not supported on this device. The numbers and missions below still work."}
+.panel{background:#10162F;border-radius:26px 26px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -1px 0 #2A3468}
+#read{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#read div{background:#1A2145;border-radius:14px;padding:6px 8px;text-align:center;line-height:1.25;font-size:14px;color:#C9D2F5}
+#read b{display:block;color:#fff;font-size:18px;font-weight:900}#read .bar{display:block;height:7px;border-radius:9px;background:#39437C;margin-top:5px;overflow:hidden}#read .bar i{display:block;height:100%;background:#FFC94A}
+#read.wide{grid-auto-flow:row}#read.wide div{text-align:start;font-size:15px}
+#ctl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+#play{grid-row:span 2;width:54px;height:54px;border:0;border-radius:50%;background:#FFC94A;color:#241A00;font-size:20px;font-weight:900}
+#lab{font-weight:800;font-size:16px}#t{width:100%;height:32px;margin:0;accent-color:#FFC94A;direction:ltr}
+#extra:empty{display:none}#extra{display:flex;gap:8px}
+#extra button{flex:1;min-height:48px;border-radius:14px;border:2px solid #39437C;background:#1A2145;font-weight:800;font-size:15px;padding:4px 6px}#extra button[aria-pressed=true]{border-color:#FFC94A}
+#task{background:#F4F6FF;color:#141A38;border-radius:18px;padding:12px;font-size:17px;line-height:1.4;min-height:104px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+#task p{margin:0;text-wrap:pretty}#task small{font-size:14px;font-weight:800;color:#4A5590}#task .ok{color:#1F6A40;font-weight:800}
+#task .row{display:flex;gap:8px}#task button{flex:1;min-height:48px;border-radius:14px;border:2px solid #C9D2F5;background:#fff;font-weight:800;padding:6px 10px;color:#141A38}
+#task .go{background:#3D4FC4;border-color:#3D4FC4;color:#fff}#task .q{display:grid;gap:6px}#task .q button{text-align:start}
+#task .q .wrong{background:#FBE7E3;border-color:#B3382E}
+.why #read,.why #extra{display:none}
+@media(max-width:350px){.path-top h1{font-size:17px}#tabs button{font-size:12.5px}}
+@media(min-width:860px),(orientation:landscape) and (max-height:560px){
+ .sky{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 400px;min-height:0}.path-top,#tabs{grid-column:1/-1}.panel{border-radius:26px;align-self:center;margin:0 14px 14px 6px;padding:18px;max-height:calc(100dvh - 140px);overflow:auto}
+}
+@media(orientation:landscape) and (max-height:560px){.sky{grid-template-columns:minmax(0,1fr) 340px}#tabs button{min-height:44px}#tabs i{display:inline}.panel{max-height:calc(100dvh - 124px);align-self:stretch;margin:0 6px 6px}}
