@@ -31,14 +31,19 @@
   if (synth) { pick(); try { synth.addEventListener('voiceschanged', pick); } catch (e) { synth.onvoiceschanged = pick; } }
   /* מכשיר בלי קול באנגלית: מציגים את המילה הכתובה, כדי שאפשר יהיה להקריא במקומו */
   function mute() { return !synth || (synth.getVoices().length > 0 && !voice); }
+  /* אייפון במצב שקט משתיק קול של אתרים. 'playback' מבקש להשמיע בכל זאת (iOS 17 ומעלה); בזמן הקלטה חוזרים ל-'auto' כדי לא לחסום את המיקרופון */
+  function session(t) { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) { } }
+  var HEAR = '<ul><li><b>אייפון או אייפד:</b> מבטלים את מצב השקט (המתג או הכפתור בצד, או סמל הפעמון במרכז הבקרה).</li><li>מגבירים את עוצמת הקול בזמן שהמילה מושמעת.</li><li>בודקים שהמכשיר לא מחובר לאוזניות או לרמקול אחר.</li><li>נפתח מתוך וואטסאפ? פותחים את הקישור בספארי או בכרום.</li><li><b>אנדרואיד:</b> בהגדרות, "המרת טקסט לדיבור", בודקים שמותקן קול באנגלית.</li></ul>';
+  function silent() { var m = $('main.q'); if (m && !$('.nosnd')) m.insertAdjacentHTML('beforeend', '<div class="warn nosnd" role="status"><b>🔇 לא שומעים?</b>' + HEAR + '</div>'); }
   function say(t, slow, then) {
     var my = ++tok, b = $('.ear'); if (!t || !synth) { if (then) then(); return; }
     try {
-      synth.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice;
+      if (!(rec && rec.state === 'recording')) session('playback'); synth.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice;
       u.rate = slow ? .5 : G <= 2 ? .75 : G <= 4 ? .82 : .92;
-      u.onend = u.onerror = function () { if (my !== tok) return; if (b) b.classList.remove('on'); if (then) { var f = then; then = null; f(); } };
+      var began = false; u.onstart = function () { began = true; }; setTimeout(function () { if (my === tok && !began) silent(); }, 4000);
+      u.onend = u.onerror = function (e) { began = began || !(e && e.type === 'error'); if (my !== tok) return; if (b) b.classList.remove('on'); if (then) { var f = then; then = null; f(); } };
       if (b) b.classList.add('on'); setTimeout(function () { if (my === tok) synth.speak(u); }, 40);
-    } catch (e) { }
+    } catch (e) { silent(); }
   }
   function hush() { tok++; try { synth && synth.cancel(); } catch (e) { } }
   document.addEventListener('pointerdown', function () { if (primed || !synth) return; primed = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { } }, true);
@@ -65,7 +70,7 @@
     if (G === 1) h += '<a class="btn gh" style="text-align:center;text-decoration:none" href="../adi-english-game/">🔤 עוד משחק: האותיות הראשונות</a>';
     if (G === 4) h += '<a class="btn gh" style="text-align:center;text-decoration:none" href="../grade4-learning/">🎒 אנגלית לפי ספר הלימוד</a>';
     if (G === 6) h += '<a class="btn gh" style="text-align:center;text-decoration:none" href="../grade6-learning/">🎒 אנגלית לפי ספר הלימוד</a>';
-    paint(h + parents());
+    paint(h + '<details class="par nosnd"><summary>🔇 לא שומעים?</summary><div><button type="button" class="btn gh" data-a="say" data-t="Hello! How are you?">🔊 בדיקת קול</button>' + HEAR + '</div></details>' + parents());
   }
   function tile(u, k, c) {
     var x = S.u[u.id] || { s: 0 }, dn = R.done(S, u), open = R.isOpen(S, u.i), now = u.i === c, cls = dn ? 'done' : now ? 'now' : open ? '' : 'off', at = ' data-a="go" data-i="' + u.i + '"';
@@ -77,7 +82,7 @@
   function parents() {
     var today = R.day(), wk = 0, days = 0; Object.keys(S.days).forEach(function (d) { if (today - d < 7) { wk += S.days[d]; days++; } });
     var hard = Object.keys(S.w).filter(function (k) { return S.w[k].x > 1 && S.w[k].b < 3; }).sort(function (a, b) { return S.w[b].x - S.w[a].x; }).slice(0, 6), L = R.levelNow(S);
-    return '<details class="par"><summary>👪 להורים</summary><div><div class="stat"><div><b>' + R.known(S) + '</b>מילים מוכרות</div><div><b>' + L + '</b>רמה מתוך 7</div><div><b>' + days + '</b>ימי תרגול השבוע</div></div>'
+    return '<details class="par pr"><summary>👪 להורים</summary><div><div class="stat"><div><b>' + R.known(S) + '</b>מילים מוכרות</div><div><b>' + L + '</b>רמה מתוך 7</div><div><b>' + days + '</b>ימי תרגול השבוע</div></div>'
       + (hard.length ? '<h3>מילים שכדאי לחזק</h3><p lang="en">' + hard.map(esc).join(', ') + '</p>' : '')
       + '<h3>איך זה עובד</h3><ul><li>קודם שומעים ומדברים, אחר כך קוראים, ובסוף כותבים.</li><li>כל מילה חוזרת אחרי יום, 3 ימים, שבוע, שבועיים וחודש.</li><li>רמות 1 עד 6 מתאימות לכיתות א׳ עד ו׳. מי שמצליח מקבל הצעה למבחן קפיצה, גם אל מעבר לכיתה. רמה 7 מיועדת למי שסיים את החומר של ו׳.</li><li>עדיף עשר דקות ביום על שעה פעם בשבוע.</li></ul>'
       + '<h3>מדברים על זה ביחד</h3><p>בסוף סבב כדאי לשאול: <span lang="en">What is it? What color is it? Do you like it?</span></p>'
@@ -192,7 +197,7 @@
   function stopRec() { clearTimeout(stopT); if (rec && rec.state === 'recording') { rec.onstop = null; rec.stop(); } if (rec) rec.stream.getTracks().forEach(function (t) { t.stop(); }); rec = null; if (url) { URL.revokeObjectURL(url); url = null; } }
   function record() {
     if (rec && rec.state === 'recording') { rec.stop(); return; }
-    var v = V, i = v.i; hush();
+    var v = V, i = v.i; hush(); session('auto');
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
       if (V !== v || v.i !== i) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
       var parts = []; if (url) { URL.revokeObjectURL(url); url = null; } rec = new MediaRecorder(st); rec.ondataavailable = function (e) { parts.push(e.data); };
@@ -211,7 +216,7 @@
   function hear() {
     var v = V, q = v.q, b = $('.mic'), out = $('.said');
     if (b.classList.contains('on')) return SP.finish();
-    stopRec(); hush(); $('#rec').innerHTML = recBtn();
+    stopRec(); hush(); session('auto'); $('#rec').innerHTML = recBtn();
     var started = SP.listen(function (alts, err) {
       if (V !== v || v.q !== q) return; b.classList.remove('on'); b.textContent = '🎤 אומרים שוב';
       if (err === 'no-speech' || err === 'aborted') return void (out.innerHTML = '<p class="note">לא שמעתי. מתקרבים למכשיר ואומרים בקול.</p>');
@@ -244,7 +249,7 @@
     if (SP.allowed()) return h + '<p><b>פועלת דרך השירות של יצרן הדפדפן.</b> הקול של הילד נשלח אליו כדי לזהות את המילים.</p><button type="button" class="btn gh" data-a="micoff">לכבות</button>';
     return h + '<p>כדי להקשיב, הדפדפן הזה עשוי לשלוח את ההקלטה של הילד לשרתים של יצרן הדפדפן (למשל גוגל או אפל). האתר עצמו לא שומר אותה. ההחלטה של הורה בלבד, ותקפה למכשיר הזה.</p><button type="button" class="btn gh" data-a="micon">אני ההורה, ומאשרים להפעיל</button>';
   }
-  function reparent() { if (V) return; var y = scrollY; home(); var d = $('.par'); if (d) d.open = true; scrollTo(0, y); }
+  function reparent() { if (V) return; var y = scrollY; home(); var d = $('.pr'); if (d) d.open = true; scrollTo(0, y); }
 
   /* ---------- לחיצות ---------- */
   root.addEventListener('click', function (e) {
@@ -279,6 +284,6 @@
   root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('inp')) { e.preventDefault(); $('[data-a=chk]').click(); } });
   root.addEventListener('change', function (e) { if (e.target.hasAttribute('data-lvl')) { R.setStart(S, +e.target.value); sel = 0; save(); home(); } });
   home();
-  if (SP) SP.start().then(function (r) { if (r && !V && $('.par') && !$('.par').open) { var y = scrollY; home(); scrollTo(0, y); } });
+  if (SP) SP.start().then(function (r) { if (r && !V && $('.pr') && !$('.pr').open) { var y = scrollY; home(); scrollTo(0, y); } });
   window.EnglishApp = { state: function () { return S; }, view: function () { return V; } };
 })();
