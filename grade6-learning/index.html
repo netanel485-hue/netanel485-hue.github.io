@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="en/ui.js?v=6731e9ed"></script>
+<script src="en/ui.js?v=34021776"></script>
 <link rel="stylesheet" href="../shared/lang.css?v=736800f4"><script src="../shared/lang.js?v=95f654bd" data-key="g6lang"></script>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
@@ -2148,27 +2148,25 @@ function hubCreateProfile(){
   const id=hubNewId();hubProfiles.push({id:id,name:name.slice(0,20),emoji:hubProfEmoji});hubActiveId=id;hubRegSave();location.reload();
 }
 // ---------- מסך בית פשוט: כפתור אחד, והמערכת בוחרת מה לומדים (11/11/2026) ----------
-// סדר העדיפויות: סבב שנעצר באמצע → שאלות שהגיע זמנן לחיזוק → הנושא האחרון → הנושא היומי.
+// סדר העדיפויות: סבב שנעצר באמצע → שאלות שהגיע זמנן לחיזוק → הנושא האחרון.
+// 26/12/2026: בלי אף אחד מאלה אין כפתור. קודם הוא פתח נושא אקראי (למשל פרשה) ולא היה ברור למה.
 function hubDueTotal(){let n=0;for(const s of HUB_SUBJECTS){if(!s.books)continue;for(const b of s.books)for(const t of b.topics)n+=hubDueCount(t.id);}return n;}
 function hubSmartPlan(){
   const rr=hubRoundPeek();
   if(rr)return {kind:'resume',label:rr._f.topic.name+' · שאלה '+(rr.idx+1)+' מתוך '+rr.qs.length};
   const due=hubDueTotal();
   if(due>0)return {kind:'due',label:'קודם מחזקים '+(due===1?'שאלה אחת':due+' שאלות')+' שכדאי לראות שוב'};
-  if(hubLast&&hubFindTopic(hubLast.topic))return {kind:'cont',label:hubFindTopic(hubLast.topic).topic.name};
-  let d=null;try{d=hubDailyTopics()[0];}catch(e){}
-  return {kind:'daily',label:d?d.name:''};
+  if(hubLast&&hubFindTopic(hubLast.topic)){const f=hubFindTopic(hubLast.topic);return {kind:'cont',label:f.subj.name+' · '+f.topic.name};}
+  return {kind:'none',label:'מה לומדים היום?'};
 }
 function hubSmart(){
   const p=hubSmartPlan();
   if(p.kind==='resume')hubRoundResume();
   else if(p.kind==='due')hubStartDue();
   else if(p.kind==='cont')hubContinue();
-  else hubStartDaily();
 }
 function hubSmartCard(){
   const p=hubSmartPlan(),pr=hubActiveProfile();
-  const first=p.kind==='daily'&&!hubLast;
   let mini='';
   if(window.hubGuest)mini+='<button onclick="hubExitGuest()">🎭 יציאה ממצב אורח</button>';
   else if(hubBank.reqs.some(r=>r.st==='pending'))mini+='<span class="h-ssub" style="align-self:center">🎁 בקשת הצ׳ופר ממתינה להורה</span>';
@@ -2176,9 +2174,9 @@ function hubSmartCard(){
   return '<div class="hs-hero">'+HUB_MASCOT.replace('h-mascot','h-mascot h-mascot-small')
     +'<div class="hs-hi">'+(pr?hEsc(pr.emoji+' שלום, '+pr.name+'!'):'שלום!')+'</div>'
     +'<div class="hs-plan">'+hEsc(p.label)+'</div>'
-    +'<button class="hs-go" onclick="hubSmart()">▶️ '+(first?'מתחילים':'ממשיכים')+'</button>'
+    +(p.kind==='none'?'':'<button class="hs-go" onclick="hubSmart()">▶️ ממשיכים</button>')
     +(mini?'<div class="hs-mini">'+mini+'</div>':'')+'</div>'
-    +'<div class="hs-lab">או בוחרים מקצוע:</div>';
+    +'<div class="hs-lab">'+(p.kind==='none'?'בוחרים מקצוע:':'או בוחרים מקצוע:')+'</div>';
 }
 window.hubSmart=hubSmart;
 let hubProfNewOpen=false;
