@@ -34,5 +34,22 @@ window.LABINFO = {
       mixed: ['כשמפרקים, מערבבים בין המספרים', 'Mixes the numbers up when splitting', 'גוזרים דף משבצות לשני חלקים, וכותבים תרגיל על כל חלק.', 'Cut squared paper in two and write an exercise on each part.'],
       dbl: ['מכפילים את שני המספרים, או משנים רק אחד', 'Doubles both numbers, or changes only one', 'מקפלים דף של 4 שורות לחצי, ופורסים אותו כשורות ארוכות יותר.', 'Fold a sheet of 4 rows in half and lay it out as longer rows.']
     }
+  },
+  stepsLabV1: {
+    grade: 4, icon: '🪜', url: 'steps-lab/', name: ['צעד אחר צעד', 'Step by step'],
+    topics: { mul1: ['כפל במאונך', 'Column multiplying'], mul2: ['כפל דו־ספרתי', 'Two-digit multiplying'], div: ['חילוק ארוך', 'Long division'], spot: ['איפה הטעות?', 'Find the mistake'] },
+    bugs: {
+      skipCarry: ['שוכחים להוסיף את מה שזוכרים', 'Forgets to add what was kept', 'אומרים בקול בכל טור: כפלתי, ועכשיו מוסיפים את מה שזכרתי.', 'Say aloud in each column: I multiplied, now I add what I kept.'],
+      swapDigits: ['מחליפים בין הספרה שכותבים לספרה שזוכרים', 'Swaps the digit to write and the digit to keep', 'במספר 42 שואלים: מה היחידות? אותן כותבים.', 'For 42 ask: which are the ones? Those are written.'],
+      carryFirst: ['מוסיפים את מה שזוכרים לפני הכפל', 'Adds what was kept before multiplying', 'מזכירים את הסדר: קודם כפל, ואחר כך חיבור.', 'Recall the order: first multiply, then add.'],
+      plus: ['מחברים במקום לכפול', 'Adds instead of multiplying', 'מקיפים בעיגול את הסימן לפני שמתחילים.', 'Circle the sign before starting.'],
+      fact: ['טעות בלוח הכפל', 'A times-table mistake', 'מתרגלים 5 דקות ביום את הכפולות של 6, 7 ו־8.', 'Practise the 6, 7 and 8 tables for 5 minutes a day.'],
+      shift: ['שוכחים את האפס כשכופלים בעשרות', 'Forgets the zero when multiplying by tens', 'שואלים: 3 ב־34 הוא 3 או 30?', 'Ask: is the 3 in 34 worth 3 or 30?'],
+      sumCarry: ['שוכחים עשרת בחיבור השורות', 'Forgets a ten when adding the rows', 'כותבים את העשרת מעל הטור הבא.', 'Write the ten above the next column.'],
+      sum: ['טעות בחיבור של השורות', 'A mistake when adding the rows', 'בודקים את החיבור פעם שנייה, מלמטה למעלה.', 'Check the adding again, from bottom to top.'],
+      tooBig: ['בוחרים ספרה גדולה מדי בחילוק', 'Picks a digit that is too big when dividing', 'כותבים בצד את הכפולות של המחלק לפני שמתחילים.', 'Write the multiples of the divisor on the side first.'],
+      tooSmall: ['בוחרים ספרה קטנה מדי בחילוק', 'Picks a digit that is too small when dividing', 'אחרי החיסור שואלים: נשאר פחות מהמחלק?', 'After subtracting ask: is less than the divisor left?'],
+      minus: ['טעות בחיסור בתוך החילוק', 'A subtraction mistake inside the division', 'בודקים בחיבור: מה שהורדנו ועוד מה שנשאר.', 'Check by adding: what was taken plus what is left.']
+    }
   }
 };

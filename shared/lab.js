@@ -58,9 +58,12 @@
     function show() {
       [].forEach.call(D.querySelectorAll('.lab .blank'), function (e) { var i = +e.dataset.f; e.textContent = vals[i] || ''; e.classList.toggle('on', st === 'ask' && !busy && act === i); e.setAttribute('role', 'button'); e.tabIndex = 0; e.setAttribute('aria-label', (t.labels ? t.labels[i] : tr('התשובה', 'Answer')) + ' ' + (vals[i] || '')); });
       var g = D.querySelector('[data-a=check]'); if (g) { g.textContent = empty() >= 0 && vals[act] ? tr('לתיבה הבאה', 'Next box') : tr('בדיקה', 'Check'); g.disabled = !vals[act]; }
+      if (C.shown) C.shown();
     }
+    /* ללוח שממלא תיבות בעצמו */
+    LAB.fill = function (i, v) { vals[i] = String(v); show(); }; LAB.show = function () { show(); };
     function empty() { for (var i = 1; i <= fields(); i++) { var j = (act + i) % fields(); if (j !== act && !vals[j]) return j; } return -1; }
-    function fresh() { vals = t.given ? t.given.slice() : []; act = t.start || 0; busy = false; }
+    function fresh() { vals = t.given ? t.given.map(String) : []; act = t.start || 0; busy = false; }
     function next(trap) {
       turn++; follow = trap || null;
       for (var i = 0; i < 60; i++) { t = C.make(tab, Math.min(2, Math.floor(n(tab) / 2)), trap); if (t && JSON.stringify(t) !== last) break; }
@@ -83,7 +86,7 @@
       panel({ html: '<p class="big">' + x.t + '</p><p>' + x.s + '</p>', btn: (tries > 1 || t.ask === 'pick' ? b1('solve', tr('👀 להראות לי', '👀 Show me')) : '') + (t.ask === 'pick' ? b1('similar', tr('לשאלה דומה', 'A similar one'), 'go') : b1('retry', tr('מנסים שוב', 'Try again'), 'go')) });
     }
     function solve() {
-      var my1 = turn; st = 'ask'; clean = false; busy = true; hint = false; stage(); panel(); $('act').innerHTML = '<p class="hint">👀 ' + tr('מסתכלים על הלוח', 'Watch the board') + '</p>'; show();
+      var my1 = turn; st = 'ask'; clean = false; busy = true; hint = false; if (t.ask === 'num') vals = []; stage(); panel(); $('act').innerHTML = '<p class="hint">👀 ' + tr('מסתכלים על הלוח', 'Watch the board') + '</p>'; show();
       C.solve(t, function () { if (turn !== my1) return; busy = false; st = 'good'; if (t.ask === 'num') vals = [].concat(t.ans).map(String); stage(); panel({ html: '<p class="big">' + tr('כך פותרים:', 'This is how:') + '</p><p>' + C.good(t) + '</p>', btn: b1('similar', tr('לשאלה דומה', 'A similar one'), 'go') }); });
     }
     function check() { if (st !== 'ask' || busy || !fields() || !vals[act]) return; var e = empty(); if (e >= 0) { act = e; return show(); } var v = []; for (var i = 0; i < fields(); i++) v.push(+vals[i]); answer(v.length > 1 ? v : v[0]); }

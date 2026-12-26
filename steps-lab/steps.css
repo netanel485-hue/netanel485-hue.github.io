@@ -1,0 +1,12 @@
+/* צעד אחר צעד (26/12/2026): דף משובץ. המסגרת ב-shared/lab.css */
+:root{--lab:#1F5FA8}
+.sheet{display:grid;direction:ltr;margin:0 auto;padding:10px 14px;border-radius:14px;background:linear-gradient(#BBD6EC 1px,#0000 1px) 14px 10px/var(--k) var(--k),linear-gradient(90deg,#BBD6EC 1px,#0000 1px) 14px 10px/var(--k) var(--k),#fff;box-shadow:0 0 0 2px #BBD6EC,0 6px 14px #1E46341a;font-size:calc(var(--k)*.62);font-weight:900}
+.sheet b,.sheet .blank{place-self:center}.sheet .blank{width:calc(var(--k) - 5px);height:calc(var(--k) - 5px);min-width:0;border-radius:8px;border-width:2px;background:#FFF8E6;z-index:1}
+.sheet .k-c{width:calc(var(--k)*.66);height:calc(var(--k)*.66);border-radius:50%;font-size:.62em;border-style:dashed;align-self:end;margin-bottom:3px;color:#B4530A}
+.sheet .on{background:#fff;border-color:#D97706;border-style:solid;box-shadow:0 0 0 3px #F59E0B55}.sheet .ok{background:#DFF0E3;border-color:#7FBF97}.sheet .err{background:#FBE7E3;border-color:#B3382E;color:#B3382E;box-shadow:0 0 0 3px #B3382E44}.sheet .off{opacity:.3}
+.sheet hr{align-self:start;width:100%;margin:-1.5px 0 0;border:0;border-top:3px solid var(--ink);z-index:2}.sheet s{border:solid var(--ink);border-width:3px 0 0 3px;border-top-left-radius:9px;margin:-1px 0 0 -3px;pointer-events:none}
+.drop{opacity:0;transform:translateY(calc(var(--k)*-1.6));transition:.5s;color:#1F5FA8}.drop.in{opacity:1;transform:none}
+.note{margin:0;text-align:center;font-weight:800;min-height:46px;font-size:16px;line-height:1.4}
+.ask #q>.ex{font-size:25px}
+@media(max-height:760px) and (max-width:899px){.note{font-size:14px;min-height:40px}.sheet{padding:6px 12px;background-position:12px 6px}#q{min-height:32px!important}.ask #q>.ex{font-size:21px}#say{height:38px}}
+@media(prefers-reduced-motion:reduce){.drop{transition:none}}
