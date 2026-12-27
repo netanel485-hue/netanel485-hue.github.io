@@ -1,7 +1,10 @@
 /* הכוכב החי (27/12/2026): ציור וחיים בתלת־ממד, WebGL1 בלי ספריות. המסך עצמו ב-shared/world.js, הדמויות ב-shared/planet-models.js.
    var p = PLANET(canvas, {still, on}); p.set({have, reg, egg, home, found}) · p.look(אזור) · p.focus(מדבקה) · p.hatch(מדבקה) · p.call(מי, אל מי) · p.night(bool) · p.stop()
-   on: {tap(מדבקה או ''), egg(), move(מדבקה, [x,y,z]), meet(מדבקה, מדבקה)}
-   הכוכב הוא כדור ברדיוס 1. 8 אזורים, וכל נקודה שייכת למרכז הקרוב אליה. כל אזור מקבל צבע וצמחייה לפי reg[i] = 0..1. */
+   on: {tap(מדבקה או ''), egg(), move(מדבקה, [x,y,z]), meet(מדבקה, מדבקה), topic(מזהה), land(אזור), frame()}
+   הכוכב הוא כדור ברדיוס 1, וכל נקודה שייכת למרכז האזור הקרוב אליה. כל אזור מקבל צבע וצמחייה לפי reg[i] = 0..1.
+   PLANET.map({land:[סגנון לכל אזור], col:[[צבע, צבע]], n:[כמה בניינים], prop:[צמחייה]}) מחליף את האזורים לאזורי הכיתה (LEARN), ומחזיר מקומות לבניינים. בלי map: 8 אזורי המדבקות.
+   p.set מקבל גם: build:[{id, p, m:[ציור לכל שלב], s: שלב, k: גודל}], marks:[ציור לכל אזור], tour:{pts, at, who}, ring:{m, n}, spans:[{a, b, k}] (גשרים בין אזורים). p.rise(id, משלב) מראה בניין שגדל.
+   page:true = הכוכב בתוך דף הבית: האצבע מסובבת לצדדים, והדף ממשיך להיגלל. */
 (function(G){
   'use strict';
   var PM = typeof module !== 'undefined' && module.exports ? require('./planet-models.js') : G.PM, RAD = Math.PI/180;
@@ -20,17 +23,32 @@
   function tangent(p, d){ var t = add(d, p, -dot(d, p)); return Math.hypot(t[0], t[1], t[2]) < 1e-5 ? norm(cross(p, [.3, .1, .9])) : norm(t); }
   function step(p, to, a){ return norm(add(p.map(function(v){ return v*Math.cos(a); }), tangent(p, to), Math.sin(a))); }
   function mul(a, b){ var o = new Array(16), c, r, k, s; for (c = 0; c < 4; c++) for (r = 0; r < 4; r++) { s = 0; for (k = 0; k < 4; k++) s += a[k*4 + r]*b[c*4 + k]; o[c*4 + r] = s; } return o; }
-  var CEN = IDS.map(function(_, i){ return geo((i%4*90 + (i > 3 ? 45 : 0))*RAD, (i > 3 ? -33 : 33)*RAD); });
+  var HOME = IDS.map(function(_, i){ return geo((i%4*90 + (i > 3 ? 45 : 0))*RAD, (i > 3 ? -33 : 33)*RAD); }), CEN = HOME, LANDS = IDS.map(function(_, i){ return i; }), TINT = null, PROPS = null, SPOTS = [];
   function near(p){ var b = 0, s = -2, s2 = -2; CEN.forEach(function(c, i){ var d = dot(c, p); if (d > s) { s2 = s; s = d; b = i; } else if (d > s2) s2 = d; }); return [b, s - s2]; }
   function wob(p){ return norm([p[0] + .09*Math.sin(p[1]*9 + 1) + .04*Math.sin(p[2]*21), p[1] + .09*Math.sin(p[2]*8 + 2) + .04*Math.sin(p[0]*19), p[2] + .09*Math.sin(p[0]*9 + 4) + .04*Math.sin(p[1]*23)]); }
   function region(p){ return near(wob(p)); }
+  function kind(p){ return LANDS[region(p)[0]]; }
   /* גובה הקרקע: גבעות עדינות, שטוח לים, לעיר ולמגרש */
   var HILL = [.05, .035, .06, .008, 0, .06, .008, .02];
-  function ground(p){ var r = region(p), i = r[0], e = clamp(r[1]*6, 0, 1), n = .5 + .5*Math.sin(p[0]*7 + p[1]*3)*Math.sin(p[1]*8 - p[2]*4)*Math.cos(p[2]*6 + 1);
+  function ground(p){ var r = region(p), i = LANDS[r[0]], e = clamp(r[1]*6, 0, 1), n = .5 + .5*Math.sin(p[0]*7 + p[1]*3)*Math.sin(p[1]*8 - p[2]*4)*Math.cos(p[2]*6 + 1);
     if (i === 2) { var c = Math.sin(p[0]*17)*Math.sin(p[1]*17)*Math.sin(p[2]*17); return .02 + HILL[2]*n*e - (c > .35 ? .035*e : 0); }
     return i === 4 ? -.012*e : .014 + HILL[i]*n*e; }
   /* 8 מקומות באזור, במרחק שווה זה מזה, ומקום לביצה באמצע */
-  function slot(r, k){ var c = CEN[r], l = lonlat(c), a = k*Math.PI/4 + .39, d = k%2 ? .5 : .32; return norm(add(add(c, [Math.cos(l[0]), 0, -Math.sin(l[0])], Math.cos(a)*d), tangent(c, [0, 1, 0]), Math.sin(a)*d)); }
+  function slot(r, k){ var c = HOME[r], l = lonlat(c), a = k*Math.PI/4 + .39, d = k%2 ? .5 : .32; return norm(add(add(c, [Math.cos(l[0]), 0, -Math.sin(l[0])], Math.cos(a)*d), tangent(c, [0, 1, 0]), Math.sin(a)*d)); }
+
+  /* פיזור אחיד של n נקודות על הכוכב, מהמרכז החוצה, כדי שהמקצועות הראשונים יהיו מול הילד */
+  function spread(n){ var o = [], i; for (i = 0; i < n; i++) { var y = (1 - (i + .5)*2/n)*.88; o.push(geo(i*2.39996, Math.asin(y))); } return o.sort(function(a, b){ return b[2] - a[2]; }); }
+  /* מקומות לבניינים: סמל המקצוע במרכז, והנושאים סביבו, הכי רחוק שאפשר זה מזה ומהגבול */
+  function map(m){
+    if (!m) { CEN = HOME; LANDS = IDS.map(function(_, i){ return i; }); TINT = PROPS = null; SPOTS = []; return null; }
+    CEN = spread(m.land.length); LANDS = m.land; TINT = m.col; PROPS = m.prop; var all = CEN.map(function(){ return []; }), i, N = 2600;
+    for (i = 0; i < N; i++) { var y = 1 - (i + .5)*2/N, p = geo(i*2.39996, Math.asin(y)), r = region(p); if (r[1] > .1) all[r[0]].push(p); }
+    SPOTS = CEN.map(function(c, r){ var o = [c], k; for (k = 0; k < m.n[r]; k++) { var best = null, far = -1; all[r].forEach(function(p){ var d = 9; o.forEach(function(q, j){ d = Math.min(d, ang(p, q)*(j ? 1 : .8)); }); d = Math.min(d, .16 + region(p)[1]*.9); if (d > far) { far = d; best = p; } }); o.push(best); }
+      return o; });
+    /* מקום פנוי לביצה: הכי רחוק מכל הבניינים, ומול הילד */
+    var egg = null, top = -1; all.forEach(function(L, r){ if (LANDS[r] === 4) return; L.forEach(function(p){ if (p[2] < .2 || Math.abs(p[1]) > .6) return; var d = 9; SPOTS.forEach(function(o){ o.forEach(function(q){ d = Math.min(d, ang(p, q)); }); }); if (d > top) { top = d; egg = p; } }); });
+    return {cen:CEN, spots:SPOTS, egg:egg};
+  }
 
   /* ---------- בניית צורות: 14 מספרים לקודקוד: מקום, נורמל, צבע + זוהר, תנועה ---------- */
   function hex(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16)/255; }); }
@@ -68,7 +86,7 @@
   }
   /* מתרגם את רשימת החלקים (ראו planet-models.js) למערך קודקודים */
   function build(src){
-    var out = [];
+    var out = [], gray = src[0] === '!'; if (gray) src = src.slice(1);   /* "!" בהתחלה: הכול באפור, לדבר שעוד לא נבנה */
     src.split(';').forEach(function(t){
       var two = t[0] === '*', w = t.replace(/^\*/, '').trim().split(/\s+/), an = '', k = w[0], n;
       if (w[w.length - 1][0] === '~') an = w.pop()[1];
@@ -81,6 +99,7 @@
       part(out, k, w[1], n.slice(0, 3), n.slice(3, 6), ro, an, n[0] < 0 ? -1 : 1);
       if (two) { part(out, k, w[1], [-n[0], n[1], n[2]], n.slice(3, 6), [ro[0], -ro[1], -ro[2]], an, n[0] < 0 ? 1 : -1); }
     });
+    if (gray) for (var i = 0; i < out.length; i += 14) { var y = out[i + 6]*.3 + out[i + 7]*.5 + out[i + 8]*.2; out[i + 6] = y*.35 + .52; out[i + 7] = y*.35 + .52; out[i + 8] = y*.35 + .58; out[i + 9] = 0; }
     return new Float32Array(out);
   }
   var LAND = [['#8FD36B','#6BBF5C'],['#FFC9DE','#FFE3B8'],['#8D7BC9','#6E5CAE'],['#5FC66E','#7BD982'],['#3FA9E8','#2F8FD6'],['#B9C75A','#8DAA4B'],['#C9CEDA','#AEB6C6'],['#B07BD8','#8E5CC0']].map(function(a){ return a.map(hex); });
@@ -94,7 +113,7 @@
     }
     return out;
   }
-  var rules = {IDS:IDS, CEN:CEN, build:build, region:region, ground:ground, slot:slot, ang:ang, land:land};
+  var rules = {IDS:IDS, CEN:CEN, build:build, region:region, ground:ground, slot:slot, ang:ang, land:land, map:map};
   if (typeof module !== 'undefined' && module.exports) { module.exports = rules; return; }
 
   /* ---------- ציור ---------- */
@@ -104,9 +123,9 @@
     'else if(a.z<3.5){g=(sin(U.x*(3.+U.y*11.))*(.18+U.y*.55))*cos(a.w);q.xy=a.xy+r(q.xy-a.xy,g);m.xy=r(m.xy,g);}else if(a.z<4.5){g=U.x*16.;q.xz=a.xy+r(q.xz-a.xy,g);m.xz=r(m.xz,g);}' +
     'else if(a.z<5.5){g=sin(U.x*(3.+U.y*7.)+a.w*3.)*.28;q.xz=a.xy+r(q.xz-a.xy,g);m.xz=r(m.xz,g);}else{g=U.x*.6;q.xy=a.xy+r(q.xy-a.xy,g);m.xy=r(m.xy,g);}}' +
     'if(K<.5){q.y*=U.z;q.xz*=2.-U.z;}vec4 w=M*vec4(q,1.);P=w.xyz;N=mat3(M)*m;gl_Position=V*w;}';
-  var FS = 'precision highp float;varying vec3 N,P;varying vec4 vC;uniform vec3 L,E;uniform float D,T,K;uniform vec4 X;uniform float S[8];uniform vec3 Q[8],A[8],B[8];' +
+  var FS = 'precision highp float;varying vec3 N,P;varying vec4 vC;uniform vec3 L,E;uniform float D,T,K;uniform vec4 X;uniform float S[#],Y[#];uniform vec3 Q[#],A[#],B[#];' +
     'vec4 land(vec3 p){vec3 w=normalize(p+.09*sin(p.yzx*vec3(9.,8.,9.)+vec3(1.,2.,4.))+.04*sin(p.zxy*vec3(21.,19.,23.))),q=Q[0],a=A[0],b=B[0];float m=-2.,k=-2.,s=0.,g=0.;' +
-    'for(int i=0;i<8;i++){float d=dot(Q[i],w);if(d>m){k=m;m=d;g=float(i);s=S[i];q=Q[i];a=A[i];b=B[i];}else if(d>k)k=d;}float e=m-k;vec3 r=normalize(cross(vec3(0.,1.,0.),q));vec2 u=vec2(dot(p,r),dot(p,cross(q,r)));' +
+    'for(int i=0;i<#;i++){float d=dot(Q[i],w);if(d>m){k=m;m=d;g=Y[i];s=S[i];q=Q[i];a=A[i];b=B[i];}else if(d>k)k=d;}float e=m-k;vec3 r=normalize(cross(vec3(0.,1.,0.),q));vec2 u=vec2(dot(p,r),dot(p,cross(q,r)));' +
     'float t=.5+.5*sin(p.x*23.+p.y*11.)*sin(p.y*19.+p.z*13.);vec3 c=mix(a,b,t);if(g>2.5&&g<3.5){c=mix(a,b,smoothstep(-.12,.12,sin(u.x*26.)));float l=abs(length(u)-.2);c=mix(vec3(1.),c,smoothstep(.007,.011,l));c=mix(vec3(1.),c,max(smoothstep(.007,.011,abs(u.y)),step(.62,abs(u.x))));}' +
     'if(g>5.5&&g<6.5){vec2 h=abs(fract(u*2.3+.25)-.5);float l=min(h.x,h.y);c=mix(vec3(.36,.39,.5),c,smoothstep(.075,.085,l));vec2 f=fract(u*14.);c=mix(vec3(1.,.88,.45),c,max(smoothstep(.008,.014,l),step(.5,h.x<h.y?f.y:f.x)));}' +
     'if(g>6.5)c=mix(b,a,smoothstep(-.1,.1,sin(length(u)*34.)));vec3 z=vec3(.98,.91,.70);float o=smoothstep(.028,.04,e),wt=0.;if(g>3.5&&g<4.5){float f=sin(e*60.-T*1.4);c=mix(vec3(.75,.94,1.),c,smoothstep(.04,.075,e+.008*f));wt=o;}c=mix(z,c,o);' +
@@ -119,16 +138,16 @@
   G.PLANET = function(cv, opt){
     var gl = cv.getContext('webgl', {antialias:true, alpha:true, premultipliedAlpha:true}) || cv.getContext('experimental-webgl'); if (!gl) return null;
     var prog, U = {}, mesh = {}, dead = false, still = !!opt.still, on = opt.on || {}, IDM = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
-    var st = {have:[], reg:IDS.map(function(){ return 0; }), egg:null, found:{}}, shown = st.reg.slice(), who = {}, props = [], bits = [], T0 = 0, last = 0, time = 0, spin = 0, dark = 0, night = 0, sel = '', beat = 0, slow = 0, ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var st = {have:[], reg:CEN.map(function(){ return 0; }), egg:null, found:{}}, page = !!opt.page, blds = [], tours = null, rising = null, lastDraw = 0, shown = st.reg.slice(), who = {}, props = [], bits = [], T0 = 0, last = 0, time = 0, spin = 0, dark = 0, night = 0, sel = '', beat = 0, slow = 0, ratio = Math.min(window.devicePixelRatio || 1, opt.page ? 1.6 : 2);
     var cam = {lon:0, lat:.3, h:3.4}, goal = null, VP = IDM, eye = [0,0,4], W = 1, H = 1, LT = [0,1,0], egg = {jig:0, hide:0}, hatching = null, inertia = [0, 0];
 
     function init(){
       prog = gl.createProgram();
-      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function(s){ var h = gl.createShader(s[0]); gl.shaderSource(h, s[1]); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(prog, h); });
+      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function(s){ var h = gl.createShader(s[0]); gl.shaderSource(h, s[1].replace(/#/g, CEN.length)); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(prog, h); });
       ['p','n','c','a'].forEach(function(n, i){ gl.bindAttribLocation(prog, i, n); }); gl.linkProgram(prog); gl.useProgram(prog);
-      ['V','M','U','S','K','L','E','D','T','X','Q','A','B'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); }); mesh = {};
+      ['V','M','U','S','K','L','E','D','T','X','Q','A','B','Y'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); }); mesh = {};
       for (var i = 0; i < 4; i++) gl.enableVertexAttribArray(i);
-      var flat = function(a){ return [].concat.apply([], a); }; gl.uniform3fv(U.Q, flat(CEN)); gl.uniform3fv(U.A, flat(LAND.map(function(l){ return l[0]; }))); gl.uniform3fv(U.B, flat(LAND.map(function(l){ return l[1]; })));
+      var flat = function(a){ return [].concat.apply([], a); }; gl.uniform3fv(U.Q, flat(CEN)); var tint = TINT ? TINT.map(function(a){ return a.map(hex); }) : LAND; gl.uniform3fv(U.A, flat(tint.map(function(l){ return l[0]; }))); gl.uniform3fv(U.B, flat(tint.map(function(l){ return l[1]; }))); gl.uniform1fv(U.Y, LANDS);
       gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     }
     function get(k, f){ var m = mesh[k]; if (m) return m; var d = f(); m = mesh[k] = {b:gl.createBuffer(), n:d.length/14}; gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return m; }
@@ -138,19 +157,27 @@
     function put(src, M, move, sq, k){ gl.uniformMatrix4fv(U.M, false, M); gl.uniform4f(U.U, time, move || 0, sq || 1, spin); draw(model(src)); }
 
     /* ---------- תושבים ---------- */
+    /* דמות לא נולדת בתוך בניין: זזים הצידה עד שיש מקום */
+    function free(p){ for (var i = 0; i < 30; i++) { var q = i ? norm(add(add(p, tangent(p, [0, 1, .1]), Math.sin(i*2.4)*.06*Math.sqrt(i)), cross(p, tangent(p, [0, 1, .1])), Math.cos(i*2.4)*.06*Math.sqrt(i))) : p, bad = SPOTS.some(function(o){ return o.some(function(x){ return ang(x, q) < .13; }); }); if (!bad) return q; } return p; }
     function rnd(a, b){ return a + Math.random()*(b - a); }
     function resident(e, r, k){
-      var m = PM.get(e), p = st.home[e] || slot(r, k);
-      return {e:e, r:r, m:m[0], how:m[1], s:SCALE*m[2], p:p, home:p, to:null, f:tangent(p, [0, -1, .2]), wait:rnd(.5, 4), up:0, y:0, sq:1, born:1, move:0, held:false, ph:rnd(0, 6), lift:m[1] === 'fly' ? .1 : 0, lean:{drive:.22, fly:.35}[m[1]] || .45};
+      var m = PM.get(e), p = st.home[e] || free(slot(r, k));
+      return {e:e, r:r, m:m[0], how:m[1], s:SCALE*m[2]*(SPOTS.length ? .78 : 1), p:p, home:p, to:null, f:tangent(p, [0, -1, .2]), wait:rnd(.5, 4), up:0, y:0, sq:1, born:1, move:0, held:false, ph:rnd(0, 6), lift:m[1] === 'fly' ? .1 : 0, lean:{drive:.22, fly:.35}[m[1]] || .45};
     }
     function set(s){
       var old = who; st = s; st.home = s.home || {}; who = {};
       s.have.forEach(function(h){ who[h.e] = old[h.e] || resident(h.e, h.r, h.k); });
-      props = []; IDS.forEach(function(id, r){ var L = PM.PROP[id], n = 14; for (var i = 0; i < n; i++) { var a = i*2.4 + r, d = .24 + .5*Math.sqrt((i + .5)/n), c = CEN[r], l = lonlat(c), p = norm(add(add(c, [Math.cos(l[0]), 0, -Math.sin(l[0])], Math.cos(a)*d), tangent(c, [0, 1, 0]), Math.sin(a)*d)), g = region(p);
-        if (g[0] !== r || g[1] < .06) continue; for (var k = 0, bad = false; k < 8; k++) if (ang(p, slot(r, k)) < .15) bad = true; if (bad) continue;
-        props.push({p:p, m:L[i%L.length], r:r, at:(i + 1)/n, s:.2*(1 + .25*Math.sin(i*5)), f:tangent(p, [Math.sin(i*3), -1, .2])}); } });
+      var old2 = {}; blds.forEach(function(x){ old2[x.id] = x; }); blds = (s.build || []).map(function(x){ var o = old2[x.id]; return {id:x.id, p:x.p, m:x.m, s:x.s, k:x.k, r:region(x.p)[0], f:tangent(x.p, [0, -1, .25]), born:1, show:o ? o.show : x.s}; });
+      if (!rising) blds.forEach(function(x){ x.show = x.s; });
+      tours = s.tour || null; if (tours) tours.path = trail(tours.pts);
+      props = []; CEN.forEach(function(c, r){ var L = PROPS ? PROPS[r] : PM.PROP[IDS[r]], n = PROPS ? 16 : 14; for (var i = 0; i < n; i++) { var a = i*2.4 + r, d = .24 + .5*Math.sqrt((i + .5)/n), l = lonlat(c), p = norm(add(add(c, [Math.cos(l[0]), 0, -Math.sin(l[0])], Math.cos(a)*d), tangent(c, [0, 1, 0]), Math.sin(a)*d)), g = region(p);
+        if (g[0] !== r || g[1] < .06) continue; for (var k = 0, bad = false; !SPOTS.length && k < 8; k++) if (ang(p, slot(r, k)) < .15) bad = true; blds.forEach(function(x){ if (ang(p, x.p) < .15) bad = true; }); if (st.egg && st.egg.p && ang(p, st.egg.p) < .2) bad = true; if (bad) continue;
+        props.push({p:p, m:L[i%L.length], r:r, at:(i + 1)/n, s:(PROPS ? .15 : .2)*(1 + .25*Math.sin(i*5)), f:tangent(p, [Math.sin(i*3), -1, .2])}); } });
     }
-    function target(w){ var best = null, far = -1; for (var i = 0; i < 5; i++) { var a = rnd(0, 6.3), d = rnd(.08, .3), t = tangent(w.home, [0, 1, .01]), p = norm(add(add(w.home, t, Math.cos(a)*d), cross(w.home, t), Math.sin(a)*d)), m = 9; if (region(p)[0] !== region(w.home)[0]) continue; for (var e in who) if (who[e] !== w) m = Math.min(m, ang(p, who[e].p)); if (m > far) { far = m; best = p; } } return best; }
+    /* שביל המסע: נקודות על הקשת הקצרה בין תחנה לתחנה */
+    function trail(P){ var o = []; for (var i = 0; i + 1 < P.length; i++) { var p = P[i], d = ang(p, P[i + 1]), n = Math.max(2, Math.round(d/.085)), k; for (k = 1; k < n; k++) o.push({p:step(p, P[i + 1], d*k/n), leg:i, h:Math.sin(k/n*Math.PI)}); } return o; }
+    function eggAt(){ return st.egg.p || HOME[st.egg.r]; }
+    function target(w){ var best = null, far = -1; for (var i = 0; i < 5; i++) { var a = rnd(0, 6.3), d = rnd(.08, .3), t = tangent(w.home, [0, 1, .01]), p = norm(add(add(w.home, t, Math.cos(a)*d), cross(w.home, t), Math.sin(a)*d)), m = 9; if (region(p)[0] !== region(w.home)[0]) continue; for (var e in who) if (who[e] !== w) m = Math.min(m, ang(p, who[e].p)); blds.forEach(function(x){ m = Math.min(m, ang(p, x.p)*.8); }); if (m > far) { far = m; best = p; } } return best; }
     var SPEED = {walk:.17, hop:.2, swim:.22, drive:.34, fly:.2, still:.13};
     function live(w, dt){
       var sleep = night && !/🦉|🌙|🌟/.test(w.e) && (w.how === 'walk' || w.how === 'hop'), v = SPEED[w.how];
@@ -164,7 +191,7 @@
     }
     function face(a, b){ a.want = tangent(a.p, b.p); b.want = tangent(b.p, a.p); }
     function height(w){
-      var y = ground(w.p), sea = region(w.p)[0] === 4, t = time + w.ph, h = w.up + w.lift, sq = 1; if (sea) y = Math.max(y, -.012);
+      var y = ground(w.p), sea = kind(w.p) === 4, t = time + w.ph, h = w.up + w.lift, sq = 1; if (sea) y = Math.max(y, -.012);
       if (w.jump) h += Math.sin(w.jump*Math.PI)*.2;
       if (still) return [y + h, 1];
       if (w.how === 'fly') h += Math.sin(t*1.6)*.025;
@@ -195,9 +222,10 @@
     function shadow(p, h, s){ var n = p, g = 1 + ground(p) + .006, M = basis(p.map(function(v){ return v*g; }), n, tangent(n, [0, 1, .1]), s); gl.uniform4f(U.X, .06, .05, .2, clamp(.24 - h*.9, .05, .24)); gl.uniformMatrix4fv(U.M, false, M); draw(model(BLOB)); }
     function frame(now){
       if (dead) return; if (!cv.isConnected) return stop(); requestAnimationFrame(frame);
+      if (page && (now - lastDraw < 30 || !visible)) { if (!visible) last = now; return; } lastDraw = now;   /* בדף הבית: 30 תמונות בשנייה, ורק כשרואים אותו */
       if (document.hidden || gl.isContextLost()) { last = now; return; }
       var ms = now - last, dt = Math.min(.05, ms/1000 || .016); last = now; time += dt; spin += dt*9;
-      if (ms > 34 && ms < 400) { if (++slow > 45 && ratio > 1) { ratio = Math.max(1, ratio*.75); slow = 0; } } else if (slow > 0) slow -= .5;
+      if (ms > (page ? 60 : 34) && ms < 400) { if (++slow > 45 && ratio > 1) { ratio = Math.max(1, ratio*.75); slow = 0; } } else if (slow > 0) slow -= .5;
       var bw = cv.clientWidth, bh = cv.clientHeight; if (!bw) return; if (cv.width !== Math.round(bw*ratio) || cv.height !== Math.round(bh*ratio)) { cv.width = Math.round(bw*ratio); cv.height = Math.round(bh*ratio); } W = bw; H = bh;
       dark += ((night ? 1 : 0) - dark)*(still ? 1 : 1 - Math.exp(-dt*3.5)); shown.forEach(function(v, i){ shown[i] += (st.reg[i] - v)*(still ? 1 : 1 - Math.exp(-dt*2)); });
       var e, w, i; for (e in who) live(who[e], dt); if (drag && drag.w) carry(); camera(dt);
@@ -213,16 +241,39 @@
         w.at = up; var pos = w.p.map(function(v){ return v*up; }), U0 = norm(add(w.p, norm(add(eye, pos, -1)), w.lean));   /* נשענים קצת אל הצופה, כדי שרואים פנים ולא קודקוד */
         put(w.m, basis(pos, U0, tangent(U0, w.f), w.s*k*(sel === w.e ? 1.12 : 1)), w.how === 'drive' && !w.move ? 0 : w.move, h[1]);
         if (st.found.egg && w.e === '🦕') { var b = step(w.p, add(w.p, cross(w.p, w.f), .3), .17); put(w.m, basis(b.map(function(v){ return v*(1 + ground(b) + Math.abs(Math.sin(time*5))*.02); }), b, tangent(b, w.f), w.s*.4), 1, 1); } });
-      nest(dt);
-      if (!still) for (i = 0; i < 5; i++) { var cp = geo(i*1.31 + time*.03, Math.sin(i*2.1)*.75); put(PM.cloud, basis(cp.map(function(v){ return v*1.42; }), cp, tangent(cp, [0, 1, 0]), .11 + .03*(i%3)), 0, 1); }
+      town(dt); nest(dt);
+      if (!still) for (i = 0; i < (page ? 3 : 5); i++) { var cp = geo(i*1.31 + time*.03, Math.sin(i*2.1)*.75); put(PM.cloud, basis(cp.map(function(v){ return v*1.42; }), cp, tangent(cp, [0, 1, 0]), .11 + .03*(i%3)), 0, 1); }
       bits = bits.filter(function(b){ b.l -= dt; if (b.l <= 0) return false; b.v = add(b.v, norm(b.p), -1.6*dt); b.p = add(b.p, b.v, dt); put(b.m, basis(b.p, norm(b.p), tangent(norm(b.p), [0, 1, .1]), b.s*Math.min(1, b.l*2)), 0, 1); return true; });
       /* צללים, קשתות של אזורים מלאים, ואטמוספרה */
-      gl.enable(gl.BLEND); gl.depthMask(false); gl.uniform1f(U.K, 2); list.forEach(function(w){ if (region(w.p)[0] !== 4 || w.lift) shadow(w.p, w.at - 1 - ground(w.p), w.s*.3); });
+      gl.enable(gl.BLEND); gl.depthMask(false); gl.uniform1f(U.K, 2); list.forEach(function(w){ if (kind(w.p) !== 4 || w.lift) shadow(w.p, w.at - 1 - ground(w.p), w.s*.3); });
       if (sel && who[sel]) { var q = who[sel].p, g = 1 + ground(q) + .009; gl.uniform4f(U.X, 1, .85, .25, .55); gl.uniformMatrix4fv(U.M, false, basis(q.map(function(v){ return v*g; }), q, tangent(q, [0, 1, .1]), who[sel].s*(.62 + .05*Math.sin(time*5)))); draw(model('t w 0 0 0 1 1 .09 90 0 0')); }
       var bow = .5*clamp((cam.h - 1.4)*4, 0, 1);   /* מקרוב הקשת מסתירה */
       if (bow) st.reg.forEach(function(v, r){ if (v < 1 || shown[r] < .97) return; var c = CEN[r], u = tangent(c, [0, 1, 0]); ['r','o','y','e','b','v'].forEach(function(k, j){ var h = hex(PM.COL[k]); gl.uniform4f(U.X, h[0], h[1], h[2], bow); gl.uniformMatrix4fv(U.M, false, basis(c.map(function(v){ return v*.93; }), c, u, .5 - j*.016)); draw(model('t w 0 0 0 1 1 .017')); }); });
       gl.uniform1f(U.K, 3); gl.uniform4f(U.X, .45 - .2*dark, .75 - .35*dark, 1, .34); gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniformMatrix4fv(U.M, false, [1.17,0,0,0, 0,1.17,0,0, 0,0,1.17,0, 0,0,0,1]); gl.uniform4f(U.U, 0, 0, 1, 0); draw(get('air', function(){ return build('s c 0 0 0 1 1 1'); })); gl.disable(gl.CULL_FACE);
       gl.depthMask(true); if (on.frame) on.frame();
+    }
+    /* בניינים, סמלי המקצועות, המסע והטבעת */
+    function stand(p, m, s, f, sq){ var g = Math.max(1 + ground(p), .99); put(m, basis(p.map(function(v){ return v*g; }), norm(add(p, norm(add(eye, p, -1)), .4)), tangent(p, f), s), 0, sq || 1); }
+    /* גשר על פני הכוכב: רשת אחת לכל גשר, כדי שהציור יהיה זול */
+    function span(x){ return get('span' + x.a + x.b + x.k, function(){ var d = ang(x.a, x.b), a0 = .1, n = Math.round((d - 2*a0)/.045), out = [], i;
+      var M = {deck:build('b t 0 0 0 .5 .1 .46;*b B .5 .22 0 .05 .2 .46'), wood:build('*b T .42 -.9 0 .08 .9 .08'), arch:build('*b g .5 -.05 0 .07 .3 .5'), hang:build('*c r .55 1.1 0 .09 1.6 .09;b r 0 2.4 0 .55 .09 .09'), rope:build('*c w .55 0 0 .03 1 .03')};
+      for (i = 0; i <= n; i++) { var u = i/n, p = step(x.a, x.b, a0 + (d - 2*a0)*u), h = 1.02 + .13*Math.pow(Math.sin(Math.PI*u), .7), f = tangent(p, x.b), at = p.map(function(v){ return v*h; }), z = .052;
+        copy(M.deck, at, p, f, z, 1); if (x.k === 'wood' && i%2 === 0 && i && i < n) copy(M.wood, at, p, f, z, 1); if (x.k === 'arch') copy(M.arch, add(at, p, .07*Math.sin(Math.PI*u)), p, f, z, 1); if (x.k === 'hang') { var q = Math.abs(u - .5)*2; if (i === Math.round(n*.25) || i === Math.round(n*.75)) copy(M.hang, at, p, f, z, 1); else if (q < .5) copy(M.rope, add(at, p, .03 + .06*q), p, f, z, .5 + 2*q); } }
+      return new Float32Array(out);
+      function copy(m, at, up, f, s, sy){ var r = cross(up, f); for (var i = 0; i < m.length; i += 14) { var P = add(add(add(at, r, m[i]*s), up, m[i + 1]*s*sy), f, m[i + 2]*s), N = norm(add(add(r.map(function(v){ return v*m[i + 3]; }), up, m[i + 4]), f, m[i + 5])); out.push(P[0], P[1], P[2], N[0], N[1], N[2], m[i + 6], m[i + 7], m[i + 8], 0, 0, 0, 0, 0); } } }); }
+    function town(dt){
+      gl.uniformMatrix4fv(U.M, false, IDM); gl.uniform4f(U.U, time, 0, 1, 0); (st.spans || []).forEach(function(x){ draw(span(x)); });
+      (st.marks || []).forEach(function(m, r){ var p = SPOTS[r] && SPOTS[r][0]; if (!p || !seen(p)) return; var v = shown[r]; stand(p, v > .004 ? m : '!' + m, .2 + .12*Math.sqrt(v), [0, -1, .25], still ? 1 : 1 + Math.sin(time*1.6 + r)*.015); });
+      if (rising) { rising.t += dt; var q = rising.b; if (rising.t > 1.3 && q.show < q.s) { q.show = q.s; q.born = 0; burst(q.p, 30, ['y','P','c','w','l']); if (rising.cb) rising.cb(); } if (rising.t > 2.6) rising = null; }
+      blds.forEach(function(b){ if (b.born < 1) b.born = Math.min(1, b.born + dt*1.2); if (b.jump > 0) b.jump = Math.max(0, b.jump - dt*1.4); if (!seen(b.p)) return; var k = b.born < 1 ? 1 + Math.sin(b.born*12)*(1 - b.born)*.35 : 1, shake = rising && rising.b === b && rising.t < 1.3 ? 1 + Math.sin(time*45)*.05*rising.t : 1;
+        stand(b.p, b.m[b.show], b.k*(b.show ? 1 : .8)*k*(sel === '#' + b.id ? 1.15 : 1), [0, -1, .25], shake*(b.jump ? 1 + Math.sin(b.jump*14)*.18*b.jump : 1)); });
+      if (st.ring && st.ring.n) { var n = Math.min(st.ring.n, 24), ax = norm([.28, 1, .12]), u = norm(cross(ax, [0, 0, 1])), w = cross(ax, u); for (var i = 0; i < n; i++) { var a = (still ? 0 : time*.12) - i*Math.min(.24, 6.28/n), d = norm(add(u.map(function(v){ return v*Math.cos(a); }), w, Math.sin(a))), f = norm(cross(ax, d)); put(st.ring.m, basis(d.map(function(v){ return v*1.36; }), d, f, .13), 1, 1); } }
+      if (!tours) return;
+      tours.path.forEach(function(x, i){ if (!seen(x.p)) return; var past = x.leg < tours.at, now = x.leg === tours.at - 1 && tours.from !== undefined, z = 1 + ground(x.p) + .03 + x.h*.05, s = .013 + (!past && !still ? .006*Math.max(0, Math.sin(time*4 - i*.6)) : 0); put(past ? 's l 0 0 0 1 1 1' : 's W 0 0 0 1 1 1', basis(x.p.map(function(v){ return v*z; }), x.p, tangent(x.p, [0, 1, .1]), s), 0, 1); });
+      var to = tours.pts[Math.min(tours.at, tours.pts.length - 1)], me = tours.me || (tours.me = tours.from !== undefined ? tours.pts[tours.from] : to), dd = ang(me, to), rest = .13;
+      if (dd > rest) { tours.f = tangent(me, to); tours.me = me = still || dd < rest + .01 ? step(to, me === to ? [0, 1, .1] : me, rest) : step(me, to, Math.min(dd - rest, dt*.55)); } else if (dd < rest*.6) { tours.me = me = step(to, add(to, tangent(to, [.4, -1, .1]), 1), rest); }
+      if (seen(me)) { var zz = 1 + ground(me) + .05 + (still ? 0 : Math.abs(Math.sin(time*3))*.025), U1 = norm(add(me, norm(add(eye, me, -1)), .35)); put(tours.who, basis(me.map(function(v){ return v*zz; }), U1, tangent(U1, dd > rest + .02 && tours.f ? tours.f : add(eye, me, -1)), .19), dd > rest + .02 ? 1 : 0, 1); }
+      if (tours.at < tours.pts.length && seen(to)) { var hh = 1.3 + ground(to) + (still ? 0 : Math.sin(time*3.4)*.02); put('k y 0 0 0 .55 .6 .55 180 0 0;s w 0 .72 0 .34 .34 .34', basis(to.map(function(v){ return v*hh; }), to, tangent(to, add(eye, to, -1)), .06), 0, 1); }
     }
     /* הביצה: רועדת יותר ככל שיש יותר סדקים. בבקיעה היא נשברת והדמות גדלה מתוכה */
     function nest(dt){
@@ -232,7 +283,7 @@
         else { if (!h.done) { h.done = 1; var w = who[h.e]; if (w) { w.born = 0; w.jump = 1; w.p = p; w.f = f; w.want = f; w.wait = 4; w.to = null; } burst(p, 34, ['i','P','y','c','v']); if (h.cb) h.cb(); }
           if (h.t < 4) put(BOWL, basis(U1, p, f, .3*clamp(4 - h.t, 0, 1)), 0, 1); else hatching = null; }
         if (hatching) return; }
-      if (r < 0) return; p = CEN[r]; if (!seen(p)) return; g = 1 + ground(p); f = tangent(p, add(eye, p, -1)); var n = st.egg.n, k = Math.pow(Math.max(0, Math.sin(time*1.4)), 8);
+      if (r < 0) return; p = eggAt(); if (!seen(p)) return; g = 1 + ground(p); f = tangent(p, add(eye, p, -1)); var n = st.egg.n, k = Math.pow(Math.max(0, Math.sin(time*1.4)), 8);
       if (egg.jig > 0) egg.jig -= dt; var a = still ? 0 : Math.sin(time*(18 + n*4))*(.02 + .035*n)*(k + (egg.jig > 0 ? 2 : 0));
       put(PM.egg(n), basis(p.map(function(v){ return v*g; }), norm(add(p, cross(p, f), a)), f, .3), 0, still ? 1 : 1 + Math.sin(time*3)*.02);
     }
@@ -242,7 +293,9 @@
     var drag = null, pts = {}, pinch = 0;
     function xy(e){ var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     function hit(q){ var b = '', d = 1e9; for (var e in who) { var w = who[e], c = where(w); if (!seen(w.p)) continue; var s = project(c), t = project(add(c, w.p, w.s*.5)), R = Math.max(26, Math.hypot(t[0] - s[0], t[1] - s[1])*1.1), k = Math.hypot(s[0] - q[0], s[1] - q[1])/R; if (k < 1 && k < d) { d = k; b = e; } } return b; }
-    function onEgg(q){ if (!st.egg || !seen(CEN[st.egg.r])) return false; var s = project(CEN[st.egg.r].map(function(v){ return v*1.13; })); return Math.hypot(s[0] - q[0], s[1] - q[1]) < 34; }
+    function onEgg(q){ if (!st.egg || !seen(eggAt())) return false; var s = project(eggAt().map(function(v){ return v*1.13; })); return Math.hypot(s[0] - q[0], s[1] - q[1]) < 34; }
+    function onTown(q){ var b = '', d = 1; blds.forEach(function(x){ if (!seen(x.p)) return; var s = project(x.p.map(function(v){ return v*(1 + ground(x.p) + x.k*.45); })), t = project(add(x.p, x.p, x.k)), o = project(x.p), R = Math.max(24, Math.hypot(t[0] - o[0], t[1] - o[1])*.75), k = Math.hypot(s[0] - q[0], s[1] - q[1])/R; if (k < d) { d = k; b = x.id; } }); return b; }
+    function onLand(q){ var p = under(q), s = project(p); return Math.hypot(s[0] - q[0], s[1] - q[1]) < 12 ? region(p)[0] : -1; }
     /* הנקודה על הכוכב שמתחת לאצבע (ואם יצאנו ממנו, השפה הקרובה) */
     function under(q){
       var nx = q[0]/W*2 - 1, ny = 1 - q[1]/H*2, A = [VP[0], VP[4], VP[8]], B = [VP[1], VP[5], VP[9]], F = [VP[3], VP[7], VP[11]], r = norm(A), d;
@@ -255,44 +308,49 @@
       var p = under([q[0], q[1] + 22]); w.p = norm(mix(w.p, p, .5)); w.f = tangent(w.p, add(eye, w.p, -1));
     }
     function down(e){
-      if (e.button > 0) return; e.preventDefault(); cv.focus({preventScroll:true}); try { cv.setPointerCapture(e.pointerId); } catch (_) {} var q = xy(e); pts[e.pointerId] = q; var n = Object.keys(pts);
+      if (e.button > 0) return; if (!page) { e.preventDefault(); cv.focus({preventScroll:true}); } try { cv.setPointerCapture(e.pointerId); } catch (_) {} var q = xy(e); pts[e.pointerId] = q; var n = Object.keys(pts);
       if (n.length === 2) { drop(true); pinch = Math.hypot(pts[n[0]][0] - pts[n[1]][0], pts[n[0]][1] - pts[n[1]][1]); drag = null; return; } if (n.length > 2) return;
-      inertia = [0, 0]; drag = {q:q, s:q, e:hit(q), w:null, moved:false, t:performance.now()};
+      inertia = [0, 0]; drag = {q:q, s:q, e:page ? '' : hit(q), w:null, moved:false, t:performance.now()};
     }
     function mv(e){
       if (!pts[e.pointerId]) return; var q = xy(e); pts[e.pointerId] = q; var n = Object.keys(pts);
       if (n.length === 2) { var d = Math.hypot(pts[n[0]][0] - pts[n[1]][0], pts[n[0]][1] - pts[n[1]][1]); if (pinch && d) { goal = null; cam.h = clamp(cam.h*pinch/d, .9, far()*1.15); } pinch = d; return; }
       if (!drag) return; var dx = q[0] - drag.q[0], dy = q[1] - drag.q[1];
       if (!drag.moved) { if (Math.hypot(q[0] - drag.s[0], q[1] - drag.s[1]) < 7) return; drag.moved = true; goal = null; if (drag.e) { drag.w = who[drag.e]; drag.w.held = true; drag.w.join = ''; drag.w.to = null; pick(drag.e); goal = null; } }
-      drag.q = q; if (drag.w) return; var k = .0021*Math.min(cam.h, 3.6)*Math.min(1.6, 520/H); cam.lon -= dx*k; cam.lat = clamp(cam.lat + dy*k, -1.2, 1.2); inertia = [-dx*k*45, dy*k*45]; drag.t = performance.now();
+      drag.q = q; if (drag.w) return; var k = .0021*Math.min(cam.h, 3.6)*Math.min(1.6, 520/H); cam.lon -= dx*k; if (!page) cam.lat = clamp(cam.lat + dy*k, -1.2, 1.2); inertia = [-dx*k*45, page ? 0 : dy*k*45]; drag.t = performance.now();
     }
     function drop(cancel){
       if (!drag) return; var w = drag.w, d = drag; drag = null; if (d.moved && !w && performance.now() - d.t > 80) inertia = [0, 0];
       if (w) { w.held = false; w.home = w.p; w.wait = 3; burst(w.p, 8, ['i','w']); if (on.move) on.move(w.e, w.p); var e, o = '', a = .27; for (e in who) if (e !== w.e) { var g = ang(who[e].p, w.p); if (g < .27 && on.pair && on.pair(w.e, e)) { o = e; break; } } if (o) { face(w, who[o]); if (on.meet) on.meet(w.e, o); } return; }
-      if (d.moved || cancel) return; if (d.e) { hop(d.e); pick(d.e); if (on.tap) on.tap(d.e); } else if (onEgg(d.q)) { egg.jig = .8; if (on.egg) on.egg(); } else { pick(''); if (on.tap) on.tap(''); }
+      if (d.moved || cancel) return; if (d.e) { hop(d.e); pick(d.e); if (on.tap) on.tap(d.e); } else { var tp = onTown(d.q), ld; if (onEgg(d.q)) { egg.jig = .8; if (on.egg) on.egg(); } else if (tp && on.topic) { boing(tp); on.topic(tp); } else { pick(''); if (on.tap) on.tap(''); ld = blds.length ? onLand(d.q) : -1; if (ld >= 0 && on.land) on.land(ld); } }
     }
     function up(e){ delete pts[e.pointerId]; pinch = 0; drop(e.type === 'pointercancel'); }
     function hop(e){ var w = who[e]; if (!w) return; w.jump = 1; w.want = tangent(w.p, add(eye, w.p, -1)); burst(w.p, 6, ['y','P']); }
+    function boing(id){ blds.forEach(function(b){ if (b.id === id) { b.jump = 1; if (b.s === 4) burst(b.p, 16, ['y','P','c','w']); } }); }
     function pick(e){ sel = e; }
-    var EV = {pointerdown:down, pointermove:mv, pointerup:up, pointercancel:up, wheel:function(e){ e.preventDefault(); goal = null; cam.h = clamp(cam.h*(1 + Math.sign(e.deltaY)*.1), .9, far()*1.15); },
+    var EV = {pointerdown:down, pointermove:mv, pointerup:up, pointercancel:up, wheel:function(e){ if (page) return; e.preventDefault(); goal = null; cam.h = clamp(cam.h*(1 + Math.sign(e.deltaY)*.1), .9, far()*1.15); },
       keydown:function(e){ var d = {ArrowLeft:[-.15, 0], ArrowRight:[.15, 0], ArrowUp:[0, .12], ArrowDown:[0, -.12]}[e.key]; if (d) { goal = null; cam.lon += d[0]; cam.lat = clamp(cam.lat + d[1], -1.2, 1.2); } else if (e.key === '+' || e.key === '=') cam.h = clamp(cam.h*.85, .9, far()*1.15); else if (e.key === '-') cam.h = clamp(cam.h*1.15, .9, far()*1.15); else return; e.preventDefault(); },
       webglcontextlost:function(e){ e.preventDefault(); }, webglcontextrestored:function(){ if (!dead) init(); }};
     Object.keys(EV).forEach(function(k){ cv.addEventListener(k, EV[k], {passive:false}); });
-    function stop(){ if (dead) return; dead = true; Object.keys(EV).forEach(function(k){ cv.removeEventListener(k, EV[k]); }); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    function stop(){ if (dead) return; dead = true; if (io) io.disconnect(); Object.keys(EV).forEach(function(k){ cv.removeEventListener(k, EV[k]); }); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    var visible = true, io = page && window.IntersectionObserver ? new IntersectionObserver(function(l){ visible = l[l.length - 1].isIntersecting; }) : null; if (io) io.observe(cv);
     init(); W = cv.clientWidth || 360; H = cv.clientHeight || 400; cam.h = far();
     requestAnimationFrame(function(t){ last = t; frame(t); });
     return {
       set:set, stop:stop, hop:hop, pick:pick,
-      look:function(id, close){ var l = lonlat(CEN[IDS.indexOf(id)]); goal = {lon:l[0], lat:l[1], h:close || Math.min(1.5, far())}; inertia = [0, 0]; },
+      look:function(id, close){ var l = lonlat(typeof id === 'number' ? CEN[id] : CEN[IDS.indexOf(id)]); goal = {lon:l[0], lat:l[1], h:close || Math.min(1.5, far())}; inertia = [0, 0]; },
       whole:function(){ goal = {lon:cam.lon, lat:.25, h:far()}; },
       focus:function(e){ if (!who[e]) return; sel = e; goal = {who:e, h:1.35}; hop(e); },
       call:function(a, b){ if (!who[a] || !who[b]) return; who[a].join = b; who[a].wait = 9; sel = b; goal = {who:a, h:1.6}; },
-      hatch:function(e, cb){ var w = who[e]; if (!w) return; hatching = {e:e, p:CEN[w.r], t:0, cb:cb}; w.home = slot(w.r, st.have.filter(function(h){ return h.e === e; })[0].k); var l = lonlat(CEN[w.r]); cam.lon = l[0] + .5; goal = {lon:l[0], lat:l[1], h:1.25}; },
+      hatch:function(e, cb){ var w = who[e]; if (!w) return; var at = st.nest || HOME[w.r]; hatching = {e:e, p:at, t:0, cb:cb}; w.home = SPOTS.length ? at : slot(w.r, st.have.filter(function(h){ return h.e === e; })[0].k); var l = lonlat(at); cam.lon = l[0] + .5; goal = {lon:l[0], lat:l[1], h:1.25}; },
       party:function(a, b){ [a, b].forEach(function(e){ if (who[e]) { who[e].jump = 1; burst(who[e].p, 18, ['P','y','c','v','l']); } }); },
       night:function(v){ night = v ? 1 : 0; }, beat:function(v){ beat = v; },
+      go:function(p, h){ var l = lonlat(p); goal = {lon:l[0], lat:l[1] - (h && h < 1.3 ? .1 : 0), h:h}; inertia = [0, 0]; }, boing:boing,
+      rise:function(id, from, cb){ var b = blds.filter(function(x){ return x.id === id; })[0]; if (!b) return; if (rising) rising.b.show = rising.b.s; b.show = from; rising = {b:b, t:still ? 1.3 : 0, cb:cb}; var l = lonlat(b.p); goal = {lon:l[0], lat:l[1], h:page ? 1.9 : 1.25}; inertia = [0, 0]; },
+      spot:function(p, up){ var s = project(p.map(function(v){ return v*(1 + (up || 0)); })), d = dot(norm(add(eye, p, -1)), norm(p)); return {x:s[0], y:s[1], ok:d > .12, f:clamp((d - .12)*5, 0, 1)}; }, turn:function(v){ if (!drag && !goal && !still) cam.lon += v; },
       at:function(e){ var w = who[e]; if (!w) return null; var p = project(where(w)); return {x:p[0], y:p[1], ok:seen(w.p)}; },
       busy:function(){ return !!goal || !!hatching; }, cam:cam, slow:function(){ return ratio; }
     };
   };
-  G.PLANET.rules = rules;
+  G.PLANET.rules = rules; G.PLANET.map = map;
 })(this);

@@ -5,7 +5,7 @@
      data-lift="72": מרימים את ניצוץ מעל פס תחתון קבוע.
      data-hud="off": בלי פס הניצוצות (למרכזי הלמידה, שיש להם מטבעות משלהם).
    הערכה מדווחת: Play.answer(נכון, בניסיון ראשון) · Play.result(אחוז) · Play.lesson().
-   data-world="off": בלי העולמות. העולם שלי (shared/world.js, נטען רק בלחיצה): מה עושים עם המדבקות.
+   data-world="off": בלי הכוכב. כוכב הכיתה (shared/world.js) נטען בלחיצה, או מיד אם יש בדף <div id="hmWorld" data-g="כיתה">.
    להסרה מערכה: למחוק את <script id="play-js"> ואת <link id="play-css">. הקריאות ל-Play מוגנות ב-window.Play &&. */
 (function(){
   'use strict';
@@ -14,12 +14,12 @@
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var WORLD = !(me && me.getAttribute('data-world') === 'off');
-  var WORLD_V = '87b2989f';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
+  var WORLD_V = '2e14d54e';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- state ---------- */
-  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null, goal:''};
+  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null, goal:'', asked:0, stop:0, back:''};
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; } } catch(e) {}
   function muted(){ return S.mute === null ? QUIET : !!S.mute; }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
@@ -114,7 +114,7 @@
     if (mas) mas.onclick = openAlbum; if (hud) hud.onclick = openAlbum; if (chip) chip.onclick = openAlbum;
     var hm = HUD && document.getElementById('homeMascot');
     if (hm) { hm.innerHTML = mascotSVG(S.hat); hm.classList.add('pl-home'); }
-    paint();
+    paint(); homeWorld();
     if (HUD) setTimeout(function(){ say(pickLine(GREET), 2600); }, 700);
   }
   function paint(){
@@ -209,12 +209,22 @@
   var base = me && me.src ? me.src.replace(/play\.js.*$/, '') : '../shared/', loading = null;
   function openWorld(id, fresh){
     if (window.PlayWorld) return window.PlayWorld.open(id, fresh);
-    if (loading) return; loading = true;
-    var l = document.createElement('link'), left = 4, dead = false, els = [l];
-    function ready(){ if (--left || dead) return; loading = null; if (window.PlayWorld) window.PlayWorld.open(id, fresh); }
-    function fail(){ if (dead) return; dead = true; loading = null; els.forEach(function(x){ x.remove(); }); modal('<h3>' + T('הכוכב לא נפתח', 'The planet did not open') + '</h3><p class="pl-sub">' + T('בודקים את האינטרנט ומנסים שוב. המדבקות שמורות.', 'Check the internet and try again. Your stickers are safe.') + '</p><button type="button" class="pl-btn" data-close>' + T('סגירה', 'Close') + '</button>'); }
+    if (!loading) getWorld(function(){ window.PlayWorld.open(id, fresh); }, function(){ modal('<h3>' + T('הכוכב לא נפתח', 'The planet did not open') + '</h3><p class="pl-sub">' + T('בודקים את האינטרנט ומנסים שוב. המדבקות שמורות.', 'Check the internet and try again. Your stickers are safe.') + '</p><button type="button" class="pl-btn" data-close>' + T('סגירה', 'Close') + '</button>'); });
+  }
+  function getWorld(ok, no){
+    loading = true; var l = document.createElement('link'), F = ['planet-models', 'learn', 'learn-models', 'planet', 'bridge', 'world'], left = F.length + 1, dead = false, els = [l];
+    function ready(){ if (--left || dead) return; loading = null; if (window.PlayWorld) ok(); }
+    function fail(){ if (dead) return; dead = true; loading = null; els.forEach(function(x){ x.remove(); }); no(); }
     l.rel = 'stylesheet'; l.href = base + 'world.css?v=' + WORLD_V; l.onload = l.onerror = ready; document.head.appendChild(l);
-    ['planet-models', 'planet', 'world'].forEach(function(f){ var s = document.createElement('script'); s.async = false; s.src = base + f + '.js?v=' + WORLD_V; s.onload = ready; s.onerror = fail; els.push(s); document.head.appendChild(s); });
+    F.forEach(function(f){ var s = document.createElement('script'); s.async = false; s.src = base + f + '.js?v=' + WORLD_V; s.onload = ready; s.onerror = fail; els.push(s); document.head.appendChild(s); });
+  }
+  /* הכוכב של הכיתה בראש דף הבית: <div id="hmWorld" data-g="4">. אם הוא לא נטען, המקום נסגר והדף נשאר כרגיל */
+  function homeWorld(){ var e = document.getElementById('hmWorld'); if (!e || !WORLD) return; getWorld(function(){ try { window.PlayWorld.home(e); } catch (x) { e.remove(); if (window.console) console.error(x); } }, function(){ e.remove(); }); }
+  /* תחנה במסע של כוכב הכיתה הושלמה (learn.js): חוזרים לכוכב לראות מה השתנה, או ממשיכים לתרגל */
+  function stopDone(){
+    if (!S.back) return; var m = modal('<div class="pl-big">🎉</div><h3>' + T('התחנה הושלמה!', 'Stop complete!') + '</h3><p class="pl-sub">' + T('המסע ממשיך בכוכב הכיתה', 'The trip goes on at the class planet') + '</p>' +
+      '<button type="button" class="pl-btn" data-back>' + T('חוזרים לכוכב 🌍', 'Back to the planet 🌍') + '</button> <button type="button" class="pl-btn pl-ghost" data-close>' + T('ממשיכים כאן', 'Keep going here') + '</button>', 'pl-stopm');
+    m.querySelector('[data-back]').onclick = function(){ var u = new URL(base + '../' + S.back, location.href); closeModal(); if (u.pathname === location.pathname && window.LEARN_HOME) return window.LEARN_HOME(); if (u.pathname === location.pathname) { history.replaceState(null, '', location.pathname + location.search); location.reload(); } else location.href = u.href; };
   }
   function openAlbum(){
     var p = levelProgress(S.stars), L = p.level;
@@ -253,7 +263,7 @@
       bonus = COMBO[S.combo] || 0;
       up = add((firstTry ? 3 : 1) + bonus);
     } else S.combo = 0;
-    S.mission++;
+    S.mission++; S.asked++;
     var boxNow = S.mission >= MISSION; if (boxNow) S.mission = 0;
     save();
     if (!root) return {stars:S.stars};
@@ -265,6 +275,7 @@
     } else { SND.bad(); anim(mas, 'pl-wob'); say(pickLine(NO), 2000); }
     if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
     if (boxNow) setTimeout(function(){ later(surpriseBox); }, 900);
+    if (S.stop && S.asked >= S.stop) { S.stop = 0; save(); setTimeout(function(){ later(stopDone); }, 1000); }
     return {stars:S.stars};
   }
   function result(pct){
@@ -281,7 +292,7 @@
     if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
   }
   window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, openWorld:openWorld, say:say,
-    _w:{S:S, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM, muted:muted, ctx:function(){ try { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }},
+    _w:{S:S, base:base, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM, muted:muted, ctx:function(){ try { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }},
     _t:{need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

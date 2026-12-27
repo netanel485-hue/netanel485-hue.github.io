@@ -737,7 +737,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 </style>
 <link rel="stylesheet" href="../shared/home.css?v=b258fcf8">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=671899a7" defer data-hud="off" data-sound="off"></script>
+<script id="play-js" src="../shared/play.js?v=b969dce7" defer data-hud="off" data-sound="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -755,6 +755,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <h1>מרכז הלמידה — כיתה ו׳</h1>
     <p>כל המקצועות, לפי ספרי הלימוד של בית הספר · אימונים, מבחנים והכנה כוללת</p>
   </div>
+  <div id="hmWorld" data-g="6" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
   <nav class="hm" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
@@ -3073,6 +3074,14 @@ function hubCheckType(){
 function hubTypeFinish(){const D=hubT;if(!D)return;D._done=true;hEl('hubTypeEndScore').textContent='ענית נכון על '+D.score+' מתוך '+D.total+' מילים';hEl('hubTypeInput').classList.add('h-hidden');hEl('hubTypeBtns').classList.add('h-hidden');hEl('hubTypeEnd').classList.remove('h-hidden');}
 function hubTypeResume(){const D=hubT;if(!D)return;D._done=false;hEl('hubTypeEnd').classList.add('h-hidden');hEl('hubTypeInput').classList.remove('h-hidden');hEl('hubTypeBtns').classList.remove('h-hidden');hubNextTypeItem();}
 // expose
+/* כוכב הכיתה (shared/world.js): פותח נושא ישר לתרגול, וחוזר לדף הבית. גם בקישור: #t=מזהה */
+window.LEARN_GO=function(id){
+  if(id==='math'){hubOpenMath();return true;}
+  const f=hubFindTopic(id);if(!f)return false;
+  hubOpenSubject(f.subj.id);hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=id;hubTopicChanged();
+  if(!(window.hubPickHow&&window.hubPickHow()))hubStart('train');return true;
+};
+window.LEARN_HOME=function(){hubRenderHome();hubShow('hubHome');};
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
 window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
 window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;
@@ -5237,5 +5246,6 @@ try{(function(){
 <script id="hub-subj-js">/* קישור ישר למקצוע: ‎#subj=science */
 (function(){var m=/#subj=([a-z-]+)/.exec(location.hash),r=null;try{r=JSON.parse(localStorage.getItem('hubProgV1:profiles'));}catch(e){}if(m&&m[1]!=='math'&&(window.hubGuest||r&&r.active)){try{history.replaceState(null,'',location.pathname);window.hubOpenSubject(m[1]);}catch(e){}}})();</script>
 <script id="hub-recs-js">(function(){function f(){document.querySelectorAll('#hmPlay a[data-k]').forEach(function(a){try{a.querySelector('.rdy').textContent=(JSON.parse(localStorage.getItem(a.dataset.k))||{}).ready||0;}catch(e){}});}f();addEventListener('pageshow',f);addEventListener('focus',f);})();</script>
+<script id="learn-go">(function(){var m=/^#t=([\w-]+)$/.exec(location.hash),r=null;try{r=JSON.parse(localStorage.getItem('hubProgV1:profiles'));}catch(e){}if(m&&(window.hubGuest||r&&r.active)){try{history.replaceState(null,'',location.pathname);window.LEARN_GO(m[1]);}catch(e){}}})();</script>
 </body>
 </html>
