@@ -2,7 +2,7 @@
    נולד מתקלה: "איך קוראים את המספר 500,000?" הציגה "חמש מאות אלף" שלוש פעמים, עם גרשיים בסוף, וסימנה שתיים מהן כטעות.
    לכל שאלה: אין שתי תשובות שנראות או שוות אותו דבר, התשובה הנכונה מופיעה פעם אחת, יש לפחות שתי אפשרויות,
    אין טקסט שבור (undefined, NaN), ובתרגיל "חשבו: … = ?" התשובה מחושבת מחדש כאן.
-   הרצה: node tools/qbank_audit.cjs [כמה שאלות לכל נושא ורמה, ברירת מחדל 150]. רץ גם מתוך tools/check.py. */
+   הרצה: node tools/qbank_audit.cjs [כמה שאלות לכל נושא ורמה, ברירת מחדל 150]. רץ גם מתוך tools/check.py ומתוך tools/qa.cjs. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 process.chdir(path.join(__dirname, '..'));
@@ -40,7 +40,7 @@ function eqs(t) {
   t = strip(t); if (!t.includes('=')) return []; if (memo.has(t)) return memo.get(t);
   const out = [];
   for (const m of t.matchAll(/(?:[\d(][\d.,/ ()+\-−×÷²³%]*)(?:= ?[\d(][\d.,/ ()+\-−×÷²³%]*)+/g)) {
-    if (/[+\-−×÷*/^=:°√□?_]\s*$/.test(t.slice(0, m.index)) || /^\s*[+\-−×÷*/^:□?_°√]/.test(t.slice(m.index + m[0].length))) continue;
+    if (/[+\-−×÷*/^=:°√□?_]\s*$/.test(t.slice(0, m.index)) || /^(\s*[+\-−×÷*/^:□?_°√]|[a-z])/.test(t.slice(m.index + m[0].length))) continue;
     /* '4 ועוד 2/5 = …' מתחיל במילים, ו'49 ÷ 9 = 5 ושארית 4' או '= 250 אלפים' ממשיך במילים */
     if (/(ועוד|פחות|ו־|ו|and|minus|plus|less|times|of)\s*$/.test(t.slice(0, m.index)) || /^,?\s*(ו?השארית|ושארית|שארית|with|remainder|r\b|[א-תa-z]{2,})/i.test(t.slice(m.index + m[0].length))) continue;
     const v = m[0].split('=').map(x => ev(x.trim().replace(/[.,]+$/, '').replace(/^\((?!.*\))|(?<!\(.*)\)$/g, '')));
@@ -67,6 +67,7 @@ function check(where, q) {
   if (q.opts.filter(o => o === q.ans).length !== 1) fail(where, 'התשובה הנכונה לא מופיעה בדיוק פעם אחת', ex());
   if (q.opts.some(o => !strip(o))) fail(where, 'אפשרות ריקה', ex());
   if (new Set(q.opts.map(look)).size < q.opts.length) fail(where, 'תשובות שנראות אותו דבר', ex());
+  else if (!/סימן|פיסוק|מפוסק|פסיק|נקודה|מה חסר|דיבור ישיר|punctuat|comma/.test(text) && !q.opts.some(o => /<svg/.test(o)) && new Set(q.opts.map(o => look(o).replace(/[.!?]$/, ''))).size < q.opts.length) fail(where, 'תשובות ששונות רק בנקודה בסוף', ex());
   else if (!FORM.test(strip(text))) { const v = q.opts.map(val), a = val(q.ans); if (a && v.filter(x => x === a).length > 1) fail(where, 'שתי תשובות עם אותו ערך', ex()); }
   /* אפשרויות שהן תרגילים: רק אחת נותנת את התוצאה */
   const E = q.opts.map(o => /[+−×÷]/.test(strip(o)) ? ev(strip(o)) : null), r = E[q.opts.indexOf(q.ans)];
@@ -123,6 +124,63 @@ for (const g of [4, 6]) for (const d of ['data', 'data/en']) { const dir = `grad
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { const D = JSON.parse(read(dir + '/' + f)); for (const id in D) for (const q of (D[id] && D[id].questions) || []) if (q.opts || q.options) st(dir + '/' + f + ' · ' + id, q.q, q.opts || q.options, q.a, { exp: q.exp }); } }
 { const c = {}; vm.createContext(c); vm.runInContext(read('grade4-mivdak/index.html').match(/var BANK = \[.*\];?\s*$/m)[0], c); for (const q of c.BANK) st('מבדק ד׳ · ' + q.tag, q.q, q.opts, q.a, { exp: q.exp });
   vm.runInContext(read('dvir-melachim/index.html').match(/const QUESTIONS = \[[\s\S]*?\];\n/)[0].replace('const', 'var'), c); for (const q of c.QUESTIONS) st('מלכים · ' + q.c, q.q, q.o, q.a); }
+
+/* ---------- כיתה א׳: כל שיעור, כולל שאלות הקשבה ---------- */
+/* מה שנשמע אותו דבר לילד: ט=ת, כּ=ק, א=ע, וקמץ=פתח, שווא=סגול. נכתב כאן בלי להסתמך על הקוד של הדף. בוחנים רק תאומים ברורים */
+const bare = s => s.replace(/[\u0591-\u05c7]/g, ''), HL = { 'ק': 'כ', 'ט': 'ת', 'ע': 'א' }, HV = { '\u05b8': '\u05b7', '\u05b5': '\u05b6', '\u05b0': '\u05b6' };
+const heard = s => { const l = bare(s)[0], v = (s.match(/[\u05b0-\u05bb]/) || [''])[0]; return (HL[l] || l) + (HV[v] || v); };
+{
+  const c = world('he', []), h = read('grade1-learning/index.html'), SKIP = /shared\/|^http|train\.js|story\.js/;
+  Object.assign(c, { setInterval: () => 0, clearInterval() { }, requestAnimationFrame: () => 0, scrollTo() { }, matchMedia: () => ({ matches: false, addEventListener() { } }), fetch: () => new Promise(() => { }) });
+  c.localStorage.removeItem = () => { }; c.Audio = c.Image = function () { };
+  for (const m of h.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const s = (m[1].match(/src="([^"?]+)/) || [])[1]; if (s && SKIP.test(s)) continue;
+    try { vm.runInContext(s ? read('grade1-learning/' + s) : m[2], c, { timeout: 9000 }); } catch (e) { if (/genQuestions|DATA\b/.test(s ? '' : m[2]) || s) fail('כיתה א׳', 'הקוד לא נטען', (s || 'בתוך הדף') + ' ' + e.message); }
+  }
+  const pages = get(c, 'DATA.PAGES'), gen = get(c, 'genQuestions');
+  pages.forEach((pg, i) => { for (let k = 0; k < N / 2; k++) for (const q of gen(i, !pg.math && k % 10 === 9)) {
+    const w = 'כיתה א׳ · ' + pg.id + ' · ' + String(q.inst || q.act).replace('|', ' '), o = q.options, ex = () => 'שמע: ' + q.audio + ' · ' + strip(q.promptHtml || '') + ' ← ' + o.join(' | ') + ' (נכון: ' + q.correct + ')';
+    check(w, { text: strip(q.promptHtml || '') + ' ' + (q.text || ''), opts: o && o.map(String), ans: String(q.correct) });
+    if (!o) { if (q.act === 'join') { if (q.ls.some(l => l !== q.L && heard(l) === heard(q.L)) || new Set(q.ls).size < q.ls.length || new Set(q.vs).size < q.vs.length) fail(w, 'שתי אותיות שנשמעות אותו דבר', q.L + ' ← ' + q.ls); } continue; }
+    if (/^(snd|syl)$/.test(q.type) || q.inst === 'inst|first') if (o.filter(x => heard(x) === heard(q.correct)).length > 1) fail(w, 'שתי תשובות שנשמעות אותו דבר', ex());
+  } });
+}
+
+/* ---------- מסלול העברית, כיתה ו׳ ---------- */
+for (const mode of ['he', 'en']) {
+  const c = world(mode, [TR, 'shared/mathwidgets.js', 'grade6-hebrew/content.js', 'grade6-hebrew/tools.js', 'grade6-hebrew/course.js']);
+  for (const s of get(c, 'COURSE').stations) for (const L of [1, 2, 3]) for (let i = 0; i < N; i++) {
+    const q = s.gen(L), w = 'מסלול העברית' + (mode === 'en' ? ' באנגלית' : '') + ' · ' + s.id + ' · ' + q.type, uniq = (a, what) => { if (a && new Set(a).size < a.length) fail(w, what, a.join(' | ')); };
+    check(w, { text: q.prompt, why: q.why, hint: q.hint, steps: q.steps, opts: q.ui === 'fill' ? q.opts : null, ans: q.ui === 'fill' ? q.opts[q.ans] : '' });
+    uniq(q.left, 'זוגות: פריט כפול'); uniq(q.right, 'זוגות: שתי תשובות זהות'); uniq(q.items, 'מיון: מילה כפולה');
+    if (q.ui === 'tap' && (!q.ans.length || q.ans.some(a => !q.words[a]) || !q.multi && q.ans.length !== 1)) fail(w, 'אין תשובה אחת ברורה', q.prompt + ' ' + q.words.join(' '));
+    if (q.ui === 'sort' && (q.ans.length !== q.items.length || q.ans.some(a => !q.bins[a]))) fail(w, 'מיון שבור', q.items.join(' '));
+    if (q.ui === 'spell') q.rows.forEach((r, k) => { if (new Set(r[2]).size < 2 || !r[2].includes(q.ans[k])) fail(w, 'אות חסרה: אפשרויות שבורות', JSON.stringify(r)); });
+  }
+}
+
+/* ---------- אנגלית ---------- */
+{
+  const R = require('../english/rules.js'), U = require('../english/content.js').UNITS;
+  const HOMO = 'two too to;sun son;right write;eight ate;see sea;blue blew;hear here;eye i;pair pear;meet meat;flour flower;week weak;buy by bye;our hour;one won;no know;their there;four for;nose knows;tail tale;hair hare;weather whether;plane plain;road rode;new knew;night knight;wood would;bear bare;be bee;mail male;aunt ant'.split(';').map(x => x.split(' '));
+  const hw = w => { const i = HOMO.findIndex(g => g.includes(String(w).toLowerCase())); return i < 0 ? String(w) : '#' + i; };
+  /* הצליל הראשון: c ו־k נשמעות אותו דבר, ph כמו f */
+  const s1 = w => w.toLowerCase().replace(/^(kn|gn)/, 'n').replace(/^wr/, 'r').replace(/^ph/, 'f').replace(/^(c(?![eihy])|q|k)/, 'k').replace(/^c(?=[eiy])/, 's').replace(/^(sh|ch|th).*/, '$1#').replace(/^([a-z]).*#?$/, (m, a) => m.endsWith('#') ? m : a);
+  const s = R.fresh(1);
+  U.forEach(u => { for (const age of ['a', 'b', 'c']) for (let st = 0; st < 3; st++) for (let k = 0; k < N / 15; k++) {
+    R.unitOf(s, u).s = st; u.w.forEach(w => { s.w[w.en] = { b: k % 6, d: 0, n: 1, x: 0 }; });
+    for (const q of R.session(s, u, age, 100).concat(R.probe(u, 8, age))) {
+      const w = 'אנגלית · ' + u.id + ' · ' + q.t; if (q.kind !== 'choice') { total++; continue; }
+      check(w, { text: (q.ask || '') + ' ' + (q.line || q.say || ''), opts: q.opts, ans: q.opts[q.a] });
+      if (q.big === 'ear' && q.optKind === 'en' && q.opts.filter(o => hw(o) === hw(q.opts[q.a])).length > 1) fail(w, 'שתי מילים שנשמעות אותו דבר', q.opts.join(' | '));
+      if (q.t === 'fs' && q.names.filter(n => s1(n.en) === s1(q.say)).length !== 1) fail(w, 'צליל ראשון: לא בדיוק תשובה אחת', q.say + ' ← ' + q.names.map(n => n.en).join(' | '));
+    }
+  } });
+}
+
+/* ---------- חידות (הפתרון עצמו נבדק ב-puzzles/test) ---------- */
+{ const P = require('../puzzles/logic.js'); require('../puzzles/text.js');
+  for (const g of [1, 2, 3, 4, 5, 6]) for (const [id] of P.TOPICS[g]) for (let L = 0; L < 3; L++) for (let i = 0; i < N / 3; i++) { const p = P.make(g, id, L, i); check('חידות ' + g + ' · ' + id, { text: p.q, opts: p.type === 'pick' ? p.opts : null, ans: p.type === 'pick' ? p.ans : '', steps: p.steps, hint: (p.hints || []).join(' ') }); } }
 
 for (const [k, v] of bad) console.log(`❌ ${k} (${v.n}): ${v.ex}`);
 console.log(`${total} שאלות נבדקו · ${bad.size} סוגי כשל`);

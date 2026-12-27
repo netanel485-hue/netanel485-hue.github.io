@@ -603,6 +603,14 @@ function show(id) {
   ['screen-home','screen-learn','screen-quiz','screen-end','screen-parent'].forEach(function (s) { el(s).classList.toggle('hidden', s !== id); });
   window.scrollTo(0, 0);
 }
+/* אותיות והברות שנשמעות אותו דבר (רָ=רַ, רְ=רֶ, ט=ת, א=ע…): בשאלת הקשבה אף פעם לא מציגים שתיים כאלה יחד, אחרת תשובה נכונה מסומנת כטעות */
+var SAME_L = ['אעה', 'חכ', 'טת', 'קכ', 'סש', 'וב', 'סצ'], SAME_V = ['\u05B7\u05B8', '\u05B0\u05B5\u05B6'];
+function sameLetter(a, b) { return a === b || SAME_L.some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; }); }
+function sameSyl(a, b) {
+  if (a === b) return true;
+  var m = function (s) { return (s.match(/[\u05B0-\u05BB]/) || [''])[0]; }, x = m(a), y = m(b);
+  return sameLetter(baseOf(a.charAt(0)), baseOf(b.charAt(0))) && (x === y || SAME_V.some(function (g) { return x && y && g.indexOf(x) >= 0 && g.indexOf(y) >= 0; }));
+}
 function syllable(l, v) {
   var b = DATA.DAG[l] || l;
   if (l === 'ש') b = 'שׁ';
@@ -1140,7 +1148,8 @@ function genQuestions(pageIdx, review) {
     return pick;
   }
   function letterOpts(correct, n) {
-    var pool = letters.filter(function (l) { return l !== correct; });
+    var pool = letters.filter(function (l) { return !sameLetter(l, correct); });
+    if (pool.length < 2) pool = Object.keys(DATA.NAMES).filter(function (l) { return !sameLetter(l, correct); });
     return shuffle([correct].concat(pickN(pool, n - 1)));
   }
   function qSnd() {
@@ -1148,7 +1157,7 @@ function genQuestions(pageIdx, review) {
     var v = vowels[Math.floor(Math.random() * vowels.length)];
     var opts;
     if (letters.length >= 3) opts = letterOpts(L, Math.min(4, letters.length));
-    else { var all = Object.keys(DATA.NAMES).filter(function (x) { return x !== L; }); opts = shuffle([L].concat(pickN(all, 3))); }
+    else { var all = Object.keys(DATA.NAMES).filter(function (x) { return !sameLetter(x, L); }); opts = shuffle([L].concat(pickN(all, 3))); }
     return {type: 'snd', inst: 'inst|snd', audio: syllable(L, v), promptHtml: '<span class="spk" aria-hidden="true">🔊</span>', options: opts, correct: L, itemKey: 'L:' + L};
   }
   function qSyl() {
@@ -1161,7 +1170,7 @@ function genQuestions(pageIdx, review) {
     sylVowels.forEach(function (vv) { if (vv !== v) cands.push(syllable(L, vv)); });
     letters.forEach(function (LL) { if (LL !== L) cands.push(syllable(LL, v)); });
     var opts = [tgt], seen = {}; seen[tgt] = 1;
-    shuffle(cands).forEach(function (c) { if (opts.length < 4 && !seen[c]) { seen[c] = 1; opts.push(c); } });
+    shuffle(cands).forEach(function (c) { if (opts.length < 4 && !seen[c] && !sameSyl(c, tgt)) { seen[c] = 1; opts.push(c); } });
     if (opts.length < 2) return null;
     return {type: 'syl', inst: 'inst|syl', audio: tgt, promptHtml: '<span class="spk" aria-hidden="true">🔊</span>', options: shuffle(opts), correct: tgt, optClass: 'small', itemKey: 'Y:' + tgt};
   }
@@ -1173,6 +1182,7 @@ function genQuestions(pageIdx, review) {
   function qHearWord() {
     var w = target(words); if (!w) return null;
     var pool = words.filter(function (x) { return x.p !== w.p; });
+    if (!pool.length) return null;
     var opts = shuffle([w].concat(pickN(pool, 2)));
     return {type: 'hearword', inst: 'inst|hearword', audio: w.p, promptHtml: '<span class="spk" aria-hidden="true">🔊</span>', options: opts.map(function (x) { return x.n; }), correct: w.n, itemKey: 'W:' + w.p};
   }
@@ -1562,9 +1572,9 @@ try{(function(){
       var rnd=function(a){return a[Math.floor(Math.random()*a.length)]};
       var sylQ=function(){var L=rnd(focus),tgt=syllable(L,v),seen={},opts=[tgt];seen[tgt]=1;
         var c=[syllable(L,'a'),syllable(L,'shva')].concat(focus.filter(function(x){return x!==L}).map(function(x){return syllable(x,v)}),shuffle(known).slice(0,4).map(function(x){return syllable(x,v)}));
-        shuffle(c).forEach(function(x){if(opts.length<4&&!seen[x]){seen[x]=1;opts.push(x)}});
+        shuffle(c).forEach(function(x){if(opts.length<4&&!seen[x]&&!sameSyl(x,tgt)){seen[x]=1;opts.push(x)}});
         return {type:'syl',inst:'inst|syl',audio:tgt,promptHtml:'<span class="spk" aria-hidden="true">🔊</span>',options:shuffle(opts),correct:tgt,optClass:'small',itemKey:'Y:'+tgt}};
-      var sndQ=function(){var L=rnd(focus),pool=known.filter(function(x){return x!==L});
+      var sndQ=function(){var L=rnd(focus),pool=known.filter(function(x){return !sameLetter(x,L)});
         return {type:'snd',inst:'inst|snd',audio:syllable(L,v),promptHtml:'<span class="spk" aria-hidden="true">🔊</span>',options:shuffle([L].concat(shuffle(pool).slice(0,3))),correct:L,itemKey:'L:'+L}};
       var focused=[sylQ(),sylQ(),sylQ(),sndQ(),sndQ()];
       return shuffle(focused.concat(qs.slice(0,3)));
@@ -1585,7 +1595,7 @@ try{(function(){
   var gut=function(x){return typeof x==='string'&&x.length===2&&'אהע'.indexOf(x[0])>=0&&x[1]===SH;};
   var g=genQuestions;
   genQuestions=function(){var qs=g.apply(this,arguments),pi=arguments[0];
-    try{(qs||[]).forEach(function(q){if(q&&q.type==='syl'&&q.options){var t=twin(q.correct);if(t)q.options=q.options.filter(function(o){return o!==t;});q.options=q.options.filter(function(o){return o===q.correct||!gut(o);});if(q.options.length<3&&t){var vv=q.correct.slice(-1)===SH?'shva':'e',seen={};q.options.forEach(function(o){seen[o]=1;});shuffle(cumLetters(pi)).forEach(function(LL){var x=syllable(LL,vv);if(q.options.length<4&&!seen[x]&&!gut(x)&&x!==t){seen[x]=1;q.options.push(x);}});q.options=shuffle(q.options);}}});}catch(e){}
+    try{(qs||[]).forEach(function(q){if(q&&q.type==='syl'&&q.options){var t=twin(q.correct);if(t)q.options=q.options.filter(function(o){return o!==t;});q.options=q.options.filter(function(o){return o===q.correct||!gut(o);});if(q.options.length<3&&t){var vv=q.correct.slice(-1)===SH?'shva':'e',seen={};q.options.forEach(function(o){seen[o]=1;});shuffle(cumLetters(pi)).forEach(function(LL){var x=syllable(LL,vv);if(q.options.length<4&&!seen[x]&&!gut(x)&&!sameSyl(x,q.correct)){seen[x]=1;q.options.push(x);}});q.options=shuffle(q.options);}}});}catch(e){}
     return qs;};
   var ol=openLearn;
   openLearn=function(idx){ol.apply(this,arguments);
