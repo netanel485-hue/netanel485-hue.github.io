@@ -144,13 +144,13 @@
   }
 
   /* ---------- מסך ---------- */
-  var CSS = '.hx{margin-top:10px;display:flex;flex-direction:column;gap:10px;text-align:start}.hx-s{border-radius:14px;padding:12px 14px;background:#FFF7E6;border:2px solid #E8B24A;color:#4A3200;font-size:17px;line-height:1.55}.hx-s b{font-weight:800}.hx-s ol{margin:6px 0 0;padding-inline-start:22px}.hx-s small{display:block;font-weight:800;font-size:14px;color:#7A5200}.hx button.hx-b{min-height:50px;border-radius:14px;border:2px solid #C98A12;background:#fff;color:#5C3D00;font:inherit;font-weight:800;font-size:17px;padding:8px 14px;cursor:pointer;width:100%;margin:0}.hx-en{display:block;font-size:.88em;font-weight:600}.hx button.hx-b:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}';
+  var CSS = '.hx>*{scroll-margin:70px 0 96px}.hx{margin-top:10px;display:flex;flex-direction:column;gap:10px;text-align:start}.hx-s{border-radius:14px;padding:12px 14px;background:#FFF7E6;border:2px solid #E8B24A;color:#4A3200;font-size:17px;line-height:1.55}.hx-s b{font-weight:800}.hx-s ol{margin:6px 0 0;padding-inline-start:22px}.hx-s small{display:block;font-weight:800;font-size:14px;color:#7A5200}.hx button.hx-b{min-height:50px;border-radius:14px;border:2px solid #C98A12;background:#fff;color:#5C3D00;font:inherit;font-weight:800;font-size:17px;padding:8px 14px;cursor:pointer;width:100%;margin:0}.hx-en{display:block;font-size:.88em;font-weight:600}.hx button.hx-b:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}';
   function plan(o) {
     var M = o.lang || (G.LH && G.LH.mode) || 'he', L = [], f = o.found || find(o.text, o.pick, o.ans) || fact(o.text, o.pick, o.ans), g = f ? null : guide(o.text, o.read), h = o.hint, e = null;
     function W(he, en) { return M === 'bi' ? he + ' <span class="hx-en" lang="en" dir="ltr">' + en + '</span>' : M === 'en' ? en : he; }
     var q = W('🔍 מה הטעות שלי?', '🔍 What is my mistake?');
     if (f || g) L.push([q, W.apply(null, (f || g).t), (f || g).k]);
-    else { L.push([q, W('לא בטוח מה קרה כאן, אז לא ננחש. בודקים צעד ראשון:', 'Not sure what happened here, so let\'s not guess. First step:') + ' ' + (h || W('קראו שוב את השאלה לאט. איזו מילה בה הכי חשובה?', 'Read the question again slowly. Which word matters most?')), 'none']); h = null; }
+    else { L.push([q, W('קשה לדעת מה קרה כאן. בואו נבדוק מההתחלה:', 'It is hard to tell what happened here. Let\'s check from the start:') + ' ' + (h || (num(o.ans) || o.example ? W('מה בדיוק שואלים, ומה כבר יודעים?', 'What exactly is the question, and what do we already know?') : W('ענו במילים שלכם, בלי להסתכל על התשובות. איזו תשובה הכי קרובה למה שאמרתם?', 'Answer in your own words without looking at the answers. Which answer is closest to what you said?'))), 'none']); h = null; }
     if (h || o.art) L.push([W('💡 עוד רמז', '💡 Another hint'), (h || '') + (o.art || ''), 'hint']);
     if (o.example) try { e = o.example(); } catch (x) { }
     if (e) L.push([W('📘 דוגמה דומה', '📘 A similar example'), '<small>' + W('דוגמה דומה, לא השאלה שלכם', 'A similar example, not your question') + '</small>' + e.q + '<ol>' + e.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>', 'example']);
@@ -159,7 +159,7 @@
   }
   function mount(host, o) {
     if (!document.getElementById('hx-css')) { var c = document.createElement('style'); c.id = 'hx-css'; c.textContent = CSS; document.head.appendChild(c); }
-    var L = plan(o), k = 0, box = document.createElement('div'), b = document.createElement('button'); box.className = 'hx'; b.type = 'button'; b.className = 'hx-b'; b.innerHTML = L[0][0]; box.appendChild(b); host.appendChild(box);
+    var L = plan(o), k = 0, box = document.createElement('div'), b = document.createElement('button'); box.className = 'hx'; b.type = 'button'; b.className = 'hx-b'; b.innerHTML = L[0][0]; box.appendChild(b); host.appendChild(box); b.scrollIntoView({ block: 'nearest' });
     b.onclick = function () {
       var h = L[k][1], s; if (typeof h === 'function') h = h();
       k++; if (h) { s = document.createElement('div'); s.className = 'hx-s'; s.setAttribute('role', 'status'); s.innerHTML = h; box.insertBefore(s, b); if (o.say) o.say(plain(h)); }

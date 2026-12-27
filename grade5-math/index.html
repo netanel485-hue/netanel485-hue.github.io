@@ -229,7 +229,7 @@ body:has(#app[data-sid]:not([data-sid=""])) :is(#hmAll,#hmWorld){display:none}
 <script src="course.js?v=8cfc8b17"></script>
 <script>/* השיעור נטען רק כשלוחצים "לומדים" */(COURSE.stations.find(function(s){return s.id==='d3'})||{}).lesson={sub:TR.tr('מנסים, מגלים ומסבירים','Try, discover and explain'),src:['lesson-dec.css?v=d6ff1459','lesson-dec.js?v=28e057be']};</script>
 <link rel="stylesheet" href="cases.css?v=30e207c3"><script src="mysteries.js?v=1f1587b9"></script><script src="cases.js?v=2015cc44"></script>
-<script id="play-js" src="../shared/play.js?v=9dc87c71" defer data-sound="off"></script>
+<script id="play-js" src="../shared/play.js?v=1b963b76" defer data-sound="off"></script>
 <script>(function(){var A=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 5), 5), root: document.getElementById("app"), storeKey: "path5V1" }),B=window.CASES&&CASES.attach(A),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
 /* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
 <script id="lang-init" src="lang-init.js?v=42ac39bb"></script>

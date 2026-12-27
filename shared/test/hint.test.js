@@ -31,6 +31,6 @@ test('כתיבה באנגלית: איפה המילה שונה, בלי לומר �
 });
 test('השלבים: בלי זיהוי אומרים זאת, ובמקום דוגמה מורידים תשובה', () => {
   const L = H.plan({ text: 'מה פירוש המילה?', pick: 'א', ans: 'ב', lang: 'he', out: () => true });
-  A.match(L[0][1], /לא ננחש/); A.equal(L[1][2], 'out'); A.equal(L.length, 2);
+  A.match(L[0][1], /קשה לדעת/); A.equal(L[1][2], 'out'); A.equal(L.length, 2);
   A.equal(H.plan({ text: '47 + 38 = ?', pick: '75', ans: '85', hint: 'רמז', example: () => ({ q: '1', steps: ['2'] }) }).map(x => x[2]).join(), 'carry,hint,example');
 });

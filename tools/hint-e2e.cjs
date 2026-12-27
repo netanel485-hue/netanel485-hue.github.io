@@ -1,6 +1,6 @@
 /* דפדפן: "מה הטעות שלי?" בכל התרגולים. שום דבר לא נטען ושום רמז לא מוצג לפני טעות, השלבים נפתחים רק בלחיצה, אפשר לתקן, והמסך לא גולש.
-   python3 -m http.server 8123 ואז node tools/hint-e2e.cjs [תיקייה לצילומים] */
-const { chromium } = require('playwright'), U = 'http://localhost:8123/', out = process.argv[2];
+   python3 -m http.server 8123 ואז node tools/hint-e2e.cjs [תיקייה לצילומים] [מה לבדוק: 4 או g2] */
+const { chromium } = require('playwright'), U = 'http://localhost:8123/', out = process.argv[2], only = process.argv[3];
 (async () => {
   const b = await chromium.launch(); let bad = 0; const fail = m => { bad++; console.log('❌', m); };
   const open = async (u, name, lang) => {
@@ -12,9 +12,9 @@ const { chromium } = require('playwright'), U = 'http://localhost:8123/', out = 
   };
   /* אחרי טעות: הכפתור מופיע, פותחים את כל השלבים */
   const stages = async (p, name) => {
-    await p.waitForSelector('.hx-b'); if (await p.locator('.hx-s').count()) fail(name + ': הרמז קפץ לבד');
-    const seen = []; for (let k = 0; k < 5 && await p.locator('.hx-b').count(); k++) { seen.push((await p.locator('.hx-b').innerText()).trim()); await p.click('.hx-b'); if (out && !k) { await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}.png` }); } }
-    const r = await p.evaluate(() => ({ w: document.documentElement.scrollWidth, t: [...document.querySelectorAll('.hx-s')].map(e => e.innerText) }));
+    await p.waitForSelector('.hx-b:visible'); if (await p.locator('.hx-s:visible').count()) fail(name + ': הרמז קפץ לבד');
+    const seen = []; for (let k = 0; k < 5 && await p.locator('.hx-b:visible').count(); k++) { seen.push((await p.locator('.hx-b:visible').innerText()).trim()); await p.click('.hx-b:visible'); if (out && !k) { await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}.png` }); } }
+    const r = await p.evaluate(() => ({ w: document.documentElement.scrollWidth, t: [...document.querySelectorAll('.hx-s')].filter(e => e.offsetParent).map(e => e.innerText) }));
     if (r.w > 375) fail(name + ': רוחב ' + r.w); if (/undefined|NaN|\[object/.test(r.t.join())) fail(name + ': טקסט שבור ' + r.t); if (p.hints !== 1) fail(name + ': hint.js נטען ' + p.hints); if (!r.t.length) fail(name + ': אין רמז');
     console.log('✓', name, '·', seen.join(' > '), '·', r.t[0].replace(/\s+/g, ' ').slice(0, 90));
   };
@@ -35,22 +35,23 @@ const { chromium } = require('playwright'), U = 'http://localhost:8123/', out = 
     for (const id of ids) { const r = await path(dir, id, name + '-' + id, lang); d += r.done; l += r.like; if (d >= 3 && l) break; } if (!d) fail(name + ': לא נמצאה שאלה לבדיקה'); if (!l) fail(name + ': לא הופיעה שאלה דומה');
   };
   const hub = async g => {
-    const n = 'מרכז-' + g, p = await open(`grade${g}-learning/`, n); await p.fill('input[placeholder*="השם"]', 'בדיקה'); await p.click('text=מתחילים'); await p.waitForTimeout(500);
-    const id = await p.evaluate(() => DATA_NAVI.topics[0].id); await p.evaluate(id => { hubGoTopic(id); hubStart('train'); }, id); before(p, n);
-    const pick = right => p.evaluate(r => { const q = hubS.qs[hubS.idx], o = [...hEl('hubOpts').children]; o[r ? q.a : o.findIndex((x, i) => i !== q.a && !x.disabled)].click(); hubCheck(); return { a: hubS.answers.length, c: hubS.correct, ck: hubS.checked, s: hubS.streak }; }, right);
-    let r = await pick(false); if (r.ck || r.a) fail(n + ': הטעות הראשונה סגרה את השאלה'); await stages(p, n + '-נביא'); r = await pick(true); if (!r.ck || r.c || r.s) fail(n + ': תיקון נספר כהצלחה ראשונה ' + JSON.stringify(r)); if (!/תיקנתם לבד/.test(await p.innerText('#hubQFb'))) fail(n + ': אין "תיקנתם לבד"');
+    const n = 'מרכז-' + g, p = await open(`grade${g}-learning/`, n); await p.fill('input[placeholder*="השם"]', 'בדיקה'); await p.click('text=מתחילים'); await p.waitForFunction(() => typeof hubStart === 'function' && typeof hubMathStartTopic === 'function' && typeof BOOKLETS !== 'undefined' && window.hubDataReady);
+    await p.evaluate(() => { const id = DATA_NAVI.topics[1].id; LEARN_GO(id); }); await p.waitForTimeout(900); if (await p.locator('#hubPickBox').isVisible()) await p.locator('#hubPickBox button:has-text("שאלות")').click(); else if (!await p.isVisible('#hubOpts .opt')) await p.evaluate(() => hubStart('train')); await p.waitForSelector('#hubOpts .opt'); before(p, n);
+    /* המצב נקרא מהמסך: מה נכון לפי נתוני השאלות, וכמה נספרו */
+    const pick = right => p.evaluate(r => { const t = document.getElementById('hubQText').textContent, os = [...document.querySelectorAll('#hubOpts .opt')], q = DATA_NAVI.topics.flatMap(t => t.questions).find(q => q.q === t && q.opts.every((o, i) => os[i] && os[i].textContent === o)); os[r ? q.a : os.findIndex((x, i) => i !== q.a && !x.disabled)].click(); hubCheck(); return { ck: !document.getElementById('hubNextBtn').classList.contains('h-hidden'), s: document.getElementById('hubScore').textContent.match(/\d+/g).join('/') }; }, right);
+    let r = await pick(false); if (r.ck || r.s !== '0/0') fail(n + ': הטעות הראשונה סגרה את השאלה'); await stages(p, n + '-נביא'); r = await pick(true); if (!r.ck || r.s !== '0/1') fail(n + ': תיקון נספר כהצלחה ראשונה ' + JSON.stringify(r)); if (!/תיקנתם לבד/.test(await p.innerText('#hubQFb'))) fail(n + ': אין "תיקנתם לבד"');
     if (out) await p.screenshot({ path: `${out}/${n}-fixed.png` });
     await p.evaluate(() => hubNext()); if (!/🔁/.test(await p.innerText('#hubQType'))) console.log('  (אין שאלה נוספת מאותו סוג ברמה הזאת)');
-    r = await pick(true); if (r.c !== 1) fail(n + ': תשובה נכונה לא נספרה'); await p.evaluate(() => hubNext()); await pick(false); r = await pick(false); if (!r.ck) fail(n + ': טעות שנייה לא סוגרת');
-    await p.evaluate(() => { hubS.mode = 'test'; hubNext(); }); r = await pick(false); if (!r.ck) fail(n + ': במבחן יש ניסיון שני');
-    const m = await p.evaluate(() => { const id = Object.values(BOOKLETS).flatMap(b => b.topics.map(t => t.id))[0]; hubMathStartTopic(id); return id; }); await p.waitForTimeout(200);
+    r = await pick(true); if (r.s !== '1/2') fail(n + ': תשובה נכונה לא נספרה'); await p.evaluate(() => hubNext()); await pick(false); r = await pick(false); if (!r.ck) fail(n + ': טעות שנייה לא סוגרת');
+    await p.evaluate(() => hubStart('test')); await p.waitForTimeout(400); r = await pick(false); if (!r.ck) fail(n + ': במבחן יש ניסיון שני');
+    const m = await p.evaluate(() => { const id = Object.values(BOOKLETS).flatMap(b => b.topics.map(t => t.id))[0]; LEARN_HOME(); hubOpenMath(); hubMathStartTopic(id); showTrain(); ['tMain', 'dPane', 'diagPane'].forEach((x, i) => { const e = document.getElementById(x); if (e) e.style.display = i ? 'none' : 'block'; }); return id; }); await p.waitForTimeout(400);
     for (let k = 0; k < 2; k++) {
       const st = await p.evaluate(() => { S.level = 1; nextTrainQ(); const v = b => b.dataset.v !== undefined ? b.dataset.v : b.textContent, o = [...document.querySelectorAll('#tQ .opt')]; const s0 = S.stars; o.find(b => v(b) !== tCurrent.answer).click(); return { l: tLocked, s0 }; });
+      if (k && !/🔁/.test(await p.innerText('#tQ .qnum'))) fail(n + ' חשבון: אין שאלה דומה');
       if (st.l) fail(n + ' חשבון: הטעות הראשונה סגרה'); if (!k) await stages(p, n + '-חשבון-' + m);
       const s1 = await p.evaluate(() => { const v = b => b.dataset.v !== undefined ? b.dataset.v : b.textContent; [...document.querySelectorAll('#tQ .opt')].find(b => v(b) === tCurrent.answer).click(); return { l: tLocked, s: S.stars, t: document.getElementById('tExp').innerText }; });
       if (!s1.l || s1.s !== st.s0 || !/תיקנתם לבד/.test(s1.t)) fail(n + ' חשבון: תיקון ' + JSON.stringify(s1));
     }
-    await p.evaluate(() => nextTrainQ()); if (!/🔁/.test(await p.innerText('#tQ .qnum'))) fail(n + ' חשבון: אין שאלה דומה');
     await p.context().close();
   };
   const g2 = async () => {
@@ -76,7 +77,7 @@ const { chromium } = require('playwright'), U = 'http://localhost:8123/', out = 
   };
   /* בלי רשת לקובץ הרמזים: הרמז הרגיל מופיע */
   const off = async () => { const p = await open('grade3-math/', 'בלי-קובץ'); await p.route(/shared\/hint\.js/, r => r.abort()); await p.evaluate(() => { const h = document.createElement('div'); h.id = 'hxo'; document.body.prepend(h); Play.help(h, { hint: 'רמז רגיל' }); }); await p.waitForTimeout(300); if (!/רמז רגיל/.test(await p.innerText('#hxo'))) fail('בלי הקובץ אין רמז'); else console.log('✓ בלי הקובץ: הרמז הרגיל'); await p.context().close(); };
-  const J = [() => paths('grade3-math', 3, 'מפה-ג'), () => paths('grade4-path', 4, 'מפה-ד'), () => paths('grade5-math', 5, 'מפה-ה'), () => paths('grade6-path', 6, 'מפה-ו'), () => paths('grade5-math', 5, 'map-5-en', [['g5lang', 'en']]), () => paths('grade5-math', 5, 'map-5-bi', [['g5lang', 'bi']]), () => hub(4), () => hub(6), g2, eng, off];
+  const J = only ? [only === 'g2' ? g2 : () => hub(+only)] : [() => paths('grade3-math', 3, 'מפה-ג'), () => paths('grade4-path', 4, 'מפה-ד'), () => paths('grade5-math', 5, 'מפה-ה'), () => paths('grade6-path', 6, 'מפה-ו'), () => paths('grade5-math', 5, 'map-5-en', [['g5lang', 'en']]), () => paths('grade5-math', 5, 'map-5-bi', [['g5lang', 'bi']]), () => hub(4), () => hub(6), g2, eng, off];
   for (let i = 0; i < J.length; i += 4) await Promise.all(J.slice(i, i + 4).map(f => f().catch(e => fail(e.message.split('\n').slice(0, 3).join(' ')))));
   await b.close(); console.log(bad ? bad + ' כשלים' : 'הכול עבר'); process.exit(bad ? 1 : 0);
 })();
