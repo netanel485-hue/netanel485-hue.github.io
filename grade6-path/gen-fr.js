@@ -89,10 +89,10 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } retu
 function fmtN(x){ return x.toLocaleString("en-US"); }
 const YESNO = [tr("נכון",`True`),tr("לא נכון",`False`)];
 const TOPT = { t:tr("נכון",`True`), f:tr("לא נכון",`False`) };
+/* 27/12/2026: פעם הושלמו תשובות חסרות בהעתק של הנכונה עם גרשיים, והילד נענש על תשובה נכונה. עכשיו: פחות אפשרויות, אף פעם לא העתק */
 function makeOpts(correct, wrongs){
   const seen = new Set([correct]); const ws=[];
-  for(const w of wrongs){ if(w!==correct && !seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
-  while(ws.length<3){ const pad = correct+"׳".repeat(ws.length+1); if(!seen.has(pad)){ seen.add(pad); ws.push(pad); } }
+  for(const w of wrongs){ if(!seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
   return shuffle([correct, ...ws]);
 }
 function numOpts(ans, offs){
@@ -389,7 +389,7 @@ function genF1(L){
   if(kind===3){
     const [a,b]=pick([[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[5,6],[3,8],[4,7],[5,9]]); const k=rnd(2,6);
     const corr=fr(a*k,b*k);
-    return Q(tr(`איזה מהשברים הבאים שווה ל־${fr(a,b)}?`,`Which of these fractions is equal to ${fr(a,b)}?`),"",makeOpts(corr,[fr(a*k+1,b*k),fr(a*k,b*k+1),fr(a+k,b+k)]),corr,
+    return Q(tr(`איזה מהשברים הבאים שווה ל־${fr(a,b)}?`,`Which of these fractions is equal to ${fr(a,b)}?`),"",makeOpts(corr,[fr(a*k+1,b*k),fr(a*k,b*k+1),fr(a+k,b+k),fr(a*k,b*k+2)]),corr,
       tr(`כופלים את המונה ואת המכנה באותו מספר (${k}): ${a}×${k} = ${a*k}, ${b}×${k} = ${b*k}. לכן ${a}/${b} = ${a*k}/${b*k}. חיבור מספר לשניהם (כמו ${a+k}/${b+k}) משנה את הערך!`,`Multiply the numerator and the denominator by the same number (${k}): ${a}×${k} = ${a*k}, ${b}×${k} = ${b*k}. So ${a}/${b} = ${a*k}/${b*k}. Adding a number to both (like ${a+k}/${b+k}) changes the value!`),
       {val:a+"/"+b},tr("שבר שווה מקבלים רק בכפל או בחילוק — לא בחיבור!",`You get an equal fraction only by multiplying or dividing, not by adding!`),
       [tr(`צריך לכפול (או לחלק) את המונה והמכנה באותו מספר`,`Multiply (or divide) the numerator and the denominator by the same number`),tr(`${a} × ${k} = ${a*k} ו־${b} × ${k} = ${b*k}`,`${a} × ${k} = ${a*k} and ${b} × ${k} = ${b*k}`),tr(`התשובה: ${a*k}/${b*k}`,`The answer: ${a*k}/${b*k}`)]);
@@ -443,7 +443,7 @@ function genF2(L){
   if(kind===4){
     let n=rnd(1,d-1); const w=rnd(1,14); while(d>2 && gcd(n,d)>1) n=rnd(1,d-1); if(d===2) n=1;
     const corr=mixedHTML(w,n,d), tot=w*d+n;
-    return Q(tr(`איזה מספר שווה ל־${fr(tot,d)}?`,`Which number is equal to ${fr(tot,d)}?`),"",makeOpts(corr,[mixedHTML(w+1,n,d),mixedHTML(w,d>n+1?n+1:n-1||1,d),mixedHTML(n>1?n:w+2,w,Math.max(w+1,d))]),corr,
+    return Q(tr(`איזה מספר שווה ל־${fr(tot,d)}?`,`Which number is equal to ${fr(tot,d)}?`),"",makeOpts(corr,[mixedHTML(w+1,n,d),mixedHTML(w,d>n+1?n+1:n-1||1,d),mixedHTML(n>1?n:w+2,w,Math.max(w+1,d)),mixedHTML(w+2,n,d)]),corr,
       tr(`${tot} ÷ ${d} = ${w} ושארית ${n}, לכן ${tot}/${d} = ${w} ${n}/${d}.`,`${tot} ÷ ${d} = ${w} remainder ${n}, so ${tot}/${d} = ${w} ${n}/${d}.`),{val:rt(R(tot,d))},tr("מחלקים את המונה במכנה: המנה היא השלמים והשארית היא המונה.",`Divide the numerator by the denominator: the quotient is the whole number and the remainder is the numerator.`),
       [tr(`${tot} ÷ ${d} = ${w} ושארית ${n}`,`${tot} ÷ ${d} = ${w} remainder ${n}`),tr(`השלמים: ${w}, והשבר: ${n}/${d}`,`The whole number: ${w}, and the fraction: ${n}/${d}`),tr(`התשובה: ${w} ${n}/${d}`,`The answer: ${w} ${n}/${d}`)]);
   }
@@ -755,7 +755,7 @@ const WP1=[
      steps:[tr(`כמה השתמשו בסך הכול: ${rt(f.A)} + ${rt(f.B)} = ${rt(f.s)}`,`How much was used altogether: ${rt(f.A)} + ${rt(f.B)} = ${rt(f.s)}`),tr(`הקופסה כולה היא 1 = ${f.s.d}/${f.s.d}`,`The whole box is 1 = ${f.s.d}/${f.s.d}`),tr(`נשאר: 1 − ${rt(f.s)} = ${rt(r)}`,`What was left: 1 − ${rt(f.s)} = ${rt(r)}`)]}); },
  function(L){ const [d1,d2]=dpair(L); let A,B,a,b,t=0; do{ a=rnd(2,d1-1+ (d1===2?1:0)); b=rnd(1,d2-1); A=R(a,d1); B=R(b,d2); t++; }while(t<200 && !(rcmp(A,B)>0 && a<d1));
    if(!(rcmp(A,B)>0)) return WP1[0](L); const r=rsub(A,B);
-   return FQ({L, r, wrongStr:[fr(Math.max(1,a-b),Math.abs(d1-d2)||d1)], text:tr(`${a===d1?'מיכל הדלק של מכונית היה מלא לפני הנסיעה.':`במיכל הדלק של מכונית היו ${fr(a,d1)} מהמיכל לפני הנסיעה.`} בסוף הנסיעה נשארו ${fr(b,d2)} מהמיכל. איזה חלק מהמיכל נצרך בנסיעה?`,`${a===d1?`A car's fuel tank was full before the trip.`:`A car's fuel tank was ${fr(a,d1)} full before the trip.`} At the end of the trip ${fr(b,d2)} of the tank was left. What part of the tank was used on the trip?`),
+   return FQ({L, r, wrongStr:d1===d2? [] : [fr(Math.max(1,a-b),Math.abs(d1-d2))], text:tr(`${a===d1?'מיכל הדלק של מכונית היה מלא לפני הנסיעה.':`במיכל הדלק של מכונית היו ${fr(a,d1)} מהמיכל לפני הנסיעה.`} בסוף הנסיעה נשארו ${fr(b,d2)} מהמיכל. איזה חלק מהמיכל נצרך בנסיעה?`,`${a===d1?`A car's fuel tank was full before the trip.`:`A car's fuel tank was ${fr(a,d1)} full before the trip.`} At the end of the trip ${fr(b,d2)} of the tank was left. What part of the tank was used on the trip?`),
      why:tr(`הדלק שנצרך = מה שהיה − מה שנשאר: ${a}/${d1} − ${b}/${d2}. `+addSteps({n:a,d:d1},{n:b,d:d2},true).join(". ")+".",`Fuel used = what there was − what was left: ${a}/${d1} − ${b}/${d2}. ${addSteps({n:a,d:d1},{n:b,d:d2},true).map(eO).join(". ")}.`), hint:tr("כמה נצרך = מה שהיה פחות מה שנשאר.",`How much was used = what there was minus what was left.`),
      steps:[tr(`כותבים תרגיל: ${a}/${d1} − ${b}/${d2}`,`Write the calculation: ${a}/${d1} − ${b}/${d2}`)].concat(addSteps({n:a,d:d1},{n:b,d:d2},true))}); },
  function(L){ const [a,b]=mixPair(L,false); const r=radd(mixR(a.w,a.n,a.d),mixR(b.w,b.n,b.d));
