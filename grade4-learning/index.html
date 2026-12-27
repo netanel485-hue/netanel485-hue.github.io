@@ -765,6 +765,11 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 .h-prep>p{margin:4px 0;font-size:16px}
 .h-preph{font-size:20px;font-weight:800}
 .h-ans{margin:4px 0}
+#hubPrepBox{scroll-margin-top:70px}
+#hubPrepHome{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 14px;min-height:76px;padding:12px 16px;border-radius:20px;text-align:right;background:#FFF3D6;color:var(--ink);border:3px solid #F59E0B;box-shadow:0 5px 0 #F59E0B}
+#hubPrepHome.h-hidden{display:none}
+#hubPrepHome b{display:block;font-size:20px;line-height:1.35}#hubPrepHome small{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
+#hubPrepHome .hx-em{font-size:34px}#hubPrepHome .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;font-style:normal;color:#B85A0A}
 .h-prep .btn-primary{margin-top:10px}
 .h-sum .h-ans summary{padding:8px 0;font-size:15px;font-weight:600;color:var(--accent-deep)}
 #hubTopicSum{scroll-margin-top:70px}
@@ -790,6 +795,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <h1>מרכז הלמידה — כיתה ד׳</h1>
     <p>כל המקצועות, לפי ספרי הלימוד של בית הספר · אימונים, מבחנים והכנה כוללת</p>
   </div>
+  <button id="hubPrepHome" class="h-hidden" onclick="hubOpenPrep()"></button>
   <div id="hubHomeTop"></div>
 <a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🏙️</span><span><b>בונים עיר</b><small>משחק החשבון: כל נושא מוסיף לעיר שכונה או מגרש</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div id="hubGrid" class="h-grid"></div>
@@ -1868,6 +1874,7 @@ function hubMathStartTopic(id){
   hubOpenMath();selectTopic(id);
 }
 function hubRenderHome(){
+  setTimeout(hubPrepHome,0); // אחרי שהמסך הוצג
   const cont=hEl('hubHomeTop');let th='';
   var ms=hEl('hubMascot');if(ms&&!ms.innerHTML)ms.innerHTML=HUB_MASCOT;
   var fp=document.querySelector('#hubHome .h-foot-parent');if(fp)fp.classList.toggle('h-hidden',!!window.hubGuest);
@@ -2009,6 +2016,18 @@ function hubPrepHtml(t){
     +sec('5.','✏️ שאלות לכתיבה, עם תשובות',m.open.map((x,i)=>'<section><h3>'+(i+1)+'. '+hEsc(x[0])+'</h3><details class="h-ans"><summary>קודם כותבים לבד, ואז בודקים כאן</summary><p>'+hEsc(x[1])+'</p></details></section>').join(''))
     +'<button class="btn-primary h-primary-full" onclick="hubExam(\''+t.id+'\')">6. 🎯 מבחן לדוגמה (20 שאלות)</button></div>';
 }
+// כפתור ההכנה למבחן בדף הבית, וקישור ישיר: grade4-learning/#prep
+function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s.books.flatMap(b=>b.topics).find(t=>t.prep);}
+function hubPrepHome(){
+  const t=hubPrepTopic(),b=hEl('hubPrepHome');b.classList.toggle('h-hidden',!t);if(!t)return;
+  b.innerHTML='<span class="hx-em" aria-hidden="true">📝</span><span><b>'+hEsc(t.prep.t)+'</b><small>נביא · לומדים, מתרגלים ומבחן לדוגמה</small></span><i class="hx-ar" aria-hidden="true">←</i>';
+  if(location.hash==='#prep'&&!hEl('hubHome').classList.contains('h-hidden')){history.replaceState(null,'',location.pathname+location.search);hubOpenPrep();}
+}
+function hubOpenPrep(){
+  if(!hubPrepTopic())return;
+  hubOpenSubject('navi');const x=hEl('hubPrepBox');x.querySelector('details').open=true;x.scrollIntoView();
+}
+window.addEventListener('hub-data-ready',hubPrepHome);
 function hubPrepSpeak(id,g,i){const f=hubFindTopic(id);const x=f&&f.topic.prep.steps[g].rows[i];if(x)hubSpeak(x[1]+'. '+x[2]);}
 function hubExam(id){hubGoTopic(id);hubStart('exam');}
 // קודם שאלות שעוד לא הופיעו מאז שהדף נפתח, כדי שסבב נוסף יביא שאלות חדשות
@@ -2687,7 +2706,7 @@ function hubTypeResume(){const D=hubT;if(!D)return;D._done=false;hEl('hubTypeEnd
 // expose
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
 window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
-window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubPrepSpeak=hubPrepSpeak;
+window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubPrepSpeak=hubPrepSpeak;
 window.hubSelect=hubSelect;window.hubCheck=hubCheck;window.hubNext=hubNext;
 window.hubAgain=hubAgain;window.hubAgainTrain=hubAgainTrain;window.hubMathAnswered=hubMathAnswered;window.hubMathTestDone=hubMathTestDone;window.hubStartFocus=hubStartFocus;
 window.hubPickTopic=hubPickTopic;window.hubContinue=hubContinue;window.hubStartDaily=hubStartDaily;window.hubToggleDaily=hubToggleDaily;window.hubToggleMore=hubToggleMore;
