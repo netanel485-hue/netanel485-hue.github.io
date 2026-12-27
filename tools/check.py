@@ -103,13 +103,15 @@ for dj in ('grade6-learning/data/data_mishna.json', 'grade6-learning/data/en/dat
            'grade4-learning/data/data_navi.json', 'grade4-learning/data/data_mishna.json',
            'grade4-learning/data/data_science.json', 'grade4-learning/data/data_halacha.json',
            'grade4-learning/data/data_tefilla.json', 'grade4-learning/data/data_torah.json',
-           'grade4-learning/data/data_hebrew_a.json', 'grade4-learning/data/data_hebrew_b.json'):
+           'grade4-learning/data/data_hebrew_a.json', 'grade4-learning/data/data_hebrew_b.json',
+           'grade4-learning/data/data_eng.json'):
     for tid, t in json.load(open(dj, encoding='utf-8')).items():
         qs = t.get('questions') if isinstance(t, dict) else None
         if not qs: continue
         lv = collections.defaultdict(collections.Counter)
         vis = lambda o: len(re.sub('[\u0591-\u05bd\u05bf-\u05c7]', '', o))  # אורך בעין, בלי ניקוד
-        long_ = sum(vis(q['opts'][q['a']]) > 1.25 * max(vis(o) for i, o in enumerate(q['opts']) if i != q['a']) for q in qs)
+        far = lambda c, w: c > 1.25 * w and c - w > 2  # have מול has: הפרש של אות או שתיים לא מסגיר
+        long_ = sum(far(vis(q['opts'][q['a']]), max(vis(o) for i, o in enumerate(q['opts']) if i != q['a'])) for q in qs)
         if long_ > len(qs) * .1: fail(f'{dj}: בנושא {tid} התשובה הנכונה ארוכה בהרבה מהאחרות ב-{long_} שאלות')
         for q in qs: lv[q['lvl']][q['a']] += 1
         for l, c in lv.items():
