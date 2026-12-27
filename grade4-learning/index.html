@@ -765,7 +765,12 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 .h-prep>p{margin:4px 0;font-size:16px}
 .h-preph{font-size:20px;font-weight:800}
 .h-ans{margin:4px 0}
-#hubPrepBox{scroll-margin-top:70px}
+#hubPrepBox,[data-sum]{scroll-margin-top:70px}
+.h-story{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin:10px 0;padding:12px 16px;border:0;border-radius:20px;background:#1E4634;color:#fff;font:inherit;text-align:right;cursor:pointer;box-shadow:0 4px 0 #12301f}
+.h-story>span:nth-child(2){flex:1}.h-story .hx-em{font-size:34px}.h-story b{display:block;font-size:19px}.h-story small{font-size:14.5px;opacity:.92}.h-story i{font-style:normal;font-size:22px}
+#hubPickBox{position:fixed;inset:0;z-index:8000;background:rgba(20,40,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}
+.h-pick{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px;padding:20px 18px;text-align:center}.h-pick h2{margin:0;font-size:22px}.h-pick p{margin:4px 0 8px;color:var(--ink-soft)}
+.h-pick [data-do]{display:block;width:100%;min-height:54px;margin:10px 0 0;font-size:18px}
 #hubPrepHome{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 14px;min-height:76px;padding:12px 16px;border-radius:20px;text-align:right;background:#FFF3D6;color:var(--ink);border:3px solid #F59E0B;box-shadow:0 5px 0 #F59E0B}
 #hubPrepHome.h-hidden{display:none}
 #hubPrepHome b{display:block;font-size:20px;line-height:1.35}#hubPrepHome small{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
@@ -1803,7 +1808,7 @@ function hubDeleteProfile(id){
   if(window.hubGuest)return;
   if(hubProfiles.length<2)return;const p=hubProfiles.find(x=>x.id===id);if(!p)return;
   if(!confirm('למחוק את הפרופיל "'+p.name+'" וכל ההתקדמות שלו במכשיר הזה? אי אפשר לבטל.'))return;
-  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem(hubProfileKey(id)+':seen');}catch(e){}
+  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
   hubProfiles=hubProfiles.filter(x=>x.id!==id);
   if(hubActiveId===id){hubActiveId=hubProfiles.length?hubProfiles[0].id:null;}
   hubRegSave();
@@ -2022,7 +2027,7 @@ function hubPrepHtml(t){
   const m=t.prep,sec=(n,ti,html)=>'<details class="h-sum"><summary>'+n+' '+ti+'</summary>'+html+'</details>';
   const li=a=>'<section><ul>'+a.map(w=>'<li><b>'+hEsc(w[0])+'</b>: '+hEsc(w[1])+'</li>').join('')+'</ul></section>';
   const btn=(f,x)=>'<button class="btn-secondary" onclick="'+f+'">'+x+'</button>';
-  return '<div class="h-prep" id="hubPrepBox"><div class="h-preph">📝 '+hEsc(m.t)+'</div><p>קודם לומדים, אחר כך מתרגלים, ובסוף עושים מבחן לדוגמה.</p>'
+  return '<div class="h-prep" id="hubPrepBox"><div class="h-preph">📝 '+hEsc(m.t)+'</div><p>קודם לומדים, אחר כך מתרגלים, ובסוף עושים מבחן לדוגמה.</p>'+hubStoryBtn(t.id)
     +sec('1.','📖 לומדים את הסיפור לפי הפסוקים',m.steps.map((g,gi)=>g.rows.map((x,i)=>'<section><h3><span class="h-sumch">'+hEsc(g.h+', '+x[0])+'</span> '+hEsc(x[1])+'</h3><p>'+hEsc(x[2])+'</p><div class="h-sumbtns"><button class="btn-ghost" aria-label="הקראת '+hEsc(x[1])+'" onclick="hubPrepSpeak(\''+t.id+'\','+gi+','+i+')">🔊 הקראה</button></div></section>').join('')).join(''))
     +sec('2.','💬 מי אמר למי',li(m.who.map(w=>['"'+w[0]+'"',w[1]])))
     +sec('3.','🔑 מילים קשות',li(m.words))
@@ -2055,6 +2060,35 @@ function hubSumHtml(t){
 }
 function hubSumSpeak(id,i){const f=hubFindTopic(id);const p=f&&f.topic.sum&&f.topic.sum.parts[i];if(p)hubSpeak(p.c+'. '+p.t+'. '+p.b);}
 // תרגול פרק אחד: השאלות שסומנו ב-ch (מקום הפרק ב-sum.parts), מהקל לקשה
+// סיפור אינטראקטיבי לתת־נושא: הקובץ נטען רק כשפותחים. ההתקדמות נשמרת לכל ילד ב-<מפתח הפרופיל>:story
+const HUB_STORIES={'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}};
+let hubStoryMem={};
+function hubStoryAll(){if(window.hubGuest||!hubActiveId)return hubStoryMem;try{return JSON.parse(localStorage.getItem(hubProfileKey(hubActiveId)+':story')||'null')||{};}catch(e){return {};}}
+function hubStoryDone(id){return Object.keys(hubStoryAll()[id]||{}).length;}
+function hubStoryBtn(id){const st=HUB_STORIES[id];if(!st)return '';const d=hubStoryDone(id);return '<button class="h-story" data-story="'+id+'" onclick="hubOpenStory(\''+id+'\')"><span class="hx-em" aria-hidden="true">🎭</span><span><b>'+hEsc(st.t)+'</b><small>'+(d?'עשיתם '+d+' מתוך '+st.n+' סצנות':'לומדים כשפועלים בתוך הסיפור · '+st.n+' סצנות')+'</small></span><i class="hx-ar" aria-hidden="true">←</i></button>';}
+function hubOpenStory(id){
+  hubPickClose();
+  const go=()=>window.NaviStory.open({
+    load:()=>hubStoryAll()[id],
+    save:o=>{const a=hubStoryAll();a[id]=o;hubStoryMem=a;if(!window.hubGuest&&hubActiveId)try{localStorage.setItem(hubProfileKey(hubActiveId)+':story',JSON.stringify(a));}catch(e){}},
+    speak:hubSpeak,onChapter:i=>hubChapter(id,i),onExam:()=>hubExam(id),
+    onClose:()=>document.querySelectorAll('[data-story="'+id+'"]').forEach(b=>{b.outerHTML=hubStoryBtn(id);})});
+  if(window.NaviStory)return go();
+  const c=document.createElement('script');c.src=HUB_STORIES[id].src;c.onload=go;c.onerror=()=>{c.remove();alert('הסיפור לא נטען. בדקו שיש חיבור לאינטרנט ונסו שוב.');};document.head.appendChild(c);
+}
+// לחיצה על תת־נושא שיש לו לימוד: קודם בוחרים אם לומדים או מתרגלים
+function hubPickClose(){const x=document.getElementById('hubPickBox');if(x)x.remove();}
+function hubPickHow(){
+  const t=hubCurTopic();if(!t||!t.sum)return false;
+  hubPickClose();const d=document.createElement('div');d.id='hubPickBox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t.name);
+  d.innerHTML='<div class="h-pick"><h2>'+t.emoji+' '+hEsc(t.name)+'</h2><p>'+hEsc(t.chap||'')+'</p>'+hubStoryBtn(t.id)
+    +'<button class="'+(HUB_STORIES[t.id]?'btn-secondary':'btn-primary')+'" data-do="sum">📖 קוראים את התקציר</button><button class="btn-secondary" data-do="train">✍️ עונים על שאלות</button><button class="btn-ghost" data-do="x">חזרה</button></div>';
+  d.onclick=e=>{const b=e.target.closest('[data-do]'),k=b?b.dataset.do:e.target===d?'x':'';if(!k)return;hubPickClose();
+    if(k==='train')hubStart('train');
+    if(k==='sum'){const x=document.querySelector('#hubTopicSum [data-sum="'+t.id+'"]');if(x){x.open=true;x.scrollIntoView();}}};
+  d.onkeydown=e=>{if(e.key==='Escape')hubPickClose();};
+  document.body.appendChild(d);d.querySelector('button').focus();return true;
+}
 function hubGoTopic(id){
   const f=hubFindTopic(id);if(f&&(!hubSubj||hubCurTopic()!==f.topic)){hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=id;hubTopicChanged();}
 }
@@ -2715,7 +2749,7 @@ function hubTypeResume(){const D=hubT;if(!D)return;D._done=false;hEl('hubTypeEnd
 // expose
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
 window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
-window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubPrepSpeak=hubPrepSpeak;
+window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubOpenStory=hubOpenStory;window.hubPickHow=hubPickHow;window.hubPrepSpeak=hubPrepSpeak;
 window.hubSelect=hubSelect;window.hubCheck=hubCheck;window.hubNext=hubNext;
 window.hubAgain=hubAgain;window.hubAgainTrain=hubAgainTrain;window.hubMathAnswered=hubMathAnswered;window.hubMathTestDone=hubMathTestDone;window.hubStartFocus=hubStartFocus;
 window.hubPickTopic=hubPickTopic;window.hubContinue=hubContinue;window.hubStartDaily=hubStartDaily;window.hubToggleDaily=hubToggleDaily;window.hubToggleMore=hubToggleMore;
@@ -5338,7 +5372,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().
     if(grid&&typeof window.hubStart==='function')grid.addEventListener('click',function(e){
       if(document.body.classList.contains('g4-opts'))return;
       if(!(e.target.closest&&e.target.closest('[data-tid]')))return;
-      setTimeout(function(){try{if(!subj.classList.contains('h-hidden'))window.hubStart('train');}catch(err){}},0);
+      setTimeout(function(){try{if(!subj.classList.contains('h-hidden')&&!window.hubPickHow())window.hubStart('train');}catch(err){}},0);
     });
     // ---- מסך הסיום ----
     var scoreEl=document.getElementById('hubEndScore'),emoji=document.getElementById('hubEndEmoji');
