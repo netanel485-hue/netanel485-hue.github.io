@@ -29,6 +29,8 @@ English Boost (מבוגרים): `english-boost/`. `engine.js` כללים, `roots
 
 מעבדות תלת־ממד: `lab3d/` (נפח) ו-`space-lab/` (כדור הארץ, עונות, ירח וכוכבי לכת; נפתחת מהנושא `sci-earth` בכיתה ו׳). ב-`space-lab`: `logic.js` חישובים, `gl.js` ציור, `space.js` מסך ומשימות.
 
+העולם שלי (מה עושים עם המדבקות, בכל הכיתות): `shared/world.js` + `world.css`, נטענים מ-`play.js` רק כשפותחים. `MEET` מפגשים סודיים, `SCENE` תפאורות, המדבקות עצמן ב-`PAGES` של `play.js`. אחרי שינוי: `python3 tools/version_play.py`. דפדפן: `node shared/test/world-e2e.cjs`.
+
 משותף: `path.js` מפה, רמות וכוכבים · `play.js` ניצוצות ומדבקות · `think.js` שאלות חשיבה · `explain.js` הסברים מונפשים · `cloud.js` שמירה ומיזוג בין מכשירים · `grades.js` כפתור "🏫 כיתות" (נטען בכל דף, גם בדף חדש).
 
 ## כללים

@@ -5,6 +5,7 @@
      data-lift="72": מרימים את ניצוץ מעל פס תחתון קבוע.
      data-hud="off": בלי פס הניצוצות (למרכזי הלמידה, שיש להם מטבעות משלהם).
    הערכה מדווחת: Play.answer(נכון, בניסיון ראשון) · Play.result(אחוז) · Play.lesson().
+   data-world="off": בלי העולמות. העולם שלי (shared/world.js, נטען רק בלחיצה): מה עושים עם המדבקות.
    להסרה מערכה: למחוק את <script id="play-js"> ואת <link id="play-css">. הקריאות ל-Play מוגנות ב-window.Play &&. */
 (function(){
   'use strict';
@@ -12,11 +13,13 @@
   var me = document.currentScript || document.getElementById('play-js');
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
+  var WORLD = !(me && me.getAttribute('data-world') === 'off');
+  var WORLD_V = '5dd05542', WORLD_CSS_V = '41927c12';   /* גרסאות world.js ו-world.css: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- state ---------- */
-  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null};
+  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null, goal:''};
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; } } catch(e) {}
   function muted(){ return S.mute === null ? QUIET : !!S.mute; }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
@@ -28,13 +31,26 @@
   var COMBO = {3:5, 5:10, 10:20};
   var HATS = [{lvl:3,e:'🧢',n:'כובע מצחייה'},{lvl:6,e:'🎩',n:'מגבעת'},{lvl:10,e:'👑',n:'כתר'},{lvl:15,e:'🚀',n:'קסדת חלל'}];
   var PAGES = [
-    {n:'חיות', e:['🦊','🐼','🦁','🐸','🐙','🦄','🐢','🦉']},
-    {n:'טעים', e:['🍕','🍉','🧁','🍦','🥨','🍩','🍓','🌮']},
-    {n:'חלל', e:['🪐','🌙','☄️','🛸','🌟','🌍','👽','🔭']},
-    {n:'ספורט', e:['⚽','🏀','🎾','🛹','🏓','🥇','🚴','🏆']}
+    {id:'animals', n:'חיות', en:'Animals', e:['🦊','🐼','🦁','🐸','🐙','🦄','🐢','🦉']},
+    {id:'food', n:'טעים', en:'Yummy', e:['🍕','🍉','🧁','🍦','🥨','🍩','🍓','🌮']},
+    {id:'space', n:'חלל', en:'Space', e:['🪐','🌙','☄️','🛸','🌟','🌍','👽','🔭']},
+    {id:'sport', n:'ספורט', en:'Sports', e:['⚽','🏀','🎾','🛹','🏓','🥇','🚴','🏆']},
+    {id:'sea', n:'ים', en:'Sea', e:['🐬','🐳','🦀','🐠','🐚','⛵','🏝️','🤿']},
+    {id:'dino', n:'דינוזאורים', en:'Dinosaurs', e:['🦖','🦕','🌋','🥚','🦴','🌴','🦎','🐊']},
+    {id:'city', n:'עיר', en:'City', e:['🚒','🚂','🚁','🚜','🚦','🏗️','🚓','🎡']},
+    {id:'music', n:'מוזיקה', en:'Music', e:['🎸','🥁','🎺','🎹','🎤','🎻','🎧','🎷']}
   ];
   var ALL = [].concat.apply([], PAGES.map(function(p){return p.e;}));
   var MISSION = 5;
+  function T(he, en){ return document.documentElement.lang === 'en' ? en : he; }
+  /* איזה עולם מתמלא עכשיו: מה שהילד בחר, ואם הוא מלא, זה שהכי קרוב לסיום */
+  function missing(pg, have){ return pg.e.filter(function(x){ return have.indexOf(x) < 0; }); }
+  function goalPage(have, goal){
+    var open = PAGES.filter(function(p){ return missing(p, have).length; });
+    if (!open.length) return null;
+    return open.filter(function(p){ return p.id === goal; })[0] ||
+      open.slice().sort(function(a, b){ return missing(a, have).length - missing(b, have).length; })[0];
+  }
 
   /* ---------- sound (WebAudio, no files) ---------- */
   var ac = null;
@@ -161,7 +177,7 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
 
   function surpriseBox(){
-    var left = ALL.filter(function(x){ return S.stickers.indexOf(x) < 0; });
+    var pg = goalPage(S.stickers, S.goal), left = pg ? missing(pg, S.stickers) : [];
     var prize = left.length ? left[Math.floor(Math.random()*left.length)] : null;
     if (prize) S.stickers.push(prize); else S.stars += 10;
     save(); paint();
@@ -171,8 +187,10 @@
       SND.box(); confetti(60);
       m.querySelector('.pl-boxwrap').innerHTML = '<div class="pl-prize">' + (prize || '✨') + '</div>';
       m.querySelector('h3').textContent = prize ? 'מדבקה חדשה לאלבום!' : 'האלבום מלא! קיבלת 10 ניצוצות';
-      m.querySelector('.pl-sub').innerHTML = '<button type="button" class="pl-btn" data-alb>לאלבום 📒</button> <button type="button" class="pl-btn pl-ghost" data-close>ממשיכים ▶️</button>';
-      m.querySelector('[data-alb]').onclick = openAlbum;
+      m.querySelector('.pl-sub').innerHTML = (prize && WORLD ? '<b class="pl-got">' + T('העולם: ', 'World: ') + T(pg.n, pg.en) + ' · <bdi>' + (8 - missing(pg, S.stickers).length) + '/8</bdi></b>' +
+        '<button type="button" class="pl-btn" data-world>' + T('לשים בעולם שלי 🌍', 'Put it in my world 🌍') + '</button>' : '<button type="button" class="pl-btn" data-alb>לאלבום 📒</button>') + ' <button type="button" class="pl-btn pl-ghost" data-close>ממשיכים ▶️</button>';
+      var al = m.querySelector('[data-alb]'), wo = m.querySelector('[data-world]');
+      if (al) al.onclick = openAlbum; if (wo) wo.onclick = function(){ openWorld(pg.id, prize); };
     };
   }
   function levelUp(L){
@@ -187,11 +205,23 @@
     if (mas) mas.innerHTML = mascotSVG(S.hat);
     var hm = document.getElementById('homeMascot'); if (hm && hm.classList.contains('pl-home')) hm.innerHTML = mascotSVG(S.hat);
   }
+  /* העולם שלי: הקובץ נטען רק כשפותחים אותו, כדי שהדפים לא יהיו כבדים יותר */
+  var base = me && me.src ? me.src.replace(/play\.js.*$/, '') : '../shared/', loading = null;
+  function openWorld(id, fresh){
+    if (window.PlayWorld) return window.PlayWorld.open(id, fresh);
+    if (loading) return;
+    var l = document.createElement('link'), s = document.createElement('script'), left = 2;
+    function ready(){ if (--left) return; loading = null; if (window.PlayWorld) window.PlayWorld.open(id, fresh); }
+    function fail(){ loading = null; l.remove(); s.remove(); modal('<h3>' + T('העולם לא נפתח', 'The world did not open') + '</h3><p class="pl-sub">' + T('בודקים את האינטרנט ומנסים שוב. המדבקות שמורות.', 'Check the internet and try again. Your stickers are safe.') + '</p><button type="button" class="pl-btn" data-close>' + T('סגירה', 'Close') + '</button>'); }
+    l.rel = 'stylesheet'; l.href = base + 'world.css?v=' + WORLD_CSS_V; l.onload = l.onerror = ready;
+    s.src = base + 'world.js?v=' + WORLD_V; s.onload = ready; s.onerror = fail;
+    loading = s; document.head.appendChild(l); document.head.appendChild(s);
+  }
   function openAlbum(){
     var p = levelProgress(S.stars), L = p.level;
     var pages = PAGES.map(function(pg, i){
       var got = pg.e.filter(function(x){ return S.stickers.indexOf(x) >= 0; }).length;
-      return '<section class="pl-page"><h4>' + pg.n + ' <small>' + got + '/8</small></h4><div class="pl-grid">' +
+      return '<section class="pl-page"><h4>' + T(pg.n, pg.en) + ' <small>' + got + '/8</small></h4><div class="pl-grid">' +
         pg.e.map(function(x){ return S.stickers.indexOf(x) >= 0 ? '<span class="pl-stk">' + x + '</span>' : '<span class="pl-stk pl-lock">?</span>'; }).join('') +
         '</div></section>';
     }).join('');
@@ -205,10 +235,12 @@
       '<p class="pl-sub">✨ ' + S.stars.toLocaleString('he-IL') + ' ניצוצות · דרגה ' + L + ' · ' + S.stickers.length + '/' + ALL.length + ' מדבקות</p>' +
       '<i class="pl-bar pl-bar-l"><i style="width:' + Math.round(100*p.have/p.span) + '%"></i></i>' +
       '<p class="pl-tiny">עוד ' + (p.span - p.have) + ' ✨ לדרגה ' + (L+1) + '</p></div></div>' +
+      (WORLD ? '<button type="button" class="pl-btn pl-toworld" data-world>' + T('לעולם שלי 🌍', 'To my world 🌍') + '</button>' : '') +
       '<div class="pl-hats" aria-label="כובעים לניצוץ">' + hats + '</div>' +
       pages +
       '<p class="pl-how">✨ תשובה נכונה בניסיון הראשון = 3 · בניסיון נוסף = 1 · 3 ברצף = בונוס · כל 5 שאלות = 🎁 · מבחן ושיעור = עוד ניצוצות</p>' +
       '<button type="button" class="pl-btn pl-ghost" id="pl-mute">' + (muted() ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים') + '</button>', 'pl-albm');
+    var wo = m.querySelector('[data-world]'); if (wo) wo.onclick = function(){ openWorld(); };
     m.querySelectorAll('[data-hat]').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; S.hat = b.getAttribute('data-hat'); save(); refreshMascot(); openAlbum(); }; });
     m.querySelector('#pl-mute').onclick = function(){ S.mute = !muted(); save(); this.textContent = S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים'; };
   }
@@ -249,7 +281,8 @@
     paint(); pop('+5 ✨'); anim(mas, 'pl-jump'); SND.ok(); say('סיימת שיעור! +5 ✨', 2200);
     if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
   }
-  window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, say:say,
+  window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, openWorld:openWorld, say:say,
+    _w:{S:S, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM},
     _t:{need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
