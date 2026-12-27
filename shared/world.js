@@ -3,7 +3,7 @@
    לכל דף באלבום יש אזור בכוכב. הוא מתחיל אפור וריק, ומקבל צבע, עצים ובתים עם כל מדבקה שלו. ב-8 מופיעה מעליו קשת.
    באזור שאוספים עכשיו יש ביצה. כל שאלה שנענתה מוסיפה סדק, ובתיבת ההפתעה היא בוקעת. מדבקות מגיעות רק מלימוד.
    גוררים דמויות ממקום למקום, או קוראים לחבר. שתי דמויות מתאימות שנפגשות מגלות מפגש סודי. כל כלי נגינה מוסיף קול לשיר של הכוכב.
-   נשמר ב-"worldV1": put.planet[מדבקה] = "x,y,z" (טקסט: בענן נשאר החדש), found[מפגש] = 1.
+   נשמר לכל ילד ב-"worldV1:" + Play._w.who: put.planet[מדבקה] = "x,y,z" (טקסט: בענן נשאר החדש), found[מפגש] = 1.
    כיתות א׳–ב׳: הרמז הוא צללית של המדבקה, בלי צורך לקרוא. */
 (function(root){
   'use strict';
@@ -58,8 +58,8 @@
   /* ---------- מסך ---------- */
   var W = window.Play._w, T = W.T, M = null, P = null, cur = '', sel = '', calling = false, D = clean(), night = false, toastT = 0, song = null;
   function young(){ return /\/grade[12]-/.test(location.pathname) || /[?&]g=[12]\b/.test(location.search); }
-  function load(){ try { D = clean(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { D = clean(); } }
-  function store(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function load(){ try { D = clean(JSON.parse(localStorage.getItem(KEY + ':' + W.who) || (W.S.old === 2 && localStorage.getItem(KEY)) || '{}'));   /* old=2: הכוכב מלפני החלוקה לילדים שלו */ } catch (e) { D = clean(); } }
+  function store(){ if (W.who !== 'guest') try { localStorage.setItem(KEY + ':' + W.who, JSON.stringify(D)); } catch (e) {} }
   function has(e){ return W.S.stickers.indexOf(e) >= 0; }
   function page(id){ return W.PAGES.filter(function(p){ return p.id === id; })[0]; }
   function pageOf(e){ return W.PAGES.filter(function(p){ return p.e.indexOf(e) >= 0; })[0]; }
