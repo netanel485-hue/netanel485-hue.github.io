@@ -71,6 +71,9 @@
 .pl-chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;background:#2A1F55;color:#fff;border-radius:999px;padding:9px 14px;min-height:46px;box-sizing:border-box;font-size:17px;font-weight:800;box-shadow:0 4px 0 #120B2E;-webkit-tap-highlight-color:transparent}
 .pl-chip b{color:#FFD54A}.pl-chip:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
 .pl-nohud .pl-pop{left:20px;bottom:48px}
+/* 27/12/2026: הכניסה ל״עולם שלי״ (shared/world.js) */
+.pl-got{display:block;margin:0 0 8px;font-size:16px}
+.pl-toworld{display:block;margin:14px 4px 4px;text-align:center}
 
 @media (prefers-reduced-motion:reduce){#pl-root *,.pl-modal,.pl-card,.pl-gift,.pl-prize,.pl-big,#homeMascot.pl-home svg,.pl-nz *{animation:none!important;transition:none!important}}
 #pl-space{height:84px}.pl-nohud-space#pl-space{height:60px}
