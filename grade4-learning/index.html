@@ -1370,7 +1370,7 @@ const hubPools={};
 function hubBuildPool(topic){
   if(hubPools[topic.id])return hubPools[topic.id];
   const byLvl={};for(let L=1;L<=8;L++)byLvl[L]=[];
-  if(topic.questions){for(const q of topic.questions)if(byLvl[q.lvl]&&!q.dup)byLvl[q.lvl].push(q);} // dup: כמעט זהה לשאלה אחרת, נשארת רק לחיזוק
+  if(topic.questions){for(const q of topic.questions)if(byLvl[q.lvl]&&!q.dup&&!q.ex)byLvl[q.lvl].push(q);} // dup: כמעט זהה לשאלה אחרת, נשארת רק לחיזוק. ex: מופיעה רק במבחן לדוגמה, ואחר כך בחיזוק
   else if(topic.gens){
     const quota={1:15,2:15,3:15,4:15,5:15,6:15,7:30,8:30};const seen=new Set();
     for(let L=1;L<=8;L++){
@@ -1386,7 +1386,7 @@ function hubBuildPool(topic){
     }
   }
   const all=[];for(let L=1;L<=8;L++)for(const q of byLvl[L])all.push(q);
-  if(topic.questions)for(const q of topic.questions)if(q.dup)all.push(q);
+  if(topic.questions)for(const q of topic.questions)if(q.dup||q.ex)all.push(q);
   const P={byLvl,all};hubPools[topic.id]=P;return P;
 }
 function hubTopicCount(topic){return hubBuildPool(topic).all.length;}
@@ -1447,7 +1447,7 @@ function hubDrawType(topic,family,count,maxLvl){
   const P=hubBuildPool(topic);
   let cand=P.all.filter(q=>hubFamily(q)===family);
   cand.sort((a,b)=>(Math.abs(a.lvl-maxLvl))-(Math.abs(b.lvl-maxLvl)));
-  return hubPick(topic,cand.filter(q=>!q.dup),count);
+  return hubPick(topic,cand.filter(q=>!q.dup&&!q.ex),count);
 }
 let hubFocusCtx=null;
 function hubStartFocus(){
@@ -2033,7 +2033,7 @@ function hubPrepHtml(t){
     +sec('3.','🔑 מילים קשות',li(m.words))
     +'<div class="h-sumbtns">'+m.chs.map(i=>btn("hubChapter('"+t.id+"',"+i+")",'✍️ 4. תרגול '+hEsc(t.sum.parts[i].c))).join('')+'</div>'
     +sec('5.','✏️ שאלות לכתיבה, עם תשובות',m.open.map((x,i)=>'<section><h3>'+(i+1)+'. '+hEsc(x[0])+'</h3><details class="h-ans"><summary>קודם כותבים לבד, ואז בודקים כאן</summary><p>'+hEsc(x[1])+'</p></details></section>').join(''))
-    +'<button class="btn-primary h-primary-full" onclick="hubExam(\''+t.id+'\')">6. 🎯 מבחן לדוגמה (20 שאלות)</button></div>';
+    +'<button class="btn-primary h-primary-full" onclick="hubExam(\''+t.id+'\')">6. 🎯 מבחן לדוגמה (20 שאלות חדשות)</button></div>';
 }
 // כפתור ההכנה למבחן בדף הבית, וקישור ישיר: grade4-learning/#prep
 function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s.books.flatMap(b=>b.topics).find(t=>t.prep);}
@@ -2049,7 +2049,9 @@ function hubOpenPrep(){
 window.addEventListener('hub-data-ready',hubPrepHome);
 function hubPrepSpeak(id,g,i){const f=hubFindTopic(id);const x=f&&f.topic.prep.steps[g].rows[i];if(x)hubSpeak(x[1]+'. '+x[2]);}
 function hubExam(id){hubGoTopic(id);hubStart('exam');}
-function hubChDraw(t,pool,n){return hubPick(t,pool.filter(q=>!q.dup),n).sort((a,b)=>a.lvl-b.lvl);}
+function hubChDraw(t,pool,n){return hubPick(t,pool.filter(q=>!q.dup&&!q.ex),n).sort((a,b)=>a.lvl-b.lvl);}
+// מבחן: קודם שאלות שנכתבו רק למבחן ועוד לא הופיעו, ורק כשהן נגמרות משלימים מהשאר
+function hubExDraw(t,pool,n){const ex=hubPick(t,pool.filter(q=>q.ex&&!hubSeenAt(t,q)),n);return (ex.length<n?ex.concat(hubPick(t,pool.filter(q=>!q.dup&&!ex.includes(q)),n-ex.length)):ex).sort((a,b)=>a.lvl-b.lvl);}
 function hubSumHtml(t){
   const m=t.sum,say=i=>'onclick="hubSumSpeak(\''+t.id+'\','+i+')"',go=i=>'onclick="hubChapter(\''+t.id+'\','+i+')"';
   return '<details class="h-sum" data-sum="'+t.id+'"><summary>'+t.emoji+' '+hEsc(t.name)+' <span class="h-sumch">'+hEsc(t.chap||'')+'</span></summary>'
@@ -2188,7 +2190,7 @@ function hubStart(mode,ch){
   }else if(mode==='exam'){
     const all=hubBuildPool(t).all,C=t.prep.chs;
     // 10 מכל פרק: 7 שאלות ידע והבנה (רמות 1–3) ו-3 שאלות העמקה (רמות 4–5)
-    qs=C.flatMap(c=>hubChDraw(t,all.filter(q=>q.ch===c&&q.lvl<4),7).concat(hubChDraw(t,all.filter(q=>q.ch===c&&(q.lvl===4||q.lvl===5)),3)));
+    qs=C.flatMap(c=>hubExDraw(t,all.filter(q=>q.ch===c&&q.lvl<4),7).concat(hubExDraw(t,all.filter(q=>q.ch===c&&(q.lvl===4||q.lvl===5)),3)));
     label='מבחן לדוגמה · '+t.prep.t.split(': ')[1];
   }else if(mode==='mixed'){
     const m=hubTopicProg(t.id).mastery;const lo=Math.max(1,m),hi=Math.min(8,m+1);
@@ -5456,7 +5458,7 @@ try{(function(){
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=13125a10",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
+  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=eb1f0640",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
