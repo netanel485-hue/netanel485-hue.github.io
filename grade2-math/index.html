@@ -423,7 +423,7 @@ body{--c:#2E7D4F}
 #homeIntro,.tcard .ct,.pd{display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=89e00935" defer></script>
+<script id="play-js" src="../shared/play.js?v=4d85d83c" defer></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -470,6 +470,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
   </header>
 
   <div id="topicPane">
+    <div id="hmWorld" data-g="2" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
     <div class="card center continuecard" id="continueCard">
       <div class="cc-label">💪 ממשיכים מאיפה שהפסקנו</div>
       <div class="cc-title" id="ccTitle"></div>
@@ -1126,6 +1127,9 @@ function renderHome(){
  updateMeters();
 }
 function hideAllPanes(){ ["topicPane","mainPane","mockPane","tourPane","planPane"].forEach(id=>{ $(id).style.display="none"; }); }
+/* כוכב הכיתה (shared/world.js): פותח נושא, וחוזר לדף הבית. גם בקישור: #t=מזהה */
+window.LEARN_GO=function(id){ if(!TOPIC_BY_ID[id]) return false; openTopic(id); return true; }; window.LEARN_HOME=function(){ showTopics(); };
+addEventListener("load",()=>{ const m=/^#t=(\w+)$/.exec(location.hash); if(m){ history.replaceState(null,"",location.pathname+location.search); window.LEARN_GO(m[1]); } });
 function showTopics(){ hideAllPanes(); $("topicPane").style.display=""; renderHome(); window.scrollTo({top:0,behavior:"smooth"}); }
 function openTopic(id){ curTopic=TOPIC_BY_ID[id]; trainState=null;
  hideAllPanes(); $("mainPane").style.display="";

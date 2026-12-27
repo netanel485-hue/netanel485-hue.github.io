@@ -218,5 +218,9 @@
 
   W.FLOW = { units: units, sound: sound, known: known, reads: reads, READ: READ, readRound: readRound, nextMath: nextMath, nextRead: nextRead, place: openPlace, ORDER: ORDER };
   W.renderHome();
+  /* כוכב הכיתה (shared/world.js): פותח שיעור לפי המזהה שלו, וחוזר לדף הבית */
+  W.LEARN_GO = function (id) { var i = idx(id); if (!(i >= 0)) return false; go(i); return true; };
+  W.LEARN_HOME = function () { try { navTtsStop(); } catch (e) {} W.renderHome(); W.show('screen-home'); };
+  var t = /^#t=(.+)$/.exec(location.hash); if (t) { try { history.replaceState(null, '', location.pathname + location.search); W.LEARN_GO(decodeURIComponent(t[1])); } catch (e) {} }
   var m = /^#(read|math)$/.exec(location.hash); if (m) go(m[1] === 'read' ? nextRead() : nextMath());
 })(window);
