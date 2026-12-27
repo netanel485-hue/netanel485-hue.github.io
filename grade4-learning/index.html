@@ -752,6 +752,21 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=31710ea5">
 <script id="play-js" src="../shared/play.js?v=2417dced" defer data-hud="off"></script>
+<style id="hub-sum-css">
+.h-tchap{font-size:13px;font-weight:700;color:var(--accent-deep);margin-top:3px}
+.h-sum{margin-top:10px;border:2px solid var(--line);border-radius:16px;background:#fff;text-align:right}
+.h-sum summary{cursor:pointer;padding:13px 15px;font-size:16.5px;font-weight:800}
+.h-sum section,.h-sumbig{margin:0;padding:10px 15px;border-top:1.5px solid var(--line)}
+.h-sum p,.h-sum li{font-size:16.5px;line-height:1.75}
+.h-sum section p{margin:4px 0}
+.h-sumbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+#hubSumJump{margin-top:12px}
+#hubTopicSum{scroll-margin-top:70px}
+.h-sum .h-sumbig{font-weight:700}
+.h-sum h3{margin:0;font-size:17px;line-height:1.5}
+.h-sumch{color:var(--accent-deep);white-space:nowrap}
+.h-sum ul{margin:4px 0;padding-right:20px}
+</style>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -836,9 +851,11 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <div id="hubSubjTitle" style="font-size:24px;font-weight:800"></div>
     <div id="hubSubjBook" class="h-ssub" style="font-size:14px"></div>
     <div id="hubBookTabs" class="tabs" style="margin-top:10px"></div>
+    <button id="hubSumJump" class="btn-secondary h-hidden" onclick="document.getElementById('hubTopicSum').scrollIntoView({behavior:'smooth'})">📜 תקצירים ותרגול לפי פרק</button>
     <div class="h-lab">בחרו נושא:</div>
     <select id="hubTopicSel" class="h-sel h-hidden" onchange="hubTopicChanged()"></select>
     <div id="hubTopicGrid" class="h-tgrid"></div>
+    <div id="hubTopicSum" class="h-hidden"></div>
     <div id="hubTopicDesc" class="h-ssub" style="font-size:14px;margin-top:6px"></div>
     <div id="hubTopicStars" style="margin-top:4px"></div>
     <div class="h-lab">רמת אימון: <span style="font-weight:400;font-size:13px">(המבחן שואב מהרמות הגבוהות שנפתחו)</span></div>
@@ -1245,7 +1262,7 @@ const DATA_SCIENCE = {"id":"science","emoji":"🔬","name":"מדע וטכנול�
 const DATA_TORAH = {"id":"torah","emoji":"📜","name":"תורה","book":"חומש ויקרא — לגדול עם התורה (רש\"י)","topics":[{"id":"tor-vayikra","emoji":"📜","name":"פרשת ויקרא — הקרבנות","desc":"איך מביאים קרבן: עולה, מנחה, שלמים, חטאת ואשם","tips":["שאלו את הילד: איזה קרבן היית מביא כדי לומר תודה? ומדוע דווקא הוא?","דברו על קרבן עולה ויורד: גם מתנה קטנה מהלב חשובה — כמו מנחת העני."]},{"id":"tor-tzav","emoji":"🔥","name":"פרשת צו — הכוהנים ואש התמיד","desc":"עבודת הכוהנים יום־יום: אש התמיד, הדשן והמילואים","tips":["חשבו יחד: מה ה\"אש תמיד\" שלנו בבית — מעשה טוב שעושים כל יום בלי להפסיק?","שימו לב לזירוז שבפרשה: רש\"י אומר שמזרזים דווקא איפה שיש חסרון כיס — עודדו את הילד להתמיד גם כשקשה."]},{"id":"tor-shmini","emoji":"🐄","name":"פרשת שמיני — מאכלות אסורים","desc":"היום השמיני, נדב ואביהוא, וסימני החיות הכשרות","tips":["בטיול או בגן חיות: חפשו עם הילד את סימני הטהרה — מי מעלה גרה? למי יש פרסה שסועה?","ספרו שוב את סיפור שתיקתו של אהרן — ושאלו: מתי קשה לנו לשתוק, ואיך השתיקה עוזרת?"]},{"id":"tor-tazria","emoji":"🕊️","name":"תזריע־מצורע — טהרה ולשון הרע","desc":"נגעי הצרעת, הכהן הקובע, וטהרת המצורע","tips":["זו הפרשה לשיחה על כוח הדיבור: מילה טובה בונה, ומילה רעה פוצעת — כמו שמרים לימדה אותנו.","בבית: נסו יום של \"דיבור טוב בלבד\" — וראו איך ההרגשה משתנה."]},{"id":"tor-kedoshim","emoji":"❤️","name":"אחרי־קדושים — בין אדם לחברו","desc":"יום הכיפורים, ומצוות האהבה והצדק שבפרשת קדושים","tips":["בחרו עם הילד מצווה אחת מהפרשה לקיים השבוע — למשל לא לעמוד מהצד, או לתת מקום לזקן.","שאלו: למה לדעתך אמר רבי עקיבא ש\"ואהבת לרעך כמוך\" הוא כלל גדול בתורה?"]},{"id":"tor-emor","emoji":"🌾","name":"אמור־בהר — מועדים, שמיטה ויובל","desc":"לוח המועדים של התורה, מנוחת הארץ ושנת החירות","tips":["לוח שנה על המקרר: סמנו יחד את כל המועדים מן הפרשה לפי סדר השנה.","בשנת שמיטה או לקראתה: דברו על מנוחה — גם של האדם, גם של האדמה."]}]};
 
 </script><script>
-const DATA_NAVI = {"id":"navi","emoji":"🗺️","name":"נביא","book":"יהושע־שופטים (רש\"י ומצודות)","topics":[{"id":"nav-yehoshua","emoji":"🌊","name":"יהושע — הכניסה לארץ ומעבר הירדן","desc":"יהושע מוביל את עם ישראל אל הארץ, המרגלים ורחב, ומעבר הירדן בנס.","tips":["קראו יחד את סיפור רחב ושאלו: איך היא הראתה אומץ ואמונה?","ציירו עם הילד את 12 האבנים בגלגל וספרו יחד למה הן נועדו."]},{"id":"nav-yericho","emoji":"🏯","name":"כיבוש יריחו וערי הארץ","desc":"נפילת חומות יריחו, מעשה עכן והניצחון בעי, הברית עם הגבעונים והניצחון על חמשת המלכים.","tips":["שוחחו על ההבדל בין הנס ביריחו לבין התחבולה בעי — פעמיים ה׳ נותן ניצחון, בדרכים שונות.","בדקו יחד: למה חטא של אדם אחד (עכן) השפיע על כל העם?"]},{"id":"nav-chaluka","emoji":"🗺️","name":"חלוקת הארץ לשבטים","desc":"הארץ נחלקת בגורל בין השבטים, כלב מקבל את חברון, ערי המקלט וערי הלוויים, והמשכן בשילה.","tips":["פרשו מפת ארץ ישראל ומצאו יחד איפה קיבל כל שבט את נחלתו — צפון, דרום, מרכז.","שוחחו על כלב: איך נשאר נאמן וחזק גם בגיל 85?"]},{"id":"nav-shoftim1","emoji":"⚖️","name":"השופטים הראשונים — עתניאל, אהוד, דבורה","desc":"מעגל החטא והישועה בספר שופטים: עתניאל מנצח את ארם, אהוד מציל ממואב, ודבורה וברק מנצחים את סיסרא.","tips":["ציירו יחד את \"מעגל השופטים\": חטא ← שעבוד ← צעקה לה׳ ← שופט מושיע ← שקט.","שוחחו: במה דומים השופטים (ה׳ בחר בהם) ובמה הם שונים זה מזה?"]},{"id":"nav-gideon","emoji":"🏺","name":"גדעון והמדיינים","desc":"מדין משעבדים את ישראל, המלאך קורא לגדעון, אות הפליקה (גיזת הצמר), 300 הלוחמים והניצחון בלילה.","tips":["ספרו יחד את סיפור בחירת ה־300 — למה לדעתם ה׳ רצה צבא קטן דווקא?","שוחחו על הספקות של גדעון: מותר לשאול ולבקש סימן כשבאמת רוצים לדעת את רצון ה׳."]},{"id":"nav-shimshon","emoji":"🦁","name":"שמשון והפלשתים","desc":"הנזיר החזק: לידתו בהבטחת המלאך, האריה והדבש, החידות, השועלים, לחי החמור, דלילה ונפילתו וגבורתו האחרונה.","tips":["דגש חינוכי חשוב: שמשון קיבל כוח מיוחד כנזיר — ומה קרה כשהוא לא שמר על הסוד ועל הנזירות?","אפשר לצייר את סיפור האריה והדבש ולדבר על רמזים וחידות במשפחה."]}]};
+const DATA_NAVI = {"id":"navi","emoji":"🗺️","name":"נביא","book":"יהושע־שופטים (רש\"י ומצודות)","topics":[{"id":"nav-yehoshua","emoji":"🌊","name":"יהושע — הכניסה לארץ ומעבר הירדן","desc":"יהושע מוביל את עם ישראל אל הארץ, המרגלים ורחב, ומעבר הירדן בנס.","tips":["קראו יחד את סיפור רחב ושאלו: איך היא הראתה אומץ ואמונה?","ציירו עם הילד את 12 האבנים בגלגל וספרו יחד למה הן נועדו."],"chap":"יהושע א׳–ה׳"},{"id":"nav-yericho","emoji":"🏯","name":"כיבוש יריחו וערי הארץ","desc":"נפילת חומות יריחו, מעשה עכן והניצחון בעי, הברית עם הגבעונים והניצחון על חמשת המלכים.","tips":["שוחחו על ההבדל בין הנס ביריחו לבין התחבולה בעי — פעמיים ה׳ נותן ניצחון, בדרכים שונות.","בדקו יחד: למה חטא של אדם אחד (עכן) השפיע על כל העם?"],"chap":"יהושע ו׳–י״ב"},{"id":"nav-chaluka","emoji":"🗺️","name":"חלוקת הארץ לשבטים","desc":"הארץ נחלקת בגורל בין השבטים, כלב מקבל את חברון, ערי המקלט וערי הלוויים, והמשכן בשילה.","tips":["פרשו מפת ארץ ישראל ומצאו יחד איפה קיבל כל שבט את נחלתו — צפון, דרום, מרכז.","שוחחו על כלב: איך נשאר נאמן וחזק גם בגיל 85?"],"chap":"יהושע י״ג–כ״ד"},{"id":"nav-shoftim1","emoji":"⚖️","name":"השופטים הראשונים — עתניאל, אהוד, דבורה","desc":"מעגל החטא והישועה בספר שופטים: עתניאל מנצח את ארם, אהוד מציל ממואב, ודבורה וברק מנצחים את סיסרא.","tips":["ציירו יחד את \"מעגל השופטים\": חטא ← שעבוד ← צעקה לה׳ ← שופט מושיע ← שקט.","שוחחו: במה דומים השופטים (ה׳ בחר בהם) ובמה הם שונים זה מזה?"],"chap":"שופטים א׳–ה׳"},{"id":"nav-gideon","emoji":"🏺","name":"גדעון והמדיינים","desc":"מדין משעבדים את ישראל, המלאך קורא לגדעון, אות גיזת הצמר, 300 הלוחמים והניצחון בלילה.","tips":["ספרו יחד את סיפור בחירת ה־300 — למה לדעתם ה׳ רצה צבא קטן דווקא?","שוחחו על הספקות של גדעון: מותר לשאול ולבקש סימן כשבאמת רוצים לדעת את רצון ה׳."],"chap":"שופטים ו׳–ח׳"},{"id":"nav-shimshon","emoji":"🦁","name":"שמשון והפלשתים","desc":"הנזיר החזק: לידתו בהבטחת המלאך, האריה והדבש, החידות, השועלים, לחי החמור, דלילה ונפילתו וגבורתו האחרונה.","tips":["דגש חינוכי חשוב: שמשון קיבל כוח מיוחד כנזיר — ומה קרה כשהוא לא שמר על הסוד ועל הנזירות?","אפשר לצייר את סיפור האריה והדבש ולדבר על רמזים וחידות במשפחה."],"chap":"שופטים י״ג–ט״ז"}]};
 
 </script><script>
 const DATA_MISHNA = {"id":"mishna","emoji":"📚","name":"משנה","book":"משניות בבהירות לכיתה ד׳ (סולמות)","topics":[{"id":"mis-berachot","emoji":"🙏","name":"מסכת ברכות — קריאת שמע ותפילה","desc":"לומדים על קריאת שמע, תפילת שמונה עשרה וברכות — ומתי ואיך מברכים ומתפללים.","tips":["קראו כל שאלה לאט, וחפשו קודם את המילה החשובה — בוקר או ערב, עץ או אדמה.","על פרי: חשבו איפה הוא גדל. על תפילה: חשבו אם עומדים, לוחשים ומכוונים."]},{"id":"mis-shabbat","emoji":"🕯️","name":"מסכת שבת — יסודות השבת","desc":"לומדים על קדושת השבת: זכור ושמור, ל״ט מלאכות, מוקצה, כבוד שבת ועונג שבת.","tips":["קוראים כל שאלה עד הסוף — לפעמים מילה קטנה כמו ׳לא׳ או ׳לפני שבת׳ משנה את התשובה.","חושבים על המשכן: כל עבודה שעשו לבניית המשכן היא מלאכה האסורה בשבת."]},{"id":"mis-sukka","emoji":"🌿","name":"מסכת סוכה — סוכות ומועדים","desc":"סוכה כשרה, ארבעת המינים, אושפיזין — וחגי השנה בקצרה","tips":["זכרו: סכך הוא צמח שגדל באדמה ומנותק מהקרקע, וצילו מרובה מחמתו.","ארבעת המינים: אתרוג אחד, לולב אחד, שלושה הדסים ושתי ערבות."]},{"id":"mis-baba","emoji":"🤝","name":"בבא מציעא — השבת אבדה ומצוות חברתיות","desc":"לומדים להחזיר אבדה, לשמור ביושר ולעזור לחברים — כמו שהתורה מצווה.","tips":["חפשו בכל אבדה סימן: שם, צבע מיוחד או סימן שהמאבד יכול לתאר.","כשיש ספק — לא מחליטים לבד, שואלים מבוגר או רב."]}]};
@@ -1933,8 +1950,9 @@ function hubRenderSubject(){
   }).join('');
   hEl('hubTopicGrid').innerHTML=b.topics.map(t=>{
     const p=hubTopicProg(t.id);const mc=hubMissCount(t.id);const dc=hubDueCount(t.id);
-    return '<button class="h-tcard" data-tid="'+t.id+'" onclick="hubPickTopic(\''+t.id+'\')"><div class="h-temoji">'+t.emoji+'</div><div class="h-tname">'+hEsc(t.name)+'</div><div class="h-tstars">'+hStars(p.mastery)+'</div>'+(dc?'<div class="h-tmiss">🔁 '+dc+' לחיזוק</div>':(mc?'<div class="h-tmiss">🔁 '+mc+' לחיזוק</div>':''))+'</button>';
+    return '<button class="h-tcard" data-tid="'+t.id+'" onclick="hubPickTopic(\''+t.id+'\')"><div class="h-temoji">'+t.emoji+'</div><div class="h-tname">'+hEsc(t.name)+'</div>'+(t.chap?'<div class="h-tchap">📖 '+hEsc(t.chap)+'</div>':'')+'<div class="h-tstars">'+hStars(p.mastery)+'</div>'+(dc?'<div class="h-tmiss">🔁 '+dc+' לחיזוק</div>':(mc?'<div class="h-tmiss">🔁 '+mc+' לחיזוק</div>':''))+'</button>';
   }).join('');
+  hubRenderSum();
   hubTopicChanged();
 }
 function hubPickTopic(tid){hEl('hubTopicSel').value=tid;hubTopicChanged();}
@@ -1964,6 +1982,28 @@ function hubTopicChanged(){
   hEl('hubLvlHint').textContent=maxL<8?'⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף — הרמה אף פעם לא יורדת · רמות עד '+maxL+' פתוחות · מבחן בציון 80%+ מקפיץ קדימה':'🎉 כל הרמות פתוחות · ⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף';
   const up=hEl('hubPrepUpTo');
   up.innerHTML=hubBook().topics.map(x=>'<option value="'+x.id+'"'+(x.id===t.id?' selected':'')+'>עד וכולל: '+x.emoji+' '+hEsc(x.name)+'</option>').join('');
+}
+// ---------- תקציר לפי פרקים (27/12/2026): chap יושב בשלד הנושא, sum בקובץ data. נושא בלי sum לא מציג כלום ----------
+// לחיצה על כרטיס נושא מתחילה אימון מיד, ולכן התקצירים של כל הנושאים מוצגים יחד מתחת לכרטיסים
+function hubRenderSum(){
+  const box=hEl('hubTopicSum'),list=hubBook().topics.filter(t=>t.sum);
+  box.classList.toggle('h-hidden',!list.length);hEl('hubSumJump').classList.toggle('h-hidden',!list.length);
+  box.innerHTML=list.length?'<div class="h-lab">📜 תקציר ותרגול לפי פרק:</div>'+list.map(hubSumHtml).join(''):'';
+}
+function hubSumHtml(t){
+  const m=t.sum,say=i=>'onclick="hubSumSpeak(\''+t.id+'\','+i+')"',go=i=>'onclick="hubChapter(\''+t.id+'\','+i+')"';
+  return '<details class="h-sum" data-sum="'+t.id+'"><summary>'+t.emoji+' '+hEsc(t.name)+' <span class="h-sumch">'+hEsc(t.chap||'')+'</span></summary>'
+    +'<p class="h-sumbig">'+hEsc(m.big)+'</p>'
+    +m.parts.map((p,i)=>'<section><h3><span class="h-sumch">'+hEsc(p.c)+'</span> '+hEsc(p.t)+'</h3><p>'+hEsc(p.b)+'</p><div class="h-sumbtns"><button class="btn-secondary" aria-label="תרגול '+hEsc(p.c)+'" '+go(i)+'>✍️ תרגול הפרק</button><button class="btn-ghost" aria-label="הקראת '+hEsc(p.c)+'" '+say(i)+'>🔊 הקראה</button></div></section>').join('')
+    +'<section><h3>🔑 מילים שכדאי להכיר</h3><ul>'+m.words.map(w=>'<li><b>'+hEsc(w[0])+'</b>: '+hEsc(w[1])+'</li>').join('')+'</ul></section>'
+    +'<section><h3>💡 מה לומדים מזה</h3><p>'+hEsc(m.learn)+'</p></section></details>';
+}
+function hubSumSpeak(id,i){const f=hubFindTopic(id);const p=f&&f.topic.sum&&f.topic.sum.parts[i];if(p)hubSpeak(p.c+'. '+p.t+'. '+p.b);}
+// תרגול פרק אחד: השאלות שסומנו ב-ch (מקום הפרק ב-sum.parts), מהקל לקשה
+function hubChapter(id,i){
+  const f=hubFindTopic(id);if(!f)return;
+  if(hubCurTopic()!==f.topic){hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=id;hubTopicChanged();}
+  hubStart('chapter',i);
 }
 // ---------- learn mode ----------
 let hubL=null;
@@ -2039,7 +2079,7 @@ function hubLearnToTrain(){hubShow('hubSubject');hubStart('train');}
 function hubLearnToTest(){hubShow('hubSubject');hubStart('test');}
 // ---------- sessions ----------
 let hubS=null;
-function hubStart(mode){
+function hubStart(mode,ch){
   const t=hubCurTopic();if(!t)return;
   const lvl=parseInt(hEl('hubLvlSel').value,10)||1;
   let qs=[],label='',testTop=0;
@@ -2054,6 +2094,9 @@ function hubStart(mode){
     qs=hubDraw(t,[lvl],10);
     const widened=qs.some(q=>q.lvl!==lvl);
     label='אימון · רמה '+lvl+' '+LV_NAMES[lvl]+(widened?' · חלק מהשאלות מרמות סמוכות':'');
+  }else if(mode==='chapter'){
+    qs=hubBuildPool(t).all.filter(q=>q.ch===ch).sort((a,b)=>a.lvl-b.lvl);
+    label='תרגול · '+t.sum.parts[ch].c+' · מהקל לקשה';
   }else if(mode==='mixed'){
     const m=hubTopicProg(t.id).mastery;const lo=Math.max(1,m),hi=Math.min(8,m+1);
     qs=hubDraw(t,[lo,hi],10);
@@ -2294,6 +2337,7 @@ function hubRenderCoinsBreakdown(S,bankDelta){
   }else{
     const why=S.mode==='mixed'?'סבב מעורב הוא תרגול בלי מטבעות — אבל הוא נחשב יום למידה.'
       :S.mode==='prep'?'ההכנה הכוללת היא תרגול בלי מטבעות — אבל היא נחשבת יום למידה.'
+      :S.mode==='chapter'?'תרגול פרק הוא בלי מטבעות — אבל הוא נחשב יום למידה.'
       :S.mode==='focus'?'סבב ממוקד הוא תרגול בלי מטבעות — אבל הוא נחשב יום למידה.'
       :S.mode==='test'?'מבחן נותן +10 מטבעות רק מציון 80% ומעלה.'
       :S.mode==='review'?'סבב חיזוק נותן +5 מטבעות רק מציון 50% ומעלה.'
@@ -2350,6 +2394,11 @@ function hubFinish(){
     if(an.score>=80&&nxt&&nxt.id!==S.topic.id)nextHtml='<div class="h-next">👉 הצעד הבא המומלץ: <b>'+nxt.emoji+' '+hEsc(nxt.name)+'</b></div>';
     else if(an.score>=80)nextHtml='<div class="h-next">👉 הצעד הבא: לעלות רמה ב«'+hEsc(S.topic.name)+'» או לנסות מבחן!</div>';
     else nextHtml='<div class="h-next">👉 הצעד הבא: סבב נוסף ב«'+hEsc(S.topic.name)+'»'+(S.mode==='train'?' ברמה '+Math.max(1,S.level-(an.score<50?1:0)):'')+' — בקצב רגוע.</div>';
+  }
+  if(S.mode==='chapter'){
+    const i=S.qs[0].ch,parts=S.topic.sum.parts,j=an.score<60?i:i+1;
+    nextHtml=j<parts.length?'<button class="btn-primary" onclick="hubChapter(\''+S.topic.id+'\','+j+')">'+(j===i?'🔁 עוד פעם: ':'👉 הפרק הבא: ')+hEsc(parts[j].c)+'</button>'
+      :'<div class="h-next">🏁 עברתם על כל הפרקים בנושא! עכשיו אפשר לנסות מבחן.</div>';
   }
   hEl('hubEndTitle').textContent=S.mode==='test'?'סיימת את המבחן!':(S.mode==='prep'?'סיימת את ההכנה הכוללת!':'סיימת את הסבב!');
   hEl('hubEndScore').textContent=S.correct+' מתוך '+S.qs.length+' נכון'+(S.mode==='test'?' ('+an.score+'%)':'');
@@ -2600,7 +2649,7 @@ function hubTypeResume(){const D=hubT;if(!D)return;D._done=false;hEl('hubTypeEnd
 // expose
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
 window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
-window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;
+window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;
 window.hubSelect=hubSelect;window.hubCheck=hubCheck;window.hubNext=hubNext;
 window.hubAgain=hubAgain;window.hubAgainTrain=hubAgainTrain;window.hubMathAnswered=hubMathAnswered;window.hubMathTestDone=hubMathTestDone;window.hubStartFocus=hubStartFocus;
 window.hubPickTopic=hubPickTopic;window.hubContinue=hubContinue;window.hubStartDaily=hubStartDaily;window.hubToggleDaily=hubToggleDaily;window.hubToggleMore=hubToggleMore;
@@ -5307,7 +5356,7 @@ try{(function(){
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=d2adfefb",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
+  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=661134ca",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
