@@ -11,7 +11,7 @@
 | ה׳: הלוח | `grade5-math/` | `cases.js` (תיקי חקירה במקום המפה), `mysteries.js` (תעלומות וחוקים) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/` (`city.js`: בונים עיר), `grade6-path/` (`records.js`: אתגרים, שיאים ומדד מוכנות, גם לעברית), `grade6-hebrew/` על `shared/path.js` |
 
-נביא בכיתה ד׳: `chap` (אילו פרקים) ב-`DATA_NAVI`, ובקובץ `data/data_navi.json`: `sum` (תקציר לכל פרק) ו-`ch` בשאלה (מקום הפרק ב-`sum.parts`, לתרגול לפי פרק), `prep` (הכנה למבחן על כמה פרקים, כרגע שופטים ו׳–ז׳). אחרי שינוי: `python3 tools/split_data.py grade4-learning`.
+נביא בכיתה ד׳: `chap` (אילו פרקים) ב-`DATA_NAVI`, ובקובץ `data/data_navi.json`: `sum` (תקציר לכל פרק) ו-`ch` בשאלה (מקום הפרק ב-`sum.parts`, לתרגול לפי פרק), `prep` (הכנה למבחן על כמה פרקים, כרגע שופטים ו׳–ז׳), `dup` (שאלה כמעט זהה לאחרת: לא נשלפת, נשארת רק לחיזוק). בחירת שאלות בכל המרכז: `hubPick`, קודם מה שהילד עוד לא ראה (`hubSeen`). אחרי שינוי: `python3 tools/split_data.py grade4-learning`.
 
 אנגלית לכל הכיתות: `english/?g=1..6`. `content.js` תוכן (7 רמות), `rules.js` חזרות, שלבים וקפיצת רמה, `speak.js` בדיקת הגייה (קול יוצא מהמכשיר רק באישור הורה), `app.js` מסכים בשלושה עולמות לפי גיל. כפתור "כיתות" מצויר ב-`app.js`. דפדפן: `english/test/e2e-phone.cjs`.
 

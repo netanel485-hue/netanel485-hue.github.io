@@ -1365,7 +1365,7 @@ const hubPools={};
 function hubBuildPool(topic){
   if(hubPools[topic.id])return hubPools[topic.id];
   const byLvl={};for(let L=1;L<=8;L++)byLvl[L]=[];
-  if(topic.questions){for(const q of topic.questions)if(byLvl[q.lvl])byLvl[q.lvl].push(q);}
+  if(topic.questions){for(const q of topic.questions)if(byLvl[q.lvl]&&!q.dup)byLvl[q.lvl].push(q);} // dup: כמעט זהה לשאלה אחרת, נשארת רק לחיזוק
   else if(topic.gens){
     const quota={1:15,2:15,3:15,4:15,5:15,6:15,7:30,8:30};const seen=new Set();
     for(let L=1;L<=8;L++){
@@ -1381,11 +1381,28 @@ function hubBuildPool(topic){
     }
   }
   const all=[];for(let L=1;L<=8;L++)for(const q of byLvl[L])all.push(q);
+  if(topic.questions)for(const q of topic.questions)if(q.dup)all.push(q);
   const P={byLvl,all};hubPools[topic.id]=P;return P;
 }
 function hubTopicCount(topic){return hubBuildPool(topic).all.length;}
 // ---------- decks: no-repeat draw until the pool cycles ----------
-const hubDecks={}; // topicId -> Set of question texts used
+// מתי כל שאלה הוצגה לאחרונה (שניות), לפי נושא. נשמר לכל ילד, ומשותף לכל סוגי הסבבים:
+// שאלה חוזרת רק אחרי שכל השאלות המתאימות כבר הופיעו, גם אחרי סגירת הדף.
+let hubSeen={};
+function hubSeenKey(){return hubProfileKey(hubActiveId)+':seen';}
+function hubSeenLoad(){hubSeen={};try{hubSeen=JSON.parse(localStorage.getItem(hubSeenKey())||'null')||{};}catch(e){}}
+function hubQKey(q){let h=5381;for(let i=0;i<q.q.length;i++)h=((h*33)^q.q.charCodeAt(i))>>>0;return h.toString(36);}
+function hubSeenAt(t,q){return (hubSeen[t.id]||{})[hubQKey(q)]||0;}
+function hubMarkSeen(t,q){
+  (hubSeen[t.id]=hubSeen[t.id]||{})[hubQKey(q)]=Math.floor(Date.now()/1000);
+  if(!t.questions||window.hubGuest||!hubActiveId)return; // שאלות שנוצרות במקום (חשבון) לא נשמרות
+  try{const o={};for(const k in hubSeen){const f=hubFindTopic(k);if(f&&f.topic.questions)o[k]=hubSeen[k];}localStorage.setItem(hubSeenKey(),JSON.stringify(o));}catch(e){}
+}
+function hubPick(t,cand,count){
+  const o=hShuffle(cand).sort((a,b)=>hubSeenAt(t,a)-hubSeenAt(t,b));
+  const n=o.filter(q=>!hubSeenAt(t,q)).length,pool=o.slice(0,Math.max(n,count*2));
+  return hubGroupByPassage(pool,count)||o.slice(0,count);
+}
 function hubDraw(topic,wantLvls,count,extraExclude){
   const P=hubBuildPool(topic);
   let cand=[];
@@ -1395,14 +1412,16 @@ function hubDraw(topic,wantLvls,count,extraExclude){
     rest.sort((a,b)=>Math.abs(a-wantLvls[0])-Math.abs(b-wantLvls[0]));
     for(const L of rest)for(const q of P.byLvl[L])cand.push(q);
   }
-  let deck=hubDecks[topic.id];if(!deck){deck=new Set();hubDecks[topic.id]=deck;}
-  const ex=extraExclude||new Set();
-  let fresh=cand.filter(q=>!deck.has(q.q)&&!ex.has(q.q));
-  if(fresh.length<count){deck.clear();fresh=cand.filter(q=>!ex.has(q.q));}
-  if(fresh.length<count)fresh=cand.slice();
-  const picked=hubGroupByPassage(fresh,count)||hShuffle(fresh).slice(0,count);
-  for(const q of picked)deck.add(q.q);
-  return picked;
+  const ex=extraExclude||new Set(),isNew=q=>!hubSeenAt(topic,q)&&!ex.has(q.q);
+  // נגמרו השאלות החדשות ברמה הזאת: קודם משלימים בחדשות מרמה סמוכה, ורק אז חוזרים על ישנות
+  const fresh=cand.filter(isNew);
+  if(topic.questions&&fresh.length<count){
+    const near=[];for(const L of [Math.min(...wantLvls)-1,Math.max(...wantLvls)+1])for(const q of P.byLvl[L]||[])if(isNew(q)&&!cand.includes(q))near.push(q);
+    const add=hShuffle(near).slice(0,count-fresh.length);
+    if(add.length)return hShuffle(fresh.concat(add,hubPick(topic,cand.filter(q=>!ex.has(q.q)&&!fresh.includes(q)),count-fresh.length-add.length)));
+  }
+  const ok=cand.filter(q=>!ex.has(q.q));
+  return hubPick(topic,ok.length<count?cand:ok,count);
 }
 // הבנת הנקרא: סיפור אחד ועליו כמה שאלות ברצף, במקום סיפור חדש בכל שאלה.
 // פועל רק כשרוב השאלות נושאות קטע (psg); אחרת מחזיר null והמשיכה רגילה.
@@ -1423,12 +1442,7 @@ function hubDrawType(topic,family,count,maxLvl){
   const P=hubBuildPool(topic);
   let cand=P.all.filter(q=>hubFamily(q)===family);
   cand.sort((a,b)=>(Math.abs(a.lvl-maxLvl))-(Math.abs(b.lvl-maxLvl)));
-  let deck=hubDecks[topic.id];if(!deck){deck=new Set();hubDecks[topic.id]=deck;}
-  let fresh=cand.filter(q=>!deck.has(q.q));
-  if(fresh.length<count){deck.clear();fresh=cand.slice();}
-  const picked=hShuffle(fresh.slice(0,Math.max(count*2,fresh.length))).slice(0,count);
-  for(const q of picked)deck.add(q.q);
-  return picked;
+  return hubPick(topic,cand.filter(q=>!q.dup),count);
 }
 let hubFocusCtx=null;
 function hubStartFocus(){
@@ -1477,7 +1491,7 @@ function hubMigrateLegacy(){ // one-time: the old single key becomes the first p
   }catch(e){}
 }
 function hubSave(){try{if(!hubActiveId)return;localStorage.setItem(hubProfileKey(hubActiveId),JSON.stringify({prog:hubProg,miss:hubMiss,last:hubLast,days:hubDays,bank:hubBank,goal:hubGoal,wk:hubWk}));}catch(e){}}
-function hubLoad(){try{if(!hubActiveId)return;const d=JSON.parse(localStorage.getItem(hubProfileKey(hubActiveId))||'null');if(d){for(const k in (d.prog||{}))hubProg[k]=d.prog[k];hubMiss=d.miss||{};hubLast=d.last||null;hubDays=d.days||{};if(d.bank)hubBank=d.bank;if(d.goal)hubGoal=d.goal;if(d.wk)hubWk=d.wk;
+function hubLoad(){try{if(!hubActiveId)return;hubSeenLoad();const d=JSON.parse(localStorage.getItem(hubProfileKey(hubActiveId))||'null');if(d){for(const k in (d.prog||{}))hubProg[k]=d.prog[k];hubMiss=d.miss||{};hubLast=d.last||null;hubDays=d.days||{};if(d.bank)hubBank=d.bank;if(d.goal)hubGoal=d.goal;if(d.wk)hubWk=d.wk;
   for(const tid in hubMiss)for(const q in hubMiss[tid]){const v=hubMiss[tid][q];if(typeof v==='number')hubMiss[tid][q]={n:v,st:0,due:0,ld:''};}}}catch(e){}}
 
 // ---------- bank, weekly goal, parent view (v2.3) ----------
@@ -1789,7 +1803,7 @@ function hubDeleteProfile(id){
   if(window.hubGuest)return;
   if(hubProfiles.length<2)return;const p=hubProfiles.find(x=>x.id===id);if(!p)return;
   if(!confirm('למחוק את הפרופיל "'+p.name+'" וכל ההתקדמות שלו במכשיר הזה? אי אפשר לבטל.'))return;
-  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));}catch(e){}
+  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem(hubProfileKey(id)+':seen');}catch(e){}
   hubProfiles=hubProfiles.filter(x=>x.id!==id);
   if(hubActiveId===id){hubActiveId=hubProfiles.length?hubProfiles[0].id:null;}
   hubRegSave();
@@ -2030,12 +2044,7 @@ function hubOpenPrep(){
 window.addEventListener('hub-data-ready',hubPrepHome);
 function hubPrepSpeak(id,g,i){const f=hubFindTopic(id);const x=f&&f.topic.prep.steps[g].rows[i];if(x)hubSpeak(x[1]+'. '+x[2]);}
 function hubExam(id){hubGoTopic(id);hubStart('exam');}
-// קודם שאלות שעוד לא הופיעו מאז שהדף נפתח, כדי שסבב נוסף יביא שאלות חדשות
-const hubChSeen=new Set();
-function hubChDraw(pool,n){
-  const sh=hShuffle(pool),out=sh.filter(q=>!hubChSeen.has(q.q)).concat(sh.filter(q=>hubChSeen.has(q.q))).slice(0,n);
-  out.forEach(q=>hubChSeen.add(q.q));return out.sort((a,b)=>a.lvl-b.lvl);
-}
+function hubChDraw(t,pool,n){return hubPick(t,pool.filter(q=>!q.dup),n).sort((a,b)=>a.lvl-b.lvl);}
 function hubSumHtml(t){
   const m=t.sum,say=i=>'onclick="hubSumSpeak(\''+t.id+'\','+i+')"',go=i=>'onclick="hubChapter(\''+t.id+'\','+i+')"';
   return '<details class="h-sum" data-sum="'+t.id+'"><summary>'+t.emoji+' '+hEsc(t.name)+' <span class="h-sumch">'+hEsc(t.chap||'')+'</span></summary>'
@@ -2047,7 +2056,7 @@ function hubSumHtml(t){
 function hubSumSpeak(id,i){const f=hubFindTopic(id);const p=f&&f.topic.sum&&f.topic.sum.parts[i];if(p)hubSpeak(p.c+'. '+p.t+'. '+p.b);}
 // תרגול פרק אחד: השאלות שסומנו ב-ch (מקום הפרק ב-sum.parts), מהקל לקשה
 function hubGoTopic(id){
-  const f=hubFindTopic(id);if(f&&hubCurTopic()!==f.topic){hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=id;hubTopicChanged();}
+  const f=hubFindTopic(id);if(f&&(!hubSubj||hubCurTopic()!==f.topic)){hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=id;hubTopicChanged();}
 }
 function hubChapter(id,i){hubGoTopic(id);hubStart('chapter',i);}
 // ---------- learn mode ----------
@@ -2140,12 +2149,12 @@ function hubStart(mode,ch){
     const widened=qs.some(q=>q.lvl!==lvl);
     label='אימון · רמה '+lvl+' '+LV_NAMES[lvl]+(widened?' · חלק מהשאלות מרמות סמוכות':'');
   }else if(mode==='chapter'){
-    qs=hubChDraw(hubBuildPool(t).all.filter(q=>q.ch===ch),8);
+    qs=hubChDraw(t,hubBuildPool(t).all.filter(q=>q.ch===ch),8);
     label='תרגול · '+t.sum.parts[ch].c+' · מהקל לקשה';
   }else if(mode==='exam'){
     const all=hubBuildPool(t).all,C=t.prep.chs;
     // 10 מכל פרק: 7 שאלות ידע והבנה (רמות 1–3) ו-3 שאלות העמקה (רמות 4–5)
-    qs=C.flatMap(c=>hubChDraw(all.filter(q=>q.ch===c&&q.lvl<4),7).concat(hubChDraw(all.filter(q=>q.ch===c&&(q.lvl===4||q.lvl===5)),3)));
+    qs=C.flatMap(c=>hubChDraw(t,all.filter(q=>q.ch===c&&q.lvl<4),7).concat(hubChDraw(t,all.filter(q=>q.ch===c&&(q.lvl===4||q.lvl===5)),3)));
     label='מבחן לדוגמה · '+t.prep.t.split(': ')[1];
   }else if(mode==='mixed'){
     const m=hubTopicProg(t.id).mastery;const lo=Math.max(1,m),hi=Math.min(8,m+1);
@@ -2222,7 +2231,7 @@ function hubDrawLevels(topic,lvls,count,ex){
   let fresh=cand.filter(q=>!ex.has(q.q));
   if(fresh.length<count)fresh=cand;
   if(fresh.length<count){const more=hubDraw(topic,[6,5],count-fresh.length,ex);fresh=fresh.concat(more);}
-  return hShuffle(fresh).slice(0,count).map(q=>{q._topic=topic;return q;});
+  return hubPick(topic,fresh,count).map(q=>{q._topic=topic;return q;});
 }
 function hubDrawMulti(topics,lvls,count){
   const per=Math.max(2,Math.round(count/topics.length));const out=[];const used=new Set();
@@ -2241,7 +2250,7 @@ function hubRenderStarsBar(){
 }
 function hubRenderQ(){
   const S=hubS,q=S.qs[S.idx];
-  S.checked=false;hubRoundSave();
+  S.checked=false;hubRoundSave();hubMarkSeen(q._topic||S.topic,q);
   S.selected=-1;S.checked=false;S._justLeveledUp=null;
   hEl('hubQNum').textContent='שאלה '+(S.idx+1)+' מתוך '+S.qs.length;
   hEl('hubQBar').style.width=Math.round(S.idx/S.qs.length*100)+'%';
@@ -5413,7 +5422,7 @@ try{(function(){
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=1a393560",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
+  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=13125a10",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
