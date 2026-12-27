@@ -69,10 +69,10 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } retu
 function fmtN(x){ return x.toLocaleString("en-US"); }
 const YESNO = ["נכון","לא נכון"];
 const TOPT = { t:"נכון", f:"לא נכון" };
+/* 27/12/2026: פעם הושלמו תשובות חסרות בהעתק של הנכונה עם גרשיים, והילד נענש על תשובה נכונה. עכשיו: פחות אפשרויות, אף פעם לא העתק */
 function makeOpts(correct, wrongs){
   const seen = new Set([correct]); const ws=[];
-  for(const w of wrongs){ if(w!==correct && !seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
-  while(ws.length<3){ const pad = correct+"׳".repeat(ws.length+1); if(!seen.has(pad)){ seen.add(pad); ws.push(pad); } }
+  for(const w of wrongs){ if(!seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
   return shuffle([correct, ...ws]);
 }
 function numOpts(ans, offs){
@@ -383,38 +383,41 @@ function numWord(n){
 }
 
 /* ---- g1: עשרות ויחידות ---- */
+/* "עשרת אחת" ו"יחידה אחת", לא "1 עשרות" */
+function tW(t){ return t===1? "עשרת אחת" : `${t} עשרות`; }
+function uW(o){ return o===1? "יחידה אחת" : `${o} יחידות`; }
 function genTens(L){
   const kind=rnd(1,5);
   if(kind===1){
     const n=rnd(11,99), t=Math.floor(n/10);
     return Q(`במספר ${n}, כמה עשרות יש?`, "", g2Opts(t,[t+1,t-1,t+2]), String(t),
-      `במספר ${n} יש ${t} עשרות ו־${n%10} יחידות.`, {type:"tens"},
+      `במספר ${n} יש ${tW(t)} ו־${uW(n%10)}.`, {type:"tens"},
       "ספרת העשרות היא הספרה השמאלית במספר דו־ספרתי.",
-      [`הספרה השמאלית ב־${n} היא ${t}`, `כלומר יש ${t} עשרות`, `ו־${n%10} יחידות`]);
+      [`הספרה השמאלית ב־${n} היא ${t}`, `כלומר יש ${tW(t)}`, `ו־${uW(n%10)}`]);
   }
   if(kind===2){
     const n=rnd(11,99), o=n%10;
     return Q(`במספר ${n}, כמה יחידות יש?`, "", g2Opts(o,[o+1,o-1,o+2]), String(o),
-      `במספר ${n} יש ${Math.floor(n/10)} עשרות ו־${o} יחידות.`, {type:"ones"},
+      `במספר ${n} יש ${tW(Math.floor(n/10))} ו־${uW(o)}.`, {type:"ones"},
       "ספרת היחידות היא הספרה הימנית במספר.",
-      [`הספרה הימנית ב־${n} היא ${o}`, `כלומר יש ${o} יחידות`]);
+      [`הספרה הימנית ב־${n} היא ${o}`, `כלומר יש ${uW(o)}`]);
   }
   if(kind===3){
     const t=rnd(1,9), o=rnd(0,9), n=t*10+o;
-    return Q(`איזה מספר זה: ${t} עשרות ו־${o} יחידות?`, "", g2Opts(n,[n+10,n-10,n+1,n-1]), String(n),
-      `${t} עשרות הן ${t*10}, ועוד ${o} יחידות — יחד ${n}.`, {type:"build"},
+    return Q(`איזה מספר זה: ${tW(t)} ו־${uW(o)}?`, "", g2Opts(n,[n+10,n-10,n+1,n-1]), String(n),
+      `${tW(t)} ${t===1?"היא":"הן"} ${t*10}, ועוד ${uW(o)} — יחד ${n}.`, {type:"build"},
       "כל עשרת שווה 10. כופלים את מספר העשרות ב־10 ומוסיפים את היחידות.",
-      [`${t} עשרות = ${t} × 10 = ${t*10}`, `מוסיפים ${o} יחידות`, `המספר הוא ${n}`]);
+      [`${tW(t)} = ${t} × 10 = ${t*10}`, `מוסיפים ${uW(o)}`, `המספר הוא ${n}`]);
   }
   if(kind===4){
     const t=rnd(1,9), o=rnd(1,9), n=t*10+o;
-    const ans=`${t} עשרות ו־${o} יחידות`;
+    const ans=`${tW(t)} ו־${uW(o)}`;
     const wrongs=new Set();
-    while(wrongs.size<3){ const tt=rnd(1,9), oo=rnd(0,9); if(!(tt===t&&oo===o)) wrongs.add(`${tt} עשרות ו־${oo} יחידות`); }
+    while(wrongs.size<3){ const tt=rnd(1,9), oo=rnd(0,9); if(!(tt===t&&oo===o)) wrongs.add(`${tW(tt)} ו־${uW(oo)}`); }
     return Q(`פרקו את המספר ${n} לעשרות ויחידות:`, "", makeOpts(ans,[...wrongs]), ans,
-      `${n} = ${t} עשרות ו־${o} יחידות.`, {type:"decomp"},
+      `${n} = ${tW(t)} ו־${uW(o)}.`, {type:"decomp"},
       "הספרה השמאלית אומרת כמה עשרות, והימנית כמה יחידות.",
-      [`הספרה השמאלית: ${t} — אלו העשרות`, `הספרה הימנית: ${o} — אלו היחידות`, `${n} = ${t} עשרות ו־${o} יחידות`]);
+      [`הספרה השמאלית: ${t} — אלו העשרות`, `הספרה הימנית: ${o} — אלו היחידות`, `${n} = ${tW(t)} ו־${uW(o)}`]);
   }
   const n=rnd(11,99), w=numWord(n);
   const wrongs=new Set();

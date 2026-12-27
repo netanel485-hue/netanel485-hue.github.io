@@ -88,10 +88,10 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } retu
 function fmtN(x){ return x.toLocaleString("en-US"); }
 const YESNO = [tr("נכון",`True`),tr("לא נכון",`False`)];
 const TOPT = { t:tr("נכון",`True`), f:tr("לא נכון",`False`) };
+/* 27/12/2026: פעם הושלמו תשובות חסרות בהעתק של הנכונה עם גרשיים, והילד נענש על תשובה נכונה. עכשיו: פחות אפשרויות, אף פעם לא העתק */
 function makeOpts(correct, wrongs){
   const seen = new Set([correct]); const ws=[];
-  for(const w of wrongs){ if(w!==correct && !seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
-  while(ws.length<3){ const pad = correct+"׳".repeat(ws.length+1); if(!seen.has(pad)){ seen.add(pad); ws.push(pad); } }
+  for(const w of wrongs){ if(!seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
   return shuffle([correct, ...ws]);
 }
 function numOpts(ans, offs){
@@ -346,7 +346,9 @@ function genN1(L){
       steps:[tr(`כמה אלפים? ${fmtN(Math.floor(n/1000))}`,`How many thousands? ${fmtN(Math.floor(n/1000))}`),tr(`מה אחרי האלפים? ${String(n%1000).padStart(3,"0")} — שלוש ספרות, עם אפסים במקומות הריקים`,`What comes after the thousands? ${String(n%1000).padStart(3,"0")}: three digits, with zeros in the empty places`),tr(`התשובה: ${fmtN(n)}`,`The answer: ${fmtN(n)}`)]});
   }
   if(kind===2){
-    const ws=zeroErrs(n).slice(0,3).map(heb);
+    /* במספר עגול (500,000) אין די טעויות של אפסים: מוסיפים טעויות של ערך המקום */
+    const near=[n/10,n*10,n+P10[d-2],n+P10[d-3]].filter(v=>v>=1000 && v<=1000000 && v===Math.floor(v));
+    const ws=[...new Set(zeroErrs(n).slice(0,3).concat(near))].filter(v=>v!==n).slice(0,3).map(heb);
     const cor=heb(n);
     return Q(tr(`איך קוראים את המספר ${NM(n)}?`,`How do you read the number ${NM(n)}?`),"",makeOpts(cor,ws),cor,
       tr(`קוראים קודם את מחלקת האלפים (${fmtN(Math.floor(n/1000))} אלף) ואחר כך את מה שאחרי הפסיק (${n%1000}). ${fmtN(n)} = ${cor}.`,`First read the thousands (${fmtN(Math.floor(n/1000))} thousand), then what comes after the comma (${n%1000}). ${fmtN(n)} = ${eO(cor)}.`),
@@ -572,6 +574,7 @@ function genN5(L){
     if(n===lo) return genN5(L);
     const cor=tr(`בין ${fmtN(lo)} ל־${fmtN(hi)}`,`between ${fmtN(lo)} and ${fmtN(hi)}`);
     const ws=[tr(`בין ${fmtN(lo-P10[p])} ל־${fmtN(lo)}`,`between ${fmtN(lo-P10[p])} and ${fmtN(lo)}`),tr(`בין ${fmtN(hi)} ל־${fmtN(hi+P10[p])}`,`between ${fmtN(hi)} and ${fmtN(hi+P10[p])}`),tr(`בין ${fmtN(Math.floor(n/P10[p+1])*P10[p+1])} ל־${fmtN(Math.floor(n/P10[p+1])*P10[p+1]+P10[p])}`,`between ${fmtN(Math.floor(n/P10[p+1])*P10[p+1])} and ${fmtN(Math.floor(n/P10[p+1])*P10[p+1]+P10[p])}`)];
+    ws.push(tr(`בין ${fmtN(lo-2*P10[p])} ל־${fmtN(lo-P10[p])}`,`between ${fmtN(lo-2*P10[p])} and ${fmtN(lo-P10[p])}`));
     return Q(tr(`בין אילו ${p===3?"אלפים שלמים":"עשרות אלפים שלמות"} נמצא המספר ${NM(n)}?`,`Between which whole ${p===3?"thousands":"ten thousands"} is the number ${NM(n)}?`),"",makeOpts(cor,ws),cor,
       `${fmtN(lo)} < ${fmtN(n)} < ${fmtN(hi)}.`,{val:String(lo)},tr(`מאפסים את כל הספרות שמימין למקום ה${PL[p]} — זה הגבול התחתון.`,`Turn all the digits to the right of the ${eO(PL[p])} place into zeros. That is the lower end.`),
       [tr(`מאפסים מימין: ${fmtN(lo)}`,`Zeros on the right: ${fmtN(lo)}`),tr(`מוסיפים ${fmtN(P10[p])}: ${fmtN(hi)}`,`Add ${fmtN(P10[p])}: ${fmtN(hi)}`),cor]);
@@ -844,7 +847,7 @@ function genG3(L){
   const a=rnd(3,12), b=rnd(2,a-1);
   const cor=tr(`שטח ${a*b} ${ua}, היקף ${2*(a+b)} ${u}`,`area ${a*b} ${eO(ua)}, perimeter ${2*(a+b)} ${eO(u)}`);
   return Q(tr(`מלבן שאורכו ${a} ${u} ורוחבו ${b} ${u}. מה השטח ומה ההיקף שלו?`,`A rectangle is ${a} ${eO(u)} long and ${b} ${eO(u)} wide. What are its area and its perimeter?`),"",
-    makeOpts(cor,[tr(`שטח ${2*(a+b)} ${ua}, היקף ${a*b} ${u}`,`area ${2*(a+b)} ${eO(ua)}, perimeter ${a*b} ${eO(u)}`),tr(`שטח ${a*b} ${ua}, היקף ${a+b} ${u}`,`area ${a*b} ${eO(ua)}, perimeter ${a+b} ${eO(u)}`),tr(`שטח ${a+b} ${ua}, היקף ${2*(a+b)} ${u}`,`area ${a+b} ${eO(ua)}, perimeter ${2*(a+b)} ${eO(u)}`)]),cor,
+    makeOpts(cor,[tr(`שטח ${2*(a+b)} ${ua}, היקף ${a*b} ${u}`,`area ${2*(a+b)} ${eO(ua)}, perimeter ${a*b} ${eO(u)}`),tr(`שטח ${a*b} ${ua}, היקף ${a+b} ${u}`,`area ${a*b} ${eO(ua)}, perimeter ${a+b} ${eO(u)}`),tr(`שטח ${a+b} ${ua}, היקף ${2*(a+b)} ${u}`,`area ${a+b} ${eO(ua)}, perimeter ${2*(a+b)} ${eO(u)}`),tr(`שטח ${a*b+a} ${ua}, היקף ${2*(a+b)} ${u}`,`area ${a*b+a} ${eO(ua)}, perimeter ${2*(a+b)} ${eO(u)}`)]),cor,
     tr(`שטח = ${a} × ${b} = ${a*b} ${ua}. היקף = ${a} + ${b} + ${a} + ${b} = ${2*(a+b)} ${u}.`,`Area = ${a} × ${b} = ${a*b} ${eO(ua)}. Perimeter = ${a} + ${b} + ${a} + ${b} = ${2*(a+b)} ${eO(u)}.`),{val:a*b+"|"+2*(a+b)},tr("שטח — כפל. היקף — חיבור כל הצלעות.",`Area: multiply. Perimeter: add all the sides.`),
     [tr(`שטח: ${a} × ${b} = ${a*b}`,`Area: ${a} × ${b} = ${a*b}`),tr(`היקף: 2 × (${a} + ${b}) = ${2*(a+b)}`,`Perimeter: 2 × (${a} + ${b}) = ${2*(a+b)}`)]);
 }
@@ -1092,7 +1095,7 @@ function buildBank(topic, seed){
     TR_.collect();
     try { q = topic.bankDraw ? topic.bankDraw(items.length) : topic.gen(L); } catch(e){ q=null; }
     if(!q || !Array.isArray(q.opts)) continue;
-    if(q.open){ if(!(q.open.n>0&&q.open.d>0)) continue; } else { if(q.opts.length<2) continue; if(!q.opts.includes(q.ans)) continue; if(q.opts.some(o=>o!==q.ans && o.startsWith(q.ans) && /^׳+$/.test(o.slice(q.ans.length)))) continue; }
+    if(q.open){ if(!(q.open.n>0&&q.open.d>0)) continue; } else { if(q.opts.length<2) continue; if(!q.opts.includes(q.ans)) continue; }
     const key=normKey(q);
     if(seen.has(key)) continue;
     seen.add(key);

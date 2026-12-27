@@ -83,11 +83,11 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } retu
 function fmtN(x){ return x.toLocaleString("en-US"); }
 const YESNO = [tr("נכון",`True`),tr("לא נכון",`False`)];
 const TOPT = { t:tr("נכון",`True`), f:tr("לא נכון",`False`) };
+/* 27/12/2026: פעם הושלמו תשובות חסרות בהעתק של הנכונה עם גרשיים, והילד נענש על תשובה נכונה. עכשיו: פחות אפשרויות, אף פעם לא העתק */
 function makeOpts(correct, wrongs){
-  const seen = new Set([correct]), pads = new Set(); const ws=[];
-  for(const w of wrongs){ if(w!==correct && !seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
-  while(ws.length<3){ const pad = correct+"׳".repeat(ws.length+1); if(!seen.has(pad)){ seen.add(pad); ws.push(pad); pads.add(pad); } }
-  return shuffle([correct, ...ws]).filter(o=>!pads.has(o));
+  const seen = new Set([correct]); const ws=[];
+  for(const w of wrongs){ if(!seen.has(w)){ seen.add(w); ws.push(w); } if(ws.length>=3) break; }
+  return shuffle([correct, ...ws]);
 }
 function numOpts(ans, offs){
   const ws=[]; const seen=new Set([ans]);
