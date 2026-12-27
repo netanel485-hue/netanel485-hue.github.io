@@ -637,17 +637,6 @@ body:not(.g4-enddetail) #hubEnd #hubEndTips+div{display:none}
 </style>
 
 
-<style id="hub-extra-css">
-/* HUB-EXTRA — כרטיס לערכה הנוספת של הכיתה, מתחת למקצועות (13/11/2026). להסרה: למחוק את הבלוק הזה ואת a#hubExtra. */
-#hubExtra{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
-  background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:2px solid var(--line,#D8E4D4);box-shadow:0 5px 0 #F59E0B;transition:transform .08s ease,box-shadow .08s ease}
-#hubExtra:active{transform:translateY(4px);box-shadow:0 1px 0 #F59E0B}
-#hubExtra:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
-#hubExtra .hx-em{font-size:32px;line-height:1}
-#hubExtra b{display:block;font-size:18px;font-weight:800}
-#hubExtra small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubExtra .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#B85A0A}
-</style>
 <style id="hub-unify-css">
 /* ==========================================================================
    HUB-UNIFY — בתוך מקצוע ובתוך חשבון: אותו עיצוב כמו במסך הבית (13/11/2026).
@@ -721,35 +710,7 @@ body[data-subj="english"] :is(#hubQuiz,#hubEnd){--c:var(--fun-english)}
 body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #kcMore{display:block;margin:14px auto 4px;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
 </style>
-<style id="hub-city-css">
-/* הכניסה למשחק העיר, מעל רשימת המקצועות (25/12/2026). להסרה: למחוק את הבלוק הזה */
-#hubHome #hubMathPath{margin:4px 0 18px;padding:16px;background:#1F5F7A;color:#fff;border-color:#1F5F7A;box-shadow:0 5px 0 #123E51}
-#hubHome #hubMathPath .hx-em{font-size:44px}#hubHome #hubMathPath b{font-size:22px}
-#hubHome #hubMathPath small{color:#fff;font-size:15px}#hubHome #hubMathPath .hx-ar{color:#fff}
-</style>
-<style id="hub-g4test-css">
-/* HUB-G4TEST — קישורים להכנה למבחן בחשבון ולמחולל הדפים (20/12/2026). להסרה: למחוק את הבלוק הזה, את a#hubMathTest ואת a#hubMathSheets. */
-#hubMathPath,#hubMathTest,#hubMathSheets{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;
-  background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:2px solid #9FD9C7;box-shadow:0 5px 0 #0E7C66;transition:transform .08s ease,box-shadow .08s ease}
-#hubMathSheets{min-height:64px;margin-top:12px;border-style:dashed;box-shadow:none}
-#hubMathPath{border:3px solid #0E7C66}
-#hubMathTest:active{transform:translateY(4px);box-shadow:0 1px 0 #0E7C66}
-#hubMathPath:focus-visible,#hubMathTest:focus-visible,#hubMathSheets:focus-visible{outline:3px solid #0E7C66;outline-offset:2px}
-#hubMathPath .hx-em,#hubMathTest .hx-em,#hubMathSheets .hx-em{font-size:30px;line-height:1}
-#hubMathPath b,#hubMathTest b,#hubMathSheets b{display:block;font-size:18px;font-weight:800}
-#hubMathPath small,#hubMathTest small,#hubMathSheets small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubMathPath .hx-ar,#hubMathTest .hx-ar,#hubMathSheets .hx-ar{margin-right:auto;font-size:22px;font-weight:900;color:#0E7C66}
-</style>
-<style id="hub-eng-css">
-/* HUB-ENG — כרטיס למסלול האנגלית (english/), 25/12/2026. להסרה: למחוק את הבלוק הזה ואת a#hubEng. */
-#hubEng,#hubPuz{display:flex;align-items:center;gap:12px;margin:14px 0 4px;min-height:72px;padding:12px 16px;border-radius:20px;text-decoration:none;background:var(--card-focus,#fff);color:var(--ink,#1E4634);border:3px solid #1D5FA8;box-shadow:0 5px 0 #1D5FA8}
-#hubEng:active,#hubPuz:active{transform:translateY(4px);box-shadow:0 1px 0 #1D5FA8}
-#hubEng:focus-visible,#hubPuz:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
-#hubEng .hx-em,#hubPuz .hx-em{font-size:30px;line-height:1}
-#hubEng b,#hubPuz b{display:block;font-size:18px;font-weight:800}
-#hubEng small,#hubPuz small{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft,#4F6B5D);margin-top:2px}
-#hubEng .hx-ar,#hubPuz .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;color:#1D5FA8}
-</style>
+<link rel="stylesheet" href="../shared/home.css?v=b258fcf8">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
 <script id="play-js" src="../shared/play.js?v=0c63a4ca" defer data-hud="off"></script>
 <style id="hub-sum-css">
@@ -760,7 +721,9 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 .h-sum p,.h-sum li{font-size:16.5px;line-height:1.75}
 .h-sum section p{margin:4px 0}
 .h-sumbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-#hubSumJump{margin-top:12px}
+#hubSumJump{margin-top:12px;width:100%}
+.h-sumall>.h-sum{margin:0 10px 10px}
+#hubSubject.h-prepview .card>:not(#hubSubjTitle):not(#hubTopicSum),#hubSubject.h-prepview .h-sumall,#hubSubject:not(.h-prepview) #hubPrepBox{display:none!important}
 .h-prep{margin-top:14px;padding:14px;border:3px solid var(--accent);border-radius:20px;background:var(--card-focus)}
 .h-prep>p{margin:4px 0;font-size:16px}
 .h-preph{font-size:20px;font-weight:800}
@@ -802,17 +765,25 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   </div>
   <button id="hubPrepHome" class="h-hidden" onclick="hubOpenPrep()"></button>
   <div id="hubHomeTop"></div>
-<a id="hubMathPath" href="../grade4-path/"><span class="hx-em" aria-hidden="true">🏙️</span><span><b>בונים עיר</b><small>משחק החשבון: כל נושא מוסיף לעיר שכונה או מגרש</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
   <div id="hubGrid" class="h-grid"></div>
-<a id="hubPuz" href="../puzzles/?g=4" style="border-color:#D97706;box-shadow:0 5px 0 #D97706"><span class="hx-em" aria-hidden="true">🧩</span><span><b data-en="Puzzles for advanced children">חידות למתקדמים</b><small data-en="Logic, numbers and careful thinking, no clock">היגיון, מספרים וחשיבה זהירה, בלי שעון</small></span><i class="hx-ar" aria-hidden="true" style="color:#D97706">←</i></a>
-<a id="hubEng" href="../english/?g=4"><span class="hx-em" aria-hidden="true">🔤</span><span><b data-en="English path">מסלול האנגלית</b><small data-en="Words, reading and chats, at your own level">מילים, קריאה ושיחות, לפי הרמה של כל ילד</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
-<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('#hubEng [data-en],#hubPuz [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
-<a id="hubMathTest" href="../grade4-math-test/"><span class="hx-em" aria-hidden="true">🔢</span><span><b>מבחן בחשבון וגאומטריה — הכנה למבחן</b><small>מספרים עד מיליון · שטח והיקף · שיעורים, אימון ומבחן</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
-<a id="hubMathSheets" href="../grade4-math-test/sheets/"><span class="hx-em" aria-hidden="true">🖨️</span><span><b>מחולל דפי חזרה בחשבון — להדפסה</b><small>להורים · 6 עמודים חדשים בכל לחיצה, עם דף תשובות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
-<a id="hubExtra" href="../grade4-mivdak/"><span class="hx-em" aria-hidden="true">📝</span><span><b>חזרה למבדק</b><small>מבדק תחילת שנה · 250 שאלות</small></span><i class="hx-ar" aria-hidden="true">←</i></a>
-  <div class="h-rowbtns" style="justify-content:center;margin-top:16px">
-    <button class="btn-ghost" onclick="hubShare()">📤 שיתוף האתר</button>
-  </div>
+  <nav class="hm two" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
+    <a href="../grade4-path/" class="w" style="--c:#1F5F7A"><i aria-hidden="true">🏙️</i><span data-en="Build a city with math">בונים עיר בחשבון</span></a>
+    <a href="../steps-lab/" style="--c:#1D5FA8"><i aria-hidden="true">🪜</i><span data-en="Multiply and divide step by step">כפל וחילוק צעד אחר צעד</span></a>
+    <a href="../frac-lab/?g=4" style="--c:#B4236A"><i aria-hidden="true">🍰</i><span data-en="Fraction lab">מעבדת שברים</span></a>
+    <a href="../english/?g=4" style="--c:#0E7C66"><i aria-hidden="true">🔤</i><span data-en="English at your level">אנגלית לפי רמה</span></a>
+    <a href="../puzzles/?g=4" style="--c:#D97706"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
+  </nav>
+  <nav class="hm two" id="hmTests" aria-labelledby="hmTestsT"><h2 id="hmTestsT" data-en="📝 Test prep">📝 הכנה למבחנים</h2>
+    <a href="../grade4-math-test/" style="--c:#7C3AED"><i aria-hidden="true">🔢</i><span data-en="Math and geometry">חשבון וגאומטריה</span></a>
+    <a href="../grade4-mivdak/" style="--c:#7C3AED"><i aria-hidden="true">🎒</i><span data-en="Start-of-year test">מבדק תחילת שנה</span></a>
+  </nav>
+  <details class="hm-par" id="hmPar"><summary data-en="👪 For parents">👪 להורים</summary>
+  <nav class="hm" aria-label="להורים">
+    <a href="../grade4-math-test/sheets/" style="--c:#7A8B7F"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a>
+    <a href="../parents/" style="--c:#7A8B7F"><i aria-hidden="true">📊</i><span data-en="Mistakes and what to do">הטעויות ומה עושים</span></a>
+    <button type="button" class="hm-t h-foot-parent" style="--c:#7A8B7F;margin:0" onclick="hubOpenParent()"><i aria-hidden="true">👨‍👧</i><span data-en="Parent screen">מסך הורה</span></button>
+  </nav></details>
+<script>if(window.LH&&LH.mode==='en')document.querySelectorAll('.hm [data-en],.hm-par [data-en]').forEach(function(e){e.textContent=e.getAttribute('data-en')});</script>
   <div id="hubSharePanel" class="h-sharebox h-hidden">
     <input id="hubShareLink" readonly value="">
     <div class="h-rowbtns">
@@ -821,7 +792,6 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
       <a class="btn-secondary" id="hubShareMail">✉️ מייל</a>
     </div>
   </div>
-  <div class="h-foot-parent"><button class="btn-ghost" onclick="hubOpenParent()">👨‍👧 מסך הורה</button></div>
 </div>
 
 <div id="hubProfiles" class="h-wrap h-hidden">
@@ -868,7 +838,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
     <div id="hubSubjTitle" style="font-size:24px;font-weight:800"></div>
     <div id="hubSubjBook" class="h-ssub" style="font-size:14px"></div>
     <div id="hubBookTabs" class="tabs" style="margin-top:10px"></div>
-    <button id="hubSumJump" class="btn-secondary h-hidden" onclick="document.getElementById('hubTopicSum').scrollIntoView({behavior:'smooth'})">📝 הכנה למבחן, תקצירים ותרגול לפי פרק</button>
+    <button id="hubSumJump" class="btn-secondary h-hidden" onclick="hubOpenPrep()"></button>
     <div class="h-lab">בחרו נושא:</div>
     <select id="hubTopicSel" class="h-sel h-hidden" onchange="hubTopicChanged()"></select>
     <div id="hubTopicGrid" class="h-tgrid"></div>
@@ -1624,7 +1594,7 @@ function hubRenderMap(){
   }
   hEl('hubMapBody').innerHTML=html;
 }
-function hubMapGo(tid){const f=hubFindTopic(tid);if(!f)return;hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=tid;hubTopicChanged();hubShow('hubSubject');}
+function hubMapGo(tid){hEl('hubSubject').classList.remove('h-prepview');const f=hubFindTopic(tid);if(!f)return;hubSubj=f.subj;hubBookIdx=f.bookIdx;hubRenderSubject();hEl('hubTopicSel').value=tid;hubTopicChanged();hubShow('hubSubject');}
 function hubOpenParent(){if(window.hubGuest){alert('מסך ההורה זמין רק עם פרופיל.');return;}hubRenderParent();hubShow('hubParent');}
 function hubRenderParent(){
   hubWkReset();const ad=hubActiveDays();
@@ -1831,6 +1801,7 @@ function hubShow(view){
   for(const v of ['hubHome','hubSubject','hubQuiz','hubEnd','hubLearn','hubCards','hubMatch','hubDict','hubType','mathWrap','hubMap','hubParent','hubProfiles']){const e=hEl(v);if(e)e.classList.add('h-hidden');}
   const t=hEl(view);if(!t)return;
   t.classList.remove('h-hidden');
+  if(view==='hubHome')hEl('hubSubject').classList.remove('h-prepview');
   window.scrollTo(0,0);
 }
 function hubFindTopic(tid){
@@ -1959,7 +1930,8 @@ function hubStartDaily(tid){
 }
 function hubOpenMath(){hubShow('mathWrap');}
 function hubCloseMath(){hubRenderHome();hubShow('hubHome');}
-function hubOpenSubject(id){
+function hubOpenSubject(id,prep){
+  hEl('hubSubject').classList.toggle('h-prepview',!!prep); // מסך ההכנה למבחן מציג רק אותה
   hubSubj=HUB_SUBJECTS.find(s=>s.id===id);hubBookIdx=0;
   hubRenderSubject();hubShow('hubSubject');
 }
@@ -2019,8 +1991,9 @@ function hubTopicChanged(){
 // לחיצה על כרטיס נושא מתחילה אימון מיד, ולכן התקצירים של כל הנושאים מוצגים יחד מתחת לכרטיסים
 function hubRenderSum(){
   const box=hEl('hubTopicSum'),list=hubBook().topics.filter(t=>t.sum);
-  box.classList.toggle('h-hidden',!list.length);hEl('hubSumJump').classList.toggle('h-hidden',!list.length);
-  box.innerHTML=list.length?list.filter(t=>t.prep).map(hubPrepHtml).join('')+'<div class="h-lab">📜 תקציר ותרגול לפי פרק:</div>'+list.map(hubSumHtml).join(''):'';
+  box.classList.toggle('h-hidden',!list.length);
+  const pt=list.find(t=>t.prep),j=hEl('hubSumJump');j.classList.toggle('h-hidden',!pt);if(pt)j.textContent='📝 '+pt.prep.t;
+  box.innerHTML=list.length?list.filter(t=>t.prep).map(hubPrepHtml).join('')+'<details class="h-sum h-sumall"><summary>📜 כל התקצירים, ותרגול לפי פרק</summary>'+list.map(hubSumHtml).join('')+'</details>':'';
 }
 // הכנה למבחן על כמה פרקים: לומדים לפי הפסוקים, מתרגלים, עונים בכתב, ומבחן לדוגמה (t.prep בקובץ הנתונים)
 function hubPrepHtml(t){
@@ -2038,13 +2011,17 @@ function hubPrepHtml(t){
 // כפתור ההכנה למבחן בדף הבית, וקישור ישיר: grade4-learning/#prep
 function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s.books.flatMap(b=>b.topics).find(t=>t.prep);}
 function hubPrepHome(){
-  const t=hubPrepTopic(),b=hEl('hubPrepHome');b.classList.toggle('h-hidden',!t);if(!t)return;
+  const t=hubPrepTopic(),b=hEl('hubPrepHome');if(!t){b.classList.add('h-hidden');return;}
+  // עד יום המבחן (prep.until) הכפתור בראש הדף. אחרי המבחן הוא עובר לבד לקבוצת "הכנה למבחנים"
+  const d=new Date(),past=t.prep.until&&t.prep.until<d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  b.classList.toggle('h-hidden',!!past);
+  if(past&&!hEl('hmPrep'))hEl('hmTestsT').insertAdjacentHTML('afterend','<button type="button" class="hm-t" id="hmPrep" style="--c:#7C3AED;grid-column:1/-1" onclick="hubOpenPrep()"><i aria-hidden="true">📜</i><span>'+hEsc(t.prep.t.replace('הכנה למבחן: ','נביא: '))+'</span></button>');
   b.innerHTML='<span class="hx-em" aria-hidden="true">📝</span><span><b>'+hEsc(t.prep.t)+'</b><small>נביא · לומדים, מתרגלים ומבחן לדוגמה</small></span><i class="hx-ar" aria-hidden="true">←</i>';
   if(location.hash==='#prep'&&!hEl('hubHome').classList.contains('h-hidden')){history.replaceState(null,'',location.pathname+location.search);hubOpenPrep();}
 }
 function hubOpenPrep(){
   if(!hubPrepTopic())return;
-  hubOpenSubject('navi');const x=hEl('hubPrepBox');x.querySelector('details').open=true;x.scrollIntoView();
+  hubOpenSubject('navi',true);hEl('hubPrepBox').querySelector('details').open=true;
 }
 window.addEventListener('hub-data-ready',hubPrepHome);
 function hubPrepSpeak(id,g,i){const f=hubFindTopic(id);const x=f&&f.topic.prep.steps[g].rows[i];if(x)hubSpeak(x[1]+'. '+x[2]);}
@@ -2087,7 +2064,7 @@ function hubPickHow(){
     +'<button class="'+(HUB_STORIES[t.id]?'btn-secondary':'btn-primary')+'" data-do="sum">📖 קוראים את התקציר</button><button class="btn-secondary" data-do="train">✍️ עונים על שאלות</button><button class="btn-ghost" data-do="x">חזרה</button></div>';
   d.onclick=e=>{const b=e.target.closest('[data-do]'),k=b?b.dataset.do:e.target===d?'x':'';if(!k)return;hubPickClose();
     if(k==='train')hubStart('train');
-    if(k==='sum'){const x=document.querySelector('#hubTopicSum [data-sum="'+t.id+'"]');if(x){x.open=true;x.scrollIntoView();}}};
+    if(k==='sum'){const x=document.querySelector('#hubTopicSum [data-sum="'+t.id+'"]');if(x){x.closest('.h-sumall').open=true;x.open=true;x.scrollIntoView();}}};
   d.onkeydown=e=>{if(e.key==='Escape')hubPickClose();};
   document.body.appendChild(d);d.querySelector('button').focus();return true;
 }
@@ -5458,7 +5435,7 @@ try{(function(){
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=eb1f0640",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
+  var FILES={DATA_SCIENCE:{file:"data_science.json?v=770ab9ca",get:function(){try{return DATA_SCIENCE}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=3659760d",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_NAVI:{file:"data_navi.json?v=be0feb74",get:function(){try{return DATA_NAVI}catch(e){return null}}},DATA_MISHNA:{file:"data_mishna.json?v=e2cd1200",get:function(){try{return DATA_MISHNA}catch(e){return null}}},DATA_HALACHA:{file:"data_halacha.json?v=fec10dc0",get:function(){try{return DATA_HALACHA}catch(e){return null}}},DATA_TEFILLA:{file:"data_tefilla.json?v=86553b72",get:function(){try{return DATA_TEFILLA}catch(e){return null}}},DATA_HEBREW_A:{file:"data_hebrew_a.json?v=b8d8417d",get:function(){try{return DATA_HEBREW_A}catch(e){return null}}},DATA_HEBREW_B:{file:"data_hebrew_b.json?v=42399d01",get:function(){try{return DATA_HEBREW_B}catch(e){return null}}},DATA_ENG:{file:"data_eng.json?v=3793ccec",get:function(){try{return DATA_ENG}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
