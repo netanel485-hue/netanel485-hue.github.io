@@ -73,7 +73,7 @@
       ['mishna', '📚', 'משנה', 'Mishna', 'sky', 0, 'books', 'h:mish-berachot|ברכות|Berachot;h:mish-shabbat|שבת|Shabbat;h:mish-avot|אבות|Avot;h:mish-aveida|השבת אבידה|Lost property'],
       ['halacha', '⚖️', 'הלכה', 'Halacha', 'lime', 0, 'candle', 'h:hal-berachot|ברכות הנהנין|Blessings;h:hal-shabbat|שבת|Shabbat;h:hal-tefilla|תפילה|Prayer;h:hal-tishrei|חגי תשרי|Tishrei;h:hal-kashrut|כשרות וצדקה|Kashrut;h:halw-chayei-sarah|נטילת ידיים|Washing hands'],
       ['tefilla', '🙏', 'תפילה', 'Prayer', 'blue', 0, 'shofar', 'h:tef-shachar|ברכות השחר|Morning blessings;h:tef-shacharit|סדר שחרית|Shacharit;h:tef-birkas|ברכת המזון|Grace after meals'],
-      ['hebrew', '✏️', 'עברית', 'Hebrew', 'pink', 7, 'pencil', 'h:heb-pos|חלקי הדיבור|Parts of speech;h:heb-tense|זמני הפועל|Tenses;h:heb-root|שורש ומשפחה|Roots;h:heb-syn|נרדפות והפכים|Synonyms;h:heb-punct|פיסוק וכתיב|Punctuation;hp:s1+s2+s3+t1+t2+r1+r2+r3+v1+v2+v3+p1+p2+p3+z1|אתגרי עברית|Hebrew challenges'],
+      ['hebrew', '✏️', 'עברית', 'Hebrew', 'pink', 7, 'pencil', 'h:heb-reading|הבנת הנקרא|Reading;h:heb-pos|חלקי הדיבור|Parts of speech;h:heb-tense|זמני הפועל|Tenses;h:heb-root|שורש ומשפחה|Roots;h:heb-syn|נרדפות והפכים|Synonyms;h:heb-punct|פיסוק וכתיב|Punctuation;hp:s1+s2+s3+t1+t2+r1+r2+r3+v1+v2+v3+p1+p2+p3+z1|אתגרי עברית|Hebrew challenges'],
       ['science', '🔬', 'מדעים', 'Science', 'green', 2, 'flask', 'h:sci-earth|מערכת השמש|Solar system;h:sci-energy|אנרגיה וחשמל|Energy;h:sci-matter|חומרים|Materials;h:sci-body|גוף האדם|Human body;h:sci-eco|אקולוגיה|Ecology;sp:|מעבדת החלל|Space lab'],
       ['history', '🏛️', 'היסטוריה', 'History', 'sand', 0, 'temple', 'h:hist-hasmon|החשמונאים|Hasmoneans;h:hist-rome|המרד הגדול|The great revolt;h:hist-yavne|יבנה|Yavne;h:hist-barkoch|בר כוכבא|Bar Kochba'],
       ['eng', '🌍', 'אנגלית', 'English', 'sea', 4, 'talk', 'h:eng-vocab-home+eng-vocab-school+eng-vocab-nature|Words|Words;h:eng-reading|Reading|Reading;h:eng-be|am / is / are|am / is / are;h:eng-order+eng-spell|Order & Spelling|Order & Spelling;h:eng-pres+eng-prog|Present|Present;h:eng-past+eng-future|Past & Future|Past & Future;h:eng-comp|Comparatives|Comparatives;' + level(6)], puz(6)] }
@@ -127,10 +127,10 @@
   /* ---------- המסע: 3 תחנות ב-3 מקצועות ---------- */
   var NEED = 5, STOPS = 3, NO = { lab: 1, f: 1, z: 1, sp: 1 };   /* שם לא סופרים שאלות עם ניצוץ, ולכן הם לא תחנות במסע */
   function next(d, P, r) { var L = d.R[r].t.filter(function (t) { return !NO[t.src]; }); return L.filter(function (t) { var x = P.t[t.id]; return x.k > 0 && x.s < 4; })[0] || L.filter(function (t) { return P.t[t.id].s < 4; })[0] || null; }
-  /* תחנה ראשונה: ממשיכים משהו שכבר התחיל. אחריה: המקצועות שהכי פחות נגעו בהם. seed מחליף בין מקצועות שווים מיום ליום */
+  /* תחנה ראשונה: ממשיכים משהו שכבר התחיל, וילד חדש מתחיל מהמקצוע הראשון. אחריה: המקצועות שהכי פחות נגעו בהם. seed מחליף בין מקצועות שווים מיום ליום */
   function plan(g, P, seed) {
     var d = grade(g), L = d.R.map(function (R, r) { return { r: r, t: next(d, P, r), k: P.r[r], x: ((r + 1) * 7919 + seed * 104729) % 997 / 997 }; }).filter(function (x) { return x.t; }), out = [];
-    var a = L.filter(function (x) { return P.t[x.t.id].k > 0; }).sort(function (p, q) { return P.t[q.t.id].k - P.t[p.t.id].k || p.x - q.x; })[0]; if (a) out.push(a);
+    var a = L.filter(function (x) { return P.t[x.t.id].k > 0; }).sort(function (p, q) { return P.t[q.t.id].k - P.t[p.t.id].k || p.x - q.x; })[0] || (!P.r.some(Boolean) && L[0]); if (a) out.push(a);
     L.filter(function (x) { return x !== a; }).sort(function (p, q) { return p.k + p.x * .25 - q.k - q.x * .25; }).forEach(function (x) { if (out.length < STOPS) out.push(x); });
     if (!out.length) d.all.filter(function (t) { return !NO[t.src]; }).forEach(function (t, i, l) { if (out.length < STOPS && i % Math.ceil(l.length / STOPS) === 0) out.push({ t: t }); });   /* הכול נבנה: חוזרים על מה שלמדנו */
     return out.map(function (x) { return x.t.id; });

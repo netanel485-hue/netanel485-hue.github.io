@@ -59,9 +59,9 @@
     var T = o.T, PART = 3, k = 0, first = true, stars = 0, on = [], tries = 0, q, run = null, dead = false, W, H, cx, ratio = Math.min(2, window.devicePixelRatio || 1), last = 0, clock = 0;
     el.innerHTML = '<div class="br-stage"><canvas role="img"></canvas><div class="br-len" dir="ltr"></div></div><p class="br-say" role="status" aria-live="polite"></p><div class="br-beams"></div><div class="br-acts"><button type="button" class="pl-btn pl-ghost br-clear">' + T('לנקות', 'Clear') + '</button><button type="button" class="qh-go br-test"><b>' + T('בודקים את הגשר', 'Test the bridge') + '</b><span aria-hidden="true">' + o.who + '</span></button></div>';
     var cv = el.querySelector('canvas'), say = el.querySelector('.br-say'), beams = el.querySelector('.br-beams'), test = el.querySelector('.br-test'), clear = el.querySelector('.br-clear');
-    cx = cv.getContext('2d'); test.onclick = check; clear.onclick = function () { if (run) return; on = []; paint(); };
+    cx = cv.getContext('2d'); cx.lineJoin = 'round'; test.onclick = check; clear.onclick = function () { if (run) return; on = []; paint(); };
     function next() { q = make(o.g, o.lvl + (k > 1 ? 1 : 0)); on = []; tries = 0; run = null; cv.setAttribute('aria-label', T('נהר באורך ', 'A river of length ') + q.label); el.querySelector('.br-len').innerHTML = '<small>' + T('אורך', 'Length') + '</small> <b>' + html(q.label) + '</b>';
-      say.innerHTML = '<b>' + T('חלק ', 'Part ') + (k + 1) + T(' מתוך ', ' of ') + PART + '.</b> ' + T('בוחרים קורות שביחד הן בדיוק ', 'Choose beams that together make exactly ') + '<bdi>' + html(q.label) + '</bdi>'; paint(); }
+      say.innerHTML = '<b>' + T('חלק ', 'Part ') + (k + 1) + T(' מתוך ', ' of ') + PART + '.</b><br>' + T('בוחרים קורות שביחד הן בדיוק ', 'Choose beams that together make exactly ') + '<bdi>' + html(q.label) + '</bdi>'; paint(); }
     function html(t) { return t.replace(/(?:(\d+) )?(\d+)\/(\d+)/, function (m, w, a, b) { return (w || '') + '<span class="br-fr"><i>' + a + '</i><i>' + b + '</i></span>'; }); }
     function paint() {
       beams.innerHTML = q.beams.map(function (b, i) { return '<button type="button" class="br-b" data-i="' + i + '" aria-pressed="' + (on.indexOf(i) >= 0) + '"><bdi dir="ltr">' + html(b.t) + '</bdi></button>'; }).join('');
@@ -70,13 +70,13 @@
     }
     function check() {
       if (run || !on.length) return; var s = sum(q, on), r = s === q.span ? 'ok' : s < q.span ? 'short' : 'long';
-      run = { r: r, t: 0, k: s / q.span, parts: on.map(function (i) { return q.beams[i]; }), told: false }; test.disabled = true; if (o.still) { run.t = 99; tell(); }
+      run = { r: r, t: 0, k: s / q.span, parts: on.map(function (i) { return q.beams[i]; }), told: false }; test.disabled = true; say.innerHTML = T('הגשר בבדיקה...', 'Testing the bridge...'); if (o.still) { run.t = 99; tell(); }
     }
     function tell() {
       if (run.told) return; run.told = true;
       if (run.r === 'ok') { if (!tries) stars++; k++; o.tone([523, 659, 784], .09); say.innerHTML = '<b class="br-ok">' + T('הגשר מחזיק!', 'The bridge holds!') + '</b> <bdi dir="ltr">' + run.parts.map(function (b) { return html(b.t); }).join(' + ') + ' = ' + html(q.label) + '</bdi>';
         setTimeout(function () { if (dead) return; if (k < PART) return next(); dead = true; o.done(stars); }, o.still ? 1800 : 2300); return; }
-      tries++; o.tone([260, 200], .14); say.innerHTML = '<b>' + (run.r === 'short' ? T('הגשר קצר מדי. חסר ', 'Too short. Missing ') : T('הגשר ארוך מדי. מיותר ', 'Too long. Extra ')) + '<bdi dir="ltr">' + html(gap(o.g, q, on)) + '</bdi></b> ' + (tries > 1 ? T('רמז: הקורה ', 'Hint: the beam ') + '<bdi dir="ltr">' + html(hint(q, on) || q.beams[q.sol[0]].t) + '</bdi>' + T(' מתאימה', ' fits') : T('מחליפים קורות ומנסים שוב', 'Swap beams and try again'));
+      tries++; o.tone([260, 200], .14); say.innerHTML = '<b>' + (run.r === 'short' ? T('הגשר קצר מדי. חסר ', 'Too short. Missing ') : T('הגשר ארוך מדי. מיותר ', 'Too long. Extra ')) + '<bdi dir="ltr">' + html(gap(o.g, q, on)) + '</bdi>.</b><br>' + (tries > 1 ? T('רמז: הקורה ', 'Hint: the beam ') + '<bdi dir="ltr">' + html(hint(q, on) || q.beams[q.sol[0]].t) + '</bdi>' + T(' מתאימה', ' fits') : T('מחליפים קורות ומנסים שוב', 'Swap beams and try again'));
       setTimeout(function () { if (!dead) { run = null; paint(); } }, o.still ? 600 : 1500);
     }
 
@@ -87,7 +87,7 @@
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
     function frame(now) {
       if (!cv.isConnected) dead = true; if (dead && !cv.isConnected) return; requestAnimationFrame(frame); var dt = Math.min(.04, (now - last) / 1000 || .016); last = now; clock += dt;
-      var w = cv.clientWidth, h = cv.clientHeight; if (!w) return; if (cv.width !== Math.round(w * ratio)) { cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio); } W = w; H = h; cx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      var w = cv.clientWidth, h = cv.clientHeight; if (!w) return; if (cv.width !== Math.round(w * ratio)) { cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio); cx.lineJoin = 'round'; } W = w; H = h; cx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (run && !o.still) run.t += dt; scene(); if (run) bridge(dt); else { pile(); rope = null; } water(true); if (run && run.boat) splash(); car();
     }
     function scene() {
@@ -95,7 +95,8 @@
       [[.42, 26, .0], [.5, 18, 2]].forEach(function (m, i) { cx.fillStyle = i ? 'rgba(90,150,130,.55)' : 'rgba(120,150,210,.5)'; cx.beginPath(); cx.moveTo(0, H); for (var x = 0; x <= W; x += 8) cx.lineTo(x, H * m[0] + Math.sin(x / 52 + m[2]) * m[1] * .6 + Math.sin(x / 23 + m[2]) * m[1] * .25); cx.lineTo(W, H); cx.fill(); });
       water(false); land(B.r, W + 20, o.colA); land(-20, B.l, o.colB);
       function land(a, b, c) { cx.fillStyle = '#8A6B4F'; cx.beginPath(); cx.moveTo(a, B.y); cx.lineTo(b, B.y); cx.lineTo(b, H); cx.lineTo(a, H); cx.fill(); cx.fillStyle = '#75583F'; for (var y = B.y + 26; y < H; y += 24) cx.fillRect(a, y, b - a, 5); cx.fillStyle = c; cx.beginPath(); if (cx.roundRect) cx.roundRect(a - 5, B.y - 2, b - a + 10, 17, 8); else cx.rect(a - 5, B.y - 2, b - a + 10, 17); cx.fill(); }
-      cx.font = '30px serif'; cx.textAlign = 'center'; cx.fillText(o.iconA, W * .92, B.y - 9 + 4); cx.fillText(o.iconB, W * .08, B.y - 9 + 4);
+      /* שלט של כל מקצוע, מאחורי כלי הרכב */
+      [[o.iconA, .9], [o.iconB, .1]].forEach(function (s) { var x = W * s[1]; cx.fillStyle = '#8A5A33'; cx.fillRect(x - 3, B.y - 50, 6, 50); cx.fillStyle = '#fff'; cx.strokeStyle = '#2A1F55'; cx.lineWidth = 2.5; cx.beginPath(); if (cx.roundRect) cx.roundRect(x - 21, B.y - 90, 42, 42, 10); else cx.rect(x - 21, B.y - 90, 42, 42); cx.fill(); cx.stroke(); cx.fillStyle = '#2A1F55'; cx.font = '25px serif'; cx.textAlign = 'center'; cx.fillText(s[0], x, B.y - 60); });
       /* קו המידה מעל הנהר */
       cx.strokeStyle = '#2A1F55'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(B.l, B.y - 66); cx.lineTo(B.r, B.y - 66); cx.moveTo(B.l, B.y - 74); cx.lineTo(B.l, B.y - 58); cx.moveTo(B.r, B.y - 74); cx.lineTo(B.r, B.y - 58); cx.stroke();
     }

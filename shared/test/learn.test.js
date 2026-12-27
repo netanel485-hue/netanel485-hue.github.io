@@ -6,9 +6,9 @@ const ids = (g, src) => L.grade(g).all.filter(t => t.src === src).flatMap(t => t
 test('כל תחנה, נושא ושיעור באתר מופיעים בכוכב פעם אחת', () => {
   for (const [g, f, k, n] of [[3, 'grade3-math', 's', 31], [5, 'grade5-math', 's', 27], [4, 'grade4-path', 's', 14], [6, 'grade6-path', 's', 25], [6, 'grade6-hebrew', 'hp', 15]]) {
     const src = rd(f + '/course.js'), have = [...new Set([...src.matchAll(/\b([a-z]\d+)\b/g)].map(m => m[1]))], L0 = ids(g, k); A.equal(L0.length, n, f); L0.forEach(i => A.ok(have.includes(i), f + i)); }
-  for (const g of [4, 6]) { const h = rd('grade' + g + '-learning/index.html'), all = new Set([...h.matchAll(/["']?\bid["']?: ?["']((?:tor|tz|nav|mis|mish|hal|halw|tef|heb|sci|hist|eng)-[\w-]+)["']/g)].map(m => m[1])); A.deepEqual(ids(g, 'h'), [...all].sort(), 'מרכז ' + g); }
+  for (const g of [4, 6]) { const h = rd('grade' + g + '-learning/index.html'), all = new Set([...h.matchAll(/["']?\bid["']?: ?["']((?:tor|tz|nav|mis|mish|hal|halw|tef|heb|sci|hist|eng)-[\w-]+)["']/g)].map(m => m[1])); ['hal-weekly', 'eng-grammar', 'eng-student', 'eng-wb'].forEach(x => all.delete(x)); /* מקצועות וספרים, לא נושאים */ A.deepEqual(ids(g, 'h'), [...all].sort(), 'מרכז ' + g); }
   const g2 = rd('grade2-math/gen2.js') + rd('grade2-math/index.html'); ids(2, 't').forEach(i => A.ok(new RegExp(`id: ?["']${i}["']`).test(g2), i)); A.equal(ids(2, 't').length, 12);
-  const g1 = rd('grade1-learning/index.html'); ids(1, 'p').forEach(i => A.ok(g1.includes(`"${i}"`) || g1.includes(`'${i}'`), i)); A.equal(new Set(ids(1, 'p')).size, 77);
+  const g1 = rd('grade1-learning/index.html'); ids(1, 'p').forEach(i => A.ok(g1.includes(`"${i}"`) || g1.includes(`'${i}'`), i)); A.equal(new Set(ids(1, 'p')).size, 75);
   const P = require('../../puzzles/logic.js'); G.forEach(g => A.deepEqual(ids(g, 'z'), P.TOPICS[g].map(t => t[0]).sort()));
 });
 test('עד 12 מקצועות, עד 9 נושאים, ולכל אחד שם בשתי שפות וקישור לתיקייה קיימת', () => G.forEach(g => { const d = L.grade(g); A.ok(d.R.length <= 12); A.equal(new Set(d.all.map(t => t.id)).size, d.all.length);

@@ -10,9 +10,8 @@
    כיתות א׳–ב׳: הרמז הוא צללית של המדבקה, בלי צורך לקרוא. */
 (function(root){
   'use strict';
-  function KEY(){ return 'worldV1' + tail(); }
-  function QK(){ return 'questV1' + tail(); }
-  function tail(){ var w = root.Play && root.Play._w.who; w = typeof w === 'function' ? w() : w; return w ? ':' + w : ''; }
+  function KEY(){ return 'worldV1:' + W.who; }
+  function QK(){ return 'questV1:' + W.who; }
   /* w = האזור שבו הרמז מופיע; a, b = שתי המדבקות; r = מה קורה. turtle ו-egg משנים את הכוכב לתמיד (planet.js) */
   var MEET = [
     {id:'turtle', w:'animals', a:'🐢', b:'🛹', r:'💨', n:['הצב הכי מהיר','The fastest turtle'], h:['מי שהולך לאט חולם לנסוע מהר','Someone slow dreams of going fast']},
@@ -65,7 +64,7 @@
   var box = document.getElementById('hmWorld'), g = +(box && box.getAttribute('data-g')) || +(/\/grade([1-6])-/.exec(location.pathname) || /[?&]g=([1-6])\b/.exec(location.search) || [])[1] || +(/^g([1-6])$/.exec(saved('home-grade') || '') || [])[1] || 3;
   var d = L.grade(g), Q, N, J, maps = null, size = .2;
   function saved(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function keep(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function keep(k, v){ if (W.who !== 'guest') try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function nm(x){ return esc(T(x.n[0], x.n[1])); }
   function today(){ var t = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; }; return t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()); }
@@ -148,7 +147,7 @@
   function watch(){ var on = !!H.el.offsetParent && !document.hidden && !document.getElementById('pl-modal'); if (on && !H.on && H.asked !== asked() && !H.busy) fresh(); if (on && H.asked !== asked() && !H.busy) fresh(); H.on = on; }
 
   /* ---------- מסך מלא ---------- */
-  function load(){ try { D = clean(JSON.parse(saved(KEY()) || '{}')); } catch (e) { D = clean(); } }
+  function load(){ try { D = clean(JSON.parse(saved(KEY()) || (W.S.old === 2 && saved('worldV1')) || '{}')); } catch (e) { D = clean(); } }
   function store(){ keep(KEY(), D); }
   function has(e){ return W.S.stickers.indexOf(e) >= 0; }
   function page(id){ return W.PAGES.filter(function(p){ return p.id === id; })[0]; }
@@ -313,5 +312,5 @@
     var lo = ac.createBiquadFilter(); lo.type = 'lowpass'; lo.frequency.value = 1900; lo.connect(g);
     c.split(',').forEach(function(n){ var o = ac.createOscillator(); o.type = t.w; o.frequency.value = 65.41*Math.pow(2, t.o + n/12); o.connect(lo); o.start(at); o.stop(at + t.d + .02); });
   }
-  window.PlayWorld = {open:open, home:home, _h:function(){ return H; }, _b:function(){ return BR; }, grade:g, rules:rules, _p:function(){ return P; }};
+  window.PlayWorld = {open:open, home:home, _h:function(){ return H; }, _b:function(){ return BR; }, _go:learn, grade:g, rules:rules, _p:function(){ return P; }};
 })(this);

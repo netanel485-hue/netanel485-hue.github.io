@@ -65,7 +65,7 @@ function merge(k, newer, older) {
   if (/^path/.test(k) && Array.isArray(a.review) && Array.isArray(b.review)) o.review = unionBy(a.review, b.review, x => x && x.id);
   if (/^test/.test(k)) { o.run = a.run === undefined ? null : a.run;
     if (Array.isArray(a.hist) && Array.isArray(b.hist)) o.hist = unionBy(a.hist, b.hist, x => JSON.stringify(x)).slice(0, 20); }
-  if (k === 'playV1' && Array.isArray(a.stickers) && Array.isArray(b.stickers)) { o.stickers = unionBy(a.stickers, b.stickers, x => JSON.stringify(x)); o.combo = a.combo; o.mission = a.mission; o.mute = a.mute; }
+  if (/^playV1(:|$)/.test(k) && Array.isArray(a.stickers) && Array.isArray(b.stickers)) { o.stickers = unionBy(a.stickers, b.stickers, x => JSON.stringify(x)); o.combo = a.combo; o.mission = a.mission; o.mute = a.mute; }
   return JSON.stringify(o);
 }
 /* איזה פרופיל פעיל — עניין של המכשיר. אחרת ילד אחד ממשיך בטעות בפרופיל של אחיו */
