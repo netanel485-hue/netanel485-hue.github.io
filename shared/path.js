@@ -81,6 +81,12 @@
     return r;
   }
   function pushReview(list, item) { list.push(item); while (list.length > REVIEW_CAP) list.shift(); return list; }
+  /* a lesson's own review questions: they replace the ones from the last time this lesson was done */
+  function planReview(state, sid, list, today) {
+    var pre = 'ls-' + sid + '-';
+    state.review = state.review.filter(function (r) { return r.id.indexOf(pre) !== 0; });
+    (list || []).forEach(function (x) { pushReview(state.review, { id: pre + rid(), sid: sid, L: 2, q: x.q, due: addDays(today, x.days), box: x.box || 0 }); });
+  }
   function dueReview(state, today, hasMW) {
     return state.review.filter(function (r) { return r.due <= today && (hasMW || r.q.kind !== 'mw'); })
       .sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
@@ -307,15 +313,27 @@
         '<div class="pa-hero"><div class="pa-hero-e">' + s.emoji + '</div><h2>' + esc(s.name) + '</h2>' +
         (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + starsHTML(ss.stars, 'lg') + '</div>' +
         '<div class="pa-steps">' +
-        step('learn', '📖', tr('לומדים','Learn'), tr((s.learn || []).length + ' כרטיסים קצרים',(s.learn || []).length + ' short cards'), ss.stars[0]) +
+        step('learn', '📖', tr('לומדים','Learn'), s.lesson ? s.lesson.sub : tr((s.learn || []).length + ' כרטיסים קצרים',(s.learn || []).length + ' short cards'), ss.stars[0]) +
         step('practice', '💪', tr('מתרגלים','Practice'), tr(SESSION_N + ' שאלות',SESSION_N + ' questions'), ss.stars[1]) +
         step('challenge', '🏆', tr('אתגר','Challenge'), tr(CHAL_N + ' שאלות קשות',CHAL_N + ' hard questions'), ss.stars[2]) +
         '</div>' + animBtn(i) + meter);
     }
 
     /* ---------- learn ---------- */
-    function showLearn(i, k) {
+    /* station.lesson = {sub, start(el, ctx)}: שיעור שמחליף את הכרטיס הראשון (27/12/2026, לדוגמה: grade5-math/lesson-dec.js).
+       ctx.step(n, of) נקודות · ctx.skip() · ctx.done([{q, days, box}]) שאלות שיחזרו לבד בתרגול. אם הוא נופל, הכרטיסים הרגילים מוצגים */
+    function showLesson(i) {
+      var s = course.stations[i], me = view = { screen: 'lesson', i: i }, on = function () { return view === me; };
+      paint(bar(quitBtn(), tr('📖 לומדים', '📖 Learn'), '<div class="pa-dots"></div>') + '<div class="pa-lesson"></div>');
+      s.lesson.start(root.querySelector('.pa-lesson'), {
+        step: function (n, of) { var h = ''; for (var j = 0; j < of; j++) h += '<i class="' + (j < n ? 'done' : j === n ? 'cur' : '') + '"></i>'; var d = root.querySelector('.pa-bar .pa-dots'); if (d && on()) { d.innerHTML = h; d.setAttribute('aria-label', tr('שלב ' + (n + 1) + ' מתוך ' + of, 'Step ' + (n + 1) + ' of ' + of)); } },
+        skip: function () { if (on()) startPractice(i); },
+        done: function (list) { if (!on()) return; planReview(S, s.id, list, todayStr()); save(); showLearn(i, 1); }
+      });
+    }
+    function showLearn(i, k, noLesson) {
       var s = course.stations[i], cards = s.learn || [];
+      if (!k && s.lesson && !noLesson) try { return showLesson(i); } catch (e) { console.error('lesson', e); }
       if (k >= cards.length) return startTry(i);
       view = { screen: 'learn', i: i, k: k };
       var c = cards[k], dots = '';
@@ -324,11 +342,11 @@
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 רעיון ' + (k + 1) + ' מתוך ' + cards.length + '</div>' +
         '<h3>' + c.t + '</h3><p>' + c.x + '</p>' + (c.e ? '<div class="pa-ex"><b>דוגמה</b><div>' + c.e + '</div></div>' : '') + '</div>' + animBtn(i) + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>הבנתי ←</button>' +
-        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : skipBtn()) + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
+        (k > (s.lesson ? 1 : 0) ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">→ הקודם</button>' : skipBtn()) + '</div>',bar(quitBtn(), '📖 Learn', '<div class="pa-dots" aria-label="Card ' + (k + 1) + ' of ' + cards.length + '">' + dots + '</div>') +
         '<div class="pa-card pa-learn"><div class="pa-learn-n">💡 Idea ' + (k + 1) + ' of ' + cards.length + '</div>' +
         '<h3>' + eO(c.t) + '</h3><p>' + eO(c.x) + '</p>' + (c.e ? '<div class="pa-ex"><b>Example</b><div>' + eO(c.e) + '</div></div>' : '') + '</div>' + animBtn(i) + toolBox(c) +
         '<div class="pa-actions"><button type="button" class="pa-btn pa-primary" data-act="learn-next" data-focus>Got it →</button>' +
-        (k > 0 ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : skipBtn()) + '</div>'));
+        (k > (s.lesson ? 1 : 0) ? '<button type="button" class="pa-btn pa-ghost" data-act="learn-prev">← Back</button>' : skipBtn()) + '</div>'));
       if (c.tool && window.MW) startTool(c.tool);
     }
     /* a tool to play with inside the lesson: no score, as many times as you like */
