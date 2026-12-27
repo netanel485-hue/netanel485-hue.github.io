@@ -220,6 +220,7 @@
     });
     wrap('renderContinue', function (old) {
       computeContinue(); var c = continueTarget;
+      $('continueCard').classList.toggle('is-dup', c.kind !== 'plan');   /* הכוכב כבר מתחיל, והשערים במפה (shared/home.css) */
       if (c.kind === 'plan') { old(); return; }
       var t = c.kind === 'gate' ? null : TOPIC_BY_ID[c.tid];
       $('continueCard').querySelector('.cc-label').textContent = c.end ? '🌟 המסע הושלם! ממשיכים לתרגל' : '🦊 המסע עם השועל';
