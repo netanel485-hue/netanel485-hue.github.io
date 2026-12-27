@@ -301,7 +301,7 @@
     F.forEach(function(f){ var s = document.createElement('script'); s.async = false; s.src = base + f + '.js?v=' + WORLD_V; s.onload = ready; s.onerror = fail; els.push(s); document.head.appendChild(s); });
   }
   /* "מה הטעות שלי?": shared/hint.js נטען רק אחרי טעות אמיתית. אם הוא לא נטען, מוצג הרמז הרגיל. o יכול להיות פונקציה שמקבלת את HINT */
-  var HINT_V = '00000000', hintQ = null;
+  var HINT_V = 'b8cd90a1', hintQ = null;
   function help(host, o){
     if (!host) return;
     function go(){ if (host.isConnected) window.HINT.mount(host, typeof o === 'function' ? o(window.HINT) : o); }

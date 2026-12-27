@@ -83,8 +83,9 @@
     return L;
   }
   function one(list, v, ans) {       /* סוג אחד בלבד מתאים, והוא לא מוביל גם לתשובה הנכונה */
-    var hit = null; for (var i = 0; i < list.length; i++) if (eq(list[i][1], v) && !eq(list[i][1], ans)) { if (hit && hit[0] !== list[i][0]) return null; hit = hit || list[i]; }
-    return hit && { k: hit[0], t: [hit[2], hit[3]] };
+    var hit = {}, K; list.forEach(function (x) { if (eq(x[1], v) && !eq(x[1], ans)) hit[x[0]] = hit[x[0]] || x; }); K = Object.keys(hit);
+    if (K.sort().join() === 'borrow,flip') return { k: 'regroup', t: ['למעלה אין מספיק כדי להוריד. מה עושים אז, ומה קורה למספר שלידו?', 'There is not enough on top to take away. What do you do then, and what happens to the digit next to it?'] };   /* שתי דרכים לאותה טעות: אומרים רק את המשותף */
+    return K.length === 1 ? { k: K[0], t: [hit[K[0]][2], hit[K[0]][3]] } : null;
   }
   function find(text, pick, ans) {
     var p = num(pick), a = num(ans), T = plain(text), t, r; if (!p || !a || eq(p.v, a.v)) return null;

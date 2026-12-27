@@ -46,6 +46,8 @@ English Boost (מבוגרים): `english-boost/`. `engine.js` כללים, `roots
 - משחק לכל כיתה מותאם לגיל. לא מעתיקים את אותה מפה ברמה אחרת.
 
 ## בדיקה
+ציטוטי משנה מול הנוסח: `python3 tools/mishna_check.py`. לקריאה ממוקדת: `node tools/qa.cjs read 60 "mishna|halacha"`.
+
 בדיקת כל הערכה: `node tools/qa.cjs` (כל הכיתות והמקצועות בקוד, כחצי דקה, פלט קצר). אחר כך `node tools/qa.cjs read` (עד 40 שאלות לקריאה: מה שהשתנה, חשודים ומדגם) ו-`done [מספרי הטעויות]`. לא קוראים מעבר לזה בלי אישור. הרישום ב-`tools/qa-ledger.json`. מקצוע או מחולל חדש נכנס ל-`tools/qbank_audit.cjs`, ותוכן כתוב ל-`items()` ב-`qa.cjs`. נמצאה טעות: מוסיפים כלל שתופס את כל הסוג שלה.
 
 `node tools/e2e-qa.cjs` (מרכזים וכיתה א׳), `python3 tools/check.py` (כולל `*/test/*.test.js`), `node tools/cloud_test.js`, ודפדפן ברוחב 375. תיאור בקשת מיזוג בעברית.
