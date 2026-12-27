@@ -1,6 +1,7 @@
 /* בדיקת כל הערכה בפקודה אחת, בלי ש-Claude יקרא את הכול (27/12/2026).
    node tools/qa.cjs            בדיקה בקוד של כל הכיתות והמקצועות. הקריאה: פלט קצר בלבד.
    node tools/qa.cjs read [40]  רשימה קצרה לקריאה של Claude: קודם מה שחדש או השתנה, אחר כך חשודים, ובסוף מדגם אקראי. יש תקרה קבועה.
+   node tools/qa.cjs read 60 "mishna|halacha"   אותו דבר, והמדגם רק מהמקצועות האלה.
    node tools/qa.cjs done [מספרים של שאלות שנמצאה בהן טעות]   רושם שהרשימה האחרונה נקראה.
    node tools/qa.cjs base       מסמן את כל המאגר הקיים כנקודת התחלה (פעם אחת).
    הרישום: tools/qa-ledger.json. base = היה קיים, לא נקרא דרך הכלי. read = נקרא. count = כמה נקראו במדגם וכמה טעויות, לכל מקצוע.
@@ -81,12 +82,12 @@ if (cmd === 'run') {
     summary(); process.exit(bad ? 1 : 0);
   });
 } else if (cmd === 'read') {
-  const s = state(), n = Math.min(+rest[0] || CAP, MAX), rnd = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), pick = [];
+  const s = state(), only = rest[1] && new RegExp(rest[1]), n = Math.min(+rest[0] || CAP, MAX), rnd = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), pick = [];
   const keep = Math.floor(n / 4);   /* תמיד נשאר מקום למדגם */
   for (const x of s.fresh.slice(0, n - keep)) pick.push({ x, why: 'חדש', k: 'n' });
   for (const x of rnd(s.sus).slice(0, n - keep - pick.length)) pick.push({ x, why: s.S.get(x), k: 's' });
   /* המדגם: מקום אחד לכל מקצוע בתור, ומקצוע שנמצאה בו טעות מקבל פי שלושה */
-  const G = {}; rnd(s.old).forEach(x => (G[x.g] = G[x.g] || []).push(x));
+  const G = {}; rnd(only ? s.old.filter(x => only.test(x.g)) : s.old).forEach(x => (G[x.g] = G[x.g] || []).push(x));
   const order = Object.keys(G).sort((a, b) => ((s.L.count[a] || [0])[0] - (s.L.count[b] || [0])[0]) || Math.random() - .5), hot = g => ((s.L.count[g] || [0, 0])[1] ? 3 : 1);
   while (pick.length < n && order.some(g => G[g].length)) for (const g of order) for (let i = 0; i < hot(g) && G[g].length && pick.length < n; i++) pick.push({ x: G[g].pop(), why: '', k: 'r' });
   pick.forEach((p, i) => console.log(show(p.x, i + 1, p.why)));
