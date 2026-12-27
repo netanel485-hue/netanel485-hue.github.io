@@ -1,6 +1,6 @@
 /* שכבת משחק משותפת לערכות הלמידה (22/12/2026).
    ניצוץ (דמות מלווה), ניצוצות, דרגות, רצף תשובות, תיבות הפתעה ואלבום מדבקות.
-   הניצוצות נשמרים במכשיר בלבד (localStorage "playV1") ומשותפים לכל הערכות. הם לא מטבעות המרכז.
+   הניצוצות נשמרים לכל ילד בנפרד ("playV1:" + WHO, ראו whoAmI) ומשותפים לכל הערכות של אותו ילד. הם לא מטבעות המרכז.
    שימוש: <script id="play-js" src="../shared/play.js" defer></script>
      data-lift="72": מרימים את ניצוץ מעל פס תחתון קבוע.
      data-hud="off": בלי פס הניצוצות (למרכזי הלמידה, שיש להם מטבעות משלהם).
@@ -14,15 +14,87 @@
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var WORLD = !(me && me.getAttribute('data-world') === 'off');
-  var WORLD_V = '87b2989f';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
+  var WORLD_V = '8603a8b1';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- של מי האלבום (27/12/2026) ----------
+     עד 27/12/2026 היה אלבום אחד ("playV1", "worldV1") לכל המשפחה, והוא גם עבר בענן בין המכשירים: ילד אחד הרוויח ואחיו קיבל.
+     עכשיו לכל ילד מפתח משלו: "playV1:" + WHO. ‏WHO = הכיתה ("g3"), ובכיתות ד׳ ו־ו׳ גם הפרופיל הפעיל במרכז ("g4:p1ab").
+     כל שמירה חדשה של משחק צריכה את אותה סיומת (Play._w.who). */
+  var HUBS = {4:'hub4ProgV1', 6:'hubProgV1'}, SINCE = '2026-12-22', SPLIT = 'playSplitV1';   /* SINCE: היום שבו שכבת המשחק עלתה */
+  var OWN = {'adi-english-game':'g1', 'math-test-prep':'g6', 'math-test-fractions':'g6', 'english-boost':'boost'};
+  function rd(k){ try { var o = JSON.parse(localStorage.getItem(k) || 'null'); return o && typeof o === 'object' ? o : {}; } catch(e) { return {}; } }
+  function profiles(g){ var r = HUBS[g] ? rd(HUBS[g] + ':profiles') : {}; r.list = Array.isArray(r.list) ? r.list.filter(function(p){ return p && p.id; }) : []; return r; }
+  /* דף שמשמש כמה כיתות: ‏?g= בכתובת, ואם אין, הכיתה שנבחרה לאחרונה בדף הבית */
+  function gradeOf(path, search){
+    var dirs = String(path || '').split('/'), i, m;
+    for (i = 0; i < dirs.length; i++) { if (OWN[dirs[i]]) return OWN[dirs[i]]; m = /^grade([1-6])-/.exec(dirs[i]); if (m) return 'g' + m[1]; }
+    m = /[?&]g=([1-6])/.exec(search || ''); if (m) return 'g' + m[1];
+    try { m = /^g[1-6]$/.exec(localStorage.getItem('home-grade') || ''); } catch(e) { m = null; }
+    return m ? m[0] : 'solo';
+  }
+  function whoAmI(path, search){
+    var g = gradeOf(path, search), n = +g.slice(1), hub = HUBS[n], r;
+    if (!hub) return g;
+    try { if (sessionStorage.getItem(hub + ':guest')) return 'guest'; } catch(e) {}
+    r = profiles(n);
+    var a = r.list.filter(function(p){ return p.id === r.active; })[0] || r.list[0];
+    return a ? g + ':' + a.id : g;
+  }
+  /* כמה שאלות (בערך) ענה כל ילד מאז שיש ניצוצות, לפי מה שכל כיתה כבר שומרת */
+  function effort(){
+    var w = {}, from = Math.floor(Date.parse(SINCE + 'T12:00:00Z') / 864e5), g;
+    function day(k){ var m = /^(\d{4})-(\d+)-(\d+)$/.exec(k); return m ? Math.floor(Date.UTC(+m[1], m[2] - 1, +m[3]) / 864e5) : /^\d+$/.test(k) ? +k : 0; }
+    function days(o, f){ var n = 0; for (var k in (o || {})) if (day(k) >= from) n += f(o[k]) || 0; return n; }
+    function num(x){ return +x || 0; }
+    function kit(k){ var L = rd(k).leitner || {}, n = 0; for (var t in L) for (var i in L[t]) if (L[t][i] && num(L[t][i].due) > from) n++; return n; }
+    function put(id, n){ if (n > 0) w[id] = (w[id] || 0) + n; }
+    for (g = 1; g <= 6; g++) {
+      var n = days(rd('path' + g + 'V1').days, function(d){ return num(d && d.n); }) + days(rd('engV1_g' + g).days, num);
+      if (g === 1) n += days(rd('hub1ProgV1').days, function(){ return 15; });
+      if (g === 2) n += kit('mathKitG2V1');
+      if (g === 4) n += kit('mathG4KitV1');
+      if (g === 6) n += kit('mathKitV2') + kit('mathFracKitV1') + days(rd('path6hV1').days, function(d){ return num(d && d.n); });
+      /* מרכז: סבב = בערך 8 שאלות. מה שלא נשמר לפי פרופיל שייך לפרופיל שתרגל הכי הרבה */
+      var best = 'g' + g, top = -1;
+      profiles(g).list.forEach(function(p){ var id = 'g' + g + ':' + p.id, h = 8 * days(rd(HUBS[g] + ':' + p.id).days, num); put(id, h); if (h > top) { top = h; best = id; } });
+      put(best, n);
+    }
+    return w;
+  }
+  /* האלבום הישן: מי שתרגל הכי הרבה מקבל את כולו, וכל אחר מקבל חלק לפי מה שתרגל. החלוקה נקבעת פעם אחת. הישן לא נמחק */
+  function split(me){
+    var s = rd(SPLIT); if (s.v === 1 && s.w) return s;
+    var w = effort(), sum = 0, main = '', k; for (k in w) { sum += w[k]; if (!main || w[k] > w[main]) main = k; }
+    s = {v:1, main: main || me, w:{}}; for (k in w) s.w[k] = Math.round(1000 * w[k] / sum) / 1000;
+    try { localStorage.setItem(SPLIT, JSON.stringify(s)); } catch(e) {}
+    return s;
+  }
+  function inherit(S, me){
+    var old = rd(KEY); if (S.old || !(old.stars > 0 || (old.stickers || []).length)) return false;
+    var s = split(me), base = me.split(':')[0], part = s.main === me ? 1 : +s.w[me] || 0, list = Array.isArray(old.stickers) ? old.stickers : [], k;
+    /* הפרופיל נוצר אחרי החלוקה, והוא היחיד בכיתה: החלק של הכיתה שלו */
+    if (!part && base !== me && profiles(+base.slice(1)).list.length === 1) part = s.main === base ? 1 : +s.w[base] || 0;
+    if (part === 1) for (k in S) if (k !== 'stars' && k !== 'stickers' && k !== 'old' && old[k] !== undefined && !S.stars) S[k] = old[k];
+    S.stars += Math.round((+old.stars || 0) * part);
+    list.slice(0, Math.round(list.length * part)).forEach(function(x){ if (S.stickers.indexOf(x) < 0) S.stickers.push(x); });
+    S.old = part === 1 ? 2 : 1;   /* 2: גם הכוכב הישן (worldV1) שלו */
+    return true;
+  }
+
   /* ---------- state ---------- */
-  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null, goal:''};
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; } } catch(e) {}
+  var S = {stars:0, combo:0, best:0, mission:0, stickers:[], hat:'', mute:null, goal:'', old:0};
+  var WHO = whoAmI(window.location && location.pathname, window.location && location.search), GUEST = WHO === 'guest';   /* אורח: לא יורש ולא שומר */
+  function take(o){ for (var k in S) if (o[k] !== undefined) S[k] = o[k]; if (!Array.isArray(S.stickers)) S.stickers = []; }
+  if (!GUEST) try {
+    var raw = localStorage.getItem(KEY + ':' + WHO), base = WHO.split(':')[0];
+    if (raw) take(rd(KEY + ':' + WHO));
+    else if (base !== WHO && profiles(+base.slice(1)).list.length === 1) { take(rd(KEY + ':' + base)); var wb = localStorage.getItem('worldV1:' + base); if (wb && !localStorage.getItem('worldV1:' + WHO)) localStorage.setItem('worldV1:' + WHO, wb); }   /* שיחק לפני שיצר פרופיל */
+    if (inherit(S, WHO) || (!raw && S.stars)) save();
+  } catch(e) {}
   function muted(){ return S.mute === null ? QUIET : !!S.mute; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+  function save(){ if (GUEST) return; try { localStorage.setItem(KEY + ':' + WHO, JSON.stringify(S)); } catch(e) {} }
 
   /* ---------- rules (also exported for tests) ---------- */
   function need(n){ return 15*n*(n+1)/2; }               /* total stars to reach level n+1 */
@@ -281,7 +353,7 @@
     if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
   }
   window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, openWorld:openWorld, say:say,
-    _w:{S:S, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM, muted:muted, ctx:function(){ try { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }},
-    _t:{need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
+    _w:{who:WHO, S:S, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM, muted:muted, ctx:function(){ try { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }},
+    _t:{whoAmI:whoAmI, effort:effort, need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
