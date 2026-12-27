@@ -90,7 +90,7 @@ main.wide~.cb,.cb:has(+main.wide){max-width:1148px}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=4d85d83c" defer data-hud="off" data-sound="off"></script>
+<script id="play-js" src="../shared/play.js?v=cc2bded0" data-hud="off" data-sound="off"></script>
 </head>
 <body class="kit-themed" style="--c:#D9480F">
 <div class="kit-hero" role="banner" style="--c:#D9480F"><span class="kh-pal" aria-hidden="true">📖</span><div class="kh-t"><div class="kh-title">הבנת הנקרא בכתיבה</div><div class="kh-sub">קוראים ועונים במילים שלכם</div></div><a class="kh-home" id="homeLink" href="../" aria-label="חזרה">🏠</a></div>
@@ -1074,14 +1074,17 @@ PASSAGES.push(
 <script id="reading-engine">
 (function(){
 'use strict';
-var KEY='reading-v1', app=document.getElementById('app');
+/* לכל ילד קריאה משלו. מה שנשמר לפני 27/12/2026 היה משותף לכיתות ד׳ ו־ו׳, ולא ידוע של מי הוא: כל ילד מתחיל ממנו, ומשם נפרדים */
+var WHO=window.Play?Play._w.who:'solo', GUEST=WHO==='guest', KEY='reading-v1:'+WHO, RKEY='reading-replies:'+WHO;
+function getOld(k,old){ return localStorage.getItem(k)||(GUEST?null:localStorage.getItem(old)); }
+var app=document.getElementById('app');
 var S=load(), cur=null, tts={tok:0,a:null};
 try{ if(/grade4-learning/.test(document.referrer)) sessionStorage.setItem('reading-back','../grade4-learning/');
      else if(/grade6-learning/.test(document.referrer)) sessionStorage.setItem('reading-back','../grade6-learning/');
      var bk=sessionStorage.getItem('reading-back'); if(bk) document.getElementById('homeLink').href=bk; }catch(e){}
 
-function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(!o.done) o.done={}; if(!o.wanted) o.wanted={}; if(!o.drafts) o.drafts={}; return o; }catch(e){ return {done:{},wanted:{},drafts:{}}; } }
-function save(){ try{ var v=JSON.stringify(S); if(localStorage.getItem(KEY)!==v) localStorage.setItem(KEY, v); }catch(e){} }
+function load(){ try{ var o=JSON.parse(getOld(KEY,'reading-v1')||'{}'); if(!o.done) o.done={}; if(!o.wanted) o.wanted={}; if(!o.drafts) o.drafts={}; return o; }catch(e){ return {done:{},wanted:{},drafts:{}}; } }
+function save(){ if(GUEST) return; try{ var v=JSON.stringify(S); if(localStorage.getItem(KEY)!==v) localStorage.setItem(KEY, v); }catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function norm(s){ return String(s).replace(/[֑-ׇ]/g,'').replace(/[ךםןףץ]/g,function(c){return {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c];})
   .replace(/[^א-ת0-9a-zA-Z ]+/g,' ').replace(/\s+/g,' ').trim(); }
@@ -1093,7 +1096,7 @@ function byLevel(n){ return PASSAGES.filter(function(p){return p.lvl===n&&!p.trk
 function cases(){ return PASSAGES.filter(function(p){return p.trk==='case';}); }
 function closed(){ return cases().filter(passed).length; }
 function rank(n){ var r=RANKS[0],nx=null; RANKS.forEach(function(x,i){ if(n>=x[0]){ r=x; nx=RANKS[i+1]||null; } }); return {r:r,next:nx}; }
-function replies(){ try{ return JSON.parse(localStorage.getItem('reading-replies')||'{}'); }catch(e){ return {}; } }
+function replies(){ try{ return JSON.parse(getOld(RKEY,'reading-replies')||'{}'); }catch(e){ return {}; } }
 function passed(p){ var d=S.done[p.id]; return !!d && d.score/d.max>=0.6; }
 function passedIn(n){ return byLevel(n).filter(passed).length; }
 function unlocked(n){ return n===1 || passedIn(n-1)>=Math.min(3,byLevel(n-1).length||99); }
@@ -1429,7 +1432,7 @@ function parents(){
   h+='<button class="btn ghost" id="back">חזרה</button>';
   app.innerHTML=h; window.scrollTo(0,0); document.getElementById('back').onclick=home;
   each('[data-rs]',function(b){ b.onclick=function(){ var id=b.getAttribute('data-rs'), r=replies(); r[id]={t:Date.now(),txt:app.querySelector('[data-r="'+id+'"]').value.trim()};
-    try{ localStorage.setItem('reading-replies',JSON.stringify(r)); }catch(e){} b.textContent='נשמר ✓'; }; });
+    try{ localStorage.setItem(RKEY,JSON.stringify(r)); }catch(e){} b.textContent='נשמר ✓'; }; });
 }
 /* רענון מהענן (15/11/2026): רק כשהסנכרון הביא שינויים, ובלי לקפוץ למעלה. קודם כל אירוע "נשמר" צייר את הרשימה מחדש והקפיץ לראש הדף. */
 window.addEventListener('lhcloud',function(e){ var d=e&&e.detail||{}; if(cur||d.state!=='saved'||!d.changed) return; var o=JSON.stringify(S); S=load(); if(JSON.stringify(S)!==o) home(true); });

@@ -94,7 +94,16 @@
     if (inherit(S, WHO) || (!raw && S.stars)) save();
   } catch(e) {}
   function muted(){ return S.mute === null ? QUIET : !!S.mute; }
-  function save(){ if (GUEST) return; try { localStorage.setItem(KEY + ':' + WHO, JSON.stringify(S)); } catch(e) {} }
+  var MINE = '';   /* מה שהדף הזה שמר או קרא אחרון */
+  function stored(){ try { return localStorage.getItem(KEY + ':' + WHO) || ''; } catch(e) { return MINE; } }
+  function save(){ if (GUEST) return; try { localStorage.setItem(KEY + ':' + WHO, JSON.stringify(S)); MINE = stored(); } catch(e) {} }
+  MINE = stored();
+  /* באייפד "אחורה" מחזיר דף מהזיכרון, ולשונית ישנה נשארת פתוחה. אם בינתיים החליפו ילד, או שהאלבום התקדם בדף אחר, טוענים מחדש. בלי זה הדף הישן היה רושם לילד הקודם */
+  function refresh(all){ if (whoAmI(location.pathname, location.search) !== WHO || (all && !GUEST && stored() !== MINE)) location.reload(); }
+  if (window.addEventListener) {
+    window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(true); });
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') refresh(false); });
+  }
 
   /* ---------- rules (also exported for tests) ---------- */
   function need(n){ return 15*n*(n+1)/2; }               /* total stars to reach level n+1 */
