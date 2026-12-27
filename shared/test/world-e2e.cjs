@@ -8,7 +8,7 @@ const ok = (c, m) => { if (!c) throw new Error(m); console.log('✓', m); };
   const U = 'http://localhost:' + srv.address().port + '/', b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), errs = [];
   const page = async (url, play, lang) => { const x = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block' });
     await x.route(u => u.hostname !== 'localhost', r => r.abort()); const p = await x.newPage(); p.on('pageerror', e => errs.push(url + ': ' + e.message));
-    await p.addInitScript(([s, l]) => { if (s && !localStorage.playV1) localStorage.playV1 = JSON.stringify(s); if (l) Object.assign(localStorage, l); }, [play, lang]);
+    await p.addInitScript(([s, l]) => { if (s && !localStorage.playV1) localStorage.playV1 = JSON.stringify(s); if (l) for (const k in l) if (!localStorage[k]) localStorage[k] = l[k]; }, [play, lang]);
     await p.goto(U + url); await p.waitForFunction(() => window.Play && document.getElementById('pl-root')); return p; };
   const shot = (p, n) => out && p.screenshot({ path: out + '/' + n + '.png' }), J = (p, k) => p.evaluate(k => JSON.parse(localStorage[k] || '{}'), k);
   const S = (stickers, o) => Object.assign({ stars: 120, mission: 2, stickers, goal: '' }, o);

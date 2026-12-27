@@ -423,7 +423,7 @@ body{--c:#2E7D4F}
 #homeIntro,.tcard .ct,.pd{display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=e909b4a6" defer></script>
+<script id="play-js" src="../shared/play.js?v=671899a7" defer></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -457,6 +457,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
 @media (prefers-reduced-motion:reduce){html body .opt{animation:none!important}}
 @media print{html body{background:#fff!important}}
 </style>
+<link rel="stylesheet" href="../shared/home.css?v=b258fcf8">
 </head>
 <body class="kit-themed">
 <div class="kit-hero" role="banner" style="--c:#2E7D4F"><span class="kh-pal" aria-hidden="true">🦊</span><div class="kh-t"><div class="kh-title">מתמטיקה</div><div class="kh-sub">כיתה ב׳ · שבילים פלוס 4</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
@@ -482,9 +483,11 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
       בכל נושא מחכות לך <b>150 שאלות</b> — ובסך הכול <b id="totalBankLbl">1,800</b> שאלות בערכה!</p>
       <div class="center" style="margin-top:12px"><button class="ttsbtn" onclick="speakText(document.getElementById('homeIntro').innerText)" title="השמעת ההסבר" aria-label="השמעת ההסבר">🔊</button></div>
     </div>
-    <a class="planbtn" href="../english/?g=2" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin:12px 0;background:#fff;color:#075160;border:2px solid #0B7285">🔤 אנגלית: שומעים, מדברים ומשחקים</a>
-    <a class="planbtn" href="../tens-lab/" style="display:flex;box-sizing:border-box;align-items:center;gap:12px;text-decoration:none;margin:12px 0;background:#5A3FB0;color:#fff;border:0;box-shadow:0 5px 0 #3B2580"><span aria-hidden="true" style="font-size:34px;line-height:1">🧱</span><span style="flex:1;text-align:start;line-height:1.25">סדנת העשרות<br><small style="font-weight:700">קושרים 10 קוביות, ופורטים עשרת</small></span></a>
-    <a class="planbtn" href="../puzzles/?g=2" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin:12px 0;background:#fff;color:#7A3A05;border:2px solid #B45309">🧩 חידות למתקדמים: למי שרוצה לחשוב עוד</a>
+  <nav class="hm" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
+    <a href="../tens-lab/" style="--c:#5A3FB0"><i aria-hidden="true">🧱</i><span data-en="Tens workshop">סדנת העשרות</span></a>
+    <a href="../english/?g=2" style="--c:#0B7285"><i aria-hidden="true">🔤</i><span data-en="English">אנגלית</span></a>
+    <a href="../puzzles/?g=2" style="--c:#B45309"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
+  </nav>
     <details class="homefold meterfold"><summary>📊 ההתקדמות שלי</summary>
     <div class="card">
       <div class="meterwrap">

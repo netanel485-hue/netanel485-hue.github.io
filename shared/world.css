@@ -15,7 +15,7 @@ html[lang=en] .wd .pl-card{direction:ltr}
 .wd-dark:before{opacity:1}
 .wd-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}.wd-cv:active{cursor:grabbing}.wd-cv:focus{outline:0}.wd-cv:focus-visible{outline:3px solid #FFB627}
 .wd-side{position:absolute;top:8px;right:8px;display:grid;gap:8px}
-.wd-b{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;text-align:center;line-height:46px;font-size:21px;background:#2A1F55}.wd-b[hidden]{display:none}
+.wd-b{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;text-align:center;line-height:46px;font-size:21px;background:#fff;color:#2A1F55}.wd-b[hidden]{display:none}
 .wd-sel{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#2A1F55;color:#fff;border-radius:999px;padding:4px 6px 4px 16px;font-size:15.5px;font-weight:800;white-space:nowrap;direction:rtl;padding-inline:16px 5px}.wd-sel[hidden]{display:none}
 html[lang=en] .wd-sel{direction:ltr}.wd-face{font-size:26px;line-height:1}
 .wd-call{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;background:#FFD23F;color:#2A1F55;font-weight:900}

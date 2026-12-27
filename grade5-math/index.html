@@ -192,19 +192,31 @@ body { --c: #C2410C; }
 [dir=ltr] .mw{direction:ltr}
 [dir=ltr] .pa-node-n{-webkit-line-clamp:3}
 </style>
-<style id="g5-more-css">/* קישורים למבחן ולדפים, רק במפה */
-.g5-more{max-width:560px;margin:10px auto 0;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g5-more a{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 12px;border-radius:18px;border:2px solid var(--line);background:#fff;color:inherit;text-decoration:none;font-weight:800;line-height:1.2;box-shadow:0 4px 0 var(--line)}
-.g5-more i{font-style:normal;font-size:24px}
-body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
+<link rel="stylesheet" href="../shared/home.css?v=b258fcf8">
+<style id="hm-css">/* הקבוצות מתחת לכפתור "ממשיכים", רק במפה (shared/home.css) */
+#hmAll{max-width:560px;margin:0 auto;padding:0 12px}.pa #hmAll{padding:0;margin-bottom:18px}
+body:has(#app[data-sid]:not([data-sid=""])) #hmAll{display:none}
 </style>
 </head>
 <body>
 <div class="path-top"><a href="../" aria-label="חזרה לדף הבית">🏠</a><div id="langBox"></div></div>
-<div class="g5-more"><a href="../story-lab/" style="grid-column:1/-1;background:#F6ECF8;border-color:#DCC0E3;box-shadow:0 4px 0 #DCC0E3"><i aria-hidden="true">✏️</i><span data-en="Story to drawing: word problems">מסיפור לציור: בעיות מילוליות</span></a><a href="../frac-lab/?g=5" style="grid-column:1/-1;background:#EAF1FC;border-color:#BFD3F2;box-shadow:0 4px 0 #BFD3F2"><i aria-hidden="true">🍰</i><span data-en="Fraction lab: cut and join">מעבדת השברים: חותכים ומחברים</span></a><a href="../english/?g=5" style="grid-column:1/-1"><i aria-hidden="true">🔤</i><span data-en="English: words, reading and talking">אנגלית: מילים, קריאה ושיחה</span></a><a href="../puzzles/?g=5" style="grid-column:1/-1;background:#FDF3DC;border-color:#EBCF8E;box-shadow:0 4px 0 #EBCF8E"><i aria-hidden="true">🧩</i><span data-en="Puzzles for advanced children">חידות למתקדמים</span></a><a href="test/"><i aria-hidden="true">📝</i><span data-en="Sample test">מבחן לדוגמה</span></a><a href="sheets/"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a></div>
+<div id="hmAll">
+  <nav class="hm two" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
+    <a href="../story-lab/" style="--c:#8A3FA0"><i aria-hidden="true">✏️</i><span data-en="Story to drawing">מסיפור לציור</span></a>
+    <a href="../frac-lab/?g=5" style="--c:#2458A8"><i aria-hidden="true">🍰</i><span data-en="Fraction lab">מעבדת שברים</span></a>
+    <a href="../english/?g=5" style="--c:#0E7C66"><i aria-hidden="true">🔤</i><span data-en="English">אנגלית</span></a>
+    <a href="../puzzles/?g=5" style="--c:#D97706"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
+  </nav>
+  <nav class="hm two" id="hmTests" aria-labelledby="hmTestsT"><h2 id="hmTestsT" data-en="📝 Test prep">📝 הכנה למבחנים</h2>
+    <a href="test/" style="--c:#7C3AED"><i aria-hidden="true">📝</i><span data-en="Sample test">מבחן לדוגמה</span></a>
+    <a href="sheets/" style="--c:#7C3AED"><i aria-hidden="true">🖨️</i><span data-en="Printable sheets">דפים להדפסה</span></a>
+  </nav>
+</div>
 <div id="app"></div>
+<script>/* קודם "ממשיכים", אחר כך הקבוצות. המפה מצוירת מחדש בכל חזרה, ולכן מחזירים אותן למקום */
+(function(){var h=document.getElementById("hmAll"),a=document.getElementById("app");function put(){var n=a.querySelector(".pa-next");if(n&&n.nextElementSibling!==h)n.after(h);}new MutationObserver(put).observe(a,{childList:true,subtree:true});})();</script>
 <script src="../shared/tr.js?v=feb919e0"></script>
-<script>if(window.TR&&TR.en){document.title="Math path, grade 5";document.querySelector(".path-top a").setAttribute("aria-label","Back to the home page");document.querySelectorAll(".g5-more [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
+<script>if(window.TR&&TR.en){document.title="Math path, grade 5";document.querySelector(".path-top a").setAttribute("aria-label","Back to the home page");document.querySelectorAll("#hmAll [data-en]").forEach(function(e){e.textContent=e.getAttribute("data-en");});}</script>
 <script src="../grade6-path/gen-fr.js?v=ae0d44e2"></script>
 <script src="gen-num.js?v=e55a7631"></script>
 <script src="gen-geo.js?v=e981ecf1"></script>
@@ -216,7 +228,7 @@ body:has(#app[data-sid]:not([data-sid=""])) .g5-more{display:none}
 <link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
 <script src="course.js?v=8cfc8b17"></script>
 <link rel="stylesheet" href="cases.css?v=30e207c3"><script src="mysteries.js?v=1f1587b9"></script><script src="cases.js?v=2015cc44"></script>
-<script id="play-js" src="../shared/play.js?v=e909b4a6" defer data-sound="off"></script>
+<script id="play-js" src="../shared/play.js?v=671899a7" defer data-sound="off"></script>
 <script>(function(){var A=PathApp.start({ course: EXPLAIN.attach(THINK.attach(COURSE, 5), 5), root: document.getElementById("app"), storeKey: "path5V1" }),B=window.CASES&&CASES.attach(A),m=/^#st=(\w+)$/.exec(location.hash),i=m?COURSE.stations.findIndex(function(s){return s.id===m[1];}):-1;
 /* קישור מהמבחן ישר לתחנה */if(i>=0){A.station(i);try{history.replaceState(null,"",location.pathname);}catch(e){}}})();</script>
 <script id="lang-init" src="lang-init.js?v=42ac39bb"></script>

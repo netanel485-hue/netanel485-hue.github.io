@@ -199,7 +199,7 @@
       var ms = now - last, dt = Math.min(.05, ms/1000 || .016); last = now; time += dt; spin += dt*9;
       if (ms > 34 && ms < 400) { if (++slow > 45 && ratio > 1) { ratio = Math.max(1, ratio*.75); slow = 0; } } else if (slow > 0) slow -= .5;
       var bw = cv.clientWidth, bh = cv.clientHeight; if (!bw) return; if (cv.width !== Math.round(bw*ratio) || cv.height !== Math.round(bh*ratio)) { cv.width = Math.round(bw*ratio); cv.height = Math.round(bh*ratio); } W = bw; H = bh;
-      dark += ((night ? 1 : 0) - dark)*(still ? 1 : .05); shown.forEach(function(v, i){ shown[i] += (st.reg[i] - v)*(still ? 1 : .03); });
+      dark += ((night ? 1 : 0) - dark)*(still ? 1 : 1 - Math.exp(-dt*3.5)); shown.forEach(function(v, i){ shown[i] += (st.reg[i] - v)*(still ? 1 : 1 - Math.exp(-dt*2)); });
       var e, w, i; for (e in who) live(who[e], dt); if (drag && drag.w) carry(); camera(dt);
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND);
       gl.uniformMatrix4fv(U.V, false, VP); gl.uniform3fv(U.L, LT); gl.uniform3fv(U.E, eye); gl.uniform1f(U.D, 1 - dark); gl.uniform1f(U.T, still ? 0 : time); gl.uniform1fv(U.S, shown);

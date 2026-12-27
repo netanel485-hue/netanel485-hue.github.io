@@ -140,7 +140,7 @@
   function meet(a, b){
     if (!M || !M.isConnected) return; var m = pair(a, b);
     if (P) P.party(a, b); if (!m) { W.tone([659, 784], .1); return; }
-    var at = P && P.at(b), s = document.createElement('div'); s.className = 'wd-boom'; s.textContent = m.r;
+    var x = P && P.at(a), y = P && P.at(b), wide = q('.wd-stage').clientWidth, at = x && y && {x:Math.max(60, Math.min(wide - 60, (x.x + y.x)/2)), y:(x.y + y.y)/2}, s = document.createElement('div'); s.className = 'wd-boom'; s.textContent = m.r;
     s.style.left = (at ? at.x : 150) + 'px'; s.style.top = Math.max(60, (at ? at.y : 120) - 50) + 'px'; q('.wd-stage').appendChild(s); setTimeout(function(){ s.remove(); }, 1900);
     W.tone([784, 988, 1175, 1568], .07); if (D.found[m.id]) return;
     D.found[m.id] = 1; store(); W.confetti(50); hints(); toast(T('גילית מפגש סודי: ', 'Secret meeting found: ') + T(m.n[0], m.n[1])); setTimeout(function(){ if (M.isConnected) sync(); }, 1600);
