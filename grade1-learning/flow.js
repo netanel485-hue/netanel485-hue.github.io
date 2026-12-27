@@ -164,7 +164,7 @@
   var cards = h('div', 'fl-start'), cc = el('continueCard'); cc.parentNode.insertBefore(cards, cc); cc.style.display = 'none';
   var all = h('details', 'homefold fl-all', '<summary>' + tr('📚 כל השיעורים והמשחקים', '📚 All lessons and games') + '</summary>');
   el('homeTabs').parentNode.insertBefore(all, el('homeTabs')); all.appendChild(el('homeTabs')); all.appendChild(el('booklets'));
-  var bank = document.querySelector('#screen-home .bank'), mot = el('motivRow'); all.parentNode.insertBefore(bank, all.nextSibling); all.parentNode.insertBefore(mot, bank.nextSibling);
+  var bank = document.querySelector('#screen-home .bank'), mot = el('motivRow'); var more = el('homeMore'), first = more.querySelector('.bigbtn'); [all, bank, mot].forEach(function (x) { more.insertBefore(x, first); });   /* דף הבית: רק מה שמתחיל ללמוד. השאר ב"עוד אפשרויות" */
   function startCard(cls, icon, name, sub, fn) { var b = h('button', 'fl-card ' + cls, '<span class="fl-i" aria-hidden="true">' + icon + '</span><span class="fl-t"><b>' + name + '</b><small>' + sub + '</small></span><span class="fl-go" aria-hidden="true">▶</span>'); b.onclick = fn; return b; }
   function draw() {
     cards.innerHTML = ''; var r = nextRead(), m = nextMath();
