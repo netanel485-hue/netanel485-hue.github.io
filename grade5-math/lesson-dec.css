@@ -13,7 +13,7 @@
 .ld-row{padding:10px 0;transition:opacity .2s}
 .ld-row.off{opacity:.35}
 .ld-lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:34px;font-size:26px;font-weight:900}
-.ld-lab span{font-size:16px;font-weight:700;color:var(--pa-soft)}
+.ld-lab>span{font-size:16px;font-weight:700;color:var(--pa-soft)}
 .ld-n i{font-style:normal}.ld-n .t{color:var(--t)}.ld-n .h{color:var(--h)}
 .ld-strip{display:flex;height:52px;border:2px solid var(--pa-ink);border-radius:8px;overflow:hidden;background:#fff}
 .ld-row.on .ld-strip{box-shadow:0 0 0 4px color-mix(in srgb,var(--pa-accent) 25%,transparent)}
@@ -32,7 +32,7 @@
 .ld-tools button:disabled{opacity:.45}
 .ld-eq{display:block;text-align:center;font-size:24px;margin-top:6px}
 .ld-bot{display:flex;gap:10px;align-items:center;margin:8px 0 4px}
-.ld-bot span{font-size:46px;line-height:1}
+.ld-bot>span{font-size:46px;line-height:1}
 .ld-bot p{margin:0;flex:1;background:#EEF2F7;border-radius:16px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.5}
 .ld-sent{font-size:18px;line-height:2.15;margin:0}
 .ld-slot{display:inline-block;min-width:54px;padding:0 10px;border-radius:10px;border:2px dashed #A9B4C2;text-align:center;line-height:1.7;color:var(--pa-soft)}

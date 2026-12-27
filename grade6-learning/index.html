@@ -2617,22 +2617,37 @@ function hubRenderQ(){
     b.onclick=()=>hubSelect(i,b);
     box.appendChild(b);
   });
-  hEl('hubQFb').innerHTML='';
+  S._try=0;hEl('hubQFb').innerHTML='';if(q===S._like)hEl('hubQType').textContent='🔁 שאלה מאותו סוג, בלי רמז · רמה '+q.lvl;
   hEl('hubCheckBtn').classList.remove('h-hidden');
   hEl('hubNextBtn').classList.add('h-hidden');
   hEl('hubScore').textContent='נכונות: '+S.correct+'/'+S.idx;
   hubRenderStarsBar();
 }
 function hubSelect(i,btn){
-  if(!hubS||hubS.checked)return;
+  if(!hubS||hubS.checked||btn.disabled)return;
   hubS.selected=i;
   const opts=hEl('hubOpts').children;
   for(let k=0;k<opts.length;k++)opts[k].classList.toggle('sel',k===i);
 }
+// טעות ראשונה בתרגול (לא במבחן): עוד ניסיון, ו"מה הטעות שלי?" למי שרוצה (shared/hint.js). לניקוד נחשב רק הניסיון הראשון
+function hubTryAgain(S,q){
+  const opts=hEl('hubOpts').children,b=opts[S.selected],tpc=q._topic||S.topic;
+  S._try=1;S._first=S.selected;S.selected=-1;b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;
+  const f=hEl('hubQFb');f.innerHTML='<div class="fb">עוד לא. בחרו תשובה אחרת ובדקו שוב.</div>';
+  if(window.Play&&Play.help)Play.help(f,{text:q.q,pick:q.opts[S._first],ans:q.opts[q.a],read:q.psg!==undefined&&q.psg!=='',
+    out:()=>{const w=[...opts].filter((x,i)=>!x.disabled&&i!==q.a);if(w.length<2)return false;const x=w[(Math.random()*w.length)|0];x.disabled=true;x.style.opacity=.35;if(x.classList.contains('sel')){x.classList.remove('sel');S.selected=-1;}return true;}});
+}
+// אחרי טעות באימון: השאלה הבאה היא מאותו סוג ובאותה רמה, במקום אחת מהשאלות שנשארו
+function hubLikeNext(S,q){
+  if(S.mode!=='train'||S._like===q||(S._likes||0)>=3||S.idx+1>=S.qs.length)return;
+  const has=new Set(S.qs.map(x=>x.q)),fam=hubFamily(q),c=(hubBuildPool(S.topic).byLvl[q.lvl]||[]).filter(x=>!has.has(x.q)&&hubFamily(x)===fam);
+  if(!c.length)return;S._like=c[(Math.random()*c.length)|0];S._likes=(S._likes||0)+1;S.qs[S.idx+1]=S._like;
+}
 function hubCheck(){
   const S=hubS;if(!S||S.selected<0||S.checked)return;
-  const q=S.qs[S.idx];S.checked=true;
-  const ok=S.selected===q.a;
+  const q=S.qs[S.idx],right=S.selected===q.a;
+  if(!right&&!S._try&&q.opts.length>2&&!/^(test|exam|prep)$/.test(S.mode))return hubTryAgain(S,q);
+  S.checked=true;const ok=right&&!S._try;
   if(ok){S.correct++;S.streak=(S.streak||0)+1;}else S.streak=0;
   if(window.Play)Play.answer(ok,true);
   if(ok&&S.mode==='train'){
@@ -2659,7 +2674,8 @@ function hubCheck(){
       }
     }
   }
-  S.answers.push({q,topic:q._topic||S.topic,ok,sel:S.selected});
+  S.answers.push({q,topic:q._topic||S.topic,ok,sel:S._try?S._first:S.selected});
+  if(!ok)hubLikeNext(S,q);
   hubRoundSave();
   if(!ok){if(S.mode==='review')hubReviewFail((q._topic||S.topic).id,hubMissKey((q._topic||S.topic).id,q));else hubAddMiss((q._topic||S.topic).id,q);}
   if(ok&&S.mode==='review')hubReviewSuccess((q._topic||S.topic).id,hubMissKey((q._topic||S.topic).id,q));
@@ -2671,7 +2687,7 @@ function hubCheck(){
   }
   const PRAISE=['✅ נכון מאוד! 🎉','✅ קראת עד הסוף — וזה עבד 💪','✅ ההתמדה משתלמת 🌟','✅ בול! 🎯','✅ חשבת עד הסוף ✨','✅ לא ויתרת באמצע הדרך 💪'];
   const streakTxt=(ok&&S.streak>=3)?' 🔥 רצף של '+S.streak+' נכונות!':'';
-  hEl('hubQFb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?PRAISE[(Math.random()*PRAISE.length)|0]+streakTxt:'❌ לא בדיוק — התשובה הנכונה מסומנת בירוק.')+'</div>'+(q.exp?'<div class="explain">💡 '+hEsc(q.exp)+'</div>':'');
+  hEl('hubQFb').innerHTML='<div class="fb '+(right?'good':'bad')+'">'+(ok?PRAISE[(Math.random()*PRAISE.length)|0]+streakTxt:right?'🌱 תיקנתם לבד! ככה לומדים.':'❌ לא בדיוק — התשובה הנכונה מסומנת בירוק.')+'</div>'+(q.exp?'<div class="explain">💡 '+hEsc(q.exp)+'</div>':'');
   if(S._justLeveledUp==='fast'||S._justLeveledUp==='stars'){
     const pm=hubTopicProg(S.topic.id).mastery;
     hEl('hubQFb').innerHTML+='<div class="fb good">🎉 עלית לרמה '+(pm+1)+'! '+(S._justLeveledUp==='fast'?'רצף של 3 נכונות! 🔥':'אספת 5 כוכבים! ⭐')+'</div>';
@@ -4644,12 +4660,23 @@ function confetti(n){if(hubReducedMotion())return;
     setTimeout(()=>{if(s.parentNode)s.parentNode.removeChild(s);},4500);
   }
 }
+// טעות ראשונה: עוד ניסיון, ו"מה הטעות שלי?" למי שרוצה. לכוכבים ולרצף נחשב רק הניסיון הראשון
+let tTry=0,tLike=null,tLikes=0;
+function trainTryAgain(btn,pick){
+  const q=tCurrent,M=x=>mathHtml(x),e=document.getElementById('tExp'),like=curBank()[S.level].filter(x=>x.gen===q.gen&&x.text!==q.text&&x.explain);
+  tTry=1;btn.classList.add('wrong');btn.disabled=true;e.style.display='block';e.innerHTML='<b>'+tr('עוד לא. נסו שוב.','Not yet. Try again.')+'</b><div></div>';
+  if(window.Play&&Play.help)Play.help(e.lastChild,{text:q.text,pick,ans:q.answer,
+    example:()=>{const x=like[(Math.random()*like.length)|0];return x&&{q:'<div>'+M(x.text)+'</div>',steps:[M(x.explain)]};},
+    out:()=>{const w=[...document.querySelectorAll('#tQ .opt')].filter(x=>!x.disabled&&x.textContent!==q.answer);if(w.length<2)return false;w[0].disabled=true;w[0].style.opacity=.35;return true;}});
+}
+function trainLike(q){if(tLikes>=3||q===tLike)return;const c=curBank()[S.level].filter(x=>x.gen===q.gen&&x.text!==q.text);if(c.length){tLike=c[(Math.random()*c.length)|0];tLikes++;tLike._next=1;}}
 function nextTrainQ(){
-  tLocked=false;
-  const q=drawQ(S.level);tCurrent=q;lvlCount[S.level]++;
+  tLocked=false;tTry=0;
+  const again=tLike&&tLike._next;if(again)delete tLike._next;
+  const q=again?tLike:drawQ(S.level);tCurrent=q;lvlCount[S.level]++;
   document.getElementById('tNext').style.display='none';
   const box=document.getElementById('tQ'),L=LEVELS[S.level];
-  box.innerHTML=tr(`<div class="card"><div class="qnum">${L.e} רמה ${S.level+1}: ${L.n} · שאלה ${lvlCount[S.level]} ברמה</div>`,`<div class="card"><div class="qnum">${L.e} Level ${S.level+1}: ${L.n} · Question ${lvlCount[S.level]} in this level</div>`)+
+  box.innerHTML=tr(`<div class="card"><div class="qnum">${L.e} רמה ${S.level+1}: ${L.n} · שאלה ${lvlCount[S.level]} ברמה${again?' · 🔁 שאלה דומה, בלי רמז':''}</div>`,`<div class="card"><div class="qnum">${L.e} Level ${S.level+1}: ${L.n} · Question ${lvlCount[S.level]} in this level${again?' · 🔁 a similar one, no hint':''}</div>`)+
     `<div class="qtext">${mathHtml(q.text)}</div>${mathHtml(q.viz||'')}`+
     `<div class="opts">${q.options.map(o=>`<button type="button" class="opt"><span class="optx">${mathHtml(o)}</span></button>`).join('')}</div>`+
     `<div class="explain" id="tExp"></div></div>`;
@@ -4658,9 +4685,10 @@ function nextTrainQ(){
   renderStatus();
 }
 function onTrainAnswer(btn){
-  if(tLocked)return;tLocked=true;
-  const q=tCurrent,val=btn.textContent;
-  const ok=(val===q.answer);
+  if(tLocked)return;
+  const q=tCurrent,val=btn.textContent,right=val===q.answer;
+  if(!right&&!tTry&&q.options.length>2)return trainTryAgain(btn,val);
+  tLocked=true;const ok=right&&!tTry;if(!ok)trainLike(q);
   S.answered++;
   if(window.Play)Play.answer(ok,true);
   if(window.hubMathAnswered)window.hubMathAnswered();
@@ -4692,8 +4720,9 @@ function onTrainAnswer(btn){
     e.innerHTML=`✅ <b>${pick(PRAISE)}</b>${extra}<br>${mathHtml(q.explain)}`;
   }else{
     S.streak=0;
-    btn.classList.add('wrong');
-    const _oo=pick(OOPS);e.innerHTML=tr(`❌ <b>${_oo}</b> התשובה הנכונה: <b>${mathHtml(q.answer)}</b>.<br>${mathHtml(q.explain)}`,`❌ <b>${_oo}</b> The correct answer: <b>${mathHtml(q.answer)}</b>.<br>${mathHtml(q.explain)}`);
+    if(!right)btn.classList.add('wrong');
+    const _oo=pick(OOPS);if(right)e.innerHTML=tr(`🌱 <b>תיקנתם לבד! ככה לומדים.</b><br>${mathHtml(q.explain)}`,`🌱 <b>You fixed it yourself!</b><br>${mathHtml(q.explain)}`);
+    else e.innerHTML=tr(`❌ <b>${_oo}</b> התשובה הנכונה: <b>${mathHtml(q.answer)}</b>.<br>${mathHtml(q.explain)}`,`❌ <b>${_oo}</b> The correct answer: <b>${mathHtml(q.answer)}</b>.<br>${mathHtml(q.explain)}`);
   }
   saveS();renderStatus();
   document.getElementById('tNext').style.display='inline-block';

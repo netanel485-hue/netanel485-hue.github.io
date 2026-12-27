@@ -300,6 +300,18 @@
     l.rel = 'stylesheet'; l.href = base + 'world.css?v=' + WORLD_V; l.onload = l.onerror = ready; document.head.appendChild(l);
     F.forEach(function(f){ var s = document.createElement('script'); s.async = false; s.src = base + f + '.js?v=' + WORLD_V; s.onload = ready; s.onerror = fail; els.push(s); document.head.appendChild(s); });
   }
+  /* "מה הטעות שלי?": shared/hint.js נטען רק אחרי טעות אמיתית. אם הוא לא נטען, מוצג הרמז הרגיל. o יכול להיות פונקציה שמקבלת את HINT */
+  var HINT_V = '00000000', hintQ = null;
+  function help(host, o){
+    if (!host) return;
+    function go(){ if (host.isConnected) window.HINT.mount(host, typeof o === 'function' ? o(window.HINT) : o); }
+    function plain(){ try { var h = typeof o === 'function' ? '' : o.hint; if (h && host.isConnected) host.insertAdjacentHTML('beforeend', '<div>💡 ' + h + '</div>'); } catch(e) {} }
+    if (window.HINT) return go();
+    if (hintQ) return hintQ.push([go, plain]);
+    hintQ = [[go, plain]]; var s = document.createElement('script'); s.src = base + 'hint.js?v=' + HINT_V;
+    function end(k){ return function(){ var q = hintQ; hintQ = null; if (k) s.remove(); q.forEach(function(f){ f[k](); }); }; }
+    s.onload = end(0); s.onerror = end(1); document.head.appendChild(s);
+  }
   /* הכוכב של הכיתה בראש דף הבית: <div id="hmWorld" data-g="4">. אם הוא לא נטען, המקום נסגר והדף נשאר כרגיל */
   function homeWorld(){ var e = document.getElementById('hmWorld'); if (!e || !WORLD) return; getWorld(function(){ try { window.PlayWorld.home(e); } catch (x) { e.remove(); if (window.console) console.error(x); } }, function(){ e.remove(); }); }
   /* תחנה במסע של כוכב הכיתה הושלמה (learn.js): חוזרים לכוכב לראות מה השתנה, או ממשיכים לתרגל */
@@ -373,7 +385,7 @@
     paint(); pop('+5 ✨'); anim(mas, 'pl-jump'); SND.ok(); say('סיימת שיעור! +5 ✨', 2200);
     if (up) setTimeout(function(){ later(function(){ levelUp(up); }); }, 700);
   }
-  window.Play = {answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, openWorld:openWorld, say:say,
+  window.Play = {help:help, answer:answer, result:result, lesson:lesson, openAlbum:openAlbum, openWorld:openWorld, say:say,
     _w:{who:WHO, S:S, base:base, save:save, modal:modal, close:closeModal, tone:tone, confetti:confetti, T:T, PAGES:PAGES, MISSION:MISSION, goalPage:goalPage, missing:missing, still:RM, muted:muted, ctx:function(){ try { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }},
     _t:{whoAmI:whoAmI, effort:effort, need:need, levelOf:levelOf, state:function(){ return S; }, ALL:ALL}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();

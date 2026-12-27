@@ -54,6 +54,7 @@ function calc(where, text, q, ex) {
   if (x !== null && a && !/שארית|remainder/.test(text) && Math.abs(x - parseFloat(a)) > 1e-6) fail(where, 'חישוב לא נכון', e + ' = ' + x + ' · ' + ex());
 }
 function check(where, q) {
+  if (global.QBANK_HOOK) return global.QBANK_HOOK(where, q);
   if (!q) return; total++; count[where.split(' · ')[0]] = (count[where.split(' · ')[0]] || 0) + 1;
   const text = q.text || q.prompt || q.q || '', all = [text, q.why, q.hint, q.explain, q.exp].concat(q.steps || [], q.opts || []).filter(x => typeof x === 'string');
   const ex = () => strip(text).slice(0, 110) + ' ← ' + (q.opts || []).map(o => strip(o).slice(0, 40)).join(' | ') + ' (נכון: ' + strip(q.ans).slice(0, 40) + ')';
@@ -182,6 +183,7 @@ for (const mode of ['he', 'en']) {
 { const P = require('../puzzles/logic.js'); require('../puzzles/text.js');
   for (const g of [1, 2, 3, 4, 5, 6]) for (const [id] of P.TOPICS[g]) for (let L = 0; L < 3; L++) for (let i = 0; i < N / 3; i++) { const p = P.make(g, id, L, i); check('חידות ' + g + ' · ' + id, { text: p.q, opts: p.type === 'pick' ? p.opts : null, ans: p.type === 'pick' ? p.ans : '', steps: p.steps, hint: (p.hints || []).join(' ') }); } }
 
+if (global.QBANK_HOOK) return;   /* tools/hint_audit.cjs רק לוקח מכאן את השאלות */
 for (const [k, v] of bad) console.log(`❌ ${k} (${v.n}): ${v.ex}`);
 console.log(`${total} שאלות נבדקו · ${bad.size} סוגי כשל`);
 if (process.argv.includes('--count')) console.log(count);
