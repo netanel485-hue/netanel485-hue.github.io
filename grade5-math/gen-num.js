@@ -95,7 +95,7 @@ window.G5 = (function () {
     if (Math.random() < .25) {
       var t = toks(x.s), i = next(t), p = function (j) { return M(fmt(t[j - 1]) + ' ' + t[j] + ' ' + fmt(t[j + 1])); }, wr = [];
       t.forEach(function (o, j) { if (j !== i && /[+−×÷]/.test(o) && typeof t[j - 1] === 'number' && typeof t[j + 1] === 'number') wr.push(p(j)); });
-      var many = t.indexOf('(') < 0 && t.filter(function (o) { return o === '×' || o === '÷'; }).length > 1;   /* two products: any of them can go first */
+      var many = t.filter(function (o) { return o === '('; }).length > 1 || t.indexOf('(') < 0 && t.filter(function (o) { return o === '×' || o === '÷'; }).length > 1;   /* two brackets or two products: any of them can go first */
       if (wr.length && !many) return Q({ text: tr('מה מחשבים קודם בתרגיל ', 'What do you calculate first in ') + E(M(x.s)) + '?', ans: p(i), opts: opts(p(i), wr.concat([tr('לא משנה, אפשר בכל סדר', 'It does not matter, any order works')])), hint: hint,
         why: tr('מתחילים ב־' + p(i) + '. התוצאה של כל התרגיל: ' + N(x.v), 'Start with ' + p(i) + '. The result of the whole exercise: ' + N(x.v)), steps: x.steps });
     }

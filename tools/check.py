@@ -11,6 +11,8 @@ fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
 
+QA = subprocess.Popen(['node', 'tools/qbank_audit.cjs', '60'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)  # סעיף 13, רץ במקביל לשאר
+
 PAGES = sorted(glob.glob('*.html') + glob.glob('*/index.html') + glob.glob('*/*/index.html'))
 KID_NAMES = ['עדי', 'איתי', 'אריאל', 'דביר', 'אורי']
 
@@ -132,6 +134,10 @@ for tf in sorted(glob.glob('*/test/*.test.js')):
     if r.returncode:
         bad = [l for l in (r.stdout + r.stderr).splitlines() if l.lstrip().startswith(('✖', 'not ok', 'AssertionError', 'Error'))]
         fail(f'{tf}: בדיקות נכשלו — ' + ' | '.join(bad[:6]))
+# 13. התשובות של כל השאלות שנוצרות בקוד: בלי תשובות כפולות, בלי שתי תשובות נכונות, והחישוב נבדק מחדש (27/12/2026)
+out = QA.communicate()[0]
+if QA.returncode: fail('שאלות: ' + '\n   '.join([l for l in out.splitlines() if '❌' in l or 'Error' in l][:15]))
+else: print(out.strip().splitlines()[-1])
 if '--base' in sys.argv:
     base = sys.argv[sys.argv.index('--base') + 1]
     changed = subprocess.run(['git', 'diff', '--name-only', base, '--'], capture_output=True, text=True).stdout.split()
