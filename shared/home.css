@@ -1,6 +1,6 @@
 /* סדר אחיד לדפי הבית של כיתות ב׳ עד ו׳ (27/12/2026):
-   מבחן קרוב (רק כשיש) > ממשיכים > מקצועות > 🎮 לומדים ומשחקים > 📝 הכנה למבחנים > 👪 להורים (מקופל).
-   פריט חדש נכנס כאריח <a> בקבוצה המתאימה, ולא ככרטיס חדש עם עיצוב משלו.
+   מבחן קרוב (רק כשיש) > הכוכב, וזה הכפתור היחיד שמתחיל > מקצועות > 🎮 משחקים שלא שייכים למקצוע אחד > 👪 להורים (מקופל).
+   כל דבר מופיע פעם אחת: מעבדה או מבחן של מקצוע נמצאים בתוך המקצוע (#mathTools, #mathTests, #subjTools), לא בדף הבית.
    .hm קבוצה · .w אריח רחב (המשחק הראשי של הכיתה) · --c צבע האריח */
 .hm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0;color:#1E3A34;direction:inherit}
 .hm.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -20,3 +20,6 @@
 .hm-par>summary::after{content:"▾"}
 .hm-par[open]>summary::after{content:"▴"}
 .hm-par .hm{margin-top:4px}
+/* הכוכב כבר מתחיל את התחנה הבאה, ולכן אין כפתור "ממשיכים" שני. נשאר רק כשיש משהו מיוחד: פסגה או תעלומה */
+body:has(#hmWorld .qh-go) .pa-next:not(:has([data-ms],[data-case])),body:has(#hmWorld .qh-go) #continueCard.is-dup{display:none}
+.hm-in{max-width:736px;margin:12px auto 0;padding:0 12px}

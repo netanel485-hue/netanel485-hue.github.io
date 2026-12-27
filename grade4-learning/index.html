@@ -542,6 +542,7 @@ body.g4-tap #hubCheckBtn{display:none!important}
 .btn-primary,.btn-main,.btn-new{background:#B85A0A}
 .fb.good{color:#246B42}
 </style>
+<style id="hub-slim-css">.h-hidden.w,.hm.h-hidden{display:none!important}#hubHome .hs-slim .hs-go{min-height:60px;font-size:20px;line-height:1.25;padding:8px 14px}.hs-slim .hs-go small{display:block;font-size:15px;font-weight:700}</style>
 <style id="hub-home-simple-css">
 /* ==========================================================================
    HUB-HOME-SIMPLE — מסך כניסה ומסך בית פשוטים (11/11/2026): כפתור אחד "ממשיכים",
@@ -710,7 +711,7 @@ body[data-subj="english"] :is(#hubQuiz,#hubEnd){--c:var(--fun-english)}
 body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #kcMore{display:block;margin:14px auto 4px;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
 </style>
-<link rel="stylesheet" href="../shared/home.css?v=b258fcf8">
+<link rel="stylesheet" href="../shared/home.css?v=9aca8073">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
 <script id="play-js" src="../shared/play.js?v=cc2bded0" defer data-hud="off"></script>
 <style id="hub-sum-css">
@@ -767,16 +768,8 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div id="hmWorld" data-g="4" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
-  <nav class="hm two" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
-    <a href="../grade4-path/" class="w" style="--c:#1F5F7A"><i aria-hidden="true">🏙️</i><span data-en="Build a city with math">בונים עיר בחשבון</span></a>
-    <a href="../steps-lab/" style="--c:#1D5FA8"><i aria-hidden="true">🪜</i><span data-en="Multiply and divide step by step">כפל וחילוק צעד אחר צעד</span></a>
-    <a href="../frac-lab/?g=4" style="--c:#B4236A"><i aria-hidden="true">🍰</i><span data-en="Fraction lab">מעבדת שברים</span></a>
-    <a href="../english/?g=4" style="--c:#0E7C66"><i aria-hidden="true">🔤</i><span data-en="English at your level">אנגלית לפי רמה</span></a>
-    <a href="../puzzles/?g=4" style="--c:#D97706"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
-  </nav>
-  <nav class="hm two" id="hmTests" aria-labelledby="hmTestsT"><h2 id="hmTestsT" data-en="📝 Test prep">📝 הכנה למבחנים</h2>
-    <a href="../grade4-math-test/" style="--c:#7C3AED"><i aria-hidden="true">🔢</i><span data-en="Math and geometry">חשבון וגאומטריה</span></a>
-    <a href="../grade4-mivdak/" style="--c:#7C3AED"><i aria-hidden="true">🎒</i><span data-en="Start-of-year test">מבדק תחילת שנה</span></a>
+  <nav class="hm" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Games">🎮 משחקים</h2>
+    <a href="../puzzles/?g=4" class="w" style="--c:#B45309"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
   </nav>
   <details class="hm-par" id="hmPar"><summary data-en="👪 For parents">👪 להורים</summary>
   <nav class="hm" aria-label="להורים">
@@ -838,6 +831,9 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div class="card" style="margin-top:10px">
     <div id="hubSubjTitle" style="font-size:24px;font-weight:800"></div>
     <div id="hubSubjBook" class="h-ssub" style="font-size:14px"></div>
+  <nav class="hm" id="subjTools" aria-label="עוד במקצוע הזה">
+    <a href="../english/?g=4" data-s="english" class="w" style="--c:#0E7C66"><i aria-hidden="true">🔤</i><span data-en="English at your level">אנגלית לפי רמה: מילים, קריאה ושיחות</span></a>
+  </nav>
     <div id="hubBookTabs" class="tabs" style="margin-top:10px"></div>
     <button id="hubSumJump" class="btn-secondary h-hidden" onclick="hubOpenPrep()"></button>
     <div class="h-lab">בחרו נושא:</div>
@@ -1082,6 +1078,11 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
   <div style="max-width:760px;margin:0 auto;padding:10px 12px 0">
     <button class="btn-ghost" onclick="hubCloseMath()">🏠 כל המקצועות</button>
   </div>
+  <nav class="hm two hm-in" id="mathTools" aria-labelledby="mathToolsT"><h2 id="mathToolsT" data-en="🎮 Games">🎮 משחקים</h2>
+    <a href="../grade4-path/" class="w" style="--c:#1F5F7A"><i aria-hidden="true">🏙️</i><span data-en="Build a city with math">בונים עיר בחשבון</span></a>
+    <a href="../steps-lab/" style="--c:#1D5FA8"><i aria-hidden="true">🪜</i><span data-en="Multiply and divide step by step">כפל וחילוק צעד אחר צעד</span></a>
+    <a href="../frac-lab/?g=4" style="--c:#B4236A"><i aria-hidden="true">🍰</i><span data-en="Fraction lab">מעבדת שברים</span></a>
+  </nav>
   
 <div class="wrap">
   <header>
@@ -1112,6 +1113,10 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
       <p style="margin:0;color:#5a6b7d">כל נושא מהחוברת — מאגר נפרד של מאות שאלות,<br>בעיות מילוליות ותרגילים, 8 רמות ומבחן מסכם.</p>
     </div>
     <div id="topicGrid" class="tgrid"></div>
+  <nav class="hm two" id="mathTests" aria-labelledby="mathTestsT"><h2 id="mathTestsT" data-en="📝 Test prep">📝 הכנה למבחנים</h2>
+    <a href="../grade4-math-test/" style="--c:#7C3AED"><i aria-hidden="true">🔢</i><span data-en="Math and geometry">חשבון וגאומטריה</span></a>
+    <a href="../grade4-mivdak/" style="--c:#7C3AED"><i aria-hidden="true">🎒</i><span data-en="Start-of-year test">מבדק תחילת שנה</span></a>
+  </nav>
     </div>
     <div id="pagesMode" style="display:none">
     <div class="card center">
@@ -1692,17 +1697,14 @@ function hubSmart(){
 }
 function hubSmartCard(){
   const p=hubSmartPlan(),pr=hubActiveProfile();
-  const first=p.kind==='daily'&&!hubLast;
   let mini='';
   if(window.hubGuest)mini+='<button onclick="hubExitGuest()">🎭 יציאה ממצב אורח</button>';
   else if(hubBank.reqs.some(r=>r.st==='pending'))mini+='<span class="h-ssub" style="align-self:center">🎁 בקשת הצ׳ופר ממתינה להורה</span>';
   else if(hubBank.coins>=50)mini+='<button onclick="hubReqReward()">🎁 בקש צ׳ופר</button>';
-  return '<div class="hs-hero">'+HUB_MASCOT.replace('h-mascot','h-mascot h-mascot-small')
-    +'<div class="hs-hi">'+(pr?hEsc(pr.emoji+' שלום, '+pr.name+'!'):'שלום!')+'</div>'
-    +'<div class="hs-plan">'+hEsc(p.label)+'</div>'
-    +'<button class="hs-go" onclick="hubSmart()">▶️ '+(first?'מתחילים':'ממשיכים')+'</button>'
+  // הכוכב שמעל הוא כפתור ההתחלה. כאן נשאר רק מה שהוא לא יודע: חזרה לסבב שנעצר, חיזוק ונושא אחרון
+  return '<div class="hs-slim">'+(p.kind==='daily'||p.kind==='none'?'':'<button class="hs-go" onclick="hubSmart()">▶️ ממשיכים<small>'+hEsc(p.label)+'</small></button>')
     +(mini?'<div class="hs-mini">'+mini+'</div>':'')+'</div>'
-    +'<div class="hs-lab">או בוחרים מקצוע:</div>';
+    +'<div class="hs-lab">בוחרים מקצוע:</div>';
 }
 window.hubSmart=hubSmart;
 let hubProfNewOpen=false;
@@ -1942,6 +1944,8 @@ function hubRenderSubject(){
   const b=hubBook();
   hEl('hubSubjTitle').textContent=hubSubj.emoji+' '+hubSubj.name;
   hEl('hubSubjBook').textContent=b.book||'';
+  let any=false;for(const a of document.querySelectorAll('#subjTools a')){const on=a.dataset.s===hubSubj.id;a.classList.toggle('h-hidden',!on);any=any||on;}
+  hEl('subjTools').classList.toggle('h-hidden',!any);
   const tabs=hEl('hubBookTabs');
   if(hubSubj.books.length>1){
     tabs.innerHTML=hubSubj.books.map((bk,i)=>'<button class="tab'+(i===hubBookIdx?' active':'')+'" onclick="hubSetBook('+i+')">'+hEsc(bk.book)+'</button>').join('');
@@ -2013,10 +2017,9 @@ function hubPrepHtml(t){
 function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s.books.flatMap(b=>b.topics).find(t=>t.prep);}
 function hubPrepHome(){
   const t=hubPrepTopic(),b=hEl('hubPrepHome');if(!t){b.classList.add('h-hidden');return;}
-  // עד יום המבחן (prep.until) הכפתור בראש הדף. אחרי המבחן הוא עובר לבד לקבוצת "הכנה למבחנים"
+  // עד יום המבחן (prep.until) הכפתור בראש הדף. אחרי המבחן הוא נשאר רק בתוך נביא
   const d=new Date(),past=t.prep.until&&t.prep.until<d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   b.classList.toggle('h-hidden',!!past);
-  if(past&&!hEl('hmPrep'))hEl('hmTestsT').insertAdjacentHTML('afterend','<button type="button" class="hm-t" id="hmPrep" style="--c:#7C3AED;grid-column:1/-1" onclick="hubOpenPrep()"><i aria-hidden="true">📜</i><span>'+hEsc(t.prep.t.replace('הכנה למבחן: ','נביא: '))+'</span></button>');
   b.innerHTML='<span class="hx-em" aria-hidden="true">📝</span><span><b>'+hEsc(t.prep.t)+'</b><small>נביא · לומדים, מתרגלים ומבחן לדוגמה</small></span><i class="hx-ar" aria-hidden="true">←</i>';
   if(location.hash==='#prep'&&!hEl('hubHome').classList.contains('h-hidden')){history.replaceState(null,'',location.pathname+location.search);hubOpenPrep();}
 }

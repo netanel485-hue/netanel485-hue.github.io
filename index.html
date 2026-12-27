@@ -133,7 +133,7 @@ button{font:inherit;color:inherit}
   .tile{aspect-ratio:auto;height:calc(var(--h0) + var(--i)*var(--step));--h0:190px;--step:18px;--i:0}
   .tile:nth-child(2){--i:1}.tile:nth-child(3){--i:2}.tile:nth-child(4){--i:3}.tile:nth-child(5){--i:4}.tile:nth-child(6){--i:5}
   .tile .pal{font-size:clamp(46px,6vw,68px)}.tile .let{font-size:clamp(56px,7vw,80px)}.tile .nm{font-size:clamp(17px,1.8vw,21px)}.tile .sub{font-size:15px}
-  .below{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:32px}
+  .below{max-width:640px;margin:32px auto 0}
   .below .more>.go:first-child,.col-adults>:first-child,.below .more{margin-top:0}
   .col-adults>.nudge[hidden]+.install,.col-adults>.nudge[hidden]+.install[hidden]+.cloud{margin-top:0}
 }
@@ -154,21 +154,14 @@ button{font:inherit;color:inherit}
 
   <nav class="grid" aria-label="כיתות">
     <a class="tile" style="--c:var(--g1)" data-g="g1" href="grade1-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐣</span><span class="let">א</span><span class="nm">כיתה א׳</span></a>
-    <a class="tile" style="--c:var(--g2)" data-g="g2" href="grade2-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦊</span><span class="let">ב</span><span class="nm">כיתה ב׳</span><span class="sub">חשבון ואנגלית</span></a>
-    <a class="tile" style="--c:var(--g3)" data-g="g3" href="grade3-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐢</span><span class="let">ג</span><span class="nm">כיתה ג׳</span><span class="sub">חשבון ואנגלית</span></a>
+    <a class="tile" style="--c:var(--g2)" data-g="g2" href="grade2-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦊</span><span class="let">ב</span><span class="nm">כיתה ב׳</span></a>
+    <a class="tile" style="--c:var(--g3)" data-g="g3" href="grade3-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐢</span><span class="let">ג</span><span class="nm">כיתה ג׳</span></a>
     <a class="tile" style="--c:var(--g4)" data-g="g4" href="grade4-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🚀</span><span class="let">ד</span><span class="nm">כיתה ד׳</span></a>
-    <a class="tile" style="--c:var(--g5)" data-g="g5" href="grade5-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐬</span><span class="let">ה</span><span class="nm">כיתה ה׳</span><span class="sub">חשבון ואנגלית</span></a>
+    <a class="tile" style="--c:var(--g5)" data-g="g5" href="grade5-math/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🐬</span><span class="let">ה</span><span class="nm">כיתה ה׳</span></a>
     <a class="tile" style="--c:var(--g6)" data-g="g6" href="grade6-learning/"><span class="mine" role="img" aria-label="הכיתה שלי">⭐</span><span class="pal" aria-hidden="true">🦉</span><span class="let">ו</span><span class="nm">כיתה ו׳</span></a>
   </nav>
 
   <div class="below">
-  <div class="col-kids">
-  <div class="more" style="--c:var(--more)">
-    <a class="go" href="parents/"><span class="em">👪</span><span><b>להורים</b><small>אילו טעויות חוזרות, ומה עושים בבית</small></span><i class="ar" aria-hidden="true">←</i></a>
-    <a class="go" href="dvir-melachim/"><span class="em">📜</span><span><b>מלכים א׳</b><small>עוד באתר · פרקים י״ז–כ״ב</small></span><i class="ar" aria-hidden="true">←</i></a>
-    <a class="go" href="english-boost/"><span class="em">🗽</span><span><b>English Boost</b><small>עוד באתר · חיזוק דקדוק באנגלית למבוגרים</small></span><i class="ar" aria-hidden="true">←</i></a>
-  </div>
-  </div>
   <div class="col-adults">
   <div class="nudge" id="saveNudge" hidden role="region" aria-label="שמירת ההתקדמות">
     <p class="nt">🔒 לשמור את ההתקדמות לתמיד? <small>להורים</small></p>
@@ -217,8 +210,16 @@ button{font:inherit;color:inherit}
     <p class="cmsg" id="cloudMsg" role="status" aria-live="polite"></p>
   </details>
 
+  <details class="cloud" id="moreBox">
+    <summary>👪 להורים, ועוד באתר</summary>
+  <div class="more" style="--c:var(--more)">
+    <a class="go" href="parents/"><span class="em">👪</span><span><b>להורים</b><small>אילו טעויות חוזרות, ומה עושים בבית</small></span><i class="ar" aria-hidden="true">←</i></a>
+    <a class="go" href="dvir-melachim/"><span class="em">📜</span><span><b>מלכים א׳</b><small>פרקים י״ז–כ״ב</small></span><i class="ar" aria-hidden="true">←</i></a>
+    <a class="go" href="english-boost/"><span class="em">🗽</span><span><b>English Boost</b><small>חיזוק דקדוק באנגלית למבוגרים</small></span><i class="ar" aria-hidden="true">←</i></a>
+  </div>
   <p class="note">בכל מרכז בוחרים או יוצרים פרופיל. ההתקדמות והמטבעות נשמרים לפרופיל הזה במכשיר, וגם בענן.</p>
   <p class="adults">להורים: <a href="mdryk-claude-code.html">מדריך Claude Code בעברית</a></p>
+  </details>
   </div>
   </div>
 </div>
