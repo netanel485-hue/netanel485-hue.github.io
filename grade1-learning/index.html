@@ -231,7 +231,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus
 <link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/explain.js?v=20c73548" defer></script>
 <link rel="stylesheet" href="flow.css?v=6e644945"><link rel="stylesheet" href="train.css?v=667231f7"><link rel="stylesheet" href="story.css?v=63e91976">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=870b314d" defer data-hud="off"></script>
+<script id="play-js" src="../shared/play.js?v=9e68826d" defer data-hud="off"></script>
 <link rel="stylesheet" href="hands.css?v=56fdc574">
 </head>
 <body>
@@ -656,12 +656,6 @@ function totalStars() {
   DATA.PAGES.forEach(function (p) { n += starsForBest((prog.pages[p.id] || {}).best); });
   return n;
 }
-function dayStreak() {
-  var d = new Date(), n = 0;
-  if (!prog.days[todayKey()]) d.setDate(d.getDate() - 1);
-  while (prog.days[d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate()]) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
 function bookletDone(bk) {
   var pages = DATA.PAGES.filter(function (p) { return p.booklet === bk; });
   return pages.length > 0 && pages.every(function (p) { return (prog.pages[p.id] || {}).mastered; });
@@ -685,11 +679,8 @@ function celebrateNew() {
   return T('🎉 מזל טוב! 🎉<br>', '🎉 Congratulations! 🎉<br>') + fresh.map(function (m) { return m.label; }).join('<br>');
 }
 function renderMotiv() {
-  var st = dayStreak(), s = totalStars();
-  var html = st === 0
-    ? '<span class="chip fire">' + T('🔥 מתחילים רצף חדש!', '🔥 Start a new streak!') + '</span>'
-    : '<span class="chip fire">' + (EN ? '🔥 ' + st + '-day streak' : '🔥 רצף של ' + st + (st === 1 ? ' יום' : ' ימים')) + '</span>';
-  html += '<span class="chip">⭐ ' + s + T(' כוכבים', ' stars') + '</span>';
+  var s = totalStars();   /* רצף הימים: בכרטיס של הכוכב (shared/days.js) */
+  var html = '<span class="chip">⭐ ' + s + T(' כוכבים', ' stars') + '</span>';
   if (bookletDone('א')) html += '<span class="chip">🏆 ' + T('חוברת א׳', 'Book 1') + '</span>';
   if (bookletDone('ב')) html += '<span class="chip">🏆 ' + T('חוברת ב׳', 'Book 2') + '</span>';
   if (bookletDone('M')) html += '<span class="chip">🏆 ' + T('חשבון', 'Math') + '</span>';

@@ -30,6 +30,6 @@ test('המדבקה הבאה: מהעולם שנבחר, ואם הוא מלא מז�
   A.equal(P.goalPage([...c.e, ...b.e.slice(0, 5)], c.id).id, b.id); A.equal(P.goalPage(all, a.id), null);
 });
 test('הגרסה של קובצי הכוכב בתוך play.js מעודכנת', () => {
-  const h = crypto.createHash('sha1'); ['planet-models.js', 'learn.js', 'learn-models.js', 'planet.js', 'bridge.js', 'world.js', 'world.css'].forEach(f => h.update(fs.readFileSync(dir + '/' + f)));
+  const h = crypto.createHash('sha1'); ['planet-models.js', 'learn.js', 'learn-models.js', 'planet.js', 'bridge.js', 'cal.js', 'days.js', 'world.js', 'world.css'].forEach(f => h.update(fs.readFileSync(dir + '/' + f)));
   A.ok(src.includes(`WORLD_V = '${h.digest('hex').slice(0, 8)}'`), 'להריץ python3 tools/version_play.py');
 });
