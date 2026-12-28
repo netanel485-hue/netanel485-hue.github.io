@@ -165,11 +165,11 @@ a:focus-visible {
 }
 /* DESIGN-TOKENS-END */
 </style>
-<link rel="stylesheet" href="../shared/hub.css?v=26a9cb55">
+<link rel="stylesheet" href="../shared/hub.css?v=fbde1db2">
 
 <link rel="stylesheet" href="../shared/home.css?v=9aca8073">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=27f533ed" defer data-hud="off"></script>
+<script id="play-js" src="../shared/play.js?v=981a9232" defer data-hud="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -721,7 +721,7 @@ window.HUB_CFG={grade:4,letter:'ד׳',base:'hub4ProgV1',url:'https://netanel485-
   mathNote:'שבילים פלוס 10 · 11 · 12 + גאומטריה, שברים והכנה למבחנים',noRounds:'עדיין לא הושלם סבב באף נושא.',
   lvlHint:['⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף — הרמה אף פעם לא יורדת · רמות עד # פתוחות · מבחן בציון 80%+ מקפיץ קדימה','🎉 כל הרמות פתוחות · ⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף'],
   stories:{'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}}};
-</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=58ea4bed"></script>
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=074330f8"></script>
 <script>
 // ================= language: Hebrew / Hebrew+English / English (24/12/2026) =================
 // tr(he,en): text in the active language; in bi mode the pair is registered for the 🇬🇧 reveal (shared/lang.js).
@@ -2518,7 +2518,7 @@ HUB_CFG.math={booklet:10,topic:'g10num',en:{q:'question',upTo:n=>'Full review up
     try{var ok=['hubHome','hubProfiles'].some(function(id){var e=document.getElementById(id);return e&&!e.classList.contains('h-hidden');});if(ok)location.reload();}catch(e){}
   });
 }</script>
-<script src="../shared/hub-ui.js?v=269b7662"></script>
+<script src="../shared/hub-ui.js?v=d24ae9b2"></script>
 
 <script type="module" src="../shared/cloud.js?v=32d5fda4"></script>
 <script id="hub-data-loader">
@@ -2561,6 +2561,8 @@ HUB_CFG.math={booklet:10,topic:'g10num',en:{q:'question',upTo:n=>'Full review up
 })();
 </script>
 <script id="hub-lang-init">if(window.LH){LH.init({"vocab":{"math":"vocab/math.json?v=2d4c61ef"},"data":{},"gloss":{"math":"gloss/math.json?v=f9c8b0de"}});[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>
-<script id="learn-go">(function(){var m=/^#t=([\w-]+)$/.exec(location.hash),r=null;try{r=JSON.parse(localStorage.getItem('hub4ProgV1:profiles'));}catch(e){}if(m&&(window.hubGuest||r&&r.active)){try{history.replaceState(null,'',location.pathname);window.LEARN_GO(m[1]);}catch(e){}}})();</script>
+<script id="learn-go">/* קישור ישר לנושא (#t=): מחכים שהשאלות ייטענו, אחרת התרגול לא נפתח */
+(function(){var m=/^#t=([\w-]+)$/.exec(location.hash);if(!m)return;function go(){var r=null;try{r=JSON.parse(localStorage.getItem('hub4ProgV1:profiles'));}catch(e){}if(window.hubGuest||r&&r.active){try{history.replaceState(null,'',location.pathname);window.LEARN_GO(m[1]);}catch(e){}}}
+if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{once:true});})();</script>
 </body>
 </html>

@@ -1,9 +1,12 @@
-/* מנוע המרכזים של כיתות ד׳ ו־ו׳: מקצועות, שאלות, סבבים, מטבעות, רמות, חיזוק, מבחן, פרופילים, אורח ומסך להורה.
+/* מנוע המרכזים של כיתות ב׳, ד׳ ו־ו׳: מקצועות, שאלות, סבבים, מטבעות, רמות, חיזוק, מבחן, פרופילים, אורח ומסך להורה.
    אותו קוד לכל כיתה. מה ששונה מגיע מ-window.HUB_CFG, שהדף מגדיר לפני שהקובץ נטען:
      grade, letter, url   הכיתה, האות שלה והכתובת        base   תחילית מפתחות השמירה. לא משנים: זו ההתקדמות של הילדים
      subjects             המקצועות והספרים                 vocab  אילו נושאים הם אוצר מילים (זוגות והכתבה)
      daily                מציעים נושא יומי למי שעוד לא התחיל  contSubj, weekStrip, parentSwitch  מה מופיע בדף הבית ובמסך להורה
      mathNote, noRounds, lvlHint                            ניסוחים                stories  סיפורים אינטראקטיביים
+     noReading            בלי האריח של הבנת הנקרא בכתיבה (reading/ מיועד לד׳ ו־ו׳)
+     single               ילד אחד בלי פרופילים ובלי מסך "מי לומד?" (כיתה ב׳). נשמר כפרופיל קבוע 'me', כדי שהכול יעבוד אותו דבר
+     links                אריחים של מקצועות שיושבים בתיקייה אחרת: [{id,name,sub,href}]. חשבון בתיקייה אחרת: href במקצוע עצמו
    שאר המרכז: hub-review.js (מתי כל שאלה חוזרת), hub-math.js (חשבון), hub-ui.js (צלילים, חגיגות ואפשרויות), hub.css (עיצוב).
    ההתקדמות נשמרת לכל פרופיל ב-localStorage (base + ':' + id), וחשבון ב-mathProgV1:<base>:<id>.
    בדיקות: node shared/test/hub-e2e.cjs, ולשינוי מבנה: node tools/hub-diff.cjs. */
@@ -99,10 +102,10 @@ function hubDraw(topic,wantLvls,count,extraExclude,top){ // top: אחרי טעו
   const P=hubBuildPool(topic);
   let cand=[];
   for(const L of wantLvls)for(const q of P.byLvl[L])cand.push(q);
-  if(cand.length<count){ // widen to all levels, nearest first
+  if(cand.length<count){ // מעט שאלות ברמה: משלימים מהרמות הקרובות, ורק עד שיש מספיק (אחרת מתחיל מקבל שאלות מרמה 8)
     const rest=[];for(let L=1;L<=top;L++)if(!wantLvls.includes(L))rest.push(L);
     rest.sort((a,b)=>Math.abs(a-wantLvls[0])-Math.abs(b-wantLvls[0]));
-    for(const L of rest)for(const q of P.byLvl[L])cand.push(q);
+    for(const L of rest){if(cand.length>=count)break;for(const q of P.byLvl[L])cand.push(q);}
   }
   const ex=extraExclude||new Set(),isNew=q=>!hubSeenAt(topic,q)&&!ex.has(q.q);
   // נגמרו השאלות החדשות ברמה הזאת: קודם משלימים בחדשות מרמה סמוכה, ורק אז חוזרים על ישנות
@@ -341,8 +344,8 @@ function hubRenderParent(){
   const reqs=hubBank.reqs.map((r,i)=>'<div class="h-typerow"><span>🎁 בקשת צ׳ופר · '+r.d+'</span>'+(r.st==='pending'?'<button class="btn-secondary" onclick="hubApproveReq('+i+')">✔ אישור ומימוש (50 מטבעות)</button>':'<span>✔ מומש</span>')+'</div>').join('');
   const log=hubBank.log.slice(0,8).map(l=>'<div class="h-typerow"><span>'+hEsc(l.why)+'</span><span>+'+l.amt+' 🪙</span></div>').join('');
   hEl('hubParentBody').innerHTML=
-    '<div class="h-lab">פרופילים במכשיר הזה</div>'+profRows
-    +'<div class="h-rowbtns">'+(CFG.parentSwitch?'<button class="btn-secondary" onclick="hubOpenProfiles()">👤 החלפת פרופיל / פרופיל חדש</button>':'')+'<button class="btn-secondary" onclick="hubImportPanel()">📥 ייבוא פרופיל מקוד</button></div>'
+    (CFG.single?'':'<div class="h-lab">פרופילים במכשיר הזה</div>'+profRows
+    +'<div class="h-rowbtns">'+(CFG.parentSwitch?'<button class="btn-secondary" onclick="hubOpenProfiles()">👤 החלפת פרופיל / פרופיל חדש</button>':'')+'<button class="btn-secondary" onclick="hubImportPanel()">📥 ייבוא פרופיל מקוד</button></div>')
     +(profMsg?'<div class="fb good">'+hEsc(profMsg)+'</div>':'')
     +'<div id="hubProfPanel" class="h-sharebox h-hidden"></div>'
     +'<div class="h-bankcard"><div style="font-size:19px;font-weight:800">🏦 בנק הידע</div><div style="font-size:30px;font-weight:800;margin:4px 0">'+hubBank.coins+' מטבעות</div>'
@@ -373,6 +376,7 @@ function hubProfilesInit(){
   try{if(sessionStorage.getItem(HUB_BASE+':guest')){window.hubGuest=true;hubResetState();hubRenderHome();hubShow('hubHome');return;}}catch(e){}
   hubRegLoad();hubMigrateLegacy();
   if(!hubActiveProfile()&&hubProfiles.length){hubActiveId=hubProfiles[0].id;hubRegSave();}
+  if(CFG.single&&!hubActiveProfile()){hubProfiles=[{id:'me',name:'',emoji:'🎒'}];hubActiveId='me';hubRegSave();}
   if(hubActiveProfile()){hubLoad();hubRenderHome();}
   else{hubRenderProfiles();hubShow('hubProfiles');}
 }
@@ -731,6 +735,7 @@ function hubRenderHome(){
     const progLine=started?('התחלת '+started+' מתוך '+topics+' נושאים · רמה '+maxLv):'עדיין לא התחלת';
     html+='<button class="h-scard" onclick="hubOpenSubject(\''+s.id+'\')">'+hubArt(s.id)+'<div class="h-sname">'+hEsc(s.name)+'</div><div class="h-ssub">'+(books>1?books+' ספרים · ':'')+topics+' נושאים</div><div class="h-sprog">'+progLine+'</div></button>';
   }
+  for(const l of CFG.links||[])html+='<button class="h-scard" onclick="location.href=\''+l.href+'\'">'+hubArt(l.id)+'<div class="h-sname">'+hEsc(l.name)+'</div><div class="h-ssub">'+hEsc(l.sub)+'</div></button>';
   grid.innerHTML=html;
   var tc=document.getElementById('hubTopCoins');if(tc){tc.classList.toggle('h-hidden',!!window.hubGuest);tc.textContent=window.hubGuest?'🎭 אורח':'🪙 '+hubBank.coins+'/50';}
 }
@@ -749,7 +754,7 @@ function hubStartDaily(tid){
   hEl('hubLvlSel').value=String(Math.min(8,p.mastery+1));
   hubStart('train');
 }
-function hubOpenMath(){hubShow('mathWrap');}
+function hubOpenMath(){const m=HUB_SUBJECTS.find(s=>s.special==='math');if(m&&m.href)location.href=m.href;else hubShow('mathWrap');}
 function hubCloseMath(){hubRenderHome();hubShow('hubHome');}
 function hubOpenSubject(id,prep){
   hEl('hubSubject').classList.toggle('h-prepview',!!prep); // מסך ההכנה למבחן מציג רק אותה
@@ -833,7 +838,7 @@ function hubPrepHtml(t){
     +'<button class="btn-primary h-primary-full" onclick="hubExam(\''+t.id+'\')">6. 🎯 מבחן לדוגמה (20 שאלות חדשות)</button></div>';
 }
 // כפתור ההכנה למבחן בדף הבית, וקישור ישיר: #prep
-function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s.books.flatMap(b=>b.topics).find(t=>t.prep);}
+function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s&&s.books.flatMap(b=>b.topics).find(t=>t.prep);}
 function hubPrepHome(){
   const t=hubPrepTopic(),b=hEl('hubPrepHome');if(!b)return;if(!t){b.classList.add('h-hidden');return;}
   // עד יום המבחן (prep.until) הכפתור בראש הדף. אחרי המבחן הוא נשאר רק בתוך נביא
