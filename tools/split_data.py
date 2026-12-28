@@ -10,6 +10,7 @@
 
 הסקריפט אידמפוטנטי: אפשר להריץ אותו שוב אחרי עריכה.
   * אם index.html עדיין מחזיק נתונים מלאים (למשל אחרי שמישהו הדביק שאלות חדשות), הם מועברים לקבצים.
+  * שינוי במנוע המשותף (shared/hub*.js, hub.css) מחייב הרצה: הסקריפט מעדכן את הגרסאות שלו בשני המרכזים.
   * עריכת שאלות נעשית ישירות ב-data/*.json. אחרי עריכה מריצים את הסקריפט שוב כדי לעדכן את
     מספרי הגרסה ב-index.html וב-sw.js (אחרת ילדים יישארו עם הגרסה הישנה במטמון).
 """
@@ -143,6 +144,11 @@ def split(hub):
     for fn in sorted(set(re.findall(r'story-[a-z0-9]+\.js(?=\?v=)', s))):
         v = hashlib.sha1(open(os.path.join(ROOT, hub, fn), 'rb').read()).hexdigest()[:8]
         s = re.sub(re.escape(fn) + r'\?v=[0-9a-f]+', '%s?v=%s' % (fn, v), s)
+        extra.append("'%s?v=%s'" % (fn, v))
+    # המנוע המשותף (shared/hub*.js, hub.css): גרסה בדף, ושמירה לשימוש בלי אינטרנט
+    for fn in sorted(set(re.findall(r'\.\./shared/hub[a-z-]*\.(?:js|css)', s))):
+        v = hashlib.sha1(open(os.path.join(ROOT, hub, fn), 'rb').read()).hexdigest()[:8]
+        s = re.sub(r'"' + re.escape(fn) + r'(\?v=[0-9a-f]+)?"', '"%s?v=%s"' % (fn, v), s)
         extra.append("'%s?v=%s'" % (fn, v))
     open(p, 'w', encoding='utf-8').write(s)
     # service worker: precache the data files, new cache name

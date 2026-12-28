@@ -66,11 +66,6 @@ for p in PAGES:
     if n >= 40:
         lo, hi = min(pos.values()), max(pos.values())
         if hi > lo * 1.6: warn(f'{p}: פיזור מיקום התשובה הנכונה לא אחיד {dict(pos)}')
-    # 6. passages: text psg needs the engine to accept strings
-    if re.search(r'"psg":\s*"', s) and 'psgText' not in s: fail(f'{p}: יש קטעי קריאה כטקסט אבל המנוע לא מציג אותם (חסר psgText)')
-    # 7. explanations must be visible in hubs
-    if '<div class="explain">' in s and '.explain { display: none' in s and '#hubQFb .explain' not in s:
-        fail(f'{p}: הסברים מוסתרים (‎.explain{{display:none}}‎ בלי ‎#hubQFb .explain{{display:block}}‎)')
     # 8. gender agreement in generators
     for m in re.finditer(r'pick\(NAMES\)\}?\'?\s*\+?\s*\'?\s*([^\s`\'+]+)', s):
         verb = m.group(1)
@@ -78,6 +73,10 @@ for p in PAGES:
             fail(f'{p}: שם מעורב (NAMES) עם פועל ממוגדר "{verb}" — השתמשו ב-NAMES_M / NAMES_F')
     # 9. negative numbers in grade-4 explanations
     if 'grade4' in p and re.search(r'\+ \(-\d', s): fail(f'{p}: מספר שלילי בהסבר לכיתה ד׳')
+
+# 6-7. מנוע המרכזים: מציג קטע קריאה שנשמר כטקסט, וההסבר אחרי תשובה גלוי
+if 'psgText' not in open('shared/hub.js', encoding='utf-8').read(): fail('shared/hub.js: חסר psgText, ושאלות קריאה יוצגו בלי הקטע')
+if '#hubQFb .explain{display:block' not in open('shared/hub.css', encoding='utf-8').read(): fail('shared/hub.css: ההסברים אחרי תשובה מוסתרים (חסר ‎#hubQFb .explain{display:block}‎)')
 
 # 10. service workers keep cache:'reload'; hub index change needs a new cache name
 for sw in glob.glob('*/sw.js'):
@@ -127,6 +126,9 @@ for sw in glob.glob('*/sw.js'):
         txt = open(f, encoding='utf-8').read(); ver = hashlib.sha1(txt.encode()).hexdigest()[:8]
         ref = os.path.basename(f) + '?v=' + ver
         if ref not in h or ref not in w: fail(f'{f}: השתנה אבל הגרסה ב-index.html / sw.js לא עודכנה — להריץ python3 tools/split_data.py {d}')
+    for f in sorted(glob.glob('shared/hub*.js') + glob.glob('shared/hub*.css')):
+        ref = f + '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
+        if ref not in h or ref not in w: fail(f'{f}: השתנה אבל הגרסה ב-{d} לא עודכנה — להריץ python3 tools/split_data.py')
     if re.search(r'const\s+DATA_[A-Z0-9_]+\s*=\s*\{[^\n]{0,4000}"questions"', h): fail(f'{d}/index.html: יש שוב שאלות בתוך הדף — להריץ python3 tools/split_data.py {d}')
 # 12. ערכות עם בדיקות node משלהן (למשל english-boost/test/*.test.js): התוכן, הבודק וכללי ההתאמה לרמה
 for tf in sorted(glob.glob('*/test/*.test.js')):
