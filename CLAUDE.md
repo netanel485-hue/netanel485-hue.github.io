@@ -70,6 +70,8 @@ English Boost (מבוגרים): `english-boost/`. `engine.js` כללים, `roots
 ## בדיקה
 כל שאלה כתובה: `node tools/bank_check.cjs` (טווח, אפשרויות, הסבר, רמה, קטע, שאלות כמעט זהות). שאלה כפולה או פגומה מקבלת `dup: true` ולא נמחקת (בכיתות ב׳, ג׳, ה׳: `DUP` ב-`tools/content/kit.py`).
 
+ציטוטי תנ״ך מול הנוסח המלא: `python3 tools/verse_check.py [קבצים]` (רשימה לקריאה, לא ב-CI).
+
 ציטוטי משנה מול הנוסח: `python3 tools/mishna_check.py` (`--ci` ב-GitHub; ציטוט שנבדק ואושר: `--ok`). לקריאה ממוקדת: `node tools/qa.cjs read 60 "mishna|halacha"`.
 
 בדיקת כל הערכה: `node tools/qa.cjs` (כל הכיתות והמקצועות בקוד, כחצי דקה, פלט קצר). אחר כך `node tools/qa.cjs read` (עד 40 שאלות לקריאה: מה שהשתנה, חשודים ומדגם) ו-`done [מספרי הטעויות]`. מקצוע שנקרא כולו: `full`. לא קוראים מעבר לזה בלי אישור. הרישום ב-`tools/qa-ledger.json`. מקצוע או מחולל חדש נכנס ל-`tools/qbank_audit.cjs`, ותוכן כתוב ל-`items()` ב-`qa.cjs`. נמצאה טעות: מוסיפים כלל שתופס את כל הסוג שלה.
