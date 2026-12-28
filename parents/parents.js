@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var D = document, EN = !!(window.TR && TR.en), tr = function (h, e) { return EN ? e : h; }, i0 = EN ? 1 : 0;
-  var GR = ['', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'], COL = ['', '#2E8B57', '#7B4FB5', '#C2571A', '#0F6B8C', '#8E3FA0', '#B4236A'], HOME = ['', 'grade1-learning/', 'grade2-learning/', 'grade3-learning/', 'grade4-learning/', 'grade5-math/', 'grade6-learning/'];
+  var GR = ['', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'], COL = ['', '#2E8B57', '#7B4FB5', '#C2571A', '#0F6B8C', '#8E3FA0', '#B4236A'], HOME = ['', 'grade1-learning/', 'grade2-learning/', 'grade3-learning/', 'grade4-learning/', 'grade5-learning/', 'grade6-learning/'];
   /* מה עושים בבית עם כל טעות בשברים. השמות עצמם ב-frac-lab/text.js */
   var FR = {
     addBoth: ['חצי פיצה ועוד חצי פיצה: זה 2/4 או פיצה שלמה?', 'Half a pizza and half a pizza: is it 2/4 or a whole one?'], noExpand: ['מקפלים דף לחצי ואז לרבע, וסופרים את החלקים הצבועים.', 'Fold paper in half, then in quarters, and count the coloured parts.'],

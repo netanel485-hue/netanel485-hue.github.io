@@ -40,7 +40,7 @@ def quote(ref, plain):
 
 
 def num(n):
-    s = ' יכלמנס'[n // 10].strip() + ' אבגדהוזחט'[n % 10].strip()
+    s = ' יכלמנסעפ'[n // 10].strip() + ' אבגדהוזחט'[n % 10].strip()
     s = {'יה': 'טו', 'יו': 'טז'}.get(s, s)
     return s + '׳' if len(s) == 1 else s[:-1] + '״' + s[-1]
 
@@ -123,23 +123,28 @@ def topic(tid, people, Q, S, C, W, O, cards, P):
         t.card(r[0], f'<p>{r[1]}</p>', r[2], r[3], r[4].split(';'))
 
 
-if __name__ == '__main__':
-    for book in sys.argv[1:] or BOOKS:
+def build(books, names, grade):
+    """כותב data_<מקצוע>.json למרכז של הכיתה. משמש גם את g5_tanach.py."""
+    for book in names or books:
         TXT.clear(), TOPICS.clear()
-        src, parts = BOOKS[book]
+        src, parts = books[book]
         for l in open(f'{HERE}/{src}', encoding='utf-8'):
             r, v = l.rstrip('\n').split(' ', 1)
             TXT[r] = v
         for f in parts:
             if os.path.exists(f'{HERE}/{f}'):
-                exec(compile(open(f'{HERE}/{f}', encoding='utf-8').read(), f, 'exec'))
+                exec(compile(open(f'{HERE}/{f}', encoding='utf-8').read(), f, 'exec'), {'topic': topic})
         if ERR:
             raise SystemExit('\n'.join(ERR))
         out = {k: v.out() for k, v in TOPICS.items()}
-        d = HERE + '/../../grade3-learning/data'
+        d = f'{HERE}/../../grade{grade}-learning/data'
         os.makedirs(d, exist_ok=True)
         json.dump(out, open(f'{d}/data_{book}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         for k, v in out.items():
             n = v['questions']
             print(k, len(n), 'כפולות' if len({q['q'] for q in n}) < len(n) else '')
         print(book, sum(len(v['questions']) for v in out.values()))
+
+
+if __name__ == '__main__':
+    build(BOOKS, sys.argv[1:], 3)
