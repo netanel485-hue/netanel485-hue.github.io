@@ -121,7 +121,7 @@ for (const mode of ['he', 'en']) {
 }
 /* ---------- מאגרים כתובים ---------- */
 const st = (w, text, opts, a, more) => check(w, Object.assign({ text, opts, ans: opts[a] }, more));
-for (const g of [2, 4, 6]) for (const d of ['data', 'data/en']) { const dir = `grade${g}-learning/${d}`; if (!fs.existsSync(dir)) continue;
+for (const g of [2, 3, 4, 6]) for (const d of ['data', 'data/en']) { const dir = `grade${g}-learning/${d}`; if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { const D = JSON.parse(read(dir + '/' + f)); for (const id in D) for (const q of (D[id] && D[id].questions) || []) if (q.opts || q.options) st(dir + '/' + f + ' · ' + id, q.q, q.opts || q.options, q.a, { exp: q.exp }); } }
 { const c = {}; vm.createContext(c); vm.runInContext(read('grade4-mivdak/index.html').match(/var BANK = \[.*\];?\s*$/m)[0], c); for (const q of c.BANK) st('מבדק ד׳ · ' + q.tag, q.q, q.opts, q.a, { exp: q.exp });
   vm.runInContext(read('dvir-melachim/index.html').match(/const QUESTIONS = \[[\s\S]*?\];\n/)[0].replace('const', 'var'), c); for (const q of c.QUESTIONS) st('מלכים · ' + q.c, q.q, q.o, q.a); }

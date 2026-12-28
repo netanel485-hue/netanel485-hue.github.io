@@ -12,6 +12,7 @@
 | כיתה ב׳ | מרכז הלמידה: כל המקצועות | https://netanel485-hue.github.io/grade2-learning/ |
 | כיתה ב׳ | מתמטיקה — שבילים פלוס 4 | https://netanel485-hue.github.io/grade2-math/ |
 | כיתה ב׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade2-math/sheets/ |
+| כיתה ג׳ | מרכז הלמידה: כל המקצועות | https://netanel485-hue.github.io/grade3-learning/ |
 | כיתה ג׳ | מסלול החשבון | https://netanel485-hue.github.io/grade3-math/ |
 | כיתה ג׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade3-math/test/ |
 | כיתה ג׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade3-math/sheets/ |
