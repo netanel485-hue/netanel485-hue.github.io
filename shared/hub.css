@@ -161,6 +161,7 @@
 .h-temoji{font-size:30px}
 .h-tname{font-weight:800;font-size:16px;margin-top:2px;line-height:1.3}
 .h-tstars{font-size:12px;margin-top:2px}
+.h-tcard .h-tstars:has(.st:nth-of-type(8)) .st{font-size:16px!important}
 .h-tmiss{font-size:12px;color:var(--accent-deep);font-weight:700;margin-top:2px}
 .h-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--line);margin:0 3px}
 .h-dot.on{background:var(--accent-deep);border-color:var(--accent-deep)}

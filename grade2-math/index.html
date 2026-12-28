@@ -423,7 +423,7 @@ body{--c:#2E7D4F}
 #homeIntro,.tcard .ct,.pd{display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=27f533ed" defer></script>
+<script id="play-js" src="../shared/play.js?v=58f9ce1e" defer></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -460,7 +460,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
 <link rel="stylesheet" href="../shared/home.css?v=9aca8073">
 </head>
 <body class="kit-themed">
-<div class="kit-hero" role="banner" style="--c:#2E7D4F"><span class="kh-pal" aria-hidden="true">🦊</span><div class="kh-t"><div class="kh-title">מתמטיקה</div><div class="kh-sub">כיתה ב׳ · שבילים פלוס 4</div></div><a class="kh-home" href="../" aria-label="מרכזי הלמידה">🏠</a></div>
+<div class="kit-hero" role="banner" style="--c:#2E7D4F"><span class="kh-pal" aria-hidden="true">🦊</span><div class="kh-t"><div class="kh-title">מתמטיקה</div><div class="kh-sub">כיתה ב׳ · שבילים פלוס 4</div></div><a class="kh-home" href="../grade2-learning/" aria-label="כל המקצועות של כיתה ב׳">🏠</a></div>
 <div class="wrap">
   <header>
     <h1>🧮 מתמטיקה — כיתה ב׳ · שבילים פלוס 4</h1>
@@ -470,7 +470,6 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
   </header>
 
   <div id="topicPane">
-    <div id="hmWorld" data-g="2" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
     <div class="card center continuecard" id="continueCard">
       <div class="cc-label">💪 ממשיכים מאיפה שהפסקנו</div>
       <div class="cc-title" id="ccTitle"></div>
@@ -484,10 +483,8 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
       בכל נושא מחכות לך <b>150 שאלות</b> — ובסך הכול <b id="totalBankLbl">1,800</b> שאלות בערכה!</p>
       <div class="center" style="margin-top:12px"><button class="ttsbtn" onclick="speakText(document.getElementById('homeIntro').innerText)" title="השמעת ההסבר" aria-label="השמעת ההסבר">🔊</button></div>
     </div>
-  <nav class="hm" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Learn and play">🎮 לומדים ומשחקים</h2>
-    <a href="../tens-lab/" style="--c:#5A3FB0"><i aria-hidden="true">🧱</i><span data-en="Tens workshop">סדנת העשרות</span></a>
-    <a href="../english/?g=2" style="--c:#0B7285"><i aria-hidden="true">🔤</i><span data-en="English">אנגלית</span></a>
-    <a href="../puzzles/?g=2" style="--c:#B45309"><i aria-hidden="true">🧩</i><span data-en="Puzzles">חידות למתקדמים</span></a>
+  <nav class="hm" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT" data-en="🎮 Games">🎮 משחק בחשבון</h2>
+    <a href="../tens-lab/" class="w" style="--c:#5A3FB0"><i aria-hidden="true">🧱</i><span data-en="Tens workshop">סדנת העשרות</span></a>
   </nav>
     <details class="homefold meterfold"><summary>📊 ההתקדמות שלי</summary>
     <div class="card">

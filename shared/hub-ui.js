@@ -238,7 +238,7 @@ try{(function(){
   label();pane.appendChild(b);
 })()}catch(e){}
 try{(function(){
-  var g=document.getElementById("hubGrid"); if(!g) return;
+  var g=document.getElementById("hubGrid"); if(!g||CFG.noReading) return;
   var html='<a id="hubReadTile" class="h-scard" href="../reading/?g='+CFG.grade+'"><svg class="h-art" data-art="reading" viewBox="0 0 100 100" role="img" aria-label="הבנת הנקרא בכתיבה"><circle cx="50" cy="50" r="46" fill="#EAF4E6"/><rect x="24" y="20" width="44" height="58" rx="5" fill="#FFFDF7" stroke="#1E4634" stroke-width="2.5"/><path d="M32 34 h28 M32 43 h28 M32 52 h20 M32 61 h24" stroke="#7A8B7F" stroke-width="2.5" stroke-linecap="round"/><path d="M62 74 L78 46 L86 50 L70 78 Z" fill="#F59E0B" stroke="#1E4634" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 74 L64 82 L70 78 Z" fill="#1E4634"/></svg><div class="h-sname">הבנת הנקרא בכתיבה</div><div class="h-ssub">קוראים ועונים במילים שלכם</div></a>';
   var add=function(){ if(!document.getElementById("hubReadTile")) g.insertAdjacentHTML("beforeend",html); };
   add(); new MutationObserver(add).observe(g,{childList:true});

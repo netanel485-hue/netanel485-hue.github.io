@@ -18,10 +18,10 @@ const soft = s => text(s).replace(/[\u0591-\u05c7]/g, '').replace(/[.,!?;:"'׳״
 /* ---------- כל התוכן הכתוב ביד ---------- */
 function items() {
   const out = [], add = (g, id, o) => out.push(Object.assign({ g, id }, o, { h: fp(JSON.stringify(o)) }));
-  for (const g of [4, 6]) for (const d of ['data', 'data/en']) {
+  for (const g of [2, 4, 6]) for (const d of ['data', 'data/en']) {
     const dir = `grade${g}-learning/${d}`; if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
-      const D = JSON.parse(read(dir + '/' + f)), G = `כיתה ${g === 4 ? 'ד' : 'ו'}׳ ${f.replace(/^data_|\.json$/g, '')}${d === 'data' ? '' : ' באנגלית'}`;
+      const D = JSON.parse(read(dir + '/' + f)), G = `כיתה ${' אבגדהו'[g]}׳ ${f.replace(/^data_|\.json$/g, '')}${d === 'data' ? '' : ' באנגלית'}`;
       for (const t in D) {
         (D[t].questions || []).forEach((q, i) => add(G, t + ' ' + i, { q: q.q, o: q.opts, a: q.a, e: q.exp, p: typeof q.psg === 'number' ? (D[t].passages || [])[q.psg] : q.psg }));
         for (const k of ['learn', 'sum', 'prep', 'tips']) [].concat(D[t][k] || []).forEach((x, i) => add(G, `${t} ${k} ${i}`, { x: typeof x === 'string' ? x : JSON.stringify(x) }));

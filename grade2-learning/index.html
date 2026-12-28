@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../shared/grades.js?v=0f2f0bda" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- הקראה: Google TTS דוחה בקשות עם Referer של צד שלישי; בלי השורה הזאת ההקראה נכשלת -->
+<meta name="referrer" content="no-referrer">
+<title>מרכז הלמידה — כיתה ב׳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1E4634">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="כיתה ב׳">
+<style>
+/* DESIGN-TOKENS-START */
+/* ==========================================================================
+   DESIGN TOKENS — מקור אמת אחד לכל מוצרי הלמידה
+   --------------------------------------------------------------------------
+   הפלטה הקנונית היא פלטת grade6 אחרי העיצוב המחודש (8/11/2026):
+   רקע קרם, כרטיסים ירוקים בהירים, טקסט ירוק כהה, מבטא אחד צהוב-כתום.
+   הערכים כאן מועתקים בדיוק מ־grade6 — אין לעצב מחדש בקובץ הזה.
+
+   כלל ברזל: לא עורכים את הבלוק המוזרק בתוך קובץ מוצר.
+   שינוי טוקן נעשה כאן בלבד, ואז מריצים:
+     node ~/workspace/hub-audit/inject-tokens.js <קובץ מוצר>
+   ובודקים סטייה לפני כל פרסום:
+     node ~/workspace/hub-audit/check-tokens-drift.js
+   אין תלות ריצה: אחרי ההזרקה הטוקנים חיים בתוך כל קובץ מוצר.
+   אין פונטים חיצוניים, אין URL-ים, אין תמונות.
+   ========================================================================== */
+
+:root {
+  /* --- צבעי רקע --- */
+  --bg: #FAF6EB;          /* רקע הדף — קרם */
+  --bar: #FFFDF7;         /* סרגל עליון — קרם בהיר יותר */
+  --card: #EAF4E6;        /* כרטיס — ירוק בהיר רך */
+  --card-focus: #FFFFFF;  /* כרטיס במוקד (שאלה פעילה) — לבן */
+
+  /* --- צבעי טקסט --- */
+  --ink: #1E4634;         /* טקסט ראשי — ירוק כהה */
+  --ink-soft: #4F6B5D;    /* טקסט משני — ירוק-אפור */
+  --muted: #7A8B7F;       /* טקסט חלש / כיתוב קטן */
+
+  /* --- קווים וגבולות --- */
+  --line: #D8E4D4;        /* גבול כרטיסים וכפתורים */
+
+  /* --- מבטא — צהוב-כתום אחד בלבד --- */
+  --accent: #F59E0B;      /* מבטא ראשי (מוקד, פס התקדמות) */
+  --accent-deep: #D97706; /* מבטא כהה — כפתורים ראשיים */
+  --accent-soft: #FDF3DC; /* רקע רך למבטא (בחירה, טיפ) */
+
+  /* --- מצבים: הצלחה / שגיאה / אזהרה --- */
+  --good: #2E7D4F;        /* ירוק הצלחה */
+  --good-bg: #DFF0E3;     /* רקע הצלחה */
+  --bad: #B3382E;         /* אדום שגיאה */
+  --bad-bg: #FBE7E3;      /* רקע שגיאה */
+  /* אזהרה: אין גוון חדש בפלטה — משתמשים במשפחת המבטא בלבד */
+  --warn: #D97706;        /* = --accent-deep */
+  --warn-bg: #FDF3DC;     /* = --accent-soft */
+
+  /* --- מצב מושבת (מועתק מחוקי הכפתורים ב־grade6) --- */
+  --disabled-bg: #E7EDE6;
+  --disabled-ink: #8A9A8F;
+
+  /* --- צל --- */
+  --shadow-card: 0 2px 12px rgba(30, 70, 50, .08);
+
+  /* --- רדיוסים (מועתקים מ־grade6) --- */
+  --radius-card: 24px;    /* כרטיס גדול */
+  --radius-md: 20px;      /* כרטיס נושא / חלונית */
+  --radius-btn: 16px;     /* כפתור ואפשרות תשובה */
+  --radius-sm: 12px;      /* שדה קלט / משוב */
+  --radius-pill: 999px;   /* צ'יפ / פס התקדמות */
+
+  /* --- מרווחים (סקאלה, מבוססת על הערכים הנפוצים ב־grade6) --- */
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 20px;
+  --sp-xl: 28px;
+}
+
+/* ==========================================================================
+   שפת כפתורים משותפת — class-ים עצמאיים, לא דורסים class-ים קיימים.
+   .btn-primary / .btn-secondary / .btn-ghost / .btn-danger הם שמות חדשים
+   (אין אף מוצר שמגדיר אותם היום), והערכים מועתקים מ־grade6:
+   .btn-primary = .btn-main, .btn-secondary = .btn, .btn-ghost = .btn-ghost.
+   כפתור מסוכן (.btn-danger) חדש — משתמש ב־--bad הקיים, בלי גוון חדש.
+   ========================================================================== */
+
+/* בסיס משותף לכל הכפתורים */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-danger {
+  display: inline-block;
+  border-radius: var(--radius-btn);
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+/* ראשי — הפעולה החשובה בעמוד (התחל / בדוק / המשך) */
+.btn-primary {
+  background: var(--accent-deep);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 14px 28px;
+}
+
+/* משני — פעולה רגילה (חזרה / דלג / ביטול) */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* שקט — פעולה זניחה, בלי מסגרת בולטת (סגירה / פרטים) */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  padding: 10px 16px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* מסוכן — פעולה הרסנית / בלתי הפיכה (מחיקת פרופיל) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+  border: none;
+}
+
+/* מצב מושבת — זהה לכל הכפתורים */
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border: 2px solid var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+/* מוקד מקלדת נראה — אותו כלל כמו ב־grade6 */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* DESIGN-TOKENS-END */
+</style>
+<link rel="stylesheet" href="../shared/hub.css?v=fbde1db2">
+
+<style>/* כיתה ב׳: ניקוד צריך אותיות גדולות ורווח בין השורות */
+#hubQuiz #hubQPsg{font-size:20px;line-height:1.85}#hubQuiz #hubQText{line-height:1.5}#hubQuiz #hubOpts .opt{font-size:20px;line-height:1.5}</style>
+<link rel="stylesheet" href="../shared/home.css?v=9aca8073">
+<link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
+<script id="play-js" src="../shared/play.js?v=58f9ce1e" defer data-hud="off"></script>
+</head>
+<body>
+<header id="hubTopbar"><div class="h-top-inner">
+  <button class="h-top-logo" aria-label="דף הבית — מרכז הלמידה" onclick="hubHomeFromEnd()">🎒 <span class="h-top-full">מרכז הלמידה · כיתה ב׳</span><span class="h-top-short">כיתה ב׳</span></button>
+  <nav class="h-top-nav">
+    <button class="h-top-btn" aria-label="בית" onclick="hubHomeFromEnd()">🏠 <span>בית</span></button>
+    <button class="h-top-btn" aria-label="מפה" onclick="hubOpenMap()">🗺️ <span>מפה</span></button>
+  </nav>
+  <button id="hubTopCoins" class="h-top-btn h-top-coins" onclick="hubOpenParent()" aria-label="מטבעות — מסך הורה">🪙 0</button>
+</div></header>
+
+<div id="hubHome" class="h-wrap">
+  <div class="h-head">
+    <div id="hubMascot" aria-hidden="true"></div>
+    <h1>מרכז הלמידה — כיתה ב׳</h1>
+    <p>כל המקצועות של כיתה ב׳ במקום אחד</p>
+  </div>
+  <button id="hubPrepHome" class="h-hidden" onclick="hubOpenPrep()"></button>
+  <div id="hmWorld" data-g="2" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
+  <div id="hubHomeTop"></div>
+  <div id="hubGrid" class="h-grid"></div>
+  <section id="nest" aria-label="הקן שלי"></section><!-- nest.js -->
+  <nav class="hm two" id="hmPlay" aria-labelledby="hmPlayT"><h2 id="hmPlayT">🎮 משחקים</h2>
+    <a href="../puzzles/?g=2" class="w" style="--c:#B45309"><i aria-hidden="true">🧩</i><span>חידות למתקדמים</span></a>
+  </nav>
+  <details class="hm-par" id="hmPar"><summary>👪 להורים</summary>
+  <nav class="hm" aria-label="להורים">
+    <a href="../grade2-math/sheets/" style="--c:#7A8B7F"><i aria-hidden="true">🖨️</i><span>דפים להדפסה</span></a>
+    <a href="../parents/" style="--c:#7A8B7F"><i aria-hidden="true">📊</i><span>הטעויות ומה עושים</span></a>
+    <button type="button" class="hm-t h-foot-parent" style="--c:#7A8B7F;margin:0" onclick="hubOpenParent()"><i aria-hidden="true">👨‍👧</i><span>מסך הורה</span></button>
+  </nav></details>
+  <div id="hubSharePanel" class="h-sharebox h-hidden">
+    <input id="hubShareLink" readonly value="">
+    <div class="h-rowbtns">
+      <button class="btn-secondary" id="hubCopyBtn" onclick="hubCopyShare()">📋 העתקת קישור</button>
+      <a class="btn-secondary" id="hubShareWa" target="_blank" rel="noopener">💬 וואטסאפ</a>
+      <a class="btn-secondary" id="hubShareMail">✉️ מייל</a>
+    </div>
+  </div>
+</div>
+
+<div id="hubMap" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="h-head">
+    <div style="font-size:40px">🗺️</div>
+    <h1 style="font-size:26px">מפת ההתקדמות</h1>
+    <p>כל הנושאים — מה הושלם ומה הבא בתור. לוחצים על נושא וקופצים אליו.</p>
+  </div>
+  <div id="hubMapBody"></div>
+</div>
+
+<div id="hubParent" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="h-head">
+    <div style="font-size:40px">👨‍👧</div>
+    <h1 style="font-size:26px">מסך להורה</h1>
+    <p>מה נלמד השבוע ועל מה כדאי לדבר. בדיוק אותו מידע שהילד רואה — בלי מעקב נסתר.</p>
+  </div>
+  <div id="hubParentBody"></div>
+  <div class="h-rowbtns"><button class="btn-primary" onclick="hubShareWeek()">📤 שיתוף הסיכום השבועי</button></div>
+  <div id="hubWeekPanel" class="h-sharebox h-hidden">
+    <textarea id="hubWeekText" readonly rows="9" style="width:100%;padding:9px;border:1.5px solid #d7dce6;border-radius:10px;font-size:14px;font-family:inherit"></textarea>
+    <div class="h-rowbtns">
+      <button class="btn-secondary" id="hubWeekCopyBtn" onclick="hubCopyWeek()">📋 העתקת הסיכום</button>
+      <a class="btn-secondary" id="hubWeekWa" target="_blank" rel="noopener">💬 וואטסאפ</a>
+    </div>
+  </div>
+</div>
+
+<div id="hubSubject" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="card" style="margin-top:10px">
+    <div id="hubSubjTitle" style="font-size:24px;font-weight:800"></div>
+    <div id="hubSubjBook" class="h-ssub" style="font-size:14px"></div>
+  <nav class="hm" id="subjTools" aria-label="עוד במקצוע הזה">
+  </nav>
+    <div id="hubBookTabs" class="tabs" style="margin-top:10px"></div>
+    <button id="hubSumJump" class="btn-secondary h-hidden" onclick="hubOpenPrep()"></button>
+    <div class="h-lab">בחרו נושא:</div>
+    <select id="hubTopicSel" class="h-sel h-hidden" onchange="hubTopicChanged()"></select>
+    <div id="hubTopicGrid" class="h-tgrid"></div>
+    <div id="hubTopicSum" class="h-hidden"></div>
+    <div id="hubTopicDesc" class="h-ssub" style="font-size:14px;margin-top:6px"></div>
+    <div id="hubTopicStars" style="margin-top:4px"></div>
+    <div class="h-lab">באיזו רמה?</div>
+    <select id="hubLvlSel" class="h-sel">
+      <option value="1">🌱 רמה 1 — מתחילים</option><option value="2">🌿 רמה 2 — צומחים</option>
+      <option value="3">🌳 רמה 3 — מתחזקים</option><option value="4">⭐ רמה 4 — כוכבים</option>
+      <option value="5">🔥 רמה 5 — מתקדמים</option><option value="6">💎 רמה 6 — יהלומים</option>
+      <option value="7">🏆 רמה 7 — אתגר מתקדם</option><option value="8">👑 רמה 8 — שיא האתגר</option>
+    </select>
+    <div id="hubLvlHint" class="h-ssub" style="font-size:13px;margin-top:4px"></div>
+    <div class="h-rowbtns">
+      <button class="btn-primary h-primary-full" onclick="hubStart('train')">▶️ התחלת אימון (10 שאלות)</button>
+    </div>
+    <div class="h-ssub" style="font-size:13px;margin-top:4px">אימון: +2 🪙 · עליית רמה: +15 🪙</div>
+    <div class="h-rowbtns">
+      <button class="btn-secondary" id="hubMoreBtn" onclick="hubToggleMore()">➕ עוד דרכים לתרגל</button>
+    </div>
+    <div id="hubMoreModes" class="h-hidden">
+    <div class="h-rowbtns">
+      <button class="btn-secondary" id="hubLearnBtn" onclick="hubOpenLearn()">📖 לימוד — קודם לומדים</button>
+      <button class="btn-secondary" onclick="hubOpenCards()">🃏 כרטיסיות</button>
+      <button class="btn-secondary h-hidden" id="hubReviewBtn" onclick="hubStart('review')">🔁 חיזוק — שאלות ששווה לראות שוב</button>
+      <button class="btn-secondary h-hidden" id="hubMatchBtn" onclick="hubOpenMatch()">🧩 התאמת זוגות</button>
+      <button class="btn-secondary h-hidden" id="hubDictBtn" onclick="hubOpenDict()">🎧 הכתבה</button>
+      <button class="btn-secondary h-hidden" id="hubTypeBtn" onclick="hubOpenType()">⌨️ הקלדה חופשית</button>
+    </div>
+    <div class="h-ssub" style="font-size:13px;margin-top:4px">📖 לימוד, 🃏 כרטיסיות, 🧩 התאמה, 🎧 הכתבה ו⌨️ הקלדה הם רק לכיף — בלי מטבעות ובלי יום למידה. כפתורים מופיעים רק בנושאים שבהם הם רלוונטיים.</div>
+    <div class="h-ssub" style="font-size:13px;margin-top:4px">🔁 חיזוק: +5 🪙 מציון 50% ומעלה · שאלה שסיימה חיזוק +3 🪙 · נחשב יום למידה.</div>
+    <div class="h-rowbtns">
+      <button class="btn-secondary" id="hubMixedBtn" onclick="hubStart('mixed')">🔀 סבב מעורב</button>
+      <button class="btn-secondary" onclick="hubStart('test')">📝 מבחן — שאלות מאתגרות</button>
+    </div>
+    <div class="h-ssub" style="font-size:13px;margin-top:4px">🔀 סבב מעורב (10 שאלות משתי רמות סמוכות): בלי מטבעות, אבל נחשב יום למידה · מופיע כשהגעת לרמה 2 ומעלה. 📝 מבחן (10 שאלות מאתגרות): +10 🪙 מציון 80% ומעלה · 80%+ מקפיץ את הרמה קדימה · נחשב יום למידה.</div>
+    <div class="h-lab">🎓 הכנה כוללת — הספר הנוכחי, רמות 4–8:</div>
+    <select id="hubPrepUpTo" class="h-sel"></select>
+    <div class="h-rowbtns">
+      <button class="btn-secondary" onclick="hubStart('prep')">📚 התחלת הכנה כוללת (15 שאלות)</button>
+    </div>
+    <div class="h-ssub" style="font-size:13px;margin-top:4px">📚 הכנה כוללת (15 שאלות): בלי מטבעות, אבל נחשבת יום למידה.</div>
+    </div>
+    <div class="parents" style="margin-top:14px">
+      <div style="font-weight:800">👨‍👩‍👧 להורים — טיפים לנושא הנבחר</div>
+      <div id="hubTopicTips"></div>
+    </div>
+  </div>
+</div>
+
+<div id="hubQuiz" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubAgain()">← חזרה לנושאים</button>
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="card" style="margin-top:10px">
+    <div id="hubQuizTitle" style="font-size:20px;font-weight:800"></div>
+    <div class="h-quizgrid">
+    <aside class="h-quizinfo">
+    <div id="hubQuizMode" class="h-ssub" style="font-size:14px"></div>
+    <div class="progress" style="margin-top:10px"><div id="hubQBar" class="fill" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><span id="hubQNum" class="qnum"></span><span id="hubScore" class="score"></span></div>
+    <div id="hubStarsBar" class="h-ssub h-hidden" style="font-size:15px;margin-top:4px"></div>
+    </aside>
+    <div class="h-quizmain">
+    <div id="hubQType" class="h-ssub" style="font-size:13px"></div>
+    <div id="hubQPsg" class="h-psg h-hidden" dir="auto"></div>
+    <button class="btn-ghost h-hidden" id="hubPsgToggle" onclick="hubPsgToggle()">📖 הצגת הקטע</button>
+    <div id="hubQText" class="qtext" dir="auto" style="margin-top:8px"></div>
+    <div class="h-rowbtns" style="margin-top:2px">
+      <button class="btn-ghost" onclick="hubSpeakQ()">🔊 הקראת השאלה</button>
+      <button class="btn-ghost" onclick="hubReportToggle()">🚩 דיווח על שאלה</button>
+    </div>
+    <div id="hubReportPanel" class="h-sharebox h-hidden">
+      <div style="font-weight:700">משהו לא נכון בשאלה? ספרו לנו:</div>
+      <div class="h-rowbtns">
+        <a class="btn-secondary" id="hubReportMail">📧 שליחה במייל</a>
+        <button class="btn-secondary" id="hubReportCopyBtn" onclick="hubReportCopy()">📋 העתקת פרטי השאלה</button>
+      </div>
+    </div>
+    <div id="hubOpts" class="opts"></div>
+    <div id="hubQFb"></div>
+    <div class="h-rowbtns">
+      <button id="hubCheckBtn" class="btn-primary" onclick="hubCheck()">בדיקה ✓</button>
+      <button id="hubNextBtn" class="btn-primary h-hidden" onclick="hubNext()">הבא ←</button>
+    </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div id="hubEnd" class="h-wrap h-hidden">
+  <div class="card center" style="margin-top:12px">
+    <div id="hubEndEmoji" style="font-size:52px"></div>
+    <div id="hubEndTitle" style="font-size:24px;font-weight:800"></div>
+    <div id="hubEndScore" style="font-size:19px;margin-top:4px"></div>
+    <div id="hubEndCoins" style="text-align:right;margin-top:6px"></div>
+    <div style="text-align:right;margin-top:14px">
+      <div id="hubEndTips"></div>
+      <div style="font-weight:800;margin-top:12px">📊 איך הלך לפי סוגי שאלות</div>
+      <div id="hubEndTypes"></div>
+      <div id="hubEndNext"></div>
+      <div id="hubEndFocus" style="margin-top:10px"></div>
+    </div>
+    <div class="h-rowbtns" style="justify-content:center">
+      <button class="btn-primary" onclick="hubAgain()">← חזרה לנושאים</button>
+      <button class="btn-primary" onclick="hubAgainTrain()">🔄 סבב נוסף באותו נושא</button>
+      <button class="btn-secondary" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+    </div>
+  </div>
+</div>
+
+<div id="hubLearn" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubAgain()">← חזרה לנושאים</button>
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="card" style="margin-top:10px">
+    <div id="hubLearnTitle" style="font-size:20px;font-weight:800"></div>
+    <div class="h-rowbtns" style="margin-top:2px"><button class="btn-ghost" onclick="hubLearnSpeak()">🔊 הקראת הכרטיס</button></div>
+    <div id="hubLearnCount" class="h-ssub" style="font-size:14px"></div>
+    <div id="hubLearnDots" style="text-align:center;margin-top:8px"></div>
+    <div id="hubLearnCardT" style="font-size:19px;font-weight:800;margin-top:10px"></div>
+    <div id="hubLearnBody" class="h-learnbody"></div>
+    <div id="hubLearnCheck"></div>
+    <div class="h-rowbtns" style="justify-content:space-between">
+      <button class="btn-secondary" id="hubLearnPrev" onclick="hubLearnNav(-1)">→ הקודם</button>
+      <button class="btn-primary" id="hubLearnNext" onclick="hubLearnNav(1)">הכרטיס הבא ←</button>
+    </div>
+    <div id="hubLearnDone" class="h-hidden" style="margin-top:12px">
+      <div style="font-weight:800">🎉 סיימתם ללמוד! עכשיו בודקים שהבנתם:</div>
+      <div class="h-ssub" style="font-size:14px">🎈 הלימוד הוא רק לכיף — בלי מטבעות ובלי יום למידה.</div>
+      <div class="h-rowbtns">
+        <button class="btn-primary" onclick="hubLearnToTrain()">▶️ לאימון</button>
+        <button class="btn-secondary" onclick="hubLearnToTest()">📝 ישר למבחן</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="hubCards" class="h-wrap h-hidden">
+  <button class="btn-ghost" onclick="hubAgain()">← חזרה לנושאים</button>
+  <button class="btn-ghost" onclick="hubHomeFromEnd()">🏠 כל המקצועות</button>
+  <div class="card center" style="margin-top:10px">
+    <div id="hubCardCount" class="h-ssub" style="font-size:14px"></div>
+    <div id="hubCardFront" class="qtext" dir="auto" style="margin-top:12px"></div>
+    <div id="hubCardBack" class="explain h-hidden" dir="auto" style="margin-top:10px"></div>
+    <div id="hubCardExp" class="explain h-hidden" dir="auto" style="margin-top:6px"></div>
+    <div class="h-rowbtns" style="justify-content:center">
+      <button class="btn-primary" id="hubCardFlipBtn" onclick="hubFlipCard()">🧠 עניתי בלב — הראו את התשובה</button>
+      <button class="btn-secondary h-hidden" id="hubCardWhyBtn" onclick="hubCardWhy()">💡 למה? ההסבר</button>
+    </div>
+    <div class="h-rowbtns h-hidden" id="hubCardMark" style="justify-content:center">
+      <button class="btn-secondary" onclick="hubMarkCard(true)">✓ ידעתי</button>
+      <button class="btn-secondary" onclick="hubMarkCard(false)">✗ לא ידעתי</button>
+    </div>
+    <div id="hubCardEnd" class="h-hidden" style="margin-top:12px">
+      <div class="h-ssub" style="font-size:14px">🎈 הכרטיסיות הן רק לכיף — בלי מטבעות ובלי יום למידה. חזרה עליהן עוזרת לזכור, והאימון הוא שנותן מטבעות.</div>
+      <div class="h-rowbtns" style="justify-content:center">
+        <button class="btn-primary" onclick="hubCardsToTrain()">▶️ לאימון באותו נושא</button>
+        <button class="btn-secondary" onclick="hubAgain()">← חזרה לנושאים</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA_HEBREW = {"id":"hebrew","emoji":"✏️","name":"עברית","book":"קריאה, מילים וכתיבה לכיתה ב׳","topics":[{"id":"g2h-letters","emoji":"🔤","name":"אותיות השימוש","desc":"ל, ב, מ, כ, ה, ו, ש בתחילת מילה: מה הן מוסיפות","tips":"<p>קוראים יחד משפט ושואלים: איזו אות נוספה למילה, ומה היא אומרת? \"לַגן\" זה אל הגן.</p>"},{"id":"g2h-number","emoji":"👭","name":"אחד, הרבה, הוא והיא","desc":"יחיד ורבים, זכר ונקבה","tips":"<p>משחק בדרך: אומרים מילה, והילד אומר \"הרבה\" ומוסיף תואר. שולחן, שולחנות גדולים.</p>"},{"id":"g2h-words","emoji":"💬","name":"אוצר מילים","desc":"הפכים, מילים דומות, מה לא שייך וביטויים","tips":"<p>כשפוגשים מילה חדשה בסיפור, מחפשים לה הפך או מילה דומה.</p>"},{"id":"g2h-roots","emoji":"🌳","name":"משפחות מילים","desc":"שלוש אותיות שחוזרות: כתב, מכתב, כתיבה","tips":"<p>בוחרים מילה אחת ומחפשים בבית עוד מילים מאותה משפחה.</p>"},{"id":"g2h-verbs","emoji":"🏃","name":"אני, אתה, אתמול ומחר","desc":"פועל לפי גוף וזמן, ו\"הספר שלי\" במילה אחת","tips":"<p>מספרים מה עשינו אתמול ומה נעשה מחר, ושמים לב איך המילה משתנה.</p>"},{"id":"g2h-spell","emoji":"✏️","name":"כותבים נכון","desc":"אות חסרה ואותיות סופיות","tips":"<p>טעות כתיב? מחפשים מילה מאותה משפחה: כתב עם כ, וגם מכתב.</p>"},{"id":"g2h-sentence","emoji":"❓","name":"משפט וסימני פיסוק","desc":"מי, איפה, מתי, ומה כותבים בסוף המשפט","tips":"<p>קוראים משפט בקול ושומעים: שאלה, התפעלות או סיפור?</p>"},{"id":"g2h-read","emoji":"📖","name":"קוראים ומבינים","desc":"סיפורים קצרים מנוקדים ושאלות","tips":"<p>קודם קוראים את כל הקטע בקול. לתשובה חוזרים אל הקטע ומראים באצבע איפה זה כתוב.</p>"}]};
+const DATA_TORAH = {"id":"torah","emoji":"📜","name":"תורה","book":"ספר בראשית, מפרק י״ח עד הסוף","topics":[{"id":"g2t-guests","emoji":"⛺","name":"אברהם והאורחים","desc":"האורחים, הולדת יצחק והגר במדבר (פרקים י״ח עד כ״א)","tips":"<p>מכינים יחד כיבוד לאורח, ושואלים: מה עשה אברהם לאורחים שלו?</p>"},{"id":"g2t-akeda","emoji":"⛰️","name":"העקידה ומערת המכפלה","desc":"אברהם ויצחק בהר המוריה, ומערת המכפלה בחברון (פרקים כ״ב וכ״ג)","tips":"<p>קוראים יחד את פסוקי האיל והסבך, ומראים בבית תמונה של שופר.</p>"},{"id":"g2t-rivka","emoji":"🐪","name":"רבקה ליד הבאר","desc":"העבד, הגמלים ורבקה טובת הלב (פרקים כ״ד וכ״ה)","tips":"<p>ממחיזים: אחד הוא העבד ואחת רבקה. איזה סימן ביקש העבד?</p>"},{"id":"g2t-twins","emoji":"🍲","name":"יעקב ועשו","desc":"התאומים, הבכורה והברכות (פרקים כ״ה עד כ״ז)","tips":"<p>שואלים: מי נולד ראשון, ומה הוא מכר? אפשר לבשל יחד עדשים.</p>"},{"id":"g2t-ladder","emoji":"🪜","name":"הסולם ובית לבן","desc":"החלום בבית אל, רחל ולאה, והפגישה עם עשו (פרקים כ״ח עד ל״ה)","tips":"<p>מציירים את הסולם, ומונים יחד את שנים עשר הבנים של יעקב.</p>"},{"id":"g2t-joseph","emoji":"🧥","name":"יוסף והחלומות","desc":"כתונת הפסים, החלומות והמכירה (פרק ל״ז)","tips":"<p>מדברים על קנאה בין אחים: מה אפשר היה לעשות אחרת?</p>"},{"id":"g2t-dreams","emoji":"🌾","name":"יוסף ופרעה","desc":"בית הסוהר, הפרות והשיבולים (פרקים ל״ט עד מ״א)","tips":"<p>מבקשים מהילד לספר את חלום הפרות ואת הפתרון שלו.</p>"},{"id":"g2t-brothers","emoji":"🏆","name":"יוסף והאחים","desc":"הירידה למצרים, הגביע ו\"אני יוסף\" (פרקים מ״ב עד מ״ה)","tips":"<p>שואלים: איך רואים שיהודה והאחים השתנו?</p>"},{"id":"g2t-egypt","emoji":"🦁","name":"יעקב במצרים","desc":"ארץ גושן והברכות של יעקב (פרקים מ״ו עד נ׳)","tips":"<p>קוראים יחד את ברכת הבנים, ומחפשים בה את אפרים ומנשה.</p>"}]};
+const DATA_SCIENCE = {"id":"science","emoji":"🔬","name":"מדעים","book":"חומרים, חיים, סביבה וטכנולוגיה","topics":[{"id":"g2s-materials","emoji":"🧱","name":"חומרים ותכונות","desc":"ממה עשוי כל חפץ, ולמה בחרו דווקא בחומר הזה","tips":"<p>מחפשים יחד בבית חפץ מעץ, חפץ ממתכת וחפץ מפלסטיק, ושואלים: למה בחרו בחומר הזה?</p>"},{"id":"g2s-changes","emoji":"🧊","name":"חומרים משתנים","desc":"מוצק, נוזל וגז, קופא, נמס ומתאדה","tips":"<p>שמים קוביית קרח על צלחת ומנחשים: תוך כמה זמן היא תימס?</p>"},{"id":"g2s-living","emoji":"🌱","name":"חי, צומח ודומם","desc":"מה עושה יצור לחי, וחלקי הצמח","tips":"<p>מנביטים שעועית על צמר גפן לח, ומציירים כל יום מה השתנה.</p>"},{"id":"g2s-animals","emoji":"🦋","name":"בעלי חיים","desc":"קבוצות, תנועה, כיסוי גוף, צאצאים ומזון","tips":"<p>בוחרים בעל חיים ושואלים: איך הוא זז? מה מכסה את הגוף שלו? מה הוא אוכל?</p>"},{"id":"g2s-habitat","emoji":"🏜️","name":"סביבות חיים","desc":"ים, מדבר, יער ונחל, ואיך כל יצור מתאים למקומו","tips":"<p>בטיול הקרוב מחפשים שלושה סימנים לבעלי חיים: קן, עקבות או נוצה.</p>"},{"id":"g2s-teeth","emoji":"🦷","name":"שיניים ובריאות","desc":"סוגי השיניים, שיני חלב, צחצוח ומזון בריא","tips":"<p>מצחצחים יחד שתי דקות עם שעון, ומסתכלים במראה: אילו שיניים חותכות ואילו טוחנות?</p>"},{"id":"g2s-care","emoji":"♻️","name":"שומרים על הטבע","desc":"מחזור, חיסכון, פרחים מוגנים ושמורות טבע","tips":"<p>ממיינים יחד את האשפה של יום אחד: מה אפשר למחזר, ומה אפשר להשתמש בו שוב?</p>"},{"id":"g2s-tech","emoji":"💡","name":"ממציאים וטכנולוגיה","desc":"צרכים, מוצרים, כלים והדרך להמצאה","tips":"<p>בוחרים בעיה קטנה בבית, מציירים המצאה שתפתור אותה, ובונים דגם מקרטון.</p>"}]};
+</script>
+<script>
+/* מה ששונה במרכז הזה. המנוע עצמו: shared/hub.js. התוכן נוצר מ-tools/content/g2_*.py */
+const HUB_SUBJECTS=[
+ {id:'math', emoji:'🔢', name:'חשבון', special:'math', href:'../grade2-math/', sub:'המסע עם השועל'},
+ {id:'hebrew', emoji:'✏️', name:'עברית', books:[DATA_HEBREW]},
+ {id:'torah', emoji:'📜', name:'תורה', books:[DATA_TORAH]},
+ {id:'science', emoji:'🔬', name:'מדעים', books:[DATA_SCIENCE]}
+];
+window.HUB_CFG={grade:2,letter:'ב׳',base:'hub2ProgV1',url:'https://netanel485-hue.github.io/grade2-learning/',subjects:HUB_SUBJECTS,single:true,noReading:true,
+  links:[{id:'english',name:'אנגלית',sub:'לפי הרמה שלך',href:'../english/?g=2'}],
+  ui:{sound:true,combo:[3,5,10]},
+  daily:true,contSubj:false,weekStrip:false,parentSwitch:false,vocab:/^$/,
+  mathNote:'המסע עם השועל',noRounds:'עדיין לא הושלם סבב באף נושא.',
+  lvlHint:['⭐ 5 כוכבים, או 3 נכונות ברצף, מעלים רמה · רמות עד # פתוחות','🎉 כל הרמות פתוחות'],
+  stories:{}};
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=566278ce"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  var swHad=!!navigator.serviceWorker.controller,swDone=false;
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+  // גרסה חדשה נכנסה לתוקף: אם הילד במסך הבית או במסך הפרופילים, טוענים אותה מיד (לא באמצע סבב)
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!swHad){swHad=true;return;}
+    if(swDone)return;swDone=true;
+    try{var ok=['hubHome','hubProfiles'].some(function(id){var e=document.getElementById(id);return e&&!e.classList.contains('h-hidden');});if(ok)location.reload();}catch(e){}
+  });
+}</script>
+<script src="../shared/hub-ui.js?v=d24ae9b2"></script>
+<script src="nest.js?v=57c5d319" defer></script>
+<script type="module" src="../shared/cloud.js?v=32d5fda4"></script>
+<script id="learn-go">/* קישור ישר לנושא (#t=): מחכים שהשאלות ייטענו, אחרת התרגול לא נפתח */
+(function(){var m=/^#t=([\w-]+)$/.exec(location.hash);if(!m)return;function go(){var r=null;try{r=JSON.parse(localStorage.getItem('hub2ProgV1:profiles'));}catch(e){}if(window.hubGuest||r&&r.active){try{history.replaceState(null,'',location.pathname);window.LEARN_GO(m[1]);}catch(e){}}}
+if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{once:true});})();</script>
+<script id="hub-data-loader">
+/* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
+   עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
+(function(){
+  var FILES={DATA_HEBREW:{file:"data_hebrew.json?v=10351995",get:function(){try{return DATA_HEBREW}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=148c25b9",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_SCIENCE:{file:"data_science.json?v=3764d1ff",get:function(){try{return DATA_SCIENCE}catch(e){return null}}}};
+  /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
+  var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
+  var ready=false,failed=false,pending=null,toast=null;
+  window.hubDataReady=false;
+  function show(msg){ try{ if(!toast){ toast=document.createElement('div'); toast.id='hubDataToast';
+      toast.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1E4634;color:#fff;padding:10px 18px;border-radius:999px;font:700 16px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2);direction:rtl';
+      document.body.appendChild(toast);} toast.textContent=msg; toast.hidden=false; }catch(e){} }
+  function hide(){ if(toast) toast.hidden=true; }
+  // לחיצה לפני שהשאלות מוכנות: שומרים אותה ומבצעים אחר כך. קישורים רגילים, שדות הקלדה ובחירת פרופיל לא נעצרים.
+  document.addEventListener('click',function(e){
+    if(ready) return;
+    var el=e.target&&e.target.closest&&e.target.closest('button,[onclick],select,.h-scard,.h-tcard');
+    if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn,.lh-ui')) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
+  },true);
+  function merge(name,data){
+    var tgt=FILES[name].get(); if(!tgt||!tgt.topics) return;
+    if(data._book){ for(var bk in data._book) tgt[bk]=data._book[bk]; }
+    tgt.topics.forEach(function(t){ var d=data[t.id]; if(d) for(var k in d) t[k]=d[k]; });
+    var hid=FILES[name].hidden||[]; hid.forEach(function(t){ var d=data[t.id]; if(d) for(var k in d) t[k]=d[k]; });
+  }
+  function load(){
+    failed=false;
+    var names=Object.keys(FILES);
+    Promise.all(names.map(function(n){ return fetch('data/'+((EN&&FILES[n].en)||FILES[n].file)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ merge(n,d); }); }))
+    .then(function(){ ready=true; window.hubDataReady=true; hide(); try{ window.dispatchEvent(new Event('hub-data-ready')); }catch(e){}
+      if(pending){ var p=pending; pending=null; setTimeout(function(){ try{ p.click(); }catch(e){} },0); } })
+    .catch(function(){ failed=true; if(pending) show('📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב'); });
+  }
+  window.addEventListener('online',function(){ if(!ready) load(); });
+  if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
+})();
+</script>
+</body>
+</html>

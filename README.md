@@ -9,6 +9,7 @@
 | מרכזי הלמידה | דף הבית — בחירת כיתה | https://netanel485-hue.github.io/ |
 | כיתה א׳ | קריאה, אותיות ומשחקים | https://netanel485-hue.github.io/grade1-learning/ |
 | כיתה א׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade1-learning/sheets/ |
+| כיתה ב׳ | מרכז הלמידה: כל המקצועות | https://netanel485-hue.github.io/grade2-learning/ |
 | כיתה ב׳ | מתמטיקה — שבילים פלוס 4 | https://netanel485-hue.github.io/grade2-math/ |
 | כיתה ב׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade2-math/sheets/ |
 | כיתה ג׳ | מסלול החשבון | https://netanel485-hue.github.io/grade3-math/ |

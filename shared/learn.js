@@ -35,12 +35,15 @@
       ['calc', '➕', 'חיבור וחיסור', 'Add and subtract', 'blue', 0, 'plus', 'p:m3|חיבור עד 10|Add to 10;p:m4|חיסור עד 10|Subtract to 10;p:m8|חיבור עד 20|Add to 20;p:m9|חיסור עד 20|Subtract to 20;p:m5+m17|מחברים ומחסרים|Add and subtract;p:m19|חיבור עד 100|Add to 100;p:m20|חיסור עד 100|Subtract to 100;p:m21|סיפורי חשבון|Math stories'],
       ['shape', '🔺', 'צורות ומדידה', 'Shapes', 'teal', 3, 'shapes', 'p:m7|צורות|Shapes;p:m14|מצולעים|Polygons;p:m13|מדידת אורך|Measuring length'],
       ['eng', '🌍', 'אנגלית', 'English', 'sea', 4, 'talk', eng(1)], puz(1)] },
-    2: { name: ['יער השועל', 'Fox forest'], who: '🦊', gift: ['כדור פורח חדש', 'a new hot air balloon'], gifts: ['כדורים פורחים', 'balloons'], home: 'grade2-math/', kit: 'wood', key: 'mathKitG2V1', S: [
+    2: { name: ['יער השועל', 'Fox forest'], who: '🦊', gift: ['כדור פורח חדש', 'a new hot air balloon'], gifts: ['כדורים פורחים', 'balloons'], home: 'grade2-learning/', math: 'grade2-math/', hub: 'hub2ProgV1', kit: 'wood', key: 'mathKitG2V1', S: [
       ['num', '🔟', 'מספרים עד 100', 'Numbers to 100', 'amber', 0, 'abacus', 't:tens|עשרות ויחידות|Tens and ones;t:compare|משווים ומסדרים|Compare and order;t:count|סופרים בקפיצות|Skip counting;lab:tensLabV1|סדנת העשרות|Tens workshop'],
       ['calc', '➕', 'חיבור וחיסור', 'Add and subtract', 'red', 0, 'plus', 't:tensops|עשרות שלמות|Whole tens;t:add1|חיבור|Add;t:sub1|חיסור|Subtract;t:add2|חיבור עם המרה|Add with regrouping;t:sub2|חיסור עם המרה|Subtract with regrouping;t:missing|המספר החסר|Missing number'],
       ['word', '📖', 'סיפורי חשבון', 'Math stories', 'green', 5, 'book', 't:word1|צעד אחד|One step;t:word2|שני צעדים|Two steps;t:smart|אומדן וחידות|Estimate and riddles'],
       ['mul', '✖️', 'כפל וחילוק', 'Multiply and divide', 'violet', 7, 'times', 'tx:mul1|מהו כפל?|What is multiplying?;tx:mul2|לוח הכפל|Times table;tx:div1|חילוק|Division;tx:mdword|סיפורי כפל וחילוק|Times and divide stories'],
       ['geo', '📐', 'צורות ומדידה', 'Shapes and measuring', 'teal', 3, 'shapes', 'tx:shapes|צורות וגופים|Shapes and solids;tx:length|מודדים אורך|Measuring length;tx:clock|מה השעה?|What time is it?;tx:money|כסף ועודף|Money and change'],
+      ['hebrew', '✏️', 'עברית', 'Hebrew', 'pink', 7, 'pencil', 'h:g2h-letters|אותיות השימוש|Prefix letters;h:g2h-number|אחד, הרבה, הוא והיא|One and many;h:g2h-words|אוצר מילים|Vocabulary;h:g2h-roots|משפחות מילים|Word families;h:g2h-verbs|אני, אתה, אתמול ומחר|Verbs;h:g2h-spell|כותבים נכון|Spelling;h:g2h-sentence|משפט וסימני פיסוק|Sentences;h:g2h-read|קוראים ומבינים|Reading'],
+      ['torah', '📜', 'תורה', 'Torah', 'amber', 0, 'scroll', 'h:g2t-guests|אברהם והאורחים|Abraham’s guests;h:g2t-akeda|העקידה ומערת המכפלה|The Akedah;h:g2t-rivka|רבקה ליד הבאר|Rebecca;h:g2t-twins|יעקב ועשו|Jacob and Esau;h:g2t-ladder|הסולם ובית לבן|Jacob’s ladder;h:g2t-joseph|יוסף והחלומות|Joseph’s dreams;h:g2t-dreams|יוסף ופרעה|Joseph and Pharaoh;h:g2t-brothers|יוסף והאחים|Joseph and his brothers;h:g2t-egypt|יעקב במצרים|Jacob in Egypt'],
+      ['science', '🔬', 'מדעים', 'Science', 'green', 5, 'flask', 'h:g2s-materials|חומרים ותכונות|Materials;h:g2s-changes|חומרים משתנים|Changing materials;h:g2s-living|חי, צומח ודומם|Living things;h:g2s-animals|בעלי חיים|Animals;h:g2s-habitat|סביבות חיים|Habitats;h:g2s-teeth|שיניים ובריאות|Teeth and health;h:g2s-care|שומרים על הטבע|Caring for nature;h:g2s-tech|ממציאים וטכנולוגיה|Inventions'],
       ['eng', '🌍', 'אנגלית', 'English', 'sea', 4, 'talk', eng(2)], puz(2)] },
     3: { name: ['ממלכת ההרים', 'Mountain kingdom'], who: '🎈', gift: ['עפיפון חדש בשמיים', 'a new kite in the sky'], gifts: ['עפיפונים', 'kites'], home: 'grade3-math/', kit: 'castle', key: 'path3V1', path: 'grade3-math/', S: [
       ['num', '🔢', 'מספרים', 'Numbers', 'amber', 0, 'abacus', 's:n1|ממה בנוי המספר?|What is it made of?;s:n2|מי גדול יותר?|Which is greater?;s:n3|ישר המספרים ועיגול|Number line;s:n4|סדרות וקפיצות|Sequences;s:n5|זוגי ואי־זוגי|Even and odd'],
@@ -125,7 +128,7 @@
   /* הקישור לנושא, ביחס לתיקייה הראשית של האתר. at = החלק הבא בנושא שיש בו כמה חלקים */
   function link(g, t, at) {
     var d = grade(g), id = at || t.ids[0];
-    return { p: d.home + '#t=' + encodeURIComponent(id), t: d.home + '#t=' + id, tx: d.home + '#t=' + id, s: d.path + '#st=' + id, hp: 'grade6-hebrew/#st=' + id, h: d.home + '#t=' + id, m: d.home + '#t=math', lab: LABN[t.ids[0]], f: 'frac-lab/?g=' + g, e: 'english/?g=' + g, z: 'puzzles/?g=' + g, sp: 'space-lab/' }[t.src];
+    return { p: d.home + '#t=' + encodeURIComponent(id), t: d.math + '#t=' + id, tx: d.math + '#t=' + id, s: d.path + '#st=' + id, hp: 'grade6-hebrew/#st=' + id, h: d.home + '#t=' + id, m: d.home + '#t=math', lab: LABN[t.ids[0]], f: 'frac-lab/?g=' + g, e: 'english/?g=' + g, z: 'puzzles/?g=' + g, sp: 'space-lab/' }[t.src];
   }
 
   /* ---------- המסע: 3 תחנות ב-3 מקצועות ---------- */
