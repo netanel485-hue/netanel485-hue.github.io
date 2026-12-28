@@ -139,6 +139,18 @@
       '<ol class="qh-wk">' + Y.week(DV, n).map(function(x, i){ var c = x.rest ? 'rest' : x.ok ? 'ok' : x.now ? 'now' : ''; return '<li class="' + c + (x.now ? ' today' : '') + '" aria-label="' + T(DN[i][0], DN[i][1]) + (x.ok ? T(': למדת', ': done') : x.rest ? T(': מנוחה', ': rest') : '') + '"><span aria-hidden="true">' + (x.rest ? x.rest === 'shabbat' ? '🕯️' : '🎉' : x.ok ? '✓' : AB.charAt(i)) + '</span></li>'; }).join('') + '</ol>' +
       '<div class="qh-df"><span class="qh-fire">🔥 ' + (k ? T(k === 1 ? 'יום למידה אחד' : k + ' ימי למידה ברצף', k === 1 ? '1 learning day' : k + ' learning days in a row') : T('מתחילים רצף היום', 'Start a streak today')) + '</span><button type="button" class="qh-alb" data-album aria-label="' + T('מדבקות הנושאים', 'Topic stickers') + '">🏅 <bdi>' + s.n + '/' + s.all + '</bdi></button></div></div>';
   }
+  /* לוח השנה (season.js, דף moadim/): מה פתוח עכשיו. התוכן בעברית, ולכן לא מופיע כשהאתר באנגלית */
+  function moRec(id){ return (parse(dayKey('moadimV1')).t || {})[id] || {}; }
+  function moLink(id){ return W.base + '../moadim/?g=' + g + (id ? '#t=' + id : ''); }
+  function seasonHTML(){
+    if (T(1, 0) !== 1) return ''; var L = SEASON.open(C.today()); if (!L.length) return '';
+    return '<div class="qh-mo">' + L.slice(0, 1).concat(L.slice(1).filter(function(x){ return x.k === 'p'; }).slice(0, 1)).map(function(x){ return '<a href="' + moLink(x.id) + '"><i aria-hidden="true">' + x.e + '</i><b>' + x.n[0] + '</b><span aria-hidden="true">' + (moRec(x.id).done ? '✓' : '◀') + '</span></a>'; }).join('') + '</div>';
+  }
+  function seasonAlbum(){
+    if (T(1, 0) !== 1) return ''; var on = {}, L = SEASON.list(), n = 0; SEASON.open(C.today()).forEach(function(x){ on[x.id] = 1; });
+    var h = L.map(function(x){ var r = moRec(x.id), go = !r.done && (on[x.id] || r.k), nm = x.n[0].replace('פרשת ', ''); if (r.done) n++; return (go ? '<a href="' + moLink(x.id) + '" aria-label="עוד לא: ' + nm + '"' : '<span') + ' class="tk' + (r.done ? '' : ' no') + '"><i aria-hidden="true">' + x.e + '</i><small>' + nm + '</small></' + (go ? 'a>' : 'span>'); }).join('');
+    return '<section style="--c:#2458A8"><h4>🗓️ לוח השנה <small>' + n + '/' + L.length + '</small></h4><p class="tk-how tk-mo">כל נושא נפתח בזמן שלו בשנה. <a href="' + moLink() + '">ללוח השנה</a></p><div class="tk-g">' + h + '</div></section>';
+  }
   /* דף האוסף: מדבקה לכל נושא, ולמעלה הנדירות. לחיצה על מדבקה שעוד חסרה פותחת את הנושא */
   function album(){
     read(); var nw = news(), s = Y.sum(AV, d), slots = Math.min(Y.RARE.length, Math.ceil((s.w + 1)/4)*4);
@@ -148,7 +160,7 @@
       '<p class="tk-how">' + T('בניין שמקבל כוכב זהב בכוכב מביא מדבקה. לוחצים על מדבקה חסרה כדי ללמוד את הנושא.', 'A building with a gold star brings a sticker. Tap a missing one to learn that topic.') + '</p>' +
       '<section><h4>' + T('נדירות: מקצוע שלם', 'Rare: a whole subject') + ' <small>' + s.s + '/' + d.R.length + '</small></h4><div class="tk-g rare">' + rare + '</div></section>' +
       '<section><h4>' + T('נדירות: 5 ימי למידה בשבוע', 'Rare: 5 learning days in a week') + ' <small>' + s.w + '</small></h4><div class="tk-g rare">' + wk + '</div></section>' +
-      d.R.map(function(r){ var pic = Y.art(g, r); return '<section style="--c:' + r.col[1] + '"><h4>' + r.icon + ' ' + nm(r) + ' <small>' + r.t.filter(function(t){ return AV.t[t.id]; }).length + '/' + r.t.length + '</small></h4><div class="tk-g">' + r.t.map(function(t, i){ return stk(AV.t[t.id], pic[i], nm(t), N.t[t.id].lock ? '' : t.id); }).join('') + '</div></section>'; }).join(''), 'tk-m');
+      d.R.map(function(r){ var pic = Y.art(g, r); return '<section style="--c:' + r.col[1] + '"><h4>' + r.icon + ' ' + nm(r) + ' <small>' + r.t.filter(function(t){ return AV.t[t.id]; }).length + '/' + r.t.length + '</small></h4><div class="tk-g">' + r.t.map(function(t, i){ return stk(AV.t[t.id], pic[i], nm(t), N.t[t.id].lock ? '' : t.id); }).join('') + '</div></section>'; }).join('') + seasonAlbum(), 'tk-m');
     wire(m); if (nw.list.length) W.confetti(60);
   }
   /* חגיגה אחרי שהכוכב סיים להראות מה גדל. נדירה מקבלת חלון, והשאר שורה אחת */
@@ -191,7 +203,7 @@
       if (nw.done || nw.list.length) setTimeout(function(){ party(nw); }, adv ? adv.end ? 4400 : 3000 : 300); }; show(); if (!(adv && adv.end)) card(); else H.el.querySelector('.qh-trip').innerHTML = '<p class="qh-done">🎉 ' + T('המסע הושלם!', 'Trip complete!') + '</p>';
   }
   function nm2(id){ var t = L.find(g, id); return T(t.n[0], t.n[1]); }
-  function card(){ var c = H.el.querySelector('.qh-trip'); days(); c.innerHTML = dayHTML() + tripHTML(); wire(c); }
+  function card(){ var c = H.el.querySelector('.qh-trip'); days(); c.innerHTML = dayHTML() + seasonHTML() + tripHTML(); wire(c); }
   function watch(){ var on = !!H.el.offsetParent && !document.hidden && !document.getElementById('pl-modal'); if (on && !H.on && H.asked !== asked() && !H.busy) fresh(); if (on && H.asked !== asked() && !H.busy) fresh(); H.on = on; }
 
   /* ---------- מסך מלא ---------- */

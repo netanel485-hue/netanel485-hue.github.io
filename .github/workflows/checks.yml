@@ -36,3 +36,5 @@ jobs:
         run: node shared/test/hub-e2e.cjs
       - name: משימת היום, רצף ואלבום — ילד, שבת ואורח
         run: node shared/test/day-e2e.cjs 1,4
+      - name: לוח השנה — פרשה, חגים, ימי זיכרון ומדבקות
+        run: node moadim/test/e2e.cjs
