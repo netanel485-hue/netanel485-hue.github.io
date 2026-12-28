@@ -130,6 +130,9 @@ for sw in glob.glob('*/sw.js'):
         if f == 'shared/hub-math.js' and f not in h and "special:'math', href:" in h: continue   # מרכז שהחשבון שלו בתיקייה אחרת (כיתה ב׳)
         ref = f + '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
         if ref not in h or ref not in w: fail(f'{f}: השתנה אבל הגרסה ב-{d} לא עודכנה — להריץ python3 tools/split_data.py')
+    for f in sorted(glob.glob(f'{d}/tnufa*.js')):
+        ref = os.path.basename(f) + '?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
+        if ref not in h or ref not in w: fail(f'{f}: השתנה אבל הגרסה לא עודכנה — להריץ python3 tools/split_data.py {d}')
     if re.search(r'const\s+DATA_[A-Z0-9_]+\s*=\s*\{[^\n]{0,4000}"questions"', h): fail(f'{d}/index.html: יש שוב שאלות בתוך הדף — להריץ python3 tools/split_data.py {d}')
 # 12. ערכות עם בדיקות node משלהן (למשל english-boost/test/*.test.js): התוכן, הבודק וכללי ההתאמה לרמה
 for tf in sorted(glob.glob('*/test/*.test.js')):
