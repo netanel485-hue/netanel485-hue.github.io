@@ -49,7 +49,7 @@
       var h; $('q').innerHTML = (follow && st === 'ask' && !tries ? '<p class="tag">' + tr('שאלה דומה, כדי לוודא', 'A similar one, to make sure') + '</p>' : '') + C.ask(t);
       if (st !== 'ask') h = '<div class="msg ' + st + '" role="status">' + msg.html + '</div><div class="row">' + msg.btn + '</div>';
       else {
-        h = hint ? '<p class="hint">💡 ' + C.hint(t) + '</p>' : ''; var hb = hint ? '' : b1('hint', tr('💡 רמז', '💡 Hint'));
+        h = hint ? '<p class="hint">💡 ' + C.hint(t) + '</p>' : ''; var hb = hint || !tries ? '' : b1('hint', tr('💡 רמז', '💡 Hint'));
         if (t.ask === 'pick') h += '<div class="pick n' + t.picks.length + '">' + t.picks.map(function (p, i) { return b1('v:' + i, p[1]); }).join('') + '</div>' + (hb ? '<div class="row">' + hb + '</div>' : '');
         else if (t.ask === 'board') h += '<div class="row">' + hb + b1('board', tr('סיימתי', 'Done'), 'go') + '</div>';
         else h += '<div id="pad">' + [1, 2, 3, 4, 5].map(function (d) { return b1('d:' + d, d); }).join('') + '<button type="button" data-a="del" aria-label="' + tr('מחיקה', 'Delete') + '">⌫</button>' + [6, 7, 8, 9, 0].map(function (d) { return b1('d:' + d, d); }).join('') + (t.dot ? b1('d:.', '.') : '<span></span>') + '</div><div class="row">' + hb + b1('check', '', 'go') + '</div>';

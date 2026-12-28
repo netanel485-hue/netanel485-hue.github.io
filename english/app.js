@@ -147,9 +147,22 @@
   function slots() { var v = V, e = $('.slots'); e.className = 'slots'; e.innerHTML = v.put.map(function (i, k) { return '<button type="button" class="tl" data-a="un" data-i="' + k + '" lang="en">' + esc(v.ts[i]) + '</button>'; }).join(''); root.querySelectorAll('.tiles .tl').forEach(function (b, i) { b.classList.toggle('used', v.put.indexOf(i) >= 0); }); }
 
   var YES = ['Great!', 'Well done!', 'Yes!', 'Super!', 'Nice work!'];
-  function result(ok) {
+  /* "מה הטעות שלי?" (shared/hint.js, נטען רק אחרי טעות): משווים את מה שנכתב למילה, בלי לומר אותה */
+  function helpOf(H, q, pick) {
+    var o = { lang: 'he', text: '' };
+    if (q.kind === 'choice') {
+      o.read = q.t === 'rd'; o.hint = q.big === 'text' ? 'חפשו מילה אחת שאתם כבר מכירים. מה היא אומרת?' : q.quiet ? 'קראו את כל האפשרויות. איזו מילה אתם כבר מכירים?' : 'הקשיבו שוב, ואמרו את זה בקול. איזה חלק אתם כבר מכירים?';
+      o.out = function () { var w = [].filter.call(root.querySelectorAll('.op[data-a=op]'), function (b) { return !b.disabled && +b.getAttribute('data-i') !== q.a; }); if (w.length < 2) return false; w[0].disabled = true; w[0].style.opacity = .35; return true; };
+    } else {
+      var list = q.t !== 'ty' && q.join === ' ', k = 0; if (list) while (pick[k] === q.ans[k]) k++;
+      o.found = list ? { k: 'order', t: [k ? 'ההתחלה נכונה: ' + en(q.ans.slice(0, k).join(' ')) + '. מה בא אחר כך?' : 'המילה הראשונה לא במקום. מי עושה את הפעולה, או מה שואלים?', ''] } : H.spell(R.norm(list || q.t === 'ty' ? pick : pick.join('')), R.norm(q.t === 'ty' ? q.ans : q.ans.join('')));
+      o.hint = 'מתחיל ב־' + en(q.t === 'ty' ? q.ans.charAt(0) : q.ans[0]);
+    }
+    return o;
+  }
+  function result(ok, pick) {
     var v = V, q = v.q, f = $('.fb'), more = q.kind !== 'choice' || q.opts.length > 2;
-    if (!ok && !v.tries && more) { v.tries = 1; f.className = 'fb try'; f.innerHTML = '<b>כמעט! עוד ניסיון</b>' + (q.kind !== 'choice' ? '<p>מתחיל ב־' + en(q.t === 'ty' ? q.ans.charAt(0) : q.ans[0]) + '</p>' : ''); if (!q.quiet) say(q.say, true); return; }
+    if (!ok && !v.tries && more) { v.tries = 1; f.className = 'fb try'; f.innerHTML = '<b>עוד ניסיון</b><div></div>'; if (window.Play && Play.help) Play.help(f.lastChild, function (H) { return helpOf(H, q, pick); }); if (!q.quiet) say(q.say, true); return; }
     v.over = true; var first = ok && !v.tries, rep = v.again[v.i];
     if (!rep) { v.total++; if (first) v.right++; if (!first && v.mode !== 'place' && v.mode !== 'jump' && v.mode !== 'know' && q.big !== 'chat' && q.big !== 'text') { v.again[v.items.length] = 1; v.items.push(q); } }
     if (q.w) { R.answerWord(S, q.w, first, R.day()); } save();
@@ -276,10 +289,10 @@
     if (a === 'see') { $('#see').hidden = false; return; } if (a === 'tr') { $('#tr').hidden = false; return; }
     if (a === 'mic') return hear(); if (a === 'rec') { if (SP) { SP.stop(); var mb = $('.mic'); if (mb) { mb.classList.remove('on'); mb.textContent = '🎤 אומרים, והאתר מקשיב'; } } return record(); } if (a === 'mine') { if (url) new Audio(url).play().catch(function () { }); return; }
     if (v.over) return;
-    if (a === 'op') { if (i !== q.a) { b.classList.add('no'); b.disabled = true; } return result(i === q.a); }
-    if (a === 'tl') { if (v.put.indexOf(i) >= 0 || v.put.length >= q.ans.length) return; v.put.push(i); slots(); if (v.put.length === q.ans.length) { var ok = v.put.map(function (k) { return v.ts[k]; }).join(q.join) === q.ans.join(q.join), sl = $('.slots'); result(ok); if (v.over) { if (!ok) sl.innerHTML = q.ans.map(function (t) { return '<span class="tl" lang="en">' + esc(t) + '</span>'; }).join(''); sl.classList.add('good'); } else { sl.classList.add('bad'); setTimeout(function () { if (V === v && v.q === q && !v.over) { v.put = [v.ts.indexOf(q.ans[0])]; slots(); } }, 700); } } return; }
+    if (a === 'op') { if (i !== q.a) { b.classList.add('no'); b.disabled = true; } return result(i === q.a, q.opts[i]); }
+    if (a === 'tl') { if (v.put.indexOf(i) >= 0 || v.put.length >= q.ans.length) return; v.put.push(i); slots(); if (v.put.length === q.ans.length) { var ok = v.put.map(function (k) { return v.ts[k]; }).join(q.join) === q.ans.join(q.join), sl = $('.slots'); result(ok, v.put.map(function (k) { return v.ts[k]; })); if (v.over) { if (!ok) sl.innerHTML = q.ans.map(function (t) { return '<span class="tl" lang="en">' + esc(t) + '</span>'; }).join(''); sl.classList.add('good'); } else { sl.classList.add('bad'); setTimeout(function () { if (V === v && v.q === q && !v.over) { v.put = []; slots(); } }, 700); } } return; }
     if (a === 'un') { v.put.splice(i, 1); return slots(); }
-    if (a === 'chk') { var inp = $('.inp'); if (!R.norm(inp.value)) return inp.focus(); result(R.norm(inp.value) === R.norm(q.ans)); if (!v.over) inp.select(); }
+    if (a === 'chk') { var inp = $('.inp'); if (!R.norm(inp.value)) return inp.focus(); result(R.norm(inp.value) === R.norm(q.ans), inp.value); if (!v.over) inp.select(); }
   });
   root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('inp')) { e.preventDefault(); $('[data-a=chk]').click(); } });
   root.addEventListener('change', function (e) { if (e.target.hasAttribute('data-lvl')) { R.setStart(S, +e.target.value); sel = 0; save(); home(); } });

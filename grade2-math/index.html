@@ -423,7 +423,7 @@ body{--c:#2E7D4F}
 #homeIntro,.tcard .ct,.pd{display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=cc2bded0" defer></script>
+<script id="play-js" src="../shared/play.js?v=1b963b76" defer></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -547,7 +547,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
         <h2 style="margin:8px 0">ברוכים הבאים לאימון!</h2>
         <div class="intro-list">
           <div>✏️ עונים על שאלה אחת בכל פעם — מתוך מאגר של <b>150 שאלות</b>, בלי חזרות!</div>
-          <div>💡 נתקעתם? לחצו על <b>רמז</b> — זה לא נחשב טעות</div>
+          <div>💡 טעיתם? מנסים שוב, ואפשר ללחוץ <b>מה הטעות שלי?</b></div>
           <div>⭐ כל תשובה נכונה = <b>כוכב</b>! <b>5 כוכבים</b> מעלים אותך רמה</div>
           <div>🔥 <b>3 נכונות ברצף</b> = עליית רמה מיידית! 🚀</div>
           <div>💚 טעות? רואים את הצעד הראשון ומנסים שוב פעם אחת</div>
@@ -1010,15 +1010,7 @@ function mountQuestion(host, q, opts, onResult){
   const tools=document.createElement("div"); tools.className="qtools";
   tools.appendChild(ttsBtnFor(()=>qSpeakText(q), "השמעת השאלה והתשובות"));
   tools.appendChild(ttsReplayBtn(()=>qSpeakText(q)));
-  let hintBox=null;
-  if(opts.showHint!==false){
-    const hb=document.createElement("button"); hb.className="hintbtn"; hb.textContent="💡 רמז";
-    hintBox=document.createElement("div"); hintBox.className="hintbox"; hintBox.innerHTML="💡 "+(q.hint||"");
-    hb.onclick=()=>{ hintBox.style.display = hintBox.style.display==="block"? "none":"block"; };
-    tools.appendChild(hb);
-  }
   card.appendChild(tools);
-  if(hintBox) card.appendChild(hintBox);
   const step1Box=document.createElement("div"); step1Box.className="step1box"; card.appendChild(step1Box);
   const stepsBox=document.createElement("div"); stepsBox.className="stepsbox"; card.appendChild(stepsBox);
   const ex=document.createElement("div"); ex.className="explain"; card.appendChild(ex);
@@ -1036,7 +1028,7 @@ function mountQuestion(host, q, opts, onResult){
     if(window.Play) Play.answer(finalCorrect, firstTry);
   }
   q.opts.forEach(op=>{
-    const b=document.createElement("button"); b.className="opt"; b.innerHTML=op;
+    const b=document.createElement("button"); b.className="opt"; b.innerHTML=op; b.__op=op;
     b.onclick=()=>{
       if(done) return;
       if(op===q.ans){ b.classList.add("right"); finish(true, attemptsMade===0); }
@@ -1044,9 +1036,13 @@ function mountQuestion(host, q, opts, onResult){
         attemptsMade++;
         b.disabled=true; b.classList.add("wrong");
         if(attemptsMade===1 && opts.retry!==false){
-          step1Box.innerHTML=`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! הנה הצעד הראשון של הפתרון: <b>${stepsOf(q)[0]}</b> — ועכשיו נסו שוב!`;
+          /* הרמז לא קופץ לבד: קודם מנסים שוב, ומי שרוצה לוחץ "מה הטעות שלי?" (shared/hint.js) */
+          step1Box.innerHTML=`<span class="inl">${ILLUS.sproutMini}</span> 💚 לא נורא! נסו שוב.<div class="g2help"></div>`;
           step1Box.style.display="block";
-          speakAuto("לא נורא! הנה הצעד הראשון של הפתרון: " + stripTags(stepsOf(q)[0]) + ". ועכשיו נסו שוב!");
+          speakAuto("לא נורא! נסו שוב.");
+          const first=stepsOf(q)[0], host=step1Box.querySelector(".g2help");
+          if(opts.showHint!==false && window.Play && Play.help) Play.help(host,{text:q.text, pick:op, ans:q.ans, hint:q.hint||first, art:q.hint&&first!==q.why&&first!==q.hint? `<div>✏️ הצעד הראשון: <b>${first}</b></div>`:"", lang:"he", say:speakAuto,
+            out:()=>{ const w=[...optsDiv.querySelectorAll(".opt")].filter(b=>!b.disabled&&b.innerHTML!==q.ans&&b.__op!==q.ans); if(w.length<2) return false; w[0].disabled=true; w[0].style.opacity=.35; return true; }});
         } else finish(false, false);
       }
     };
