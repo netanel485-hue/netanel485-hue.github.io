@@ -87,14 +87,13 @@ test('שם לא עולה לענן, ובמכשיר השני מופיע "פרופ�
   B.open('/h/').set(K, NM('k1', ['k1', 'שם-אחר'])); await wait(80); later(); const p = A.open('/h/'); await wait(80); eq([nm(A), nm(B), p.reloads], [['שם-סודי'], ['שם-אחר'], 0], 'כל מכשיר והשם שלו'); eq(/סודי|אחר/.test(all(c)), false, 'השם בענן אחרי שינוי'); });
 test('פרופיל חדש ממכשיר אחר מגיע, והשמות שכתובים כאן נשארים', async () => { const { A, B, c } = await pair(); A.open('/h/').set(K, NM('k1', ['k1', 'סוד-א'])); await wait(80); later(); B.open('/h/'); await wait(80); later();
   B.open('/h/').set(K, NM('k2', ['k1', 'פרופיל 1'], ['k2', 'סוד-ב'])); await wait(80); later(); A.open('/h/'); await wait(80); eq([nm(A), A.get(K).active], [['סוד-א', 'פרופיל 2'], 'k1'], 'במכשיר א'); eq(/סוד-/.test(all(c)), false, 'בענן'); });
-test('שמות שעלו לפני השינוי: לא נמחקים לבד, נעלמים מהענן בשמירה הבאה, ולא הולכים לאיבוד במכשיר', async () => { const { A, B, c } = await pair(); const old = J(NM('k1', ['k1', 'ישן-א']));
+test('שמות שעלו לפני השינוי: נמחקים מהענן בכניסה הבאה, ולא הולכים לאיבוד במכשיר', async () => { const { A, B, c } = await pair(); const old = J(NM('k1', ['k1', 'ישן-א']));
   A.open('/h/').set(K, JSON.parse(old)); await wait(80); const key = [...c.m.keys()].find(k => /profiles$/.test(decodeURIComponent(k))); c.m.set(key, { v: old, t: c.m.get(key).t });
   const h = v => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < v.length; i++) { const x = v.charCodeAt(i); a = Math.imul(a ^ x, 2654435761); b = Math.imul(b ^ x, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + '.' + v.length; };
   const base = A.get('cloud.base'); base[K] = h(old); A.raw('cloud.base', base); later();
-  const p = A.open('/h/'); await wait(80); eq([nm(A), p.reloads, /ישן-א/.test(all(c))], [['ישן-א'], 0, true], 'אחרי העדכון שום דבר לא זז'); later();
-  B.open('/h/'); await wait(80); eq(nm(B), ['ישן-א'], 'מכשיר חדש מקבל את השם הישן כל עוד הוא בענן'); later();
-  base[K] = h(old); A.raw('cloud.base', base); A.open('/h/').set(K, NM('k2', ['k1', 'ישן-א'], ['k2', 'ישן-ב'])); await wait(80); eq(/ישן-/.test(all(c)), false, 'נעלם בשמירה הבאה'); later();
-  B.open('/h/'); await wait(80); eq(nm(B), ['ישן-א', 'פרופיל 2'], 'במכשיר השני'); eq(nm(A), ['ישן-א', 'ישן-ב'], 'במכשיר הראשון'); });
+  const p = A.open('/h/'); await wait(80); eq([nm(A), p.reloads, /ישן-א/.test(all(c))], [['ישן-א'], 0, false], 'השם נמחק מהענן ונשאר במכשיר'); const once = all(c); later(); A.open('/h/'); await wait(80); eq(all(c), once, 'נכתב פעם אחת בלבד'); later();
+  B.open('/h/'); await wait(80); eq(nm(B), ['פרופיל 1'], 'מכשיר אחר'); later();
+  c.m.set(key, { v: old, t: c.m.get(key).t + 1 }); B.clean[1].call(B.ls, K); B.clean[1].call(B.ls, 'cloud.deleted'); B.open('/h/'); await wait(80); eq([nm(B), /ישן-/.test(all(c))], [['ישן-א'], false], 'מכשיר בלי רשימה מקבל את השם לפני שהוא נמחק'); });
 test('מחיקת פרופיל במכשיר אחד לא מחזירה אותו ולא מערבבת שמות', async () => { const { A, B } = await pair(); A.open('/h/').set(K, NM('k1', ['k1', 'א'], ['k2', 'ב'])); await wait(80); later(); const b = B.open('/h/'); await wait(80); b.set(K, NM('k1', ['k1', 'x'], ['k2', 'y'])); await wait(80); later();
   A.open('/h/').set(K, NM('k2', ['k2', 'ב'])); await wait(80); later(); B.open('/h/'); await wait(80); eq([nm(A), nm(B)], [['ב'], ['y']], 'שמות'); });
 const tryIt = async f => { try { await f(); return ''; } catch (e) { return e.message; } };

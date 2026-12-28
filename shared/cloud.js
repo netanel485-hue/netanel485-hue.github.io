@@ -185,6 +185,8 @@ function resolve(k, r, joining) {
   if (base && NAMES.test(k)) [l, old].forEach(x => { if (x && hash(x) === base) base = hash(wire(k, x)); });
   const a = decide(k, wire(k, l), r && {v: wire(k, r.v), t: r.t}, joining, base);
   if (a.local) a.local = named(k, a.local, l, old);
+  /* שם שעלה לפני 28/12/2026: נמחק מהענן בכניסה הבאה לאתר (אישור netanel). במכשיר הוא נשאר */
+  if (a.cloud === undefined && old && wire(k, old) !== old) a.cloud = wire(k, old);
   return a;
 }
 function decide(k, l, r, joining, base) {
