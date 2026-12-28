@@ -48,7 +48,7 @@ const ok = (c, m) => { if (!c) throw new Error(m); console.log('✓', m); };
     for (const g of ['grade1-learning/', 'grade4-learning/', 'grade6-learning/', 'grade2-math/', 'english/?g=2']) { const p = await page(g, S(['🐢', '🦊'])); await openAt(p, 'animals'); await p.locator('.wd-m').first().waitFor();
       const yo = /grade[12]-|g=2/.test(g); ok((await p.locator('.wd-q').count() === 0) === yo, g + (yo ? ' צלליות' : ' חידות')); await p.close(); }
   };
-  const HOME = { 1: 'grade1-learning/', 2: 'grade2-learning/', 3: 'grade3-math/', 4: 'grade4-learning/', 5: 'grade5-math/', 6: 'grade6-learning/' };
+  const HOME = { 1: 'grade1-learning/', 2: 'grade2-learning/', 3: 'grade3-learning/', 4: 'grade4-learning/', 5: 'grade5-math/', 6: 'grade6-learning/' };
   const L = require('../learn.js'), prof = JSON.stringify({ v: 1, active: 'a', list: [{ id: 'a', name: 'א', emoji: '😊' }] }), hub = { 'hub4ProgV1:profiles': prof, 'hubProgV1:profiles': prof };
   const hero = p => p.waitForFunction(() => window.PlayWorld && PlayWorld._h(), null, { timeout: 30000 });
   const five = async g => { // מסע שלם: לומדים, התחנה נסגרת, חוזרים לכוכב, בונים גשר והכוכב עולה רמה

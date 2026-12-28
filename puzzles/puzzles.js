@@ -16,7 +16,7 @@
   var WORLD = { 1: ['🚂', 'חִידוֹת הָרַכֶּבֶת', 'Train puzzles', 'לֹא מְמַהֲרִים. מֻתָּר לִטְעוֹת וּלְנַסּוֹת שׁוּב.'], 2: ['🦊', 'החידות של השועל', 'Fox puzzles'], 3: ['⛰️', 'חידות הפסגה', 'Summit puzzles'], 4: ['🏙️', 'חידות העיר', 'City puzzles'], 5: ['🕵️', 'חידות הבלש', 'Detective puzzles'], 6: ['🚀', 'חידות לאלופים', 'Champion puzzles'] }[G];
   document.body.className = 'g' + G; document.title = tr('חידות למתקדמים', 'Puzzles for advanced children');
   document.querySelector('.path-top h1').textContent = tr(WORLD[1], WORLD[2]);
-  $('home').href = '../' + { 1: 'grade1-learning', 2: 'grade2-learning', 3: 'grade3-math', 4: 'grade4-learning', 5: 'grade5-math', 6: 'grade6-learning' }[G] + '/'; if (EN) $('home').setAttribute('aria-label', 'Back to the grade');
+  $('home').href = '../' + { 1: 'grade1-learning', 2: 'grade2-learning', 3: 'grade3-learning', 4: 'grade4-learning', 5: 'grade5-math', 6: 'grade6-learning' }[G] + '/'; if (EN) $('home').setAttribute('aria-label', 'Back to the grade');
 
   var tp, p, st, v, act, hints, tries, msg, op, hist, wrong, last = '';   /* st: ask / good / shown */
   function b1(a, x, c, d, l) { return '<button type="button" data-a="' + a + '" class="' + (c || '') + '"' + (d ? ' disabled' : '') + (l ? ' aria-label="' + l + '"' : '') + '>' + x + '</button>'; }
