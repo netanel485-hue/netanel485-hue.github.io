@@ -255,7 +255,7 @@
     var f = m.querySelector('button'); if (f) try { f.focus({preventScroll:true}); } catch(e){}
     return m;
   }
-  function closeModal(){ var m = document.getElementById('pl-modal'); if (m) m.remove(); if (waiting.length && !soon) { var fn = waiting.shift(); soon = true; setTimeout(function(){ soon = false; fn(); }, 250); } }
+  function closeModal(){ var m = document.getElementById('pl-modal'); if (m) m.remove(); if (waiting.length && !soon) { var fn = waiting.shift(); soon = true; setTimeout(function(){ soon = false; later(fn); }, 250); } }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
 
   function surpriseBox(){
