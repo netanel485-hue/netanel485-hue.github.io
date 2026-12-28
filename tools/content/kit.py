@@ -3,6 +3,13 @@
 לפי הנוסח שלה נשמר מה הילד כבר ענה."""
 import hashlib, random
 
+# שאלות שכמעט זהות לאחרת באותו נושא (tools/bank_check.cjs): לא נשלפות לתרגול, ונשארות לחיזוק
+DUP = {
+    ('g2t-akeda', 'מִי נָשָׂא אֶת הָעֵצִים?'),
+    ('g3n-farewell', 'מי היה אבי אברהם וישב בעבר הנהר?'),
+    ('g3n-farewell', 'מי קנה את חלקת השדה בשכם במאה קשיטה?'),
+}
+
 
 class Topic:
     def __init__(self, tid):
@@ -37,6 +44,9 @@ class Topic:
                 o, a = q['opts'], q['a']
                 o[a], o[i] = o[i], o[a]
                 q['a'] = i
+        for q in qs:
+            if (self.id, q['q']) in DUP:
+                q['dup'] = True
         return {'questions': qs, 'learn': self.learn}
 
 
