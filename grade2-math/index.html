@@ -349,7 +349,7 @@ a:focus-visible {
      (.opt is a flex row — it also needs flex-wrap + min-width:0), fractions
      and figure SVGs are capped at the card width, and narrow screens get a
      slightly smaller question/option size + slimmer card padding. */
-  .m { white-space: normal; overflow-wrap: anywhere; }
+  .m { white-space: normal; overflow-wrap: anywhere; display: inline-block; max-width: 100%; }   /* תרגיל קצר עובר לשורה הבאה שלם, וארוך נשבר בתוך עצמו */
   .qtext, .explain, .learncard .lx, .learncard .ex, .stepsbox, .step1box, .hintbox, .fadeSteps, .breakdown, .daycard .dd { overflow-wrap: break-word; }
   .opt { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
   .opt .m { overflow-wrap: anywhere; }
@@ -423,7 +423,7 @@ body{--c:#2E7D4F}
 #homeIntro,.tcard .ct,.pd{display:none!important}
 </style>
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=1b963b76" defer></script>
+<script id="play-js" src="../shared/play.js?v=27f533ed" defer></script>
 <style id="kit-play-css">
 /* KIT-PLAY — מראה משחקי לערכה (22/12/2026): כרטיסים "שמנמנים", כפתורים לחיצים, משוב מונפש. להסרה: למחוק את הבלוק הזה. */
 html body{background:#FFF6E5 radial-gradient(circle at 1px 1px,rgba(42,31,85,.07) 1.5px,transparent 0) 0 0/22px 22px!important;color:#2A1F55}
@@ -659,7 +659,7 @@ html body .tcard .nm{color:#2A1F55;font-weight:900}
   </div>
 </div>
 <link rel="stylesheet" href="../shared/explain.css?v=3c304678"><script src="../shared/think.js?v=68467754"></script><script src="../shared/explain.js?v=20c73548"></script>
-<script src="gen2.js?v=551d6100"></script>
+<script src="gen2.js?v=551d6100"></script><script src="gen2b.js?v=a1d079df"></script>
 <script>
 "use strict";
 /* ================================================================
@@ -918,7 +918,9 @@ function buildBank(topic, seed){
 }
 const BANKS={};
 TOPICS.forEach((t,i)=>{ BANKS[t.id]=buildBank(t, 2000+i*7919); });
-const TOTAL_BANK = TOPICS.reduce((s,t)=> s+BANKS[t.id].length, 0);
+/* BASE = חלקים א׳ עד ד׳: המדדים, הסיור, המסלול והמבחן המסכם. חלקים ה׳ ו־ו׳ (gen2b.js) נעולים עד שהשער של חלק ד׳ נפתח */
+const BASE = TOPICS.filter(t=>t.part<GEN2.more);
+const TOTAL_BANK = BASE.reduce((s,t)=> s+BANKS[t.id].length, 0);
 
 /* ---------- decks: draw without repeats until exhausted ---------- */
 const decks={};
@@ -970,19 +972,19 @@ function recordAnswer(tid, idx, correct){
   store.leitner[tid][idx]=L;
   saveStore();
 }
-function coverageCount(){ return TOPICS.reduce((s,t)=> s+((store.correct[t.id]||[]).length), 0); }
+function coverageCount(){ return BASE.reduce((s,t)=> s+((store.correct[t.id]||[]).length), 0); }
 function greenCount(){
   if(!store.plan || !store.plan.topicState) return 0;
-  return TOPICS.filter(t=> store.plan.topicState[t.id] && store.plan.topicState[t.id].status==="green").length;
+  return BASE.filter(t=> store.plan.topicState[t.id] && store.plan.topicState[t.id].status==="green").length;
 }
-function readinessPct(){ return Math.round(100*greenCount()/TOPICS.length); }
+function readinessPct(){ return Math.round(100*greenCount()/BASE.length); }
 function updateMeters(){
   const cov = coverageCount();
   $("coverFill").style.width = (100*cov/TOTAL_BANK)+"%";
   $("coverLbl").textContent = `ענית נכון על ${fmtN(cov)} מתוך ${fmtN(TOTAL_BANK)} שאלות המאגר`;
   if(store.plan){
     $("readyFill").style.width = readinessPct()+"%";
-    $("readyLbl").textContent = `${greenCount()} מתוך ${TOPICS.length} נושאים במצב "שולט" 🟢 · יום ${planDayNumber()} מתוך ${store.plan.totalDays} במסלול`;
+    $("readyLbl").textContent = `${greenCount()} מתוך ${BASE.length} נושאים במצב "שולט" 🟢 · יום ${planDayNumber()} מתוך ${store.plan.totalDays} במסלול`;
   } else {
     $("readyFill").style.width = "0%";
     $("readyLbl").textContent = "עוד לא התחיל האבחון — התחילי את מסלול השבוע כדי למדוד מוכנות";
@@ -1060,7 +1062,7 @@ function shareApp(){ const data={title:document.title,text:"מתמטיקה — �
  else if(navigator.clipboard){ navigator.clipboard.writeText(location.href).then(()=>alert("הקישור הועתק! 📋")).catch(()=>alert(location.href)); }
  else alert(location.href); }
 function ramzorHtml(p){ const sel=ramzorState[p];
- return `<div class="ramzor" id="rz-${p}"><details class="rzfold"><summary>🚦 רמזור למידה — חלק ${"א׳ב׳ג׳ד׳"[p]}</summary><div class="rt">איך הרגשת בפתרון פרק זה?</div>
+ return `<div class="ramzor" id="rz-${p}"><details class="rzfold"><summary>🚦 רמזור למידה — חלק ${"אבגדהו"[p]}׳</summary><div class="rt">איך הרגשת בפתרון פרק זה?</div>
  <div class="rrow">
   <button class="rz ${sel===0?"sel-g":""}" onclick="setRamzor(${p},0)">🟢 מבין מצוין<br>ופתרתי בקלות</button>
   <button class="rz ${sel===1?"sel-y":""}" onclick="setRamzor(${p},1)">🟡 הבנתי את הרוב<br>נזקקתי למעט עזרה</button>
@@ -1110,7 +1112,7 @@ function renderHome(){
    TOPICS.filter(t=>t.part===p).forEach(t=>{
      const done=(store.correct[t.id]||[]).length;
      const b=document.createElement("button"); b.className="tcard";
-     b.innerHTML=`<div class="till">${ILLUS.topics[t.id]||""}</div><div class="nm">${t.name}${topicStatusIcon(t.id)}</div><div class="ds">${t.desc}</div>`+
+     b.innerHTML=`<div class="till">${ILLUS.topics[t.id]||`<div style="font-size:44px;line-height:64px">${t.emoji}</div>`}</div><div class="nm">${t.name}${topicStatusIcon(t.id)}</div><div class="ds">${t.desc}</div>`+
        `<div class="ct">🗂️ ${BANKS[t.id].length} שאלות · ✓ ענית נכון על ${done}</div>`+
        `<div class="pbar"><div style="width:${Math.round(100*done/BANKS[t.id].length)}%"></div></div>`;
      b.onclick=()=>openTopic(t.id); grid.appendChild(b);
@@ -1301,7 +1303,7 @@ function gradeMock(){
    score>=7? "יפה! 👏 עוד תרגול בנושאים החלשים" : "ממשיכים להתאמן! 💡 רואים למטה באיזה חלק כדאי להתחזק";
  speakAuto("הציון שלך: " + $("mockScoreNum").textContent + ". " + $("mockScoreMsg").textContent);
  let html="<b>פירוט לפי חלקים:</b><br>";
- PARTS.forEach((p,pi)=>{
+ PARTS.slice(0,GEN2.more).forEach((p,pi)=>{
    const inPart=mockQs.map((it,i)=>[it,i]).filter(([it])=>it.part===pi);
    const good=inPart.filter(([it,i])=> mockSel[i]===it.q.ans).length;
    html+=`${p.emoji} ${p.name}: ${good} מתוך ${inPart.length} נכונות<br>`;
@@ -1316,8 +1318,8 @@ function gradeMock(){
 let tour=null;
 function startTour(){
   hideAllPanes(); $("tourPane").style.display="";
-  tour={ round:1, order: shuffle(TOPICS.map(t=>t.id)), idx:0, stats:{}, answered:0, correct:0, coveredThisRound:0 };
-  TOPICS.forEach(t=> tour.stats[t.id]={a:0,c:0});
+  tour={ round:1, order: shuffle(BASE.map(t=>t.id)), idx:0, stats:{}, answered:0, correct:0, coveredThisRound:0 };
+  BASE.forEach(t=> tour.stats[t.id]={a:0,c:0});
   $("tourSummary").style.display="none";
   renderTourQ();
   window.scrollTo({top:0});
@@ -1326,7 +1328,7 @@ function renderTourQ(){
   const tid=tour.order[tour.idx]; const t=TOPIC_BY_ID[tid];
   const d=drawFromBank(tid);
   $("tourCounter").textContent=`סבב ${tour.round} · נושא ${tour.idx+1} מתוך ${tour.order.length}`;
-  $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`;
+  $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${BASE.length} נושאים בסבב זה`;
   $("tourFill").style.width=(100*tour.coveredThisRound/tour.order.length)+"%";
   $("tourNext").style.display="none";
   mountQuestion($("tourQ"), d.q, {tag:`${PARTS[t.part].emoji} ${PARTS[t.part].name} · ${t.emoji} ${t.name}`}, (ft,fc)=>{
@@ -1335,19 +1337,19 @@ function renderTourQ(){
     tour.coveredThisRound++;
     recordAnswer(d.tid, d.idx, fc);
     $("tourFill").style.width=(100*tour.coveredThisRound/tour.order.length)+"%";
-    $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${TOPICS.length} נושאים בסבב זה`;
+    $("tourRoundLbl").textContent=`🧭 עברת על ${tour.coveredThisRound} מתוך ${BASE.length} נושאים בסבב זה`;
     $("tourNext").style.display="";
   });
 }
 function nextTourQ(){
   tour.idx++;
-  if(tour.idx>=tour.order.length){ tour.round++; tour.idx=0; tour.coveredThisRound=0; tour.order=shuffle(TOPICS.map(t=>t.id)); }
+  if(tour.idx>=tour.order.length){ tour.round++; tour.idx=0; tour.coveredThisRound=0; tour.order=shuffle(BASE.map(t=>t.id)); }
   renderTourQ(); window.scrollTo({top:0,behavior:"smooth"});
 }
 function endTour(){
   let html=`<h3 style="margin-top:0">🏁 סיכום הסיור</h3><div class="mini-illus">${ILLUS.mapMini}</div>`;
   html+=`<p>ענית על ${tour.answered} שאלות, ${tour.correct} נכונות (${tour.answered? Math.round(100*tour.correct/tour.answered):0}%). כך נראית התמונה לפי חלקים:</p>`;
-  PARTS.forEach((p,pi)=>{
+  PARTS.slice(0,GEN2.more).forEach((p,pi)=>{
     const ts=TOPICS.filter(t=>t.part===pi);
     const a=ts.reduce((s,t)=>s+tour.stats[t.id].a,0), c=ts.reduce((s,t)=>s+tour.stats[t.id].c,0);
     html+=`<div style="margin-top:8px">🚦 ${p.emoji} <b>${p.name}</b>: ${c}/${a} נכונות ${a? (c/a>=0.8? "🟢 שולט" : c/a>=0.5? "🟡 בדרך":"🔴 צריך חיזוק"):"—"}</div>`;
@@ -1390,8 +1392,8 @@ function planDayKind(plan, day){
 function coverageDaysCount(plan){ const T=plan.totalDays; return T>=3? T-2 : 1; }
 function buildAssignments(plan){
   const diag=plan.diag||{};
-  const reds=TOPICS.filter(t=> diag[t.id]===false).map(t=>t.id);
-  const yels=TOPICS.filter(t=> diag[t.id]!==false).map(t=>t.id);
+  const reds=BASE.filter(t=> diag[t.id]===false).map(t=>t.id);
+  const yels=BASE.filter(t=> diag[t.id]!==false).map(t=>t.id);
   const ordered=[...reds, ...yels];
   const cd=coverageDaysCount(plan);
   const dayOf={};
@@ -1438,7 +1440,7 @@ function renderPlanSetup(){
 function beginDiagnostic(){
   const inp=$("examDateInput");
   pendingExamISO = inp? inp.value : "";
-  diagRun={ items: TOPICS.map(t=> drawFromBank(t.id, 2)), idx:0, results:{} };
+  diagRun={ items: BASE.map(t=> drawFromBank(t.id, 2)), idx:0, results:{} };
   renderDiagQ();
 }
 function renderDiagQ(){
@@ -1464,7 +1466,7 @@ function finishDiagnostic(){
   totalDays = Math.max(1, Math.min(7, totalDays));
   examDay = today + totalDays - 1;
   const plan={ startDay: today, examDay, totalDays, diag:{...diagRun.results}, topicState:{}, sessionsDone:{}, assignments:null };
-  TOPICS.forEach(t=>{ plan.topicState[t.id]={ status: diagRun.results[t.id]? "yellow":"red", exitDay:0, exitPass:false, recheckPass:false }; });
+  BASE.forEach(t=>{ plan.topicState[t.id]={ status: diagRun.results[t.id]? "yellow":"red", exitDay:0, exitPass:false, recheckPass:false }; });
   plan.assignments=buildAssignments(plan);
   store.plan=plan; saveStore();
   renderPlanHome();
@@ -1478,13 +1480,13 @@ function dayKindLabel(plan, day){
 function renderPlanHome(){
   const plan=store.plan, today=planDayNumber();
   const greens=greenCount();
-  const yellows=TOPICS.filter(t=>["yellow","learned"].includes(plan.topicState[t.id].status)).length;
-  const reds=TOPICS.filter(t=> plan.topicState[t.id].status==="red").length;
+  const yellows=BASE.filter(t=>["yellow","learned"].includes(plan.topicState[t.id].status)).length;
+  const reds=BASE.filter(t=> plan.topicState[t.id].status==="red").length;
   let html=`<div class="card" id="planHomeCard">
     <h3 style="margin:0 0 6px">🗓️ היום: יום ${today} מתוך ${plan.totalDays} · נשארו ${daysLeftToExam()} ימים לסיום המסלול</h3>
     <div class="center"><button class="ttsbtn" onclick="speakText(document.getElementById('planHomeCard').innerText)" title="השמעת התוכנית" aria-label="השמעת התוכנית">🔊</button></div>
     <div class="bigbar"><div style="width:${readinessPct()}%"></div></div>
-    <div style="color:#55705f;font-size:14.5px;margin-top:4px">מוכנות: ${greens} מתוך ${TOPICS.length} נושאים במצב 🟢 שולט · 🟡 ${yellows} בדרך · 🔴 ${reds} צריכים חיזוק</div>
+    <div style="color:#55705f;font-size:14.5px;margin-top:4px">מוכנות: ${greens} מתוך ${BASE.length} נושאים במצב 🟢 שולט · 🟡 ${yellows} בדרך · 🔴 ${reds} צריכים חיזוק</div>
     <div class="center" style="margin-top:12px">
       ${plan.sessionsDone[today]? `<div style="font-weight:700;color:#2b7a5b">✅ שיעור היום הושלם! אפשר לעשות עוד אחד לכיף</div><button class="btn btn-new" style="margin-top:8px" onclick="startSession(${today})">🔁 שיעור נוסף היום</button>`
         : `<button class="btn btn-main" onclick="startSession(${today})">▶️ התחילי את שיעור יום ${today} — ${dayKindLabel(plan,today)}</button>`}
@@ -1501,7 +1503,7 @@ function renderPlanHome(){
   }
   html+=`</div>`;
   html+=`<div class="card"><h3 style="margin-top:0">🗺️ מצב הנושאים</h3><div style="line-height:2">`;
-  html+= TOPICS.map(t=>{ const s=plan.topicState[t.id].status;
+  html+= BASE.map(t=>{ const s=plan.topicState[t.id].status;
     return `${t.emoji} ${t.name} ${s==="green"? "🟢 שולט": s==="learned"? "🟡 נלמד — ממתין לבדיקה חוזרת": s==="yellow"? "🟡 בדרך":"🔴 צריך חיזוק"}`; }).join("<br>");
   html+=`</div></div>`;
   const unres=Object.values(store.errors).filter(e=>!e.resolved).length;
@@ -1568,7 +1570,7 @@ function buildSessionBlocks(day){
   dueLeitner(WARM_MAX).forEach(r=>{ if(warm.length>=WARM_MAX) return; const s=sessRefItem(r.tid,r.idx,"warmup",{tag:"🔁 חימום חוזר — הגיע זמנה של השאלה"}); if(s) warm.push(s); });
   if(warm.length){ card(`<b>🔁 חימום חוזר</b> — מתחילים משאלות שחוזרות מהזיכרון. דווקא המאמץ להיזכר הוא מה שמעביר את החומר לזיכרון ארוך־טווח.`); B.push(...warm); }
   /* B. mastery re-checks: topics whose exit passed on an EARLIER plan day */
-  const recheckTopics=TOPICS.filter(t=>{ const s=plan.topicState[t.id]; return s.exitPass && !s.recheckPass && s.exitDay < day; }).map(t=>t.id)
+  const recheckTopics=BASE.filter(t=>{ const s=plan.topicState[t.id]; return s.exitPass && !s.recheckPass && s.exitDay < day; }).map(t=>t.id)
     .sort((a,b)=> plan.topicState[a].exitDay-plan.topicState[b].exitDay);
   /* ביום של נושאים חדשים עד שתי בדיקות (ובלעדיהן כשהיום עמוס). בימים שאחר כך מחלקים את מה שנשאר, כדי שכל נושא יספיק להיבדק */
   const room = kind==="coverage"? ((plan.assignments.byDay[day]||[]).length>3? 0 : RECHECK_TOPICS) : Math.min(6, Math.max(RECHECK_TOPICS, Math.ceil(recheckTopics.length/(plan.totalDays-day+1))));
@@ -1579,7 +1581,7 @@ function buildSessionBlocks(day){
   }
   /* C. topic blocks (coverage days) */
   if(kind==="coverage" || kind==="combined"){
-    const todays = kind==="combined"? TOPICS.map(t=>t.id) : (plan.assignments.byDay[day]||[]);
+    const todays = kind==="combined"? BASE.map(t=>t.id) : (plan.assignments.byDay[day]||[]);
     const extras = kind==="combined"? [] : (plan.assignments.extra[day]||[]).filter(tid=> !todays.includes(tid));
     const packed = todays.length>3;
     for(const tid of todays){
@@ -1748,7 +1750,7 @@ function finishSession(){
     <div class="mini-illus">${ILLUS.flagMini}</div>
     <h3 style="margin:6px 0">שיעור יום ${day} הושלם!</h3>
     <div style="text-align:right;line-height:1.9">${lines.length? lines.join("<br>") : "עבדת יפה היום! כל הכבוד."}</div>
-    <div style="margin-top:10px">🏆 מוכנות: <b>${readinessPct()}%</b> (${greenCount()}/${TOPICS.length} נושאים 🟢) · כיסוי מאגרים: ${Math.round(100*coverageCount()/TOTAL_BANK)}% · טעויות פתוחות למחזור: ${unres}</div>
+    <div style="margin-top:10px">🏆 מוכנות: <b>${readinessPct()}%</b> (${greenCount()}/${BASE.length} נושאים 🟢) · כיסוי מאגרים: ${Math.round(100*coverageCount()/TOTAL_BANK)}% · טעויות פתוחות למחזור: ${unres}</div>
     <div style="margin-top:14px"><button class="btn btn-main" onclick="renderPlanHome()">🗓️ חזרה לתוכנית</button> <button class="btn-ghost" onclick="showTopics()">← לעמוד הבית</button></div>
   </div>`;
   const finTxt = `שיעור יום ${day} הושלם! ` + stripTags(lines.length ? lines.join(" ") : "עבדת יפה היום!");
@@ -1772,7 +1774,7 @@ $("scoreIllus").innerHTML = ILLUS.medalMini;
 $("mockIllus").innerHTML = ILLUS.medalMini;
 renderHome();
 </script>
-<link rel="stylesheet" href="journey.css?v=0a948329"><script src="journey.js?v=4584948f"></script>
+<link rel="stylesheet" href="journey.css?v=29046b0c"><script src="journey.js?v=39633369"></script>
 <script id="persist-storage">
 /* מבקש מהדפדפן אחסון קבוע, כדי שההתקדמות לא תימחק כשהמכשיר מפנה מקום (11/11/2026). */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}

@@ -25,3 +25,8 @@ test('שער: 5 שאלות, כל נושא לפני שחוזרים על נושא,
   }
 });
 test('כל נקודה במפה מופיעה פעם אחת', () => { const o = J.order(T, N); A.equal(o.length, 16); A.equal(new Set(o).size, 16); });
+test('נושאי ההמשך: סגורים עד השער הרביעי, ומי שסיים את המסע הישן ממשיך אליהם', () => {
+  const T6 = T.concat([4, 4, 5].map((p, i) => ({ id: 'x' + i, part: p }))), g = n => ({ gates: Object.fromEntries([...Array(n)].map((_, i) => [i, 1])) });
+  for (const n of [0, 1, 2, 3]) A.equal(J.isLocked(S({}, g(n)), T6, 4, 'x2'), true); A.equal(J.isLocked(S({}, g(4)), T6, 4, 'x2'), false); A.equal(J.isLocked(S(), T6, 4, 't11'), false);
+  A.equal(J.target(S({}, g(4)), T6, 6).id, 'x0'); A.equal(J.order(T6, 6).indexOf('g3'), J.order(T, 4).indexOf('g3'));
+});

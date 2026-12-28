@@ -106,7 +106,7 @@ for (const mode of ['he', 'en']) {
     const MW = get(c, 'window.MW'); for (const t of MW.types) if (t !== 'keypad') for (const L of [1, 2, 3]) for (let i = 0; i < N / 3; i++) { let q; try { q = MW.make(t, L); } catch (e) { fail(name + T + ' · כלי ' + t, 'המחולל נפל', e.message); continue; } check(name + T + ' · כלי ' + t, q); }
   }
   const kit = (name, c, expr) => { const TT = get(c, expr); for (const t of TT) for (const L of [1, 2, 3]) for (let i = 0; i < N; i++) { let q; try { q = t.bankDraw ? t.bankDraw(i) : t.gen(L); } catch (e) { fail(name + T + ' · ' + t.id, 'המחולל נפל', e.message); continue; } if (q && !q.open) check(name + T + ' · ' + t.id, q); } };
-  if (mode === 'he') kit('כיתה ב׳', world(mode, ['grade2-math/gen2.js']), 'TOPICS');
+  if (mode === 'he') kit('כיתה ב׳', world(mode, ['grade2-math/gen2.js', 'grade2-math/gen2b.js']), 'TOPICS');
   kit('ערכת ד׳', world(mode, [TR, 'grade4-math-test/gen.js']), 'TOPICS');
   kit('ערכת שברים ו׳', world(mode, [TR, cut('math-test-fractions/index.html', 'const TR_=globalThis.TR||', '\nconst BANK_N=')]), 'TOPICS');
   kit('ערכת הכנה ו׳', world(mode, [TR, cut('math-test-prep/index.html', 'const TR_=globalThis.TR||', '\nconst BANKS={};')]), 'TOPICS');
