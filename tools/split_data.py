@@ -166,7 +166,7 @@ def split(hub):
         s = re.sub(re.escape(fn) + r'\?v=[0-9a-f]+', '%s?v=%s' % (fn, v), s)
         extra.append("'%s?v=%s'" % (fn, v))
     # המנוע המשותף (shared/hub*.js, hub.css): גרסה בדף, ושמירה לשימוש בלי אינטרנט
-    for fn in sorted(set(re.findall(r'\.\./shared/hub[a-z-]*\.(?:js|css)', s))):
+    for fn in sorted(set(re.findall(r'\.\./shared/(?:hub[a-z-]*|voice)\.(?:js|css)', s))):
         v = hashlib.sha1(open(os.path.join(ROOT, hub, fn), 'rb').read()).hexdigest()[:8]
         s = re.sub(r'"' + re.escape(fn) + r'(\?v=[0-9a-f]+)?"', '"%s?v=%s"' % (fn, v), s)
         extra.append("'%s?v=%s'" % (fn, v))

@@ -1436,7 +1436,14 @@ function hubSpeakDevice(clean,lang){
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }catch(e){}
 }
-function hubSpeak(text,el){
+/* הקלטה מוכנה, אם יש לכיתה (HUB_CFG.voice). text יכול להיות רשימה: כל תשובה היא הקלטה נפרדת */
+function hubSpeak(text){
+  const L=(Array.isArray(text)?text:[text]).filter(x=>String(x).trim());
+  if(!CFG.voice||!window.VOICE){hubSpeakNet(L.join('. '));return;}
+  const seq=++hubTtsSeq;try{if(hubTtsAudio){hubTtsAudio.pause();hubTtsAudio=null;}if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+  VOICE.play(L,{live:()=>seq===hubTtsSeq,fail:i=>hubSpeakNet(L.slice(i).join('. '))});
+}
+function hubSpeakNet(text){
   try{
     const raw=String(text).replace(/<[^>]+>/g,' ');
     const heN=(raw.match(/[\u0590-\u05FF]/g)||[]).length,laN=(raw.match(/[a-zA-Z]/g)||[]).length;
@@ -1466,7 +1473,7 @@ function hubSpeak(text,el){
 }
 function hubSpeakQ(){
   if(!hubS)return;const q=hubS.qs[hubS.idx];
-  if(hubS._spoke===hubS.idx){hubSpeak(q.opts.join('. '));hubS._spoke=-1;}
+  if(hubS._spoke===hubS.idx){hubSpeak(q.opts);hubS._spoke=-1;}
   else{hubSpeak(q.q);hubS._spoke=hubS.idx;}
 }
 function hubPsgToggle(){
