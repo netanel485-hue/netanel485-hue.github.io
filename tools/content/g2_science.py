@@ -13,11 +13,13 @@ TOPICS = {}
 def topic(tid, text, cards=''):   # קריאה שנייה לאותו נושא מוסיפה לו שאלות
     t = TOPICS.setdefault(tid, Topic(tid))
     head, odd, n = None, False, 0
+    raw = {l.strip(): l.strip().split('|') for l in text.split('\n') if l.startswith('>')}   # בכותרת הרווחים חשובים
     for r in rows(text):
         if r[0].startswith('>>'):
             head, odd = [r[0][2:]], True
         elif r[0].startswith('>'):
-            head, odd = [r[0][1:]] + r[1:], False
+            head, odd = next(v for k, v in raw.items() if [y.strip() for y in k.split('|')] == r), False
+            head = [head[0][1:]] + head[1:]
         elif odd:
             a = r[1].split(';')
             assert len(a) == 3, r

@@ -169,7 +169,7 @@ a:focus-visible {
 #hubQuiz #hubQPsg{font-size:20px;line-height:1.85}#hubQuiz #hubQText{line-height:1.5}#hubQuiz #hubOpts .opt{font-size:20px;line-height:1.5}</style>
 <link rel="stylesheet" href="../shared/home.css?v=9aca8073">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
-<script id="play-js" src="../shared/play.js?v=8e23c03d" defer data-hud="off"></script>
+<script id="play-js" src="../shared/play.js?v=58f9ce1e" defer data-hud="off"></script>
 </head>
 <body>
 <header id="hubTopbar"><div class="h-top-inner">
@@ -414,13 +414,15 @@ a:focus-visible {
 <script>
 const DATA_HEBREW = {"id":"hebrew","emoji":"✏️","name":"עברית","book":"קריאה, מילים וכתיבה לכיתה ב׳","topics":[{"id":"g2h-letters","emoji":"🔤","name":"אותיות השימוש","desc":"ל, ב, מ, כ, ה, ו, ש בתחילת מילה: מה הן מוסיפות","tips":"<p>קוראים יחד משפט ושואלים: איזו אות נוספה למילה, ומה היא אומרת? \"לַגן\" זה אל הגן.</p>"},{"id":"g2h-number","emoji":"👭","name":"אחד, הרבה, הוא והיא","desc":"יחיד ורבים, זכר ונקבה","tips":"<p>משחק בדרך: אומרים מילה, והילד אומר \"הרבה\" ומוסיף תואר. שולחן, שולחנות גדולים.</p>"},{"id":"g2h-words","emoji":"💬","name":"אוצר מילים","desc":"הפכים, מילים דומות, מה לא שייך וביטויים","tips":"<p>כשפוגשים מילה חדשה בסיפור, מחפשים לה הפך או מילה דומה.</p>"},{"id":"g2h-roots","emoji":"🌳","name":"משפחות מילים","desc":"שלוש אותיות שחוזרות: כתב, מכתב, כתיבה","tips":"<p>בוחרים מילה אחת ומחפשים בבית עוד מילים מאותה משפחה.</p>"},{"id":"g2h-verbs","emoji":"🏃","name":"אני, אתה, אתמול ומחר","desc":"פועל לפי גוף וזמן, ו\"הספר שלי\" במילה אחת","tips":"<p>מספרים מה עשינו אתמול ומה נעשה מחר, ושמים לב איך המילה משתנה.</p>"},{"id":"g2h-spell","emoji":"✏️","name":"כותבים נכון","desc":"אות חסרה ואותיות סופיות","tips":"<p>טעות כתיב? מחפשים מילה מאותה משפחה: כתב עם כ, וגם מכתב.</p>"},{"id":"g2h-sentence","emoji":"❓","name":"משפט וסימני פיסוק","desc":"מי, איפה, מתי, ומה כותבים בסוף המשפט","tips":"<p>קוראים משפט בקול ושומעים: שאלה, התפעלות או סיפור?</p>"},{"id":"g2h-read","emoji":"📖","name":"קוראים ומבינים","desc":"סיפורים קצרים מנוקדים ושאלות","tips":"<p>קודם קוראים את כל הקטע בקול. לתשובה חוזרים אל הקטע ומראים באצבע איפה זה כתוב.</p>"}]};
 const DATA_TORAH = {"id":"torah","emoji":"📜","name":"תורה","book":"ספר בראשית, מפרק י״ח עד הסוף","topics":[{"id":"g2t-guests","emoji":"⛺","name":"אברהם והאורחים","desc":"האורחים, הולדת יצחק והגר במדבר (פרקים י״ח עד כ״א)","tips":"<p>מכינים יחד כיבוד לאורח, ושואלים: מה עשה אברהם לאורחים שלו?</p>"},{"id":"g2t-akeda","emoji":"⛰️","name":"העקידה ומערת המכפלה","desc":"אברהם ויצחק בהר המוריה, ומערת המכפלה בחברון (פרקים כ״ב וכ״ג)","tips":"<p>קוראים יחד את פסוקי האיל והסבך, ומראים בבית תמונה של שופר.</p>"},{"id":"g2t-rivka","emoji":"🐪","name":"רבקה ליד הבאר","desc":"העבד, הגמלים ורבקה טובת הלב (פרקים כ״ד וכ״ה)","tips":"<p>ממחיזים: אחד הוא העבד ואחת רבקה. איזה סימן ביקש העבד?</p>"},{"id":"g2t-twins","emoji":"🍲","name":"יעקב ועשו","desc":"התאומים, הבכורה והברכות (פרקים כ״ה עד כ״ז)","tips":"<p>שואלים: מי נולד ראשון, ומה הוא מכר? אפשר לבשל יחד עדשים.</p>"},{"id":"g2t-ladder","emoji":"🪜","name":"הסולם ובית לבן","desc":"החלום בבית אל, רחל ולאה, והפגישה עם עשו (פרקים כ״ח עד ל״ה)","tips":"<p>מציירים את הסולם, ומונים יחד את שנים עשר הבנים של יעקב.</p>"},{"id":"g2t-joseph","emoji":"🧥","name":"יוסף והחלומות","desc":"כתונת הפסים, החלומות והמכירה (פרק ל״ז)","tips":"<p>מדברים על קנאה בין אחים: מה אפשר היה לעשות אחרת?</p>"},{"id":"g2t-dreams","emoji":"🌾","name":"יוסף ופרעה","desc":"בית הסוהר, הפרות והשיבולים (פרקים ל״ט עד מ״א)","tips":"<p>מבקשים מהילד לספר את חלום הפרות ואת הפתרון שלו.</p>"},{"id":"g2t-brothers","emoji":"🏆","name":"יוסף והאחים","desc":"הירידה למצרים, הגביע ו\"אני יוסף\" (פרקים מ״ב עד מ״ה)","tips":"<p>שואלים: איך רואים שיהודה והאחים השתנו?</p>"},{"id":"g2t-egypt","emoji":"🦁","name":"יעקב במצרים","desc":"ארץ גושן והברכות של יעקב (פרקים מ״ו עד נ׳)","tips":"<p>קוראים יחד את ברכת הבנים, ומחפשים בה את אפרים ומנשה.</p>"}]};
+const DATA_SCIENCE = {"id":"science","emoji":"🔬","name":"מדעים","book":"חומרים, חיים, סביבה וטכנולוגיה","topics":[{"id":"g2s-materials","emoji":"🧱","name":"חומרים ותכונות","desc":"ממה עשוי כל חפץ, ולמה בחרו דווקא בחומר הזה","tips":"<p>מחפשים יחד בבית חפץ מעץ, חפץ ממתכת וחפץ מפלסטיק, ושואלים: למה בחרו בחומר הזה?</p>"},{"id":"g2s-changes","emoji":"🧊","name":"חומרים משתנים","desc":"מוצק, נוזל וגז, קופא, נמס ומתאדה","tips":"<p>שמים קוביית קרח על צלחת ומנחשים: תוך כמה זמן היא תימס?</p>"},{"id":"g2s-living","emoji":"🌱","name":"חי, צומח ודומם","desc":"מה עושה יצור לחי, וחלקי הצמח","tips":"<p>מנביטים שעועית על צמר גפן לח, ומציירים כל יום מה השתנה.</p>"},{"id":"g2s-animals","emoji":"🦋","name":"בעלי חיים","desc":"קבוצות, תנועה, כיסוי גוף, צאצאים ומזון","tips":"<p>בוחרים בעל חיים ושואלים: איך הוא זז? מה מכסה את הגוף שלו? מה הוא אוכל?</p>"},{"id":"g2s-habitat","emoji":"🏜️","name":"סביבות חיים","desc":"ים, מדבר, יער ונחל, ואיך כל יצור מתאים למקומו","tips":"<p>בטיול הקרוב מחפשים שלושה סימנים לבעלי חיים: קן, עקבות או נוצה.</p>"},{"id":"g2s-teeth","emoji":"🦷","name":"שיניים ובריאות","desc":"סוגי השיניים, שיני חלב, צחצוח ומזון בריא","tips":"<p>מצחצחים יחד שתי דקות עם שעון, ומסתכלים במראה: אילו שיניים חותכות ואילו טוחנות?</p>"},{"id":"g2s-care","emoji":"♻️","name":"שומרים על הטבע","desc":"מחזור, חיסכון, פרחים מוגנים ושמורות טבע","tips":"<p>ממיינים יחד את האשפה של יום אחד: מה אפשר למחזר, ומה אפשר להשתמש בו שוב?</p>"},{"id":"g2s-tech","emoji":"💡","name":"ממציאים וטכנולוגיה","desc":"צרכים, מוצרים, כלים והדרך להמצאה","tips":"<p>בוחרים בעיה קטנה בבית, מציירים המצאה שתפתור אותה, ובונים דגם מקרטון.</p>"}]};
 </script>
 <script>
 /* מה ששונה במרכז הזה. המנוע עצמו: shared/hub.js. התוכן נוצר מ-tools/content/g2_*.py */
 const HUB_SUBJECTS=[
  {id:'math', emoji:'🔢', name:'חשבון', special:'math', href:'../grade2-math/', sub:'המסע עם השועל'},
  {id:'hebrew', emoji:'✏️', name:'עברית', books:[DATA_HEBREW]},
- {id:'torah', emoji:'📜', name:'תורה', books:[DATA_TORAH]}
+ {id:'torah', emoji:'📜', name:'תורה', books:[DATA_TORAH]},
+ {id:'science', emoji:'🔬', name:'מדעים', books:[DATA_SCIENCE]}
 ];
 window.HUB_CFG={grade:2,letter:'ב׳',base:'hub2ProgV1',url:'https://netanel485-hue.github.io/grade2-learning/',subjects:HUB_SUBJECTS,single:true,noReading:true,
   links:[{id:'english',name:'אנגלית',sub:'לפי הרמה שלך',href:'../english/?g=2'}],
@@ -429,7 +431,7 @@ window.HUB_CFG={grade:2,letter:'ב׳',base:'hub2ProgV1',url:'https://netanel485-
   mathNote:'המסע עם השועל',noRounds:'עדיין לא הושלם סבב באף נושא.',
   lvlHint:['⭐ 5 כוכבים, או 3 נכונות ברצף, מעלים רמה · רמות עד # פתוחות','🎉 כל הרמות פתוחות'],
   stories:{}};
-</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=074330f8"></script>
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=566278ce"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   var swHad=!!navigator.serviceWorker.controller,swDone=false;
   navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -450,7 +452,7 @@ if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{on
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_HEBREW:{file:"data_hebrew.json?v=10351995",get:function(){try{return DATA_HEBREW}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=148c25b9",get:function(){try{return DATA_TORAH}catch(e){return null}}}};
+  var FILES={DATA_HEBREW:{file:"data_hebrew.json?v=10351995",get:function(){try{return DATA_HEBREW}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=148c25b9",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_SCIENCE:{file:"data_science.json?v=3764d1ff",get:function(){try{return DATA_SCIENCE}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;

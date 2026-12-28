@@ -494,7 +494,7 @@ function hubDeleteProfile(id){
   if(window.hubGuest)return;
   if(hubProfiles.length<2)return;const p=hubProfiles.find(x=>x.id===id);if(!p)return;
   if(!confirm('למחוק את הפרופיל "'+p.name+'" וכל ההתקדמות שלו במכשיר הזה? אי אפשר לבטל.'))return;
-  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
+  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');if(CFG.exam)localStorage.removeItem(hubProfileKey(id)+':'+CFG.exam.id);localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
   hubProfiles=hubProfiles.filter(x=>x.id!==id);
   if(hubActiveId===id){hubActiveId=hubProfiles.length?hubProfiles[0].id:null;}
   hubRegSave();
@@ -839,13 +839,37 @@ function hubPrepHtml(t){
 }
 // כפתור ההכנה למבחן בדף הבית, וקישור ישיר: #prep
 function hubPrepTopic(){const s=HUB_SUBJECTS.find(x=>x.id==='navi');return s&&s.books.flatMap(b=>b.topics).find(t=>t.prep);}
+function hubPast(until){const d=new Date();return !!until&&until<d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function hubPrepHome(){
-  const t=hubPrepTopic(),b=hEl('hubPrepHome');if(!b)return;if(!t){b.classList.add('h-hidden');return;}
+  const x=CFG.exam,b=hEl('hubPrepHome');if(!b)return;
+  if(x&&!hubPast(x.until)){ // מבחן עם מסך הכנה משלו קודם להכנה בנביא
+    b.classList.remove('h-hidden');
+    b.innerHTML='<span class="hx-em" aria-hidden="true">📝</span><span><b>'+hEsc(x.t)+'</b><small>'+hEsc(x.s)+'</small></span><i class="hx-ar" aria-hidden="true">←</i>';
+    if(location.hash==='#prep'&&!hEl('hubHome').classList.contains('h-hidden')){history.replaceState(null,'',location.pathname+location.search);hubOpenExamPrep();}
+    return;
+  }
+  const t=hubPrepTopic();if(!t){b.classList.add('h-hidden');return;}
   // עד יום המבחן (prep.until) הכפתור בראש הדף. אחרי המבחן הוא נשאר רק בתוך נביא
-  const d=new Date(),past=t.prep.until&&t.prep.until<d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  b.classList.toggle('h-hidden',!!past);
+  b.classList.toggle('h-hidden',hubPast(t.prep.until));
   b.innerHTML='<span class="hx-em" aria-hidden="true">📝</span><span><b>'+hEsc(t.prep.t)+'</b><small>נביא · לומדים, מתרגלים ומבחן לדוגמה</small></span><i class="hx-ar" aria-hidden="true">←</i>';
   if(location.hash==='#prep'&&!hEl('hubHome').classList.contains('h-hidden')){history.replaceState(null,'',location.pathname+location.search);hubOpenPrep();}
+}
+// הכפתור בראש דף הבית: ההכנה של CFG.exam עד יום המבחן, ואחריו ההכנה בנביא
+function hubPrepGo(){if(CFG.exam&&!hubPast(CFG.exam.until))hubOpenExamPrep();else hubOpenPrep();}
+// הכנה עם מסך משלה (CFG.exam). הקבצים נטענים רק כשפותחים, וההתקדמות נשמרת לכל ילד ב-<מפתח הפרופיל>:<id>
+let hubExamMem=null,hubExamBusy=false;
+function hubOpenExamPrep(){
+  const x=CFG.exam;if(!x||hubExamBusy)return;
+  const key=()=>window.hubGuest||!hubActiveId?null:hubProfileKey(hubActiveId)+':'+x.id;
+  const go=()=>window.TnufaPrep.open({until:x.until,speak:hubSpeak,
+    load:()=>{const k=key();if(!k)return hubExamMem;try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},
+    save:o=>{const k=key();if(!k){hubExamMem=o;return;}try{localStorage.setItem(k,JSON.stringify(o));}catch(e){}},
+    onRound:(ok,n,test)=>{if(!key())return;const td=hubToday();hubDays[td]=(hubDays[td]||0)+1;hubWkReset();hubWk.rounds++;hubAward(test&&ok>=n*0.8?10:2,(test?'מבחן לדוגמה':'סבב הושלם')+' · '+x.t);hubSave();},
+    onTopic:id=>window.LEARN_GO(id),onClose:()=>{if(!hEl('hubHome').classList.contains('h-hidden'))hubRenderHome();}});
+  if(window.TnufaPrep)return go();
+  hubExamBusy=true;
+  x.src.reduce((p,u)=>p.then(()=>new Promise((ok,no)=>{const c=document.createElement('script');c.src=u;c.onload=ok;c.onerror=()=>{c.remove();no();};document.head.appendChild(c);})),Promise.resolve())
+    .then(()=>{hubExamBusy=false;go();},()=>{hubExamBusy=false;alert('ההכנה לא נטענה. בדקו שיש חיבור לאינטרנט ונסו שוב.');});
 }
 function hubOpenPrep(){
   if(!hubPrepTopic())return;
@@ -1617,7 +1641,7 @@ window.LEARN_GO=function(id){
 window.LEARN_HOME=function(){hubRenderHome();hubShow('hubHome');};
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
 window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
-window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubOpenStory=hubOpenStory;window.hubPickHow=hubPickHow;window.hubPrepSpeak=hubPrepSpeak;
+window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubPrepGo=hubPrepGo;window.hubOpenExamPrep=hubOpenExamPrep;window.hubOpenStory=hubOpenStory;window.hubPickHow=hubPickHow;window.hubPrepSpeak=hubPrepSpeak;
 window.hubSelect=hubSelect;window.hubCheck=hubCheck;window.hubNext=hubNext;
 window.hubAgain=hubAgain;window.hubAgainTrain=hubAgainTrain;window.hubMathAnswered=hubMathAnswered;window.hubMathTestDone=hubMathTestDone;window.hubStartFocus=hubStartFocus;
 window.hubPickTopic=hubPickTopic;window.hubContinue=hubContinue;window.hubStartDaily=hubStartDaily;window.hubToggleDaily=hubToggleDaily;window.hubToggleMore=hubToggleMore;
