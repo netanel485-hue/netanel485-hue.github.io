@@ -207,7 +207,7 @@ async function lazy(b) {
   const x = await b.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' }); await x.route(u => u.hostname !== 'localhost', r => r.abort());
   const p = await x.newPage(), order = []; await p.addInitScript(() => { localStorage['hub3ProgV1:me:seen'] = '{"g3t-sea":{"abc":1}}'; }); let open; const wait = new Promise(r => { open = r; }); p.on('pageerror', e => is(e.message, '', 'שגיאה בדף'));
   await x.route(/data\/data_\w+\.json/, async r => { const n = /data_(\w+)\.json/.exec(r.request().url())[1]; order.push(n); if (n === 'torah' || n === 'navi') await wait; await r.continue(); });
-  await p.goto(U + 'grade3-learning/', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.hubNow && document.querySelector('.h-scard'));
+  await p.goto(U + 'grade3-learning/', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.hubNow && document.querySelector('.h-scard')); for (let i = 0; i < 100 && order.length < 3; i++) await p.waitForTimeout(100); is(order.includes('science'), false, 'שני קבצים תקועים, והשלישי מחכה בתור');
   await p.evaluate(() => { [...document.querySelectorAll('.h-scard')].find(e => (e.getAttribute('onclick') || '').includes("'science'")).click(); });
   await p.waitForFunction(() => !document.getElementById('hubSubject').classList.contains('h-hidden')); is(await p.evaluate(() => !!window.hubDataReady), false, 'המקצוע נפתח לפני שכולם נטענו');
   await p.evaluate(() => hubStart('train')); is(await p.locator('#hubOpts .opt').count() > 1, true, 'ומתחילים בו סבב'); await p.locator('#hubOpts .opt').first().click(); is(await p.locator('#hubOpts .opt.wrong, #hubOpts .opt.right, #hubOpts .opt.correct, #hubOpts .opt.sel').count() > 0, true, 'והלחיצות בו עובדות');

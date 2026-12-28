@@ -473,7 +473,7 @@ if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{on
     var need=needs(el);
     if(need&&need.every(function(n){return got[n];})) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    if(need){ queue=need.filter(function(n){return queue.indexOf(n)>=0;}).concat(queue.filter(function(n){return need.indexOf(n)<0;})); }
+    if(need) need.forEach(function(n){ var i=queue.indexOf(n); if(i>=0){ queue.splice(i,1); fetchOne(n); } });   // לא מחכה בתור, גם אם שני הקבצים שלפניו תקועים
     pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
   },true);
   // אילו קבצים הלחיצה צריכה: כרטיס מקצוע בדף הבית, או כל דבר בתוך מקצוע פתוח. null = צריך את כולם
@@ -497,7 +497,9 @@ if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{on
     next(); next();   // שני קבצים בכל פעם: כך מקצוע שנלחץ לא מחכה מאחורי כל האחרים
   }
   function next(){
-    var n=queue.shift(); if(!n) return;
+    var n=queue.shift(); if(n) fetchOne(n);
+  }
+  function fetchOne(n){
     busy[n]=1;
     fetch('data/'+((EN&&FILES[n].en)||FILES[n].file)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
       merge(n,d); got[n]=1; delete busy[n];
