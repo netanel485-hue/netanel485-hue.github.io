@@ -56,7 +56,7 @@
   ].map(function (x) { return { id: x[0], e: x[1], n: [x[2], x[3]], lead: x[4], len: x[5], at: x[6], sad: !!x[7] }; });
 
   /* למה כבר יש תוכן. מוסיפים כאן כשמוסיפים קובץ ב-moadim/data */
-  var HAS = { p: { from: 'shemot', to: 'pekudei' }, h: 'tubishvat purim pesach shoah zikaron atzmaut lag yerushalayim shavuot'.split(' ') };
+  var HAS = { p: { from: 'shemot', to: 'masei' }, h: 'tubishvat purim pesach shoah zikaron atzmaut lag yerushalayim shavuot tamuz17 av9'.split(' ') };
   function has(x) { return x.k === 'h' ? HAS.h.indexOf(x.id) >= 0 : I[x.id] >= I[HAS.p.from] && I[x.id] <= I[HAS.p.to]; }
   function item(k, p, from, to) { return { id: p.id, k: k, e: p.e, n: k === 'p' ? ['פרשת ' + p.n[0], 'Parashat ' + p.n[1]] : p.n, from: from, to: to, sad: !!p.sad }; }
   function open(n, all) {
@@ -69,6 +69,8 @@
   function next(n) { for (var i = 1; i < 400; i++) { var L = open(n + i).filter(function (x) { return x.k === 'h' && x.from === n + i; }); if (L.length) return L[0]; } return null; }
   function find(id) { var h = H.filter(function (x) { return x.id === id; })[0]; return h ? item('h', h, 0, 0) : I[id] >= 0 ? item('p', P[I[id]], 0, 0) : null; }
   function list() { return P.map(function (p) { return item('p', p, 0, 0); }).concat(H.map(function (h) { return item('h', h, 0, 0); })).filter(has); }
-  var A = { open: open, next: next, parasha: parasha, find: find, list: list, H: H, P: P };
+  var BK = ['bereshit', 'shemot', 'vayikra', 'bamidbar', 'devarim'];   /* באיזה קובץ נתונים נמצאת כל פרשה */
+  function book(id) { return BK.filter(function (b) { return I[b] <= I[id]; }).pop(); }
+  var A = { book: book, open: open, next: next, parasha: parasha, find: find, list: list, H: H, P: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = A; else G.SEASON = A;
 })(this);
