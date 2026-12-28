@@ -196,10 +196,23 @@ async function machine(b) {
   await p.evaluate(() => hubHomeFromEnd()); await p.waitForFunction(() => document.querySelector('#machine .up')); is(await p.locator('#machine .up').getAttribute('data-t'), 'g3h-noun', 'אחרי סבב החלק נכנס למכונה');
   await p.locator('#machine .mc-go').click(); await p.waitForFunction(() => document.querySelector('#machine .mc-r.ring')); is(await p.locator('#machine .ring').getAttribute('data-t'), 'g3h-num', 'הכדור עובר את החלק החדש ונעצר בבא');
   await go(); is(await p.locator('#machine .up').count(), 0, 'חוגגים רק פעם אחת');
-  await p.evaluate(() => { const o = JSON.parse(localStorage['hub3ProgV1:me']); for (const t of DATA_HEBREW.topics) o.prog[t.id] = { mastery: 8, rounds: 3 }; localStorage['hub3ProgV1:me'] = JSON.stringify(o); }); await go(); await p.locator('#machine .mc-go').click(); await p.waitForFunction(() => document.querySelector('#machine .mc-end.ring'), null, { timeout: 15000 }); is(/שלמה/.test(await p.locator('#machine p').textContent()), true, 'מכונה שלמה: הפעמון מצלצל');
+  await p.evaluate(() => { const o = JSON.parse(localStorage['hub3ProgV1:me']); for (const t of DATA_HEBREW.topics) o.prog[t.id] = { mastery: 8, rounds: 3 }; localStorage['hub3ProgV1:me'] = JSON.stringify(o); }); await p.emulateMedia({ reducedMotion: 'reduce' }); await go(); await p.locator('#machine .mc-go').click(); await p.waitForFunction(() => document.querySelector('#machine .mc-end.ring'), null, { timeout: 15000 }); is(/שלמה/.test(await p.locator('#machine p').textContent()), true, 'מכונה שלמה: הפעמון מצלצל'); await p.emulateMedia({ reducedMotion: 'no-preference' });
   await p.evaluate(() => hubOpenParent()); await wide('מסך הורה'); await p.evaluate(() => hubOpenMap()); await wide('מפה'); for (const s of ['hebrew', 'torah', 'navi', 'science']) { await p.evaluate(s => hubOpenSubject(s), s); await wide('מקצוע ' + s); }
   for (const t of ['g3t-sea', 'g3n-jericho', 'g3s-electric', 'g3h-read']) { await go('#t=' + t); await quiz(); await wide('שאלה ' + t); } is(await p.locator('#hubQPsg').isVisible(), true, 'הקטע לקריאה מופיע');
   await go(); await p.locator('#hubGrid .h-scard', { hasText: 'חשבון' }).click(); await p.waitForURL(/grade3-math/); is([await p.locator('.path-top a[href="../grade3-learning/"]').count(), await p.locator('#hmWorld').count()], [1, 0], 'חשבון נפתח, יש חזרה למרכז, והכוכב רק במרכז'); await wide('חשבון'); await x.close();
+}
+/* טעינה לפי מקצוע (28/12/2026): לחיצה מחכה רק לקובץ של המקצוע, גם כשכל האחרים תקועים */
+async function lazy(b) {
+  const U = `http://localhost:${srv.address().port}/`, is = (a, e, m) => { const ok = JSON.stringify(a) === JSON.stringify(e); if (!ok) bad++; console.log(ok ? '✓' : '✗', 'טעינה:', m, ok ? '' : `יצא ${JSON.stringify(a)}, צריך ${JSON.stringify(e)}`); };
+  const x = await b.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' }); await x.route(u => u.hostname !== 'localhost', r => r.abort());
+  const p = await x.newPage(), order = []; await p.addInitScript(() => { localStorage['hub3ProgV1:me:seen'] = '{"g3t-sea":{"abc":1}}'; }); let open; const wait = new Promise(r => { open = r; }); p.on('pageerror', e => is(e.message, '', 'שגיאה בדף'));
+  await x.route(/data\/data_\w+\.json/, async r => { const n = /data_(\w+)\.json/.exec(r.request().url())[1]; order.push(n); if (n === 'torah' || n === 'navi') await wait; await r.continue(); });
+  await p.goto(U + 'grade3-learning/', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.hubNow && document.querySelector('.h-scard')); for (let i = 0; i < 100 && order.length < 3; i++) await p.waitForTimeout(100); is(order.includes('science'), false, 'שני קבצים תקועים, והשלישי מחכה בתור');
+  await p.evaluate(() => { [...document.querySelectorAll('.h-scard')].find(e => (e.getAttribute('onclick') || '').includes("'science'")).click(); });
+  await p.waitForFunction(() => !document.getElementById('hubSubject').classList.contains('h-hidden')); is(await p.evaluate(() => !!window.hubDataReady), false, 'המקצוע נפתח לפני שכולם נטענו');
+  await p.evaluate(() => hubStart('train')); is(await p.locator('#hubOpts .opt').count() > 1, true, 'ומתחילים בו סבב'); await p.locator('#hubOpts .opt').first().click(); is(await p.locator('#hubOpts .opt.wrong, #hubOpts .opt.right, #hubOpts .opt.correct, #hubOpts .opt.sel').count() > 0, true, 'והלחיצות בו עובדות');
+  is(await p.evaluate(() => { const k = Object.keys(localStorage).find(k => /^hub3ProgV1:me:seen$/.test(k)); return !!JSON.parse(localStorage[k])['g3t-sea']; }), true, 'מה שנראה במקצוע שעוד לא נטען לא נמחק');
+  open(); await p.waitForFunction(() => window.hubDataReady); is(order.length, 4, 'כל קובץ יורד פעם אחת'); await x.close();
 }
 /* כיתה ה׳: כמו ג׳, והעיתון במקום המכונה */
 async function paper(b) {
@@ -218,5 +231,6 @@ async function paper(b) {
   for (const t of ['g5t-korach', 'g5n-david', 'g5s-space', 'g5h-read']) { await go('#t=' + t); await quiz(); await wide('שאלה ' + t); } is(await p.locator('#hubQPsg').isVisible(), true, 'הקטע לקריאה מופיע');
   await go(); await p.locator('#hubGrid .h-scard', { hasText: 'חשבון' }).click(); await p.waitForURL(/grade5-math/); is([await p.locator('.path-top a[href="../grade5-learning/"]').count(), await p.locator('#hmWorld').count()], [1, 0], 'חשבון נפתח, יש חזרה למרכז, והכוכב רק במרכז'); await wide('חשבון'); await x.close();
 }
-(async () => { const b = await chromium.launch(); await Promise.all([2, 3, 4, 5, 6].map(g => (g === 2 ? single(b) : g === 3 ? machine(b) : g === 5 ? paper(b) : hub(b, g)).catch(e => { bad++; console.log('✗ כיתה', g, e.message.split('\n').slice(0, 4).join(' ')); })));
+/* בלי תלת־ממד: ציור הכוכב בלי כרטיס מסך מאט את המחשבים של GitHub עד שהדפים לא נטענים בזמן. הכוכב נבדק ב-world-e2e וב-day-e2e */
+(async () => { const b = await chromium.launch({ args: ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] }); await lazy(b).catch(e => { bad++; console.log('✗ טעינה', e.message.split('\n')[0]); }); await Promise.all([2, 3, 4, 5, 6].map(g => (g === 2 ? single(b) : g === 3 ? machine(b) : g === 5 ? paper(b) : hub(b, g)).catch(e => { bad++; console.log('✗ כיתה', g, e.message.split('\n').slice(0, 4).join(' ')); })));
   await b.close(); srv.close(); console.log(bad ? bad + ' כשלים' : 'הכול עבר'); process.exit(bad ? 1 : 0); })();

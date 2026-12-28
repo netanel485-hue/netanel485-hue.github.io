@@ -22,12 +22,12 @@ DEC = json.JSONDecoder()
 
 LOADER = r'''<script id="hub-data-loader">
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
-   עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
+   לחיצה על מקצוע מחכה רק לקובץ שלו, והוא עוקף את התור. לחיצה אחרת לפני שהכול מוכן נשמרת ומתבצעת כשהשאלות מוכנות. */
 (function(){
   var FILES=__FILES__;
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
-  var ready=false,failed=false,pending=null,toast=null;
+  var ready=false,failed=false,pending=null,toast=null,got={},busy={},queue=[];
   window.hubDataReady=false;
   function show(msg){ try{ if(!toast){ toast=document.createElement('div'); toast.id='hubDataToast';
       toast.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1E4634;color:#fff;padding:10px 18px;border-radius:999px;font:700 16px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2);direction:rtl';
@@ -38,9 +38,21 @@ LOADER = r'''<script id="hub-data-loader">
     if(ready) return;
     var el=e.target&&e.target.closest&&e.target.closest('button,[onclick],select,.h-scard,.h-tcard');
     if(!el||el.closest('a[href]')||el.closest('#hubProfiles,#hubProfilesBody,#g6LangBtn,.lh-ui')) return;
+    var need=needs(el);
+    if(need&&need.every(function(n){return got[n];})) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    if(need) need.forEach(function(n){ var i=queue.indexOf(n); if(i>=0){ queue.splice(i,1); fetchOne(n); } });   // לא מחכה בתור, גם אם שני הקבצים שלפניו תקועים
     pending=el; show(failed?'📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב':'⏳ רגע, טוענים את השאלות…');
   },true);
+  // אילו קבצים הלחיצה צריכה: כרטיס מקצוע בדף הבית, או כל דבר בתוך מקצוע פתוח. null = צריך את כולם
+  function files(sub){ return Object.keys(FILES).filter(function(n){ return sub.books.indexOf(FILES[n].get())>=0; }); }
+  function needs(el){ try{
+      var m=/^hubOpenSubject\('([^']+)'\)$/.exec(el.getAttribute('onclick')||'');
+      if(m) return files(HUB_SUBJECTS.find(function(s){return s.id===m[1];}));
+      if(hubNow()&&el.closest('#hubSubject,#hubLearn,#hubQuiz')) return files(hubNow());
+    }catch(e){} return null; }
+  function release(){ if(!pending) return; var n=needs(pending);
+    if(ready||(n&&n.every(function(x){return got[x];}))){ var p=pending; pending=null; hide(); setTimeout(function(){ try{ p.click(); }catch(e){} },0); } }
   function merge(name,data){
     var tgt=FILES[name].get(); if(!tgt||!tgt.topics) return;
     if(data._book){ for(var bk in data._book) tgt[bk]=data._book[bk]; }
@@ -49,11 +61,19 @@ LOADER = r'''<script id="hub-data-loader">
   }
   function load(){
     failed=false;
-    var names=Object.keys(FILES);
-    Promise.all(names.map(function(n){ return fetch('data/'+((EN&&FILES[n].en)||FILES[n].file)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ merge(n,d); }); }))
-    .then(function(){ ready=true; window.hubDataReady=true; hide(); try{ window.dispatchEvent(new Event('hub-data-ready')); }catch(e){}
-      if(pending){ var p=pending; pending=null; setTimeout(function(){ try{ p.click(); }catch(e){} },0); } })
-    .catch(function(){ failed=true; if(pending) show('📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב'); });
+    queue=Object.keys(FILES).filter(function(n){return !got[n]&&!busy[n];});
+    next(); next();   // שני קבצים בכל פעם: כך מקצוע שנלחץ לא מחכה מאחורי כל האחרים
+  }
+  function next(){
+    var n=queue.shift(); if(n) fetchOne(n);
+  }
+  function fetchOne(n){
+    busy[n]=1;
+    fetch('data/'+((EN&&FILES[n].en)||FILES[n].file)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+      merge(n,d); got[n]=1; delete busy[n];
+      if(Object.keys(FILES).every(function(x){return got[x];})){ ready=true; window.hubDataReady=true; hide(); try{ window.dispatchEvent(new Event('hub-data-ready')); }catch(e){} }
+      release(); next();
+    }).catch(function(){ delete busy[n]; failed=true; if(pending) show('📴 אין חיבור לאינטרנט, והשאלות עוד לא נשמרו במחשב'); next(); });
   }
   window.addEventListener('online',function(){ if(!ready) load(); });
   if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });

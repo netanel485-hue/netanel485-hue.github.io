@@ -13,7 +13,7 @@ def warn(m): warns.append(m)
 
 QA = subprocess.Popen(['node', 'tools/qbank_audit.cjs', '60'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)  # סעיף 13, רץ במקביל לשאר
 
-PAGES = sorted(glob.glob('*.html') + glob.glob('*/index.html') + glob.glob('*/*/index.html'))
+PAGES = sorted(p for p in glob.glob('*.html') + glob.glob('*/index.html') + glob.glob('*/*/index.html') if not p.startswith('app/'))   # app/www: עותק שנוצר בבנייה
 KID_NAMES = ['עדי', 'איתי', 'אריאל', 'דביר', 'אורי']
 
 import hashlib

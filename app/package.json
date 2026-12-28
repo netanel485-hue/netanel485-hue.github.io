@@ -1,0 +1,20 @@
+{
+  "name": "learning-hubs-app",
+  "private": true,
+  "description": "עטיפת האתר לאייפון ולאייפד. ההסבר המלא: docs/IOS-APP.md",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node build.cjs",
+    "ios:new": "node build.cjs && cap add ios && node ios-setup.cjs",
+    "ios": "node build.cjs && cap sync ios && node ios-setup.cjs",
+    "open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/splash-screen": "9.0.3",
+    "firebase": "13.3.0"
+  },
+  "devDependencies": { "@capacitor/cli": "9.2.1" }
+}

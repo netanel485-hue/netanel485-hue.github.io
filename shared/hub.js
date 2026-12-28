@@ -90,7 +90,7 @@ function hubSeenAt(t,q){return (hubSeen[t.id]||{})[hubQKey(q)]||0;}
 function hubMarkSeen(t,q){
   (hubSeen[t.id]=hubSeen[t.id]||{})[hubQKey(q)]=Math.floor(Date.now()/1000);
   if(!t.questions||window.hubGuest||!hubActiveId)return; // שאלות שנוצרות במקום (חשבון) לא נשמרות
-  try{const o={};for(const k in hubSeen){const f=hubFindTopic(k);if(f&&f.topic.questions)o[k]=hubSeen[k];}localStorage.setItem(hubSeenKey(),JSON.stringify(o));}catch(e){}
+  try{const o={};for(const k in hubSeen){const f=hubFindTopic(k);if(f&&(f.topic.questions||!window.hubDataReady))o[k]=hubSeen[k];} /* מקצוע שעוד לא נטען: לא מוחקים את מה שנראה בו */localStorage.setItem(hubSeenKey(),JSON.stringify(o));}catch(e){}
 }
 function hubPick(t,cand,count){
   const o=hShuffle(cand).sort((a,b)=>hubSeenAt(t,a)-hubSeenAt(t,b));
@@ -1640,7 +1640,7 @@ window.LEARN_GO=function(id){
 };
 window.LEARN_HOME=function(){hubRenderHome();hubShow('hubHome');};
 window.hubOpenMath=hubOpenMath;window.hubCloseMath=hubCloseMath;window.hubMathStartTopic=hubMathStartTopic;
-window.hubOpenSubject=hubOpenSubject;window.hubSetBook=hubSetBook;
+window.hubOpenSubject=hubOpenSubject;window.hubNow=function(){return hubSubj;};window.hubSetBook=hubSetBook;
 window.hubTopicChanged=hubTopicChanged;window.hubStart=hubStart;window.hubSumSpeak=hubSumSpeak;window.hubChapter=hubChapter;window.hubExam=hubExam;window.hubOpenPrep=hubOpenPrep;window.hubPrepGo=hubPrepGo;window.hubOpenExamPrep=hubOpenExamPrep;window.hubOpenStory=hubOpenStory;window.hubPickHow=hubPickHow;window.hubPrepSpeak=hubPrepSpeak;
 window.hubSelect=hubSelect;window.hubCheck=hubCheck;window.hubNext=hubNext;
 window.hubAgain=hubAgain;window.hubAgainTrain=hubAgainTrain;window.hubMathAnswered=hubMathAnswered;window.hubMathTestDone=hubMathTestDone;window.hubStartFocus=hubStartFocus;
