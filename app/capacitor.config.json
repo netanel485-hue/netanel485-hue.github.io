@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.netanel485hue.learning",
+  "appName": "מרכזי הלמידה",
+  "webDir": "www",
+  "backgroundColor": "#FAF6EB",
+  "ios": { "contentInset": "never", "allowsLinkPreview": false },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 800, "launchFadeOutDuration": 200, "backgroundColor": "#1E4634", "showSpinner": false }
+  }
+}
