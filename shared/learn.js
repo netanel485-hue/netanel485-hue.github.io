@@ -39,6 +39,8 @@
       ['num', '🔟', 'מספרים עד 100', 'Numbers to 100', 'amber', 0, 'abacus', 't:tens|עשרות ויחידות|Tens and ones;t:compare|משווים ומסדרים|Compare and order;t:count|סופרים בקפיצות|Skip counting;lab:tensLabV1|סדנת העשרות|Tens workshop'],
       ['calc', '➕', 'חיבור וחיסור', 'Add and subtract', 'red', 0, 'plus', 't:tensops|עשרות שלמות|Whole tens;t:add1|חיבור|Add;t:sub1|חיסור|Subtract;t:add2|חיבור עם המרה|Add with regrouping;t:sub2|חיסור עם המרה|Subtract with regrouping;t:missing|המספר החסר|Missing number'],
       ['word', '📖', 'סיפורי חשבון', 'Math stories', 'green', 5, 'book', 't:word1|צעד אחד|One step;t:word2|שני צעדים|Two steps;t:smart|אומדן וחידות|Estimate and riddles'],
+      ['mul', '✖️', 'כפל וחילוק', 'Multiply and divide', 'violet', 7, 'times', 'tx:mul1|מהו כפל?|What is multiplying?;tx:mul2|לוח הכפל|Times table;tx:div1|חילוק|Division;tx:mdword|סיפורי כפל וחילוק|Times and divide stories'],
+      ['geo', '📐', 'צורות ומדידה', 'Shapes and measuring', 'teal', 3, 'shapes', 'tx:shapes|צורות וגופים|Shapes and solids;tx:length|מודדים אורך|Measuring length;tx:clock|מה השעה?|What time is it?;tx:money|כסף ועודף|Money and change'],
       ['eng', '🌍', 'אנגלית', 'English', 'sea', 4, 'talk', eng(2)], puz(2)] },
     3: { name: ['ממלכת ההרים', 'Mountain kingdom'], who: '🎈', gift: ['עפיפון חדש בשמיים', 'a new kite in the sky'], gifts: ['עפיפונים', 'kites'], home: 'grade3-math/', kit: 'castle', key: 'path3V1', path: 'grade3-math/', S: [
       ['num', '🔢', 'מספרים', 'Numbers', 'amber', 0, 'abacus', 's:n1|ממה בנוי המספר?|What is it made of?;s:n2|מי גדול יותר?|Which is greater?;s:n3|ישר המספרים ועיגול|Number line;s:n4|סדרות וקפיצות|Sequences;s:n5|זוגי ואי־זוגי|Even and odd'],
@@ -105,34 +107,36 @@
       h: function (id) { var x = pid ? obj(obj(J(d.hub + ':' + pid).prog)[id]) : {}, m = num(x.mastery); return m ? cap(.08 + m / 7 * .92) : num(x.rounds) ? .08 : 0; },
       e: function (id) { var x = obj(obj(J('engV1_g' + g).u)[id]); return num(x.j) ? 1 : cap(num(x.s) / 3); },
       z: function (id) { return cap(num(obj(obj(obj(J('puzzlesV1').g)['g' + g])[id]).n) / 9); } },
+    lock = { tx: function () { var c = obj(obj(J(d.key).fox).gates); if (c[3]) return false; return !d.all.some(function (t) { return t.src === 'tx' && one.t(t.ids[0]) >= .3; }); } },   /* כיתה ב׳: נושאי ההמשך נפתחים אחרי השער הרביעי (journey.js) */
     all = {
       lab: function (t) { return stars(J(t.ids[0]), 4); }, f: function () { return stars(J('fracLabV1'), 4); },
       m: function () { var o = pid ? J('mathProgV1:' + d.hub + ':' + pid) : {}, n = 0; for (var k in o) n += Math.min(8, num(obj(o[k]).level)) + (num(obj(o[k]).answered) ? 1 : 0); return cap(n / 24); },
       sp: function () { return cap(Object.keys(obj(J('spaceLabV1').done)).length / 16); } };
+    one.tx = one.t;
     function station(o, id) { var x = obj(obj(o.st)[id]), n = Array.isArray(x.stars) ? x.stars.filter(Boolean).length : 0; return n ? n / 3 : num(x.seen) ? .1 : 0; }
     function stars(o, n) { var s = obj(obj(o.stars)['g' + g]), c = 0; for (var k in s) c += Math.min(5, num(s[k])); return cap(c / 5 / Math.max(n, Object.keys(s).length)); }
     var out = { g: +g, t: {}, r: [], done: 0, all: d.all.length };
     d.R.forEach(function (R) { var sum = 0; R.t.forEach(function (t) {
       var L = t.ids.map(function (id) { return one[t.src] ? one[t.src](id) : 0; }), k = all[t.src] ? all[t.src](t) : L.reduce(function (a, b) { return a + b; }, 0) / L.length, i = 0; k = Math.round(k * 1000) / 1000;
       while (i < L.length - 1 && L[i] >= .99) i++;
-      out.t[t.id] = { k: k, s: stage(k), at: t.ids[i] || '' }; sum += k; if (stage(k) === 4) out.done++; }); out.r.push(sum / R.t.length); });
+      out.t[t.id] = { k: k, s: stage(k), at: t.ids[i] || '' }; if (lock[t.src] && lock[t.src]()) out.t[t.id].lock = 1; sum += k; if (stage(k) === 4) out.done++; }); out.r.push(sum / R.t.length); });
     return out;
   }
   /* הקישור לנושא, ביחס לתיקייה הראשית של האתר. at = החלק הבא בנושא שיש בו כמה חלקים */
   function link(g, t, at) {
     var d = grade(g), id = at || t.ids[0];
-    return { p: d.home + '#t=' + encodeURIComponent(id), t: d.home + '#t=' + id, s: d.path + '#st=' + id, hp: 'grade6-hebrew/#st=' + id, h: d.home + '#t=' + id, m: d.home + '#t=math', lab: LABN[t.ids[0]], f: 'frac-lab/?g=' + g, e: 'english/?g=' + g, z: 'puzzles/?g=' + g, sp: 'space-lab/' }[t.src];
+    return { p: d.home + '#t=' + encodeURIComponent(id), t: d.home + '#t=' + id, tx: d.home + '#t=' + id, s: d.path + '#st=' + id, hp: 'grade6-hebrew/#st=' + id, h: d.home + '#t=' + id, m: d.home + '#t=math', lab: LABN[t.ids[0]], f: 'frac-lab/?g=' + g, e: 'english/?g=' + g, z: 'puzzles/?g=' + g, sp: 'space-lab/' }[t.src];
   }
 
   /* ---------- המסע: 3 תחנות ב-3 מקצועות ---------- */
   var NEED = 5, STOPS = 3, NO = { lab: 1, f: 1, z: 1, sp: 1 };   /* שם לא סופרים שאלות עם ניצוץ, ולכן הם לא תחנות במסע */
-  function next(d, P, r) { var L = d.R[r].t.filter(function (t) { return !NO[t.src]; }); return L.filter(function (t) { var x = P.t[t.id]; return x.k > 0 && x.s < 4; })[0] || L.filter(function (t) { return P.t[t.id].s < 4; })[0] || null; }
+  function next(d, P, r) { var L = d.R[r].t.filter(function (t) { return !NO[t.src] && !P.t[t.id].lock; }); return L.filter(function (t) { var x = P.t[t.id]; return x.k > 0 && x.s < 4; })[0] || L.filter(function (t) { return P.t[t.id].s < 4; })[0] || null; }
   /* תחנה ראשונה: ממשיכים משהו שכבר התחיל, וילד חדש מתחיל מהמקצוע הראשון. אחריה: המקצועות שהכי פחות נגעו בהם. seed מחליף בין מקצועות שווים מיום ליום */
   function plan(g, P, seed) {
     var d = grade(g), L = d.R.map(function (R, r) { return { r: r, t: next(d, P, r), k: P.r[r], x: ((r + 1) * 7919 + seed * 104729) % 997 / 997 }; }).filter(function (x) { return x.t; }), out = [];
     var a = L.filter(function (x) { return P.t[x.t.id].k > 0; }).sort(function (p, q) { return P.t[q.t.id].k - P.t[p.t.id].k || p.x - q.x; })[0] || (!P.r.some(Boolean) && L[0]); if (a) out.push(a);
     L.filter(function (x) { return x !== a; }).sort(function (p, q) { return p.k + p.x * .25 - q.k - q.x * .25; }).forEach(function (x) { if (out.length < STOPS) out.push(x); });
-    if (!out.length) d.all.filter(function (t) { return !NO[t.src]; }).forEach(function (t, i, l) { if (out.length < STOPS && i % Math.ceil(l.length / STOPS) === 0) out.push({ t: t }); });   /* הכול נבנה: חוזרים על מה שלמדנו */
+    if (!out.length) d.all.filter(function (t) { return !NO[t.src] && !P.t[t.id].lock; }).forEach(function (t, i, l) { if (out.length < STOPS && i % Math.ceil(l.length / STOPS) === 0) out.push({ t: t }); });   /* הכול נבנה: חוזרים על מה שלמדנו */
     return out.map(function (x) { return x.t.id; });
   }
   function clean(o) { o = obj(o); var s = { v: 1, g: {} }, k, r, x; for (k in obj(o.g)) if (GR[+k.slice(1)]) { x = obj(o.g[k]); s.g[k] = { trips: Math.floor(num(x.trips)), seen: {}, run: {}, br: {} };

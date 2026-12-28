@@ -6,7 +6,7 @@
 | כיתה | דף | המסלול |
 |---|---|---|
 | א׳ | `grade1-learning/` | `flow.js` (דף הבית והסדר), `train.js` (הרכבת שגדלה), `hands*.js` (פעילויות), `story.js` (ספר סיפורים רק במילים שנלמדו) |
-| ב׳ | `grade2-math/` | `gen2.js` (נושאים ושאלות), `journey.js` (המסע עם השועל), המנוע בתוך `index.html` |
+| ב׳ | `grade2-math/` | `gen2.js` (נושאים ושאלות), `gen2b.js` (ההמשך: כפל, חילוק, צורות ומדידה. נעול בכל מקום עד השער של חלק ד׳: `isLocked` ב-`journey.js`, `lock` ב-`learn.js`. נושא חדש רק בסוף; המדדים והמבחן המסכם רק על `BASE`), `journey.js` (המסע עם השועל), המנוע בתוך `index.html` |
 | ג׳, ה׳ | `grade3-math/`, `grade5-math/` | `course.js` + `gen*.js` על `shared/path.js`. ג׳: גם `milestones.js` (פסגה בסוף כל פרק) |
 | ה׳: הלוח | `grade5-math/` | `cases.js` (תיקי חקירה במקום המפה), `mysteries.js` (תעלומות וחוקים) |
 | ד׳, ו׳ | `grade4-learning/`, `grade6-learning/` (מרכזים) | מפות: `grade4-path/` (`city.js`: בונים עיר), `grade6-path/` (`records.js`: אתגרים, שיאים ומדד מוכנות, גם לעברית), `grade6-hebrew/` על `shared/path.js` |

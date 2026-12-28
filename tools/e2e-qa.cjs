@@ -39,7 +39,7 @@ const { chromium } = require('playwright'), U = 'http://localhost:8123/';
         off = d - 1; startSession(d); out.push(sess.minutes); if (document.documentElement.scrollWidth > innerWidth) out.push('רחב מהמסך'); let n = 0, g = 0;
         while (sess && g++ < 200) { const b = sess.blocks[sess.pos]; if (b && b.type === 'q' && b.purpose !== 'exampleFull') { const ok = ++n % 9 !== 0; onSessAnswer(b, ok, ok); } sessAdvance(); }
       }
-      return { out, green: greenCount(), all: TOPICS.length };
+      return { out, green: greenCount(), all: BASE.length };
     }, days);
     const top = days >= 7 ? 35 : 50; if (r.out.some(m => !(m <= top))) fail(`כיתה ב׳ שיעור ארוך מדי, ${days} ימים: ${r.out}`); if (r.green !== r.all) fail(`כיתה ב׳ רק ${r.green} נושאים נבדקו, ${days} ימים`);
     console.log('מסלול השבוע,', days, 'ימים, דקות ביום:', r.out.join(' '));

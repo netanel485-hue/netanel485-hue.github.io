@@ -14,7 +14,7 @@
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var WORLD = !(me && me.getAttribute('data-world') === 'off');
-  var WORLD_V = '83e66731';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
+  var WORLD_V = '7a3d4e3e';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

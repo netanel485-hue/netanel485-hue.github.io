@@ -43,3 +43,5 @@ html body #trainPane.fx-arr #tNext{background:#fff!important;color:#2A1F55!impor
 @keyframes fxGift{from{transform:translate(-50%,-50%) scale(0)}}
 @media (prefers-reduced-motion:reduce){#fxMap *,.fx-big *,.fx-mini *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 @media print{#fxMap{display:none}}
+/* נושאי ההמשך ברשימת "כל הנושאים", לפני שהשער הרביעי נפתח */
+.tcard.fx-lock .nm,.tcard.fx-lock .ct{color:#55507A}.tcard.fx-lock{background:#EEEBF7}

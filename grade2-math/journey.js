@@ -1,8 +1,8 @@
 /* המסע עם השועל — כיתה ב׳ (25/12/2026). נטען אחרי הסקריפט הראשי של index.html ומשתמש במה שיש בו: TOPICS, PARTS, store, mountQuestion.
-   · 4 אזורים (חלקי החומר), 12 תחנות (הנושאים), ושער בסוף כל אזור.
+   · 6 אזורים (חלקי החומר), 20 תחנות (הנושאים), ושער בסוף כל אזור. שני האחרונים (כפל, חילוק, צורות ומדידה) הם ההמשך אחרי הבסיס.
    · תחנה הושלמה: NEED שאלות שונות נכונות מהמאגר, או סיום 3 הרמות באימון.
    · שער: 5 שאלות מהאזור, ו־4 נכונות פותחות אותו. השער פתוח לניסיון תמיד, גם בלי לסיים את התחנות.
-   · אין מנעול בתוך אזור, ו"כל הנושאים" נשאר פתוח לגמרי.
+   · אין מנעול בתוך אזור. "כל הנושאים" פתוח לגמרי בבסיס, ונושאי ההמשך נפתחים גם שם וגם מהכוכב רק אחרי השער של הבסיס (isLocked).
    נשמר ב-store.fox: {stops:{נושא:יום}, gates:{אזור:יום}, at:מיקום אחרון במפה}. אובייקטים ומספרים בלבד, כדי שהמיזוג בענן לא יאבד כלום.
    להסרה: למחוק את journey.js, journey.css והשורות שלהם ב-index.html וב-sw.js. */
 (function (W) {
@@ -21,6 +21,8 @@
   function ofPart(T, p) { return T.filter(function (t) { return t.part === p; }); }
   /* אזור פתוח אחרי השער שלפניו. מי שכבר השלים תחנה באזור מתקדם לפני שהמפה נולדה לא ננעל בחוץ */
   function isOpen(s, T, p) { return p === 0 || !!fox(s).gates[p - 1] || T.some(function (t) { return t.part >= p && isDone(s, t.id); }); }
+  /* נושאי ההמשך (more = האזור הראשון שלהם): סגורים בכל מקום עד שהשער האחרון של הבסיס נפתח */
+  function isLocked(s, T, more, id) { var t = T.filter(function (x) { return x.id === id; })[0]; return !!t && t.part >= more && !isOpen(s, T, more); }
   /* לאן השועל הולך עכשיו: {kind:'stop',id,p} · {kind:'gate',p} · {kind:'end'} */
   function target(s, T, n) {
     var p = 0; while (p + 1 < n && isOpen(s, T, p + 1)) p++;
@@ -39,12 +41,12 @@
     for (i = 0; i < GATE_N; i++) out.push({ tid: a[i % a.length], lvl: i === GATE_N - 1 ? 3 : 2 });
     return out;
   }
-  var RULES = { NEED: NEED, GATE_N: GATE_N, GATE_PASS: GATE_PASS, fox: fox, isDone: isDone, isOpen: isOpen, target: target, order: order, gatePlan: gatePlan };
+  var RULES = { NEED: NEED, GATE_N: GATE_N, GATE_PASS: GATE_PASS, fox: fox, isDone: isDone, isOpen: isOpen, isLocked: isLocked, target: target, order: order, gatePlan: gatePlan };
   if (typeof module !== 'undefined' && module.exports) { module.exports = RULES; return; }
 
   try {
-    var N = PARTS.length, GIFTS = [['🧭', 'מצפן'], ['🔦', 'פנס'], ['📜', 'מפה עתיקה'], ['🌟', 'כוכב הפסגה']];
-    var LAND = ['האחו', 'היער', 'כפר הסיפורים', 'פסגת הכוכבים'];
+    var N = PARTS.length, GIFTS = [['🧭', 'מצפן'], ['🔦', 'פנס'], ['📜', 'מפה עתיקה'], ['🌟', 'כוכב הפסגה'], ['⛵', 'סירה'], ['🏆', 'גביע המסע']];
+    var LAND = ['האחו', 'היער', 'כפר הסיפורים', 'פסגת הכוכבים', 'אגם הסירות', 'עיר הצורות'];
     var XS = [70, 30, 62, 26, 68, 34], ROW = 116, TOP = 74, GATE_H = 176;
     var run = null;
 
@@ -57,7 +59,7 @@
       '<g class="fx-eyes"><circle cx="33" cy="35" r="4" fill="#2B1408"/><circle cx="57" cy="35" r="4" fill="#2B1408"/><circle cx="34.4" cy="33.6" r="1.3" fill="#fff"/><circle cx="58.4" cy="33.6" r="1.3" fill="#fff"/></g>' +
       '<path d="M41 52 h8 l-4 5z" fill="#2B1408"/></svg>';
     function gateSVG(p) {
-      var c = ['#8A5A2B', '#4E6B3A', '#9A4B3C', '#4A4E8C'][p];
+      var c = ['#8A5A2B', '#4E6B3A', '#9A4B3C', '#4A4E8C', '#1F6F8B', '#8C4A7A'][p];
       return '<svg viewBox="0 0 150 124" aria-hidden="true"><rect x="40" y="34" width="70" height="86" fill="#FFE9A8"/><path d="M75 44 l5 13 14 1 -11 9 4 13 -12 -8 -12 8 4 -13 -11 -9 14 -1z" fill="#F5A300"/>' +
         '<g class="fx-dl"><rect x="40" y="34" width="35" height="86" fill="' + c + '" stroke="#2A1F14" stroke-width="3"/><path d="M52 36v82M63 36v82" stroke="#2A1F14" stroke-width="2" opacity=".35"/><circle cx="68" cy="80" r="3.5" fill="#FFD66B"/></g>' +
         '<g class="fx-dr"><rect x="75" y="34" width="35" height="86" fill="' + c + '" stroke="#2A1F14" stroke-width="3"/><path d="M87 36v82M98 36v82" stroke="#2A1F14" stroke-width="2" opacity=".35"/><circle cx="82" cy="80" r="3.5" fill="#FFD66B"/></g>' +
@@ -77,6 +79,16 @@
       } else if (p === 2) {
         s = '<rect width="400" height="' + H + '" fill="#F6DDB0"/><path d="M0 0H400V52Q300 84 200 56T0 70z" fill="#FBCBA6"/>';
         [[52, 130], [350, 170], [48, 290], [352, 330], [200, 118]].forEach(function (h, i) { if (h[1] < H - 40) s += '<g transform="translate(' + h[0] + ' ' + h[1] + ')"><rect x="-24" y="-8" width="48" height="38" fill="#FFF7E6" stroke="#8A5A3A" stroke-width="2"/><path d="M-31 -8L0 -36L31 -8z" fill="' + ['#D9634A', '#4F8FBF', '#C98A2B'][i % 3] + '" stroke="#8A5A3A" stroke-width="2"/><rect x="-6" y="10" width="12" height="20" fill="#8A5A3A"/><rect x="-19" y="0" width="9" height="9" fill="#9AD0E8"/><rect x="10" y="0" width="9" height="9" fill="#9AD0E8"/></g>'; });
+      } else if (p === 4) {   /* אגם: גלים, סירות ועלי נופר בקבוצות של שלושה */
+        s = '<rect width="400" height="' + H + '" fill="#7CC7DE"/><path d="M0 0H400V50Q300 84 200 54T0 66z" fill="#D8F0D2"/>';
+        for (y = 120; y < H; y += 74) s += '<path d="M0 ' + y + 'q50 -14 100 0t100 0t100 0t100 0" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/>';
+        each(9, function (i, x, yy) { var gx = i % 2 ? 330 + x % 40 : 26 + x % 40; return '<g transform="translate(' + gx + ' ' + yy + ')" fill="#4FA66A" stroke="#2C6B45" stroke-width="1.5"><circle cx="-13" r="10"/><circle cx="12" cy="-3" r="10"/><circle cy="15" r="10"/></g><circle cx="' + gx + '" cy="' + (yy + 3) + '" r="5" fill="#FF9EBB"/>'; });
+        [[46, 190], [350, 330], [48, 470]].forEach(function (b, i) { if (b[1] < H - 40) s += '<g transform="translate(' + b[0] + ' ' + b[1] + ')" stroke="#5B2A12" stroke-width="2.5" stroke-linejoin="round"><path d="M-26 6H26L16 20H-16z" fill="#B8703A"/><path d="M0 4V-32L22 0z" fill="' + ['#FFF6EA', '#FFD75E', '#FF9EBB'][i] + '"/></g>'; });
+      } else if (p === 5) {   /* עיר שבנויה מצורות */
+        s = '<rect width="400" height="' + H + '" fill="#F3D9E8"/><path d="M0 0H400V50Q300 80 200 52T0 64z" fill="#CFE6FA"/>';
+        for (y = 170, i = 0; y < H - 20; y += 104, i++) { var L = i % 2, c = ['#5AA9E6', '#FF9F43', '#43B581', '#9B7BD4'][i % 4]; s += '<g transform="translate(' + (L ? 348 : 52) + ' ' + y + ')" stroke="#4B2C44" stroke-width="2.5" stroke-linejoin="round"><rect x="-28" y="-20" width="56" height="48" fill="' + c + '"/>' +
+          (i % 3 ? '<path d="M-34 -20L0 -54L34 -20z" fill="#E8574F"/>' : '<path d="M-28 -20a28 28 0 0 1 56 0z" fill="#FFD75E"/>') + '<rect x="-7" y="6" width="14" height="22" fill="#FFF7E6"/><circle cx="-17" cy="-6" r="5.5" fill="#FFF7E6"/><circle cx="17" cy="-6" r="5.5" fill="#FFF7E6"/></g>'; }
+        each(12, function (i, x, yy) { return i % 3 ? '<rect x="' + x + '" y="' + yy + '" width="9" height="9" fill="#fff" opacity=".6" transform="rotate(20 ' + x + ' ' + yy + ')"/>' : '<circle cx="' + x + '" cy="' + yy + '" r="5" fill="#fff" opacity=".6"/>'; });
       } else {
         s = '<rect width="400" height="' + H + '" fill="#2C2F6B"/><path d="M0 ' + H + 'V' + (H - 110) + 'L90 ' + (H - 220) + 'L170 ' + (H - 120) + 'L260 ' + (H - 250) + 'L400 ' + (H - 90) + 'V' + H + 'z" fill="#4A4E94"/><path d="M90 ' + (H - 220) + 'l24 30-14 -4-10 10-12 -9-9 3z M260 ' + (H - 250) + 'l27 32-15 -5-12 11-11 -10-10 5z" fill="#fff"/>';
         each(34, function (i, x, yy) { return '<circle cx="' + x + '" cy="' + ((yy - 80) % (H * .6)) + '" r="' + (1 + i % 3 * .8) + '" fill="#FFF3B8"/>'; });
@@ -194,6 +206,8 @@
     }
 
     /* ---------- חיבור למה שכבר קיים בדף ---------- */
+    var openNow = W.openTopic;   /* נושא המשך לפני שהבסיס הושלם: אומרים מה פותח אותו, גם מ"כל הנושאים" וגם מהכוכב */
+    W.openTopic = function (id) { if (isLocked(store, TOPICS, GEN2.more, id)) shut(TOPIC_BY_ID[id].part); else openNow(id); };
     function wrap(name, f) { var old = W[name]; W[name] = function () { return f.call(this, old, arguments); }; }
     function arrive(id) { var f = fox(store); if (f.stops[id]) return false; f.stops[id] = epochDay(); saveStore(); return true; }
     var just = false;
@@ -211,7 +225,10 @@
       }
     });
     W.nextTopic = function () { showTopics(); };
-    wrap('renderHome', function (old) { old(); drawMap(); });
+    wrap('renderHome', function (old) {
+      old(); drawMap();
+      if (!isOpen(store, TOPICS, GEN2.more)) TOPICS.forEach(function (t, i) { if (t.part < GEN2.more) return; var c = host.querySelectorAll('.tcard')[i]; c.classList.add('fx-lock'); c.querySelector('.till').innerHTML = '<div style="font-size:40px;line-height:64px">🔒</div>'; c.querySelector('.ct').textContent = 'נפתח אחרי השער של ' + LAND[GEN2.more - 1]; });
+    });
     wrap('computeContinue', function (old) {
       if (store.plan) { old(); return; }
       var t = target(store, TOPICS, N);

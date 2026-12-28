@@ -8,6 +8,7 @@ test('כל תחנה, נושא ושיעור באתר מופיעים בכוכב פ
     const src = rd(f + '/course.js'), have = [...new Set([...src.matchAll(/\b([a-z]\d+)\b/g)].map(m => m[1]))], L0 = ids(g, k); A.equal(L0.length, n, f); L0.forEach(i => A.ok(have.includes(i), f + i)); }
   for (const g of [4, 6]) { const h = rd('grade' + g + '-learning/index.html'), all = new Set([...h.matchAll(/["']?\bid["']?: ?["']((?:tor|tz|nav|mis|mish|hal|halw|tef|heb|sci|hist|eng)-[\w-]+)["']/g)].map(m => m[1])); ['hal-weekly', 'eng-grammar', 'eng-student', 'eng-wb'].forEach(x => all.delete(x)); /* מקצועות וספרים, לא נושאים */ A.deepEqual(ids(g, 'h'), [...all].sort(), 'מרכז ' + g); }
   const g2 = rd('grade2-math/gen2.js') + rd('grade2-math/index.html'); ids(2, 't').forEach(i => A.ok(new RegExp(`id: ?["']${i}["']`).test(g2), i)); A.equal(ids(2, 't').length, 12);
+  const g2b = [...rd('grade2-math/gen2b.js').matchAll(/\{id:"(\w+)", part/g)].map(m => m[1]).sort(); A.deepEqual(ids(2, 'tx'), g2b); A.equal(g2b.length, 8);
   const g1 = rd('grade1-learning/index.html'); ids(1, 'p').forEach(i => A.ok(g1.includes(`"${i}"`) || g1.includes(`'${i}'`), i)); A.equal(new Set(ids(1, 'p')).size, 75);
   const P = require('../../puzzles/logic.js'); G.forEach(g => A.deepEqual(ids(g, 'z'), P.TOPICS[g].map(t => t[0]).sort()));
 });
@@ -36,3 +37,6 @@ test('כל בניין עומד באזור של המקצוע שלו, ולא על 
 test('גשרים: ערכה אחרי כל מסע, כל גשר מחבר מקצוע אחד, ובסוף הכול מחובר', () => G.forEach(g => { const Q = L.clean(), n = L.grade(g).R.length, near = (a, b) => Math.abs(a - b); A.equal(L.kits(Q, g), 0);
   for (let i = 1; i < n; i++) { L.mine(Q, g).trips++; A.equal(L.kits(Q, g), 1); const s = L.sites(Q, g, near); A.ok(s.length === Math.min(3, n - i)); const x = s[s.length - 1]; A.ok(L.linked(Q, g)[x.from.id] && !L.linked(Q, g)[x.to.id]); L.mine(Q, g).br[x.to.id] = { f: x.from.id, k: 'hang', s: 2 }; A.equal(L.built(Q, g), i); }
   L.mine(Q, g).trips = 99; A.equal(L.kits(Q, g), 0); A.equal(L.sites(Q, g, near).length, 0); A.deepEqual(L.clean(JSON.parse(JSON.stringify(Q))).g['g' + g].br, Q.g['g' + g].br); }));
+test('כיתה ב׳: נושאי ההמשך לא נכנסים למסע לפני שהבסיס הושלם', () => { const at = o => L.read(store({ mathKitG2V1: o }), 2), tx = L.grade(2).all.filter(t => t.src === 'tx').map(t => t.id);
+  let P = at({ fox: { gates: { 0: 1, 1: 1, 2: 1 } } }); tx.forEach(i => A.ok(P.t[i].lock)); for (let s = 0; s < 60; s++) L.plan(2, P, s).forEach(i => A.ok(!tx.includes(i)));
+  P = at({ fox: { gates: { 0: 1, 1: 1, 2: 1, 3: 1 } } }); A.ok(!P.t['mul.mul1'].lock); let hit = 0; for (let s = 0; s < 60; s++) hit += L.plan(2, P, s).some(i => tx.includes(i)); A.ok(hit); });
