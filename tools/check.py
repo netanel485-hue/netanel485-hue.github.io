@@ -146,6 +146,10 @@ for tf in sorted(glob.glob('*/test/*.test.js')):
 out = QA.communicate()[0]
 if QA.returncode: fail('שאלות: ' + '\n   '.join([l for l in out.splitlines() if '❌' in l or 'Error' in l][:15]))
 else: print(out.strip().splitlines()[-1])
+# 14. כל שאלה כתובה: טווח, אפשרויות, הסבר, רמה, קטע, ובלי שאלות כמעט זהות באותו נושא (28/12/2026)
+r = subprocess.run(['node', 'tools/bank_check.cjs'], capture_output=True, text=True)
+if r.returncode: fail('שאלות כתובות: ' + '\n   '.join((r.stdout + r.stderr).splitlines()[:20]))
+else: print(r.stdout.strip())
 if '--base' in sys.argv:
     base = sys.argv[sys.argv.index('--base') + 1]
     changed = subprocess.run(['git', 'diff', '--name-only', base, '--'], capture_output=True, text=True).stdout.split()

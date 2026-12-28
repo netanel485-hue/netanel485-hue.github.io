@@ -452,7 +452,7 @@ if(window.hubDataReady)go();else window.addEventListener('hub-data-ready',go,{on
 /* HUB-DATA (15/11/2026): השאלות נטענות ברקע מ-data/*.json אחרי שמסך הפתיחה מוצג. נוצר ע"י tools/split_data.py — לא לערוך ידנית.
    עד שהטעינה מסתיימת (בדרך כלל פחות משנייה), לחיצה על כפתור נשמרת ומתבצעת מיד כשהשאלות מוכנות. */
 (function(){
-  var FILES={DATA_HEBREW:{file:"data_hebrew.json?v=10351995",get:function(){try{return DATA_HEBREW}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=148c25b9",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_SCIENCE:{file:"data_science.json?v=3764d1ff",get:function(){try{return DATA_SCIENCE}catch(e){return null}}}};
+  var FILES={DATA_HEBREW:{file:"data_hebrew.json?v=10351995",get:function(){try{return DATA_HEBREW}catch(e){return null}}},DATA_TORAH:{file:"data_torah.json?v=538a200e",get:function(){try{return DATA_TORAH}catch(e){return null}}},DATA_SCIENCE:{file:"data_science.json?v=3764d1ff",get:function(){try{return DATA_SCIENCE}catch(e){return null}}}};
   /* G6-EN (23/12/2026): במצב אנגלית (localStorage g6lang=en) נטען data/en/<file> כשקיים */
   var EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})();
   var ready=false,failed=false,pending=null,toast=null;
