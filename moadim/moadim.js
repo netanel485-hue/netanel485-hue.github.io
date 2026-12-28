@@ -14,9 +14,9 @@
   document.body.className = 'g' + G;
   function head(t) { document.querySelector('.path-top h1').textContent = t; document.title = t; }
   /* שמות הנושאים בניקוד, לכיתות א׳–ב׳ */
-  var NK = 'shemot שְׁמוֹת|vaera וָאֵרָא|bo בֹּא|beshalach בְּשַׁלַּח|yitro יִתְרוֹ|mishpatim מִשְׁפָּטִים|teruma תְּרוּמָה|tetzave תְּצַוֶּה|kitisa כִּי תִשָּׂא|vayakhel וַיַּקְהֵל|pekudei פְּקוּדֵי|tubishvat ט״ו בִּשְׁבָט|purim פּוּרִים|pesach פֶּסַח|shoah יוֹם הַזִּכָּרוֹן לַשּׁוֹאָה וְלַגְּבוּרָה|zikaron יוֹם הַזִּכָּרוֹן|atzmaut יוֹם הָעַצְמָאוּת|lag ל״ג בָּעֹמֶר|yerushalayim יוֹם יְרוּשָׁלַיִם|shavuot שָׁבוּעוֹת'.split('|').reduce(function (o, x) { var i = x.indexOf(' '); o[x.slice(0, i)] = x.slice(i + 1); return o; }, {});
+  var NK = 'shemot שְׁמוֹת|vaera וָאֵרָא|bo בֹּא|beshalach בְּשַׁלַּח|yitro יִתְרוֹ|mishpatim מִשְׁפָּטִים|teruma תְּרוּמָה|tetzave תְּצַוֶּה|kitisa כִּי תִשָּׂא|vayakhel וַיַּקְהֵל|pekudei פְּקוּדֵי|vayikra וַיִּקְרָא|tzav צַו|shmini שְׁמִינִי|tazria תַזְרִיעַ|metzora מְצֹרָע|acharei אַחֲרֵי מוֹת|kedoshim קְדוֹשִׁים|emor אֱמֹר|behar בְּהַר|bechukotai בְּחֻקּוֹתַי|bamidbar בְּמִדְבַּר|naso נָשֹׂא|behaalotcha בְּהַעֲלוֹתְךָ|shlach שְׁלַח|korach קֹרַח|chukat חֻקַּת|balak בָּלָק|pinchas פִּינְחָס|matot מַטּוֹת|masei מַסְעֵי|tubishvat ט״ו בִּשְׁבָט|purim פּוּרִים|pesach פֶּסַח|shoah יוֹם הַזִּכָּרוֹן לַשּׁוֹאָה וְלַגְּבוּרָה|zikaron יוֹם הַזִּכָּרוֹן|atzmaut יוֹם הָעַצְמָאוּת|lag ל״ג בָּעֹמֶר|yerushalayim יוֹם יְרוּשָׁלַיִם|shavuot שָׁבוּעוֹת'.split('|').reduce(function (o, x) { var i = x.indexOf(' '); o[x.slice(0, i)] = x.slice(i + 1); return o; }, {});
   function name(x) { return N && NK[x.id] ? (x.k === 'p' ? 'פָּרָשַׁת ' : '') + NK[x.id] : x.n[0]; }
-  function data(x) { return x.k === 'p' ? 'shemot' : 'hagim'; }
+  function data(x) { return x.k === 'p' ? SEASON.book(x.id) : 'hagim'; }
   function pool(D) { return (N ? ['a'] : G < 5 ? ['n', 'b'] : ['b', 'c']).reduce(function (L, k) { return L.concat(D[k].map(function (q, i) { return { id: (k === 'n' ? 'a' : k) + i, q: q }; })); }, []); }
   function days(n) { return n === 1 ? U('מחר', 'מָחָר') : n === 2 ? U('בעוד יומיים', 'בְּעוֹד יוֹמַיִם') : n < 14 ? U('בעוד ', 'בְּעוֹד ') + n + U(' ימים', ' יָמִים') : U('בעוד ', 'בְּעוֹד ') + Math.round(n / 7) + U(' שבועות', ' שָׁבוּעוֹת'); }
 
@@ -43,7 +43,7 @@
     if (memo[f]) return show(memo[f]); app.innerHTML = '<p class="none">' + U('טוענים…', 'טוֹעֲנִים…') + '</p>';
     fetch('data/' + f + '.json?v=' + VER[f]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (D) { show(memo[f] = D); }).catch(function () { app.innerHTML = '<p class="none">' + U('הנושא לא נטען. בודקים את האינטרנט ומנסים שוב.', 'הַנּוֹשֵׂא לֹא נִטְעַן. בּוֹדְקִים אֶת הָאִינְטֶרְנֶט וּמְנַסִּים שׁוּב.') + '</p><button type="button" class="go" data-t="' + id + '">' + U('לנסות שוב', 'לְנַסּוֹת שׁוּב') + '</button>'; });
   }
-  var VER = { shemot: 'ab6b8979', hagim: 'ec7b1f0e' };   /* גרסאות הנתונים: tools/content/moadim.py */
+  var VER = { shemot: 'f73ccb64', vayikra: '51e06f60', bamidbar: 'c79ac2e0', hagim: 'bc1d0030' };   /* גרסאות הנתונים: tools/content/moadim.py */
   function story() {
     document.body.classList.toggle('sad', cur.x.sad); head(name(cur.x));
     app.innerHTML = '<article class="story"><div class="e" aria-hidden="true">' + cur.x.e + '</div>' + cur.D[N ? 'A' : 'B'].map(function (s) { return '<p>' + s + '</p>'; }).join('') + '</article><button type="button" class="go" data-a="round">' + U('לשאלות', 'לַשְּׁאֵלוֹת') + '</button><button type="button" class="go two" data-a="home">' + U('ללוח השנה', 'לְלוּחַ הַשָּׁנָה') + '</button>'; scrollTo(0, 0);

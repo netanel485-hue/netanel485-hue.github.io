@@ -29,7 +29,7 @@ function items() {
       }
     }
   }
-  for (const b of ['shemot', 'hagim']) { const D = JSON.parse(read(`moadim/data/${b}.json`)); for (const t in D) { for (const k of 'AB') D[t][k].forEach((x, i) => add('לוח השנה', `${t} ${k}${i}`, { x })); for (const k of 'abc') D[t][k].forEach((q, i) => add('לוח השנה', `${t} ${k}${i}`, { q: q[0], o: q.slice(1, 5), a: 0, e: q[5] })); } }
+  for (const b of ['shemot', 'vayikra', 'bamidbar', 'hagim']) { const D = JSON.parse(read(`moadim/data/${b}.json`)); for (const t in D) { for (const k of 'AB') D[t][k].forEach((x, i) => add('לוח השנה', `${t} ${k}${i}`, { x })); for (const k of 'abc') D[t][k].forEach((q, i) => add('לוח השנה', `${t} ${k}${i}`, { q: q[0], o: q.slice(1, 5), a: 0, e: q[5] })); } }
   const run = (src, name) => new Function(src + ';return ' + name)();
   run(read('grade4-mivdak/index.html').match(/var BANK = \[.*\];?\s*$/m)[0], 'BANK').forEach((q, i) => add('מבדק ד׳', String(i), { q: q.q, o: q.opts, a: q.a, e: q.exp }));
   run(read('dvir-melachim/index.html').match(/const QUESTIONS = \[[\s\S]*?\];\n/)[0], 'QUESTIONS').forEach((q, i) => add('מלכים', String(i), { q: q.q, o: q.o, a: q.a, e: q.e }));
