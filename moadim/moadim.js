@@ -43,7 +43,7 @@
     if (memo[f]) return show(memo[f]); app.innerHTML = '<p class="none">' + U('טוענים…', 'טוֹעֲנִים…') + '</p>';
     fetch('data/' + f + '.json?v=' + VER[f]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (D) { show(memo[f] = D); }).catch(function () { app.innerHTML = '<p class="none">' + U('הנושא לא נטען. בודקים את האינטרנט ומנסים שוב.', 'הַנּוֹשֵׂא לֹא נִטְעַן. בּוֹדְקִים אֶת הָאִינְטֶרְנֶט וּמְנַסִּים שׁוּב.') + '</p><button type="button" class="go" data-t="' + id + '">' + U('לנסות שוב', 'לְנַסּוֹת שׁוּב') + '</button>'; });
   }
-  var VER = { bereshit: 'd3d0e03c', shemot: 'b49725d3', vayikra: '10828d11', bamidbar: 'c79ac2e0', devarim: '48ac3438', hagim: '9f0e925d' };   /* גרסאות הנתונים: tools/content/moadim.py */
+  var VER = { bereshit: 'd3d0e03c', shemot: 'b49725d3', vayikra: '10828d11', bamidbar: 'c79ac2e0', devarim: '0af30bbe', hagim: '2e34e5f9' };   /* גרסאות הנתונים: tools/content/moadim.py */
   function story() {
     document.body.classList.toggle('sad', cur.x.sad); head(name(cur.x));
     app.innerHTML = '<article class="story"><div class="e" aria-hidden="true">' + cur.x.e + '</div>' + cur.D[N ? 'A' : 'B'].map(function (s) { return '<p>' + s + '</p>'; }).join('') + '</article><button type="button" class="go" data-a="round">' + U('לשאלות', 'לַשְּׁאֵלוֹת') + '</button><button type="button" class="go two" data-a="home">' + U('ללוח השנה', 'לְלוּחַ הַשָּׁנָה') + '</button>'; scrollTo(0, 0);
