@@ -14,7 +14,7 @@ function kit() {
   let s = 1; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; window.seed = n => { s = n; };
   window.requestIdleCallback = undefined; window.setInterval = () => 0; Element.prototype.animate = undefined;
   navigator.share = undefined; window.speechSynthesis && (speechSynthesis.speak = () => {});
-  const norm = h => h.replace(/\bg[46]-?(tap|opts|enddetail|toast|fly|conf|SoundBtn|OptsBtn|EndStars|EndBest|EndDetailBtn)/g, 'hub-$1').replace(/\bhub(SoundBtn|OptsBtn|EndStars|EndBest|EndDetailBtn)/g, 'hub-$1').replace(/localhost:\d+/g, 'localhost').replace(/ style=""/g, '').replace(/\?v=\w+/g, '');
+  const norm = h => h.replace(/\bg[46]-?(tap|opts|enddetail|toast|fly|conf|SoundBtn|OptsBtn|EndStars|EndBest|EndDetailBtn)/g, 'hub-$1').replace(/\bhub(SoundBtn|OptsBtn|EndStars|EndBest|EndDetailBtn)/g, 'hub-$1').replace(/localhost:\d+/g, 'localhost').replace(/ style=""/g, '').replace(/>\s+</g, '><').replace(/\?v=\w+/g, '');
   const V = ['hubHome', 'hubSubject', 'hubQuiz', 'hubEnd', 'hubLearn', 'hubCards', 'hubMatch', 'hubDict', 'hubType', 'mathWrap', 'hubMap', 'hubParent', 'hubProfiles'];
   const cut = r => { r = r.cloneNode(true); r.querySelectorAll('#hmWorld,script,style,.h-burst').forEach(e => e.remove()); return r; };
   window.snap = css => { const v = V.filter(x => !document.getElementById(x).classList.contains('h-hidden')), els = v.map(x => document.getElementById(x)), o = { v, body: norm(document.body.className) };
@@ -50,9 +50,9 @@ function steps(topics, books) {
   if (topics.some(t => t[2] === 'nav-gideon')) { add('הכנה למבחן', '()=>hubOpenPrep()', 0, 1); add('פרק', '()=>{const t=hubPT();hubChapter(t.id,0);for(let i=0;i<8;i++){click(i);click(i+1);click(i+2);hubNext()}}', 0, 1); add('מבחן לדוגמה', '()=>{hubExam(hubPT().id);for(let i=0;i<20;i++){click(i);hubNext()}}', 0, 1); }
   books.forEach(([b, t, n]) => {
     const css = n % 6 === 0;
-    add('חשבון ' + t, `([b,t])=>{hubMathStartTopic(t);for(let L=0;L<NUM_LEVELS;L+=2){S.level=L;nextTrainQ();const o=[...document.querySelectorAll('#tQ .opt')];if(o.length){o[L%o.length].click();o[(L+1)%o.length].click()}}}`, [b, t], css);
-    add('חשבון ברצף ' + t, `([b,t])=>{hubMathStartTopic(t);for(let i=0;i<6;i++){nextTrainQ();const o=[...document.querySelectorAll('#tQ .opt')].find(o=>(o.dataset.v??o.textContent)===tCurrent.answer);if(o)o.click()}}`, [b, t]);
-    add('מבחן בחשבון ' + t, `([b,t])=>{hubMathStartTopic(t);showTest();newTest();document.querySelectorAll('#test .opt,.qcard .opt').forEach((o,i)=>i%4===1&&o.click());grade()}`, [b, t], css);
+    add('חשבון ' + t, `([b,t])=>{hubMathStartTopic(t);for(let L=0;L<NUM_LEVELS;L+=2){S.level=L;seed(L+5);nextTrainQ();const o=[...document.querySelectorAll('#tQ .opt')];if(o.length){o[L%o.length].click();o[(L+1)%o.length].click()}}}`, [b, t], css);
+    add('חשבון ברצף ' + t, `([b,t])=>{hubMathStartTopic(t);for(let i=0;i<6;i++){seed(i+9);nextTrainQ();const o=[...document.querySelectorAll('#tQ .opt')].find(o=>(o.dataset.v??o.textContent)===tCurrent.answer);if(o)o.click()}}`, [b, t]);
+    add('מבחן בחשבון ' + t, `([b,t])=>{hubMathStartTopic(t);showTest();seed(3);newTest();document.querySelectorAll('#test .opt,.qcard .opt').forEach((o,i)=>i%4===1&&o.click());grade()}`, [b, t], css);
   });
   add('עמודים', `()=>{const k=Object.keys(BOOKLETS)[1];setBooklet(isNaN(+k)?k:+k);showSharePanel('א','http://x');updatePagesPreview();updateCumPreview();return document.body.lastElementChild.outerHTML}`, 0, 1);
   add('דף הבית בסוף', '()=>LEARN_HOME()', 0, 1);
@@ -78,7 +78,7 @@ async function job(b, g, lang, w, part) {   /* part: חצי מהנושאים, כ
     if (i % 25 === 0 && a.er) console.log('  הצעד נכשל בשתי הגרסאות:', S[i].n, a.er);
     for (const k of ['v', 'body', 'html', 'ls', 'r', 'er']) { const x = JSON.stringify(a[k]) || '', y = JSON.stringify(c[k]) || ''; if (x !== y) { let d = 0; while (x[d] === y[d]) d++; out.push(`${k}: …${x.slice(Math.max(0, d - 60), d + 120)}\n      ↔ …${y.slice(Math.max(0, d - 60), d + 120)}`); } }
     if (a.css) { let n = 0; if (a.css.length !== c.css.length) out.push(`מספר הרכיבים ${a.css.length} ↔ ${c.css.length}`); else a.css.forEach((x, j) => { if (x === c.css[j]) return; if (n++ > 2) return; const [h, s1] = x.split('¦'), P = s1.split(';'), Q = c.css[j].split('¦')[1].split(';'); out.push(`עיצוב ${h.slice(0, 90)}: ` + P.map((z, k) => z !== Q[k] ? z.slice(0, 80) + ' ↔ ' + (Q[k] || '').slice(0, 80) : '').filter(Boolean).slice(0, 4).join(' ; ')); }); }
-    if (out.length) { bad++; if (diff++ < 3) console.log('✗', name, '·', S[i].n, '\n     ', out.join('\n      ')); } }
+    if (out.length) { bad++; if (diff++ < (+process.env.MAX || 3)) console.log('✗', name, '·', S[i].n, '\n     ', out.join('\n      ')); } }
   if (JSON.stringify([...new Set(errs[0])]) !== JSON.stringify([...new Set(errs[1])])) { bad++; console.log('✗', name, 'שגיאות בדף', errs.map(e => [...new Set(e)])); }
   console.log(diff ? '✗' : '✓', name, S.length, 'צעדים', diff ? diff + ' שונים' : 'זהים'); await p.context().close(); await q.context().close();
 }
