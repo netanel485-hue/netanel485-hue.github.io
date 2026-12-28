@@ -494,7 +494,7 @@ function hubDeleteProfile(id){
   if(window.hubGuest)return;
   if(hubProfiles.length<2)return;const p=hubProfiles.find(x=>x.id===id);if(!p)return;
   if(!confirm('למחוק את הפרופיל "'+p.name+'" וכל ההתקדמות שלו במכשיר הזה? אי אפשר לבטל.'))return;
-  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','dayV1','albumV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');if(CFG.exam)localStorage.removeItem(hubProfileKey(id)+':'+CFG.exam.id);localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
+  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','dayV1','albumV1','moadimV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');if(CFG.exam)localStorage.removeItem(hubProfileKey(id)+':'+CFG.exam.id);localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
   hubProfiles=hubProfiles.filter(x=>x.id!==id);
   if(hubActiveId===id){hubActiveId=hubProfiles.length?hubProfiles[0].id:null;}
   hubRegSave();

@@ -112,3 +112,7 @@ html[lang=en] .qh{direction:ltr}
 .rare .tk i{border-radius:18px;background:#FFF3C9;border-color:#F2B705}.rare .tk u{position:absolute;top:-9px;inset-inline-end:-7px;font-size:20px;text-decoration:none}
 .tk.no i{background:#F1EEF9;border:3px dashed #B9AFDF;box-shadow:none}.tk.no i{text-shadow:none;filter:grayscale(1) opacity(.42)}.tk.no small{color:#5B4C8A}
 @media (max-width:340px){.qh-wk span{width:32px;height:32px}}
+/* 28/12/2026: לוח השנה (season.js, moadim/) */
+.qh-mo{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.qh-mo a{box-sizing:border-box;flex:1 1 130px;min-width:0;min-height:48px;display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:16px;background:#E6EEFB;color:#1D3F78;text-decoration:none;font-size:16px;line-height:1.2}
+.qh-mo i{font-style:normal;font-size:25px;line-height:1}.qh-mo b{flex:1;min-width:0;font-weight:900}.qh-mo a:focus-visible,.tk-m a:focus-visible{outline:3px solid #FFB627;outline-offset:2px}
+.tk-mo{margin:-2px 0 10px}.tk-mo a{display:inline-block;padding:11px 2px;color:#1D3F78;font-weight:900}a.tk{cursor:pointer;color:inherit}

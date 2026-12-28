@@ -14,7 +14,7 @@
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var WORLD = !(me && me.getAttribute('data-world') === 'off');
-  var WORLD_V = '12a72094';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
+  var WORLD_V = '70b924a8';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -255,7 +255,7 @@
     var f = m.querySelector('button'); if (f) try { f.focus({preventScroll:true}); } catch(e){}
     return m;
   }
-  function closeModal(){ var m = document.getElementById('pl-modal'); if (m) m.remove(); if (waiting.length && !soon) { var fn = waiting.shift(); soon = true; setTimeout(function(){ soon = false; fn(); }, 250); } }
+  function closeModal(){ var m = document.getElementById('pl-modal'); if (m) m.remove(); if (waiting.length && !soon) { var fn = waiting.shift(); soon = true; setTimeout(function(){ soon = false; later(fn); }, 250); } }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
 
   function surpriseBox(){
@@ -295,7 +295,7 @@
   }
   function openTopics(){ if (window.PlayWorld) return window.PlayWorld.album(); if (!loading) getWorld(function(){ window.PlayWorld.album(); }, function(){ openWorld(); }); }
   function getWorld(ok, no){
-    loading = true; var l = document.createElement('link'), F = ['planet-models', 'learn', 'learn-models', 'planet', 'bridge', 'cal', 'days', 'world'], left = F.length + 1, dead = false, els = [l];
+    loading = true; var l = document.createElement('link'), F = ['planet-models', 'learn', 'learn-models', 'planet', 'bridge', 'cal', 'season', 'days', 'world'], left = F.length + 1, dead = false, els = [l];
     function ready(){ if (--left || dead) return; loading = null; if (window.PlayWorld) ok(); }
     function fail(){ if (dead) return; dead = true; loading = null; els.forEach(function(x){ x.remove(); }); no(); }
     l.rel = 'stylesheet'; l.href = base + 'world.css?v=' + WORLD_V; l.onload = l.onerror = ready; document.head.appendChild(l);
@@ -359,7 +359,8 @@
     if (!o.d || typeof o.d !== 'object') o.d = {}; var x = o.d[n] = o.d[n] || {t:0, r:0}; x[r ? 'r' : 't'] = (+x[r ? 'r' : 't'] || 0) + 1;
     try { localStorage.setItem(k, JSON.stringify(o)); } catch(e) {}
   }
-  function answer(ok, firstTry){
+  function answer(ok, firstTry, quiet){
+    if (quiet) { S.asked++; dayCount(); save(); return {stars:S.stars}; }   /* יום זיכרון או צום (moadim): נספר ליום הלמידה, בלי צלילים, ניצוצות וחגיגות */
     var up = 0, bonus = 0;
     if (ok) {
       S.combo++; if (S.combo > S.best) S.best = S.combo;
