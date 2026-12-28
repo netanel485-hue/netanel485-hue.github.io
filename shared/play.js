@@ -14,7 +14,7 @@
   var HUD = !(me && me.getAttribute('data-hud') === 'off');
   var QUIET = !!(me && me.getAttribute('data-sound') === 'off');   /* כיתה ו׳: צלילים כבויים עד שמפעילים */
   var WORLD = !(me && me.getAttribute('data-world') === 'off');
-  var WORLD_V = 'fdc8b5be';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
+  var WORLD_V = '12a72094';   /* גרסה אחת לכל קובצי הכוכב: python3 tools/version_play.py */
   var KEY = 'playV1';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -293,8 +293,9 @@
     if (window.PlayWorld) return window.PlayWorld.open(id, fresh);
     if (!loading) getWorld(function(){ window.PlayWorld.open(id, fresh); }, function(){ modal('<h3>' + T('הכוכב לא נפתח', 'The planet did not open') + '</h3><p class="pl-sub">' + T('בודקים את האינטרנט ומנסים שוב. המדבקות שמורות.', 'Check the internet and try again. Your stickers are safe.') + '</p><button type="button" class="pl-btn" data-close>' + T('סגירה', 'Close') + '</button>'); });
   }
+  function openTopics(){ if (window.PlayWorld) return window.PlayWorld.album(); if (!loading) getWorld(function(){ window.PlayWorld.album(); }, function(){ openWorld(); }); }
   function getWorld(ok, no){
-    loading = true; var l = document.createElement('link'), F = ['planet-models', 'learn', 'learn-models', 'planet', 'bridge', 'world'], left = F.length + 1, dead = false, els = [l];
+    loading = true; var l = document.createElement('link'), F = ['planet-models', 'learn', 'learn-models', 'planet', 'bridge', 'cal', 'days', 'world'], left = F.length + 1, dead = false, els = [l];
     function ready(){ if (--left || dead) return; loading = null; if (window.PlayWorld) ok(); }
     function fail(){ if (dead) return; dead = true; loading = null; els.forEach(function(x){ x.remove(); }); no(); }
     l.rel = 'stylesheet'; l.href = base + 'world.css?v=' + WORLD_V; l.onload = l.onerror = ready; document.head.appendChild(l);
@@ -338,18 +339,26 @@
       '<p class="pl-sub">✨ ' + S.stars.toLocaleString('he-IL') + ' ניצוצות · דרגה ' + L + ' · ' + S.stickers.length + '/' + ALL.length + ' מדבקות</p>' +
       '<i class="pl-bar pl-bar-l"><i style="width:' + Math.round(100*p.have/p.span) + '%"></i></i>' +
       '<p class="pl-tiny">עוד ' + (p.span - p.have) + ' ✨ לדרגה ' + (L+1) + '</p></div></div>' +
-      (WORLD ? '<button type="button" class="pl-btn pl-toworld" data-world>' + T('לכוכב שלי 🌍', 'To my planet 🌍') + '</button>' : '') +
+      (WORLD ? '<button type="button" class="pl-btn pl-toworld" data-world>' + T('לכוכב שלי 🌍', 'To my planet 🌍') + '</button><button type="button" class="pl-btn pl-ghost pl-toworld" data-topics>' + T('מדבקות הנושאים 🏅', 'Topic stickers 🏅') + '</button>' : '') +
       '<div class="pl-hats" aria-label="כובעים לניצוץ">' + hats + '</div>' +
       pages +
       '<p class="pl-how">✨ תשובה נכונה בניסיון הראשון = 3 · בניסיון נוסף = 1 · 3 ברצף = בונוס · כל 5 שאלות = 🎁 · מבחן ושיעור = עוד ניצוצות</p>' +
       '<button type="button" class="pl-btn pl-ghost" id="pl-mute">' + (muted() ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים') + '</button>', 'pl-albm');
     var wo = m.querySelector('[data-world]'); if (wo) wo.onclick = function(){ openWorld(); };
+    var tp = m.querySelector('[data-topics]'); if (tp) tp.onclick = openTopics;
     m.querySelectorAll('[data-hat]').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; S.hat = b.getAttribute('data-hat'); save(); refreshMascot(); openAlbum(); }; });
     m.querySelector('#pl-mute').onclick = function(){ S.mute = !muted(); save(); this.textContent = S.mute ? '🔇 הצלילים כבויים' : '🔊 הצלילים פועלים'; };
   }
 
   /* ---------- public API ---------- */
   function add(n){ var before = levelOf(S.stars); S.stars += n; var after = levelOf(S.stars); return after > before ? after : 0; }
+  /* יום למידה (shared/days.js): כל תשובה נספרת ליום שלה, ותשובות של "חזרת היום" בנפרד (LEARN_DAY מהמרכז) */
+  function dayCount(){
+    if (GUEST) return; var t = new Date(), k = 'dayV1:' + WHO, n = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5), o = rd(k), r = false;
+    try { r = !!(window.LEARN_DAY && window.LEARN_DAY.now()); } catch(e) {}
+    if (!o.d || typeof o.d !== 'object') o.d = {}; var x = o.d[n] = o.d[n] || {t:0, r:0}; x[r ? 'r' : 't'] = (+x[r ? 'r' : 't'] || 0) + 1;
+    try { localStorage.setItem(k, JSON.stringify(o)); } catch(e) {}
+  }
   function answer(ok, firstTry){
     var up = 0, bonus = 0;
     if (ok) {
@@ -357,7 +366,7 @@
       bonus = COMBO[S.combo] || 0;
       up = add((firstTry ? 3 : 1) + bonus);
     } else S.combo = 0;
-    S.mission++; S.asked++;
+    S.mission++; S.asked++; dayCount();
     var boxNow = S.mission >= MISSION; if (boxNow) S.mission = 0;
     save();
     if (!root) return {stars:S.stars};

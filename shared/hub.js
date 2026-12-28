@@ -494,7 +494,7 @@ function hubDeleteProfile(id){
   if(window.hubGuest)return;
   if(hubProfiles.length<2)return;const p=hubProfiles.find(x=>x.id===id);if(!p)return;
   if(!confirm('למחוק את הפרופיל "'+p.name+'" וכל ההתקדמות שלו במכשיר הזה? אי אפשר לבטל.'))return;
-  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');if(CFG.exam)localStorage.removeItem(hubProfileKey(id)+':'+CFG.exam.id);localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
+  try{localStorage.removeItem(hubProfileKey(id));localStorage.removeItem(hubMathKeyFor(id));localStorage.removeItem('playV1:g'+CFG.grade+':'+id);['worldV1','questV1','dayV1','albumV1','reading-v1','reading-replies'].forEach(k=>localStorage.removeItem(k+':g'+CFG.grade+':'+id));localStorage.removeItem(hubProfileKey(id)+':seen');localStorage.removeItem(hubProfileKey(id)+':srs');if(CFG.exam)localStorage.removeItem(hubProfileKey(id)+':'+CFG.exam.id);localStorage.removeItem(hubProfileKey(id)+':story');}catch(e){}
   hubProfiles=hubProfiles.filter(x=>x.id!==id);
   if(hubActiveId===id){hubActiveId=hubProfiles.length?hubProfiles[0].id:null;}
   hubRegSave();
@@ -604,6 +604,7 @@ function hubDayHome(){
   const n=Math.min(HubReview.MAX,hubDayDue().length);b.classList.toggle('h-hidden',!n);if(!n)return;
   b.innerHTML='<span class="hx-em" aria-hidden="true">🔁</span><span><b>מתחילים בחזרת היום</b><small>'+(n===1?'שאלה אחת':n+' שאלות')+' ממה שכבר למדת, ואז ממשיכים לחדש</small></span><i class="hx-ar" aria-hidden="true">←</i>';
 }
+window.LEARN_DAY={now:()=>!!hubS&&hubS.mode==='daily'&&!hEl('hubQuiz').classList.contains('h-hidden'),due:()=>Math.min(HubReview.MAX,hubDayDue().length)}; // משימת היום בכוכב (world.js) וספירת היום (play.js)
 window.hubStartDay=hubStartDay;window.hubDayNext=hubDayNext;window.hubReviewed=hubReviewed;
 // ---------- navigation ----------
 let hubSubj=null,hubBookIdx=0;
@@ -678,9 +679,8 @@ function hubHomeGuest(){return window.hubGuest?'<div style="margin-top:8px" clas
 // רצועת השבוע והיעד בדף הבית (CFG.weekStrip)
 function hubWeekStrip(gi){
   const ad=hubActiveDays(),dailies=hubDailyTopics();
-  const dots=hubWeekDays().map(x=>'<span class="h-wdot'+(x.n?' on':'')+(x.future?' fut':'')+'"></span>').join('');
   return '<div class="h-weekstrip">'
-    +'<div style="margin-top:6px">השבוע: '+dots+' <span class="h-ssub">'+ad+' ימי למידה'+(ad>=4?' · הבונוס השבועי (+20) כבר נכנס ✔':' · עוד '+(4-ad)+' ימי למידה לבונוס +20')+'</span></div>'
+    +'<div style="margin-top:6px"><span class="h-ssub">'+ad+' ימי למידה השבוע'+(ad>=4?' · הבונוס השבועי (+20) כבר נכנס ✔':' · עוד '+(4-ad)+' ימי למידה לבונוס +20')+'</span></div>'
     +((gi&&!hubGoalPick)?'<div style="margin-top:8px">🎯 היעד שלי השבוע: <b>'+hEsc(gi.g.label)+'</b><div class="h-goalbar"><div style="width:'+Math.min(100,Math.round(gi.cur/gi.g.target*100))+'%"></div></div><span class="h-ssub">'+Math.min(gi.cur,gi.g.target)+'/'+gi.g.target+(gi.done?' · הושג! 🎉':'')+'</span> <button class="btn-secondary" onclick="hubGoalSwap()">🔄 החלף יעד</button></div>'
        :'<div style="margin-top:8px"><span class="h-ssub">🎯 '+((hubGoal&&hubGoal.wk===hubWeekKey())?'בחירת יעד אחר:':'יעד לשבוע הזה:')+'</span> <span class="h-rowbtns" style="display:inline-flex;margin-top:0;vertical-align:middle">'+((hubGoal&&hubGoal.wk===hubWeekKey())?'<button class="btn-secondary" onclick="hubGoalCancel()">↩️ בלי שינוי</button>':'')+dailies.slice(0,1).map(dt=>'<button class="btn-secondary" onclick="hubSetGoal(\'topic\',\''+dt.id+'\')">לעלות רמה ב'+hEsc(dt.name)+'</button>').join('')+'<button class="btn-secondary" onclick="hubSetGoal(\'grads\')">15 שאלות שיסיימו חיזוק</button><button class="btn-secondary" onclick="hubSetGoal(\'rounds\')">8 סבבים</button></span></div>')
     +hubHomeGuest()

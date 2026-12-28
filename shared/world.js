@@ -6,7 +6,8 @@
    המדבקות הן דמויות שחיות על אותו כוכב. כל שאלה מוסיפה סדק לביצה, ובתיבת ההפתעה היא בוקעת. מדבקות מגיעות רק מלימוד.
    שתי דמויות מתאימות שנפגשות מגלות מפגש סודי. כל כלי נגינה מוסיף קול לשיר של הכוכב.
    נשמר ב-"worldV1": put.planet[מדבקה] = "x,y,z" (טקסט: בענן נשאר החדש), found[מפגש] = 1. המסע והגשרים נשמרים ב-"questV1" (learn.js).
-   שלושת המפתחות נפרדים לכל ילד: הסיומת מגיעה מ-Play._w.who.
+   משימת היום, הרצף ומדבקות הנושאים: הכללים ב-days.js, ונשמר ב-"dayV1" וב-"albumV1".
+   כל המפתחות נפרדים לכל ילד: הסיומת מגיעה מ-Play._w.who.
    כיתות א׳–ב׳: הרמז הוא צללית של המדבקה, בלי צורך לקרוא. */
 (function(root){
   'use strict';
@@ -60,7 +61,7 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = rules; return; }
 
   /* ---------- הכיתה ---------- */
-  var W = window.Play._w, L = window.LEARN, LM = window.LM, T = W.T, M = null, P = null, view = 'all', topic = '', cur = '', sel = '', calling = false, D = clean(), night = false, toastT = 0, song = null;
+  var W = window.Play._w, L = window.LEARN, Y = window.DAYS, C = window.CAL, LM = window.LM, T = W.T, M = null, P = null, view = 'all', topic = '', cur = '', sel = '', calling = false, D = clean(), night = false, toastT = 0, song = null;
   var box = document.getElementById('hmWorld'), g = +(box && box.getAttribute('data-g')) || +(/\/grade([1-6])-/.exec(location.pathname) || /[?&]g=([1-6])\b/.exec(location.search) || [])[1] || +(/^g([1-6])$/.exec(saved('home-grade') || '') || [])[1] || 3;
   var d = L.grade(g), Q, N, J, maps = null, size = .2;
   function saved(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -109,10 +110,56 @@
       '<button type="button" class="qh-go" data-learn="' + t.id + '"><span aria-hidden="true">' + d.who + '</span><b>' + (n ? T('ממשיכים: ', 'Continue: ') : i ? T('לתחנה הבאה: ', 'Next stop: ') : T('יוצאים למסע: ', 'Start the trip: ')) + nm(R) + '<small>' + nm(t) + '</small></b><span aria-hidden="true">▶</span></button>' +
       '<p class="qh-how">' + (n ? T(left === 1 ? 'עוד שאלה אחת והתחנה הושלמה' : 'עוד ' + left + ' שאלות והתחנה הושלמה', left + ' more to finish this stop') : L.built(Q, g) === d.R.length - 1 ? T('הכוכב מחובר! ממשיכים לבנות את הבניינים', 'The planet is connected! Keep growing the buildings') : T('המקצועות מנותקים. לומדים ב־3 תחנות ומקבלים גשר שמחבר עוד מקצוע', 'The subjects are cut off. Learn at 3 stops and get a bridge to connect one more')) + '</p>';
   }
-  function wire(el){ el.querySelectorAll('[data-learn]').forEach(function(b){ b.onclick = function(){ learn(b.getAttribute('data-learn')); }; }); var b = el.querySelector('[data-build]'); if (b) b.onclick = function(){ open('build'); }; }
+  function wire(el){ el.querySelectorAll('[data-learn]').forEach(function(b){ b.onclick = function(){ learn(b.getAttribute('data-learn')); }; }); var b = el.querySelector('[data-build]'), a = el.querySelector('[data-album]'); if (b) b.onclick = function(){ open('build'); }; if (a) a.onclick = album; }
 
   /* ---------- הכוכב בראש דף הבית ---------- */
   var H = null;
+  /* ---------- משימת היום, הרצף ומדבקות הנושאים (days.js) ---------- */
+  var DV = null, AV = null;
+  function parse(k){ try { return JSON.parse(saved(k) || 'null') || {}; } catch (e) { return {}; } }
+  function dayKey(k){ return k + ':' + W.who; }
+  /* הימים שכל כיתה כבר שמרה לפני שהרצף נוסף. מה שמשותף לכמה פרופילים לא נספר לאף אחד */
+  function past(){
+    var id = W.who.split(':')[1], solo = !id || (parse(d.hub + ':profiles').list || []).length < 2, L = [parse(d.hub ? d.hub + ':' + (id || 'me') : d.key).days];
+    return solo ? L.concat([parse('path' + g + 'V1').days, parse('engV1_g' + g).days]) : L;
+  }
+  function days(){ DV = Y.clean(parse(dayKey('dayV1'))); AV = Y.album(parse(dayKey('albumV1'))); if (Y.seed(DV, past(), C.today())) keep(dayKey('dayV1'), DV); }
+  function due(){ try { return window.LEARN_DAY ? window.LEARN_DAY.due() : 0; } catch (e) { return 0; } }
+  /* מה חדש מאז הפעם הקודמת: המשימה הושלמה, ואילו מדבקות נוספו */
+  function news(){
+    days(); var n = C.today(), t = Y.task(DV, n, due()), x = DV.d[n], a = Y.award(AV, d, N, DV, n), done = t.done && !t.rest && !x.k;
+    if (a.any) keep(dayKey('albumV1'), AV); if (done) { x.k = 1; keep(dayKey('dayV1'), DV); } return {done:done, list:a.list};
+  }
+  function dayHTML(){
+    var n = C.today(), t = Y.task(DV, n, due()), k = Y.streak(DV, n), s = Y.sum(AV, d), AB = T('אבגדהוש', 'SMTWTFS'), DN = [['ראשון', 'Sunday'], ['שני', 'Monday'], ['שלישי', 'Tuesday'], ['רביעי', 'Wednesday'], ['חמישי', 'Thursday'], ['שישי', 'Friday'], ['שבת', 'Saturday']];
+    function step(ok, a){ return '<span class="' + (ok ? 'ok' : '') + '"><i aria-hidden="true">' + (ok ? '✓' : '') + '</i>' + a + '</span>'; }
+    var top = t.rest ? '<b>' + (t.rest === 'shabbat' ? T('שבת שלום!', 'Shabbat shalom!') : T('חג שמח!', 'Happy holiday!')) + '</b><small>' + T('היום נחים, והרצף נשמר', 'A day of rest. Your streak is safe') + '</small>' :
+      t.done ? '<b>' + T('משימת היום הושלמה! 🎉', 'Today’s mission is done! 🎉') + '</b>' : '<b>' + T('המשימה של היום', 'Today’s mission') + '</b><small>' + T('5–7 דקות', '5–7 minutes') + '</small>';
+    return '<div class="qh-day"><p class="qh-dt">' + top + '</p>' + (t.rest || t.done ? '' : '<p class="qh-ds">' + (t.review ? step(t.review === 'ok', T('חזרת היום', 'Review')) : '') + step(t.q >= t.need, T('נושא אחד', 'One topic') + ' <bdi>' + t.q + '/' + t.need + '</bdi>') + '</p>') +
+      '<ol class="qh-wk">' + Y.week(DV, n).map(function(x, i){ var c = x.rest ? 'rest' : x.ok ? 'ok' : x.now ? 'now' : ''; return '<li class="' + c + (x.now ? ' today' : '') + '" aria-label="' + T(DN[i][0], DN[i][1]) + (x.ok ? T(': למדת', ': done') : x.rest ? T(': מנוחה', ': rest') : '') + '"><span aria-hidden="true">' + (x.rest ? x.rest === 'shabbat' ? '🕯️' : '🎉' : x.ok ? '✓' : AB.charAt(i)) + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="qh-df"><span class="qh-fire">🔥 ' + (k ? T(k === 1 ? 'יום למידה אחד' : k + ' ימי למידה ברצף', k === 1 ? '1 learning day' : k + ' learning days in a row') : T('מתחילים רצף היום', 'Start a streak today')) + '</span><button type="button" class="qh-alb" data-album aria-label="' + T('מדבקות הנושאים', 'Topic stickers') + '">🏅 <bdi>' + s.n + '/' + s.all + '</bdi></button></div></div>';
+  }
+  /* דף האוסף: מדבקה לכל נושא, ולמעלה הנדירות. לחיצה על מדבקה שעוד חסרה פותחת את הנושא */
+  function album(){
+    read(); var nw = news(), s = Y.sum(AV, d), slots = Math.min(Y.RARE.length, Math.ceil((s.w + 1)/4)*4);
+    function stk(on, e, name, id){ var tag = !on && id ? 'button' : 'span'; return '<' + tag + (tag === 'button' ? ' type="button" data-learn="' + id + '"' : '') + ' class="tk' + (on ? '' : ' no') + '"' + (tag === 'button' ? ' aria-label="' + T('עוד לא: ', 'Not yet: ') + name + '"' : '') + '><i aria-hidden="true">' + e + '</i><small>' + name + '</small></' + tag + '>'; }
+    var rare = d.R.map(function(r){ return stk(AV.s[r.id], '<u>🏆</u>' + r.icon, nm(r)); }).join(''), wk = ''; for (var i = 0; i < slots; i++) wk += stk(i < s.w, Y.RARE[i], T('שבוע ', 'Week ') + (i + 1));
+    var m = W.modal('<button type="button" class="pl-x" data-close aria-label="' + T('סגירה', 'Close') + '">✕</button><h3>' + T('מדבקות הנושאים', 'Topic stickers') + '</h3><p class="pl-sub"><bdi>' + s.n + '/' + s.all + '</bdi> ' + T('נושאים', 'topics') + ' · <bdi>' + (s.s + s.w) + '</bdi> ' + T('נדירות', 'rare') + '</p>' +
+      '<p class="tk-how">' + T('בניין שמקבל כוכב זהב בכוכב מביא מדבקה. לוחצים על מדבקה חסרה כדי ללמוד את הנושא.', 'A building with a gold star brings a sticker. Tap a missing one to learn that topic.') + '</p>' +
+      '<section><h4>' + T('נדירות: מקצוע שלם', 'Rare: a whole subject') + ' <small>' + s.s + '/' + d.R.length + '</small></h4><div class="tk-g rare">' + rare + '</div></section>' +
+      '<section><h4>' + T('נדירות: 5 ימי למידה בשבוע', 'Rare: 5 learning days in a week') + ' <small>' + s.w + '</small></h4><div class="tk-g rare">' + wk + '</div></section>' +
+      d.R.map(function(r){ var pic = Y.art(g, r); return '<section style="--c:' + r.col[1] + '"><h4>' + r.icon + ' ' + nm(r) + ' <small>' + r.t.filter(function(t){ return AV.t[t.id]; }).length + '/' + r.t.length + '</small></h4><div class="tk-g">' + r.t.map(function(t, i){ return stk(AV.t[t.id], pic[i], nm(t), N.t[t.id].lock ? '' : t.id); }).join('') + '</div></section>'; }).join(''), 'tk-m');
+    wire(m); if (nw.list.length) W.confetti(60);
+  }
+  /* חגיגה אחרי שהכוכב סיים להראות מה גדל. נדירה מקבלת חלון, והשאר שורה אחת */
+  function party(nw){
+    var rare = nw.list.filter(function(x){ return x.k !== 't'; }), t = nw.list.filter(function(x){ return x.k === 't'; }), k = Y.streak(DV, C.today());
+    if (nw.done) { W.confetti(70); W.tone([523, 659, 784, 1047], .09); say(T('משימת היום הושלמה! 🔥 ' + (k === 1 ? 'יום ראשון ברצף' : k + ' ימים ברצף'), 'Today’s mission is done! 🔥 ' + k + (k === 1 ? ' day' : ' days'))); }
+    else if (t.length) { W.confetti(40); say(t.length === 1 ? T('מדבקה חדשה: ', 'New sticker: ') + t[0].e + ' ' + nm2(t[0].id) : T(t.length + ' מדבקות חדשות: ', t.length + ' new stickers: ') + t.map(function(x){ return x.e; }).join(' ')); }
+    if (rare.length) setTimeout(function(){ if (document.hidden || !H.el.offsetParent || document.getElementById('pl-modal')) return; var x = rare[0], R = x.k === 's' && region(x.id); W.confetti(90);
+      W.modal('<div class="pl-prize">' + (R ? '🏆' : x.e) + '</div><h3>' + T('מדבקה נדירה!', 'A rare sticker!') + '</h3><p class="pl-sub">' + (R ? T('השלמת את כל הנושאים ב', 'You finished every topic in ') + nm(R) : T('למדת 5 ימים בשבוע אחד', 'You learned on 5 days in one week')) + '</p><button type="button" class="pl-btn" data-album>' + T('לאוסף שלי 🏅', 'My collection 🏅') + '</button> <button type="button" class="pl-btn pl-ghost" data-close>' + T('ממשיכים', 'Continue') + '</button>').querySelector('[data-album]').onclick = album; }, nw.done || t.length ? 2600 : 0);
+  }
+
   function home(el){
     read(); var tags = d.R.map(function(r){ return '<button type="button" class="qh-tag" data-r="' + r.r + '" style="--c:' + r.col[1] + '" tabindex="-1"><span aria-hidden="true">' + r.icon + '</span>' + nm(r) + '</button>'; }).join('');
     el.innerHTML = '<section class="qh" aria-labelledby="qhT"><div class="qh-top"><h2 id="qhT">' + nm({n:d.name}) + '</h2><button type="button" class="qh-in">' + T('להיכנס לכוכב', 'Enter the planet') + ' 🔍</button></div>' +
@@ -134,16 +181,17 @@
   function say(t){ var b = H.el.querySelector('.qh-say'); b.textContent = t; b.classList.add('on'); clearTimeout(H.t); H.t = setTimeout(function(){ b.classList.remove('on'); }, 3600); }
   /* חזרו לדף הבית: בודקים מה גדל ואם הושלמה תחנה, ומראים את זה על הכוכב */
   function fresh(){
-    read(); H.asked = asked(); var adv = L.advance(Q, g, J, asked()), up = L.grown(Q, g, N), from; if (adv) { from = adv.stop; W.S.stop = 0; W.save(); } if (adv || up.length) keep(QK(), Q);
+    read(); var nw = news(); H.asked = asked(); var adv = L.advance(Q, g, J, asked()), up = L.grown(Q, g, N), from; if (adv) { from = adv.stop; W.S.stop = 0; W.save(); } if (adv || up.length) keep(QK(), Q);
     if (H.p) { H.p.set(scene(from)); if (!adv && !up.length) H.p.go(maps.at[J.stops[Math.min(J.run.i, J.stops.length - 1)]], H.p.cam.h); }
     H.queue = up.slice(0, 3); var show = function(){
       var x = H.queue.shift(); if (x && H.p) { say(nm2(x.id) + ': ' + T(['', 'יש יסודות!', 'נבנו קירות!', 'נבנה גג!', 'קיבל כוכב זהב!'][x.to], STEP[x.to][1] + '!') + ' ' + STEP[x.to][2]); H.p.rise(x.id, x.from, function(){ W.tone([392, 523, 659, 784], .08); }); return setTimeout(show, 3300); }
       if (adv) { W.confetti(adv.end ? 80 : 40); W.tone(adv.end ? [523, 659, 784, 1047, 1319] : [523, 784], .1); say(adv.end ? L.kits(Q, g) ? T('המסע הושלם! קיבלת ערכת גשר', 'Trip complete! You got a bridge kit') : T('המסע הושלם!', 'Trip complete!') : T('תחנה הושלמה! ממשיכים לתחנה הבאה', 'Stop complete! On to the next one'));
         if (adv.end) { H.busy = 1; setTimeout(function(){ H.busy = 0; read(); if (H.p) { H.p.set(scene()); H.p.whole(); } card(); }, 4200); } else if (H.p) H.p.go(maps.at[J.stops[J.run.i]], H.p.cam.h); }
-      else if (H.p && up.length) H.p.whole(); }; show(); if (!(adv && adv.end)) card(); else H.el.querySelector('.qh-trip').innerHTML = '<p class="qh-done">🎉 ' + T('המסע הושלם!', 'Trip complete!') + '</p>';
+      else if (H.p && up.length) H.p.whole();
+      if (nw.done || nw.list.length) setTimeout(function(){ party(nw); }, adv ? adv.end ? 4400 : 3000 : 300); }; show(); if (!(adv && adv.end)) card(); else H.el.querySelector('.qh-trip').innerHTML = '<p class="qh-done">🎉 ' + T('המסע הושלם!', 'Trip complete!') + '</p>';
   }
   function nm2(id){ var t = L.find(g, id); return T(t.n[0], t.n[1]); }
-  function card(){ var c = H.el.querySelector('.qh-trip'); c.innerHTML = tripHTML(); wire(c); }
+  function card(){ var c = H.el.querySelector('.qh-trip'); days(); c.innerHTML = dayHTML() + tripHTML(); wire(c); }
   function watch(){ var on = !!H.el.offsetParent && !document.hidden && !document.getElementById('pl-modal'); if (on && !H.on && H.asked !== asked() && !H.busy) fresh(); if (on && H.asked !== asked() && !H.busy) fresh(); H.on = on; }
 
   /* ---------- מסך מלא ---------- */
@@ -312,5 +360,5 @@
     var lo = ac.createBiquadFilter(); lo.type = 'lowpass'; lo.frequency.value = 1900; lo.connect(g);
     c.split(',').forEach(function(n){ var o = ac.createOscillator(); o.type = t.w; o.frequency.value = 65.41*Math.pow(2, t.o + n/12); o.connect(lo); o.start(at); o.stop(at + t.d + .02); });
   }
-  window.PlayWorld = {open:open, home:home, _h:function(){ return H; }, _b:function(){ return BR; }, _go:learn, grade:g, rules:rules, _p:function(){ return P; }};
+  window.PlayWorld = {open:open, home:home, album:album, _h:function(){ return H; }, _b:function(){ return BR; }, _go:learn, grade:g, rules:rules, _p:function(){ return P; }};
 })(this);

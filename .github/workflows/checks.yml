@@ -34,3 +34,5 @@ jobs:
           node english-boost/test/e2e-phone.cjs
       - name: המרכזים של כיתות ד׳ ו־ו׳ — שאלות, מטבעות, רמות, חיזוק, פרופילים ואורח
         run: node shared/test/hub-e2e.cjs
+      - name: משימת היום, רצף ואלבום — ילד, שבת ואורח
+        run: node shared/test/day-e2e.cjs 1,4
