@@ -31,6 +31,9 @@ function items() {
   const run = (src, name) => new Function(src + ';return ' + name)();
   run(read('grade4-mivdak/index.html').match(/var BANK = \[.*\];?\s*$/m)[0], 'BANK').forEach((q, i) => add('מבדק ד׳', String(i), { q: q.q, o: q.opts, a: q.a, e: q.exp }));
   run(read('dvir-melachim/index.html').match(/const QUESTIONS = \[[\s\S]*?\];\n/)[0], 'QUESTIONS').forEach((q, i) => add('מלכים', String(i), { q: q.q, o: q.o, a: q.a, e: q.e }));
+  { const N = require('../grade4-learning/tnufa-text.js'), G = 'תנופה ד׳', ps = q => (q.t ? N.TEXTS[q.t].p.join(' ') : '') + (q.ps || '');
+    for (const q of N.Q) if (q.y === 'mc') add(G, q.id, { q: q.q, o: q.o, a: 0, e: q.e, p: ps(q) }); else add(G, q.id, { x: [q.q, ps(q), q.a || q.ok || q.o || '', q.e || q.m].join(' | ') });
+    for (const t in N.TEXTS) add(G, 'טקסט ' + t, { x: JSON.stringify(N.TEXTS[t]) }); for (const p in N.LEARN) N.LEARN[p].forEach((s, i) => add(G, `לומדים ${p}${i}`, { x: JSON.stringify(s) })); }
   /* תוכן שכתוב בתוך קוד: כל שורה היא פריט */
   const LINES = { 'אנגלית': 'english/content.js', 'מסלול העברית': 'grade6-hebrew/content.js', 'חידות': 'puzzles/text.js', 'תעלומות ה׳': 'grade5-math/mysteries.js' };
   for (const f of fs.readdirSync('english-boost/content').filter(f => f.endsWith('.json'))) LINES['English Boost ' + f.replace(/^topic-|\.json$/g, '')] = 'english-boost/content/' + f;
