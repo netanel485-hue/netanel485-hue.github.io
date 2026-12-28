@@ -3,6 +3,7 @@
    מכשיר נוסף מתחבר עם קוד זמני שמופיע על המסך (10 דקות, פעם אחת), או עם שם משפחה וסיסמה.
    הקוד הקבוע לא מוצג ולא נשלח. קישורי #join= ישנים לא מחברים יותר (25/12/2026): קישור קבוע שנשלח בטעות נתן גישה לתמיד.
    מה נשמר: רק מה שהאתר כבר שומר במכשיר (localStorage) — פרופילים, מטבעות, רמות ונקודת עצירה.
+   שמות הילדים נשארים רק במכשיר (28/12/2026): לענן עולה "פרופיל 1" במקום השם, ומה שמגיע מהענן לא מוחק את השם שבמכשיר (wire, named).
    בענן הקוד עצמו לא נשמר, רק "טביעת אצבע" שלו (SHA-256), כך שאי אפשר לנחש משפחות.
    הקובץ נטען כ-module. אם הוא נכשל (בלי אינטרנט, חסימה) — האתר ממשיך לעבוד כרגיל במכשיר.
    שימוש: <script type="module" src="../shared/cloud.js"></script> — חובה בכל דף ששומר התקדמות (tools/check.py בודק).
@@ -74,6 +75,19 @@ function keepActive(k, v, local) {
   try { const n = JSON.parse(v), l = JSON.parse(local);
     if (l.active && n.active !== l.active && n.list.some(x => x.id === l.active)) { n.active = l.active; return JSON.stringify(n); } } catch (e) {}
   return v;
+}
+/* שם הפרופיל לא עולה לענן. wire = הערך כמו שהוא נשלח, named = ערך מהענן עם השמות שכבר כתובים במכשיר הזה.
+   ההשוואה והטביעה (base) תמיד על wire, ולכן שינוי שם במכשיר לא שולח כלום */
+const NAMES = /:profiles$/;
+function names(v, f) {
+  try { const o = JSON.parse(v); if (!Array.isArray(o.list)) return v; o.list = o.list.map((p, i) => isObj(p) ? Object.assign({}, p, {name: f(p, i)}) : p); return JSON.stringify(o); } catch (e) { return v; }
+}
+function wire(k, v) { return v && NAMES.test(k) ? names(v, (p, i) => 'פרופיל ' + (i + 1)) : v; }
+function named(k, v, ...from) {                          // from: ערכים שמהם לוקחים שם, לפי הסדר
+  if (!v || !NAMES.test(k)) return v;
+  const known = {};
+  from.forEach(x => { if (x) names(x, p => { if (!(p.id in known) && p.name) known[p.id] = p.name; return p.name; }); });
+  return names(v, (p, i) => known[p.id] || 'פרופיל ' + (i + 1));
 }
 function same(k, a, b) { return a === b || (a !== null && b !== null && /:profiles$/.test(k) && keepActive(k, b, a) === a); }
 
@@ -166,7 +180,17 @@ async function col() { const {db, fs} = await connect(); return fs.collection(db
 
 // מה עושים עם מפתח אחד. r = המסמך בענן או null. מחזיר {local, cloud}: מה לכתוב בכל צד (undefined = כלום, null = למחוק)
 function resolve(k, r, joining) {
-  const l = LS.getItem(k), base = readMap(K_BASE)[k], t = readMap(K_META)[k] || 0, gone = readMap(K_DEL)[k];
+  const l = LS.getItem(k), old = r && r.v; let base = readMap(K_BASE)[k];
+  /* טביעה מלפני 28/12/2026 חושבה עם השמות */
+  if (base && NAMES.test(k)) [l, old].forEach(x => { if (x && hash(x) === base) base = hash(wire(k, x)); });
+  const a = decide(k, wire(k, l), r && {v: wire(k, r.v), t: r.t}, joining, base);
+  if (a.local) a.local = named(k, a.local, l, old);
+  /* שם שעלה לפני 28/12/2026: נמחק מהענן בכניסה הבאה לאתר (אישור netanel). במכשיר הוא נשאר */
+  if (a.cloud === undefined && old && wire(k, old) !== old) a.cloud = wire(k, old);
+  return a;
+}
+function decide(k, l, r, joining, base) {
+  const t = readMap(K_META)[k] || 0, gone = readMap(K_DEL)[k];
   const dead = !!r && r.v === '';                       // מחיקה נשמרת בענן כסימון, אחרת מכשיר אחר היה מחזיר את המידע
   if (l === null) {
     if (!r || dead) return {};
@@ -190,7 +214,7 @@ function fits(v) { return v.length < MAX && new TextEncoder().encode(v).length <
 
 async function write(ops) {                              // ops: [{k, v, t}] · v=null = סימון מחיקה
   const {db, fs} = await connect(); const c = await col(); const failed = new Set(); let last = null;
-  const send = async list => { const b = fs.writeBatch(db); list.forEach(o => b.set(fs.doc(c, enc(o.k)), {v: o.v === null ? '' : o.v, t: o.t})); await b.commit(); };
+  const send = async list => { const b = fs.writeBatch(db); list.forEach(o => b.set(fs.doc(c, enc(o.k)), {v: o.v === null ? '' : wire(o.k, o.v), t: o.t})); await b.commit(); };
   const good = ops.filter(o => { if (o.v === null || fits(o.v)) return true; failed.add(o.k); last = new Error('too-big'); return false; });
   for (let i = 0; i < good.length;) {
     let size = 0, j = i; while (j < good.length && j - i < 200 && (j === i || size + (good[j].v || '').length < 2000000)) size += (good[j++].v || '').length;
@@ -217,7 +241,7 @@ async function settle(keys, remote, joining) {
         changed++; if (r) patchMap(K_META, k, a.cloud === undefined ? r.t : Date.now());
       } else { after.set(k, '!'); return; }              // באמצע שימוש בדף: המיזוג נשמר בענן, ויגיע לדף בטעינה הבאה
     }
-    const v = LS.getItem(k); after.set(k, v === null ? undefined : hash(a.cloud !== undefined && a.cloud !== null ? a.cloud : r ? r.v : v));
+    const v = LS.getItem(k); after.set(k, v === null ? undefined : hash(wire(k, a.cloud !== undefined && a.cloud !== null ? a.cloud : r ? r.v : v)));
   });
   const {failed, last} = ops.length ? await write(ops) : {failed: new Set(), last: null};
   after.forEach((h, k) => { if (failed.has(k)) return; patchMap(K_BASE, k, h); if (h === undefined) patchMap(K_DEL, k); });
@@ -237,7 +261,7 @@ function push() { return locked(async () => {
 // שינויים שנעשו בלי שהקובץ הזה היה טעון (או שלא הספיקו להישלח)
 function scan() {
   const base = readMap(K_BASE), del = readMap(K_DEL);
-  Object.keys(localStorage).filter(own).forEach(k => { if (base[k] !== hash(LS.getItem(k))) dirty.add(k); });
+  Object.keys(localStorage).filter(own).forEach(k => { if (base[k] !== hash(wire(k, LS.getItem(k)))) dirty.add(k); });
   Object.keys(del).forEach(k => { if (own(k) && LS.getItem(k) === null) dirty.add(k); });
 }
 function pull(joining) { return locked(async () => {
