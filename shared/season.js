@@ -56,7 +56,7 @@
   ].map(function (x) { return { id: x[0], e: x[1], n: [x[2], x[3]], lead: x[4], len: x[5], at: x[6], sad: !!x[7] }; });
 
   /* למה כבר יש תוכן. מוסיפים כאן כשמוסיפים קובץ ב-moadim/data */
-  var HAS = { p: { from: 'shemot', to: 'masei' }, h: 'tubishvat purim pesach shoah zikaron atzmaut lag yerushalayim shavuot tamuz17 av9'.split(' ') };
+  var HAS = { p: { from: 'bereshit', to: 'haazinu' }, h: 'rosh kippur sukkot simchat sigd chanuka tevet10 tubishvat purim pesach shoah zikaron atzmaut lag yerushalayim shavuot tamuz17 av9'.split(' ') };
   function has(x) { return x.k === 'h' ? HAS.h.indexOf(x.id) >= 0 : I[x.id] >= I[HAS.p.from] && I[x.id] <= I[HAS.p.to]; }
   function item(k, p, from, to) { return { id: p.id, k: k, e: p.e, n: k === 'p' ? ['פרשת ' + p.n[0], 'Parashat ' + p.n[1]] : p.n, from: from, to: to, sad: !!p.sad }; }
   function open(n, all) {
