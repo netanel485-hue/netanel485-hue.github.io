@@ -165,7 +165,7 @@ a:focus-visible {
 }
 /* DESIGN-TOKENS-END */
 </style>
-<link rel="stylesheet" href="../shared/hub.css?v=3c1967ad">
+<link rel="stylesheet" href="../shared/hub.css?v=26a9cb55">
 <style id="hub-grade-css">:root{--hub-glow:8%;--hub-pop:1.03;--hub-fly:22px}</style>
 
 <link rel="stylesheet" href="../shared/home.css?v=9aca8073">
@@ -1191,10 +1191,10 @@ try{HUB_SUBJECTS.forEach(function(s){(s.books||[]).forEach(function(b){if(b&&b.t
 const HUB_VOCAB_BANKS={'eng-vocab-home':()=>ENG_VOCAB_HOME,'eng-vocab-school':()=>ENG_VOCAB_SCHOOL,'eng-vocab-nature':()=>ENG_VOCAB_NATURE};
 window.HUB_CFG={grade:6,letter:'ו׳',base:'hubProgV1',url:'https://netanel485-hue.github.io/grade6-learning/',subjects:HUB_SUBJECTS,
   ui:{sound:false,combo:[5,10,20]},
-  seen:false,daily:false,contSubj:true,weekStrip:true,parentSwitch:false,vocab:/^eng-vocab/,
+  daily:false,contSubj:true,weekStrip:true,parentSwitch:false,vocab:/^eng-vocab/,
   mathNote:'שבילים פלוס 16 · 17 · 18',noRounds:'עדיין לא הושלם סבב באף נושא — מתחילים היום?',
   lvlHint:['⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה · טעות מאפסת רק את הרצף · רמות עד # פתוחות · מבחן 80%+ מקפיץ קדימה','🎉 כל הרמות פתוחות · ⭐ 5 כוכבים או רצף של 3 מעלים רמה · טעות מאפסת רק את הרצף']};
-</script><script src="../shared/hub.js?v=5adb0843"></script>
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=58ea4bed"></script>
 <script>
 // ================= helpers (reused) =================
 const G6EN=(function(){try{return localStorage.getItem('g6lang')==='en'}catch(e){return false}})(); function tr(he,en){if(window.LH)LH.pair(he,en);return G6EN?en:he;}
@@ -2450,7 +2450,7 @@ function optAttr(){return '';}
 function optVal(btn){return btn.textContent;}
 HUB_CFG.math={booklet:16,topic:'divfrac',en:{q:'Question',upTo:n=>'Full review up to the topic: '+n,intro:n=>'Welcome to training: '+n+'!',champ:n=>'Champion of '+n+'!',scope:n=>'in the topic '+n,already:n=>'You\'re already a Champion of '+n+' — keep practicing!',title:'🧮 Grade 6 Math',share:'🧮 Grade 6 math —',ltr:G6EN}};
 </script>
-<script src="../shared/hub-math.js?v=1714dc3e"></script>
+<script src="../shared/hub-math.js?v=e91ab092"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   var swHad=!!navigator.serviceWorker.controller,swDone=false;
   navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -2461,7 +2461,7 @@ HUB_CFG.math={booklet:16,topic:'divfrac',en:{q:'Question',upTo:n=>'Full review u
     try{var ok=['hubHome','hubProfiles'].some(function(id){var e=document.getElementById(id);return e&&!e.classList.contains('h-hidden');});if(ok)location.reload();}catch(e){}
   });
 }</script>
-<script src="../shared/hub-ui.js?v=b1a2b7d7"></script>
+<script src="../shared/hub-ui.js?v=269b7662"></script>
 
 <script type="module" src="../shared/cloud.js?v=32d5fda4"></script>
 <script id="hub-data-loader">

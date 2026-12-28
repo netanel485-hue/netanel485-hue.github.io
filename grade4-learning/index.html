@@ -165,7 +165,7 @@ a:focus-visible {
 }
 /* DESIGN-TOKENS-END */
 </style>
-<link rel="stylesheet" href="../shared/hub.css?v=3c1967ad">
+<link rel="stylesheet" href="../shared/hub.css?v=26a9cb55">
 
 <link rel="stylesheet" href="../shared/home.css?v=9aca8073">
 <link id="play-css" rel="stylesheet" href="../shared/play.css?v=d45db939">
@@ -717,11 +717,11 @@ const HUB_SUBJECTS=[
 ];
 window.HUB_CFG={grade:4,letter:'ד׳',base:'hub4ProgV1',url:'https://netanel485-hue.github.io/grade4-learning/',subjects:HUB_SUBJECTS,
   ui:{sound:true,combo:[3,5,10]},
-  seen:true,daily:true,contSubj:false,weekStrip:false,parentSwitch:true,vocab:/vocab/,
+  daily:true,contSubj:false,weekStrip:false,parentSwitch:true,vocab:/vocab/,
   mathNote:'שבילים פלוס 10 · 11 · 12 + גאומטריה, שברים והכנה למבחנים',noRounds:'עדיין לא הושלם סבב באף נושא.',
   lvlHint:['⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף — הרמה אף פעם לא יורדת · רמות עד # פתוחות · מבחן בציון 80%+ מקפיץ קדימה','🎉 כל הרמות פתוחות · ⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף'],
   stories:{'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}}};
-</script><script src="../shared/hub.js?v=5adb0843"></script>
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=58ea4bed"></script>
 <script>
 // ================= language: Hebrew / Hebrew+English / English (24/12/2026) =================
 // tr(he,en): text in the active language; in bi mode the pair is registered for the 🇬🇧 reveal (shared/lang.js).
@@ -2507,7 +2507,7 @@ HUB_CFG.math={booklet:10,topic:'g10num',en:{q:'question',upTo:n=>'Full review up
   // lang.js drops its oldest pairs in very long sessions, so the static texts are registered again
   ready(){_statDone=true;},onSession(){if(_statDone&&window.LH)_STAT.forEach(p=>LH.pair(p[0],p[1]));}};
 </script>
-<script src="../shared/hub-math.js?v=1714dc3e"></script>
+<script src="../shared/hub-math.js?v=e91ab092"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   var swHad=!!navigator.serviceWorker.controller,swDone=false;
   navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -2518,7 +2518,7 @@ HUB_CFG.math={booklet:10,topic:'g10num',en:{q:'question',upTo:n=>'Full review up
     try{var ok=['hubHome','hubProfiles'].some(function(id){var e=document.getElementById(id);return e&&!e.classList.contains('h-hidden');});if(ok)location.reload();}catch(e){}
   });
 }</script>
-<script src="../shared/hub-ui.js?v=b1a2b7d7"></script>
+<script src="../shared/hub-ui.js?v=269b7662"></script>
 
 <script type="module" src="../shared/cloud.js?v=32d5fda4"></script>
 <script id="hub-data-loader">

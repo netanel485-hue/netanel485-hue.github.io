@@ -209,7 +209,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().
       // שיא אישי לנושא (לפי כותרת הסבב), לפרופיל הפעיל בלבד
       best.style.display='none';
       var pid=profileId(),topic=(document.getElementById('hubQuizTitle')||{}).textContent||'';
-      if(pid&&topic){
+      if(pid&&topic&&topic!=='🔁 חזרת היום'){ // מספר השאלות בחזרה משתנה, ואין מה להשוות
         var key='g'+CFG.grade+'fun.best:'+pid,all={};try{all=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
         var prev=all[topic];
         if(prev===undefined){/* פעם ראשונה — בלי השוואה */}
