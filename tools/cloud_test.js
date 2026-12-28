@@ -79,6 +79,24 @@ test('ניצוצות ומבחנים מתמזגים', async () => { const { A, B 
   A.open('/x/').set('playV1:g4:p1', { stars: 90, stickers: ['a'] }); A.ls.setItem('test5V1', J({ v: 1, hist: [h(80, '1.1')], run: null })); B.open('/x/').set('playV1:g4:p1', { stars: 40, stickers: ['b'] }); B.ls.setItem('test5V1', J({ v: 1, hist: [h(95, '2.1')], run: null })); A.online = B.online = true; later();
   for (const d of [A, B, A]) { d.open('/x/'); await wait(80); later(); } eq(A.get('playV1:g4:p1').stars, 90, 'ניצוצות'); eq(A.get('playV1:g4:p1').stickers.sort(), ['a', 'b'], 'מדבקות'); eq(A.get('test5V1').hist.length, 2, 'ציונים'); });
 test('מצב רגוע: אין כתיבות מיותרות ואין טעינות חוזרות', async () => { const { A, c } = await pair(); A.open('/x/').set('path5V1', one); await wait(80); later(); const before = J([...c.m]); const p = A.open('/x/'); await wait(80); eq(J([...c.m]) === before, true, 'הענן לא השתנה'); eq(p.reloads, 0, 'אין טעינה מחדש'); reads = 0; A.open('/y/'); await wait(80); eq(reads, 0, 'מעבר מהיר בין דפים לא קורא שוב'); });
+/* שמות פרופילים נשארים במכשיר */
+const K = 'hubProgV1:profiles', NM = (a, ...l) => ({ v: 1, active: a, list: l.map(([id, name]) => ({ id, name, emoji: '🦊' })) }), nm = D => D.get(K).list.map(x => x.name), all = c => J([...c.m.values()]);
+test('שם לא עולה לענן, ובמכשיר השני מופיע "פרופיל 1"', async () => { const { A, B, c, inCloud } = await pair();
+  A.open('/h/').set(K, NM('k1', ['k1', 'שם-סודי'])); await wait(80); eq(/סודי/.test(all(c)), false, 'השם בענן'); eq(inCloud(K).list[0], { id: 'k1', name: 'פרופיל 1', emoji: '🦊' }, 'מה עלה'); later();
+  B.open('/h/'); await wait(80); eq(nm(B), ['פרופיל 1'], 'מכשיר שני'); eq(nm(A), ['שם-סודי'], 'מכשיר ראשון'); later();
+  B.open('/h/').set(K, NM('k1', ['k1', 'שם-אחר'])); await wait(80); later(); const p = A.open('/h/'); await wait(80); eq([nm(A), nm(B), p.reloads], [['שם-סודי'], ['שם-אחר'], 0], 'כל מכשיר והשם שלו'); eq(/סודי|אחר/.test(all(c)), false, 'השם בענן אחרי שינוי'); });
+test('פרופיל חדש ממכשיר אחר מגיע, והשמות שכתובים כאן נשארים', async () => { const { A, B, c } = await pair(); A.open('/h/').set(K, NM('k1', ['k1', 'סוד-א'])); await wait(80); later(); B.open('/h/'); await wait(80); later();
+  B.open('/h/').set(K, NM('k2', ['k1', 'פרופיל 1'], ['k2', 'סוד-ב'])); await wait(80); later(); A.open('/h/'); await wait(80); eq([nm(A), A.get(K).active], [['סוד-א', 'פרופיל 2'], 'k1'], 'במכשיר א'); eq(/סוד-/.test(all(c)), false, 'בענן'); });
+test('שמות שעלו לפני השינוי: לא נמחקים לבד, נעלמים מהענן בשמירה הבאה, ולא הולכים לאיבוד במכשיר', async () => { const { A, B, c } = await pair(); const old = J(NM('k1', ['k1', 'ישן-א']));
+  A.open('/h/').set(K, JSON.parse(old)); await wait(80); const key = [...c.m.keys()].find(k => /profiles$/.test(decodeURIComponent(k))); c.m.set(key, { v: old, t: c.m.get(key).t });
+  const h = v => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < v.length; i++) { const x = v.charCodeAt(i); a = Math.imul(a ^ x, 2654435761); b = Math.imul(b ^ x, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + '.' + v.length; };
+  const base = A.get('cloud.base'); base[K] = h(old); A.raw('cloud.base', base); later();
+  const p = A.open('/h/'); await wait(80); eq([nm(A), p.reloads, /ישן-א/.test(all(c))], [['ישן-א'], 0, true], 'אחרי העדכון שום דבר לא זז'); later();
+  B.open('/h/'); await wait(80); eq(nm(B), ['ישן-א'], 'מכשיר חדש מקבל את השם הישן כל עוד הוא בענן'); later();
+  base[K] = h(old); A.raw('cloud.base', base); A.open('/h/').set(K, NM('k2', ['k1', 'ישן-א'], ['k2', 'ישן-ב'])); await wait(80); eq(/ישן-/.test(all(c)), false, 'נעלם בשמירה הבאה'); later();
+  B.open('/h/'); await wait(80); eq(nm(B), ['ישן-א', 'פרופיל 2'], 'במכשיר השני'); eq(nm(A), ['ישן-א', 'ישן-ב'], 'במכשיר הראשון'); });
+test('מחיקת פרופיל במכשיר אחד לא מחזירה אותו ולא מערבבת שמות', async () => { const { A, B } = await pair(); A.open('/h/').set(K, NM('k1', ['k1', 'א'], ['k2', 'ב'])); await wait(80); later(); const b = B.open('/h/'); await wait(80); b.set(K, NM('k1', ['k1', 'x'], ['k2', 'y'])); await wait(80); later();
+  A.open('/h/').set(K, NM('k2', ['k2', 'ב'])); await wait(80); later(); B.open('/h/'); await wait(80); eq([nm(A), nm(B)], [['ב'], ['y']], 'שמות'); });
 const tryIt = async f => { try { await f(); return ''; } catch (e) { return e.message; } };
 test('קישור קבוע ישן לא מחבר, נמחק מהכתובת, ולא משנה את המכשיר', async () => { const { A, B, c } = await pair(); const F = new Device(c); const link = '#join=' + A.ls.getItem('cloud.family'); A.open('/x/').set('path5V1', one); await wait(80);
   const f = F.open('/', true, link); await wait(80); eq(f.api.oldLink, true, 'מסומן כישן'); eq(f.cleaned, true, 'נמחק מהכתובת'); eq(F.get('path5V1'), null, 'שום התקדמות לא הגיעה'); eq(F.ls.getItem('cloud.family') !== A.ls.getItem('cloud.family'), true, 'לא אותה משפחה');
