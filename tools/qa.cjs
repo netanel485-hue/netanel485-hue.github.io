@@ -18,7 +18,7 @@ const soft = s => text(s).replace(/[\u0591-\u05c7]/g, '').replace(/[.,!?;:"'׳״
 /* ---------- כל התוכן הכתוב ביד ---------- */
 function items() {
   const out = [], add = (g, id, o) => out.push(Object.assign({ g, id }, o, { h: fp(JSON.stringify(o)) }));
-  for (const g of [2, 3, 4, 6]) for (const d of ['data', 'data/en']) {
+  for (const g of [2, 3, 4, 5, 6]) for (const d of ['data', 'data/en']) {
     const dir = `grade${g}-learning/${d}`; if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
       const D = JSON.parse(read(dir + '/' + f)), G = `כיתה ${' אבגדהו'[g]}׳ ${f.replace(/^data_|\.json$/g, '')}${d === 'data' ? '' : ' באנגלית'}`;

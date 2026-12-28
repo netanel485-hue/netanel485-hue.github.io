@@ -9,6 +9,7 @@ test('כל תחנה, נושא ושיעור באתר מופיעים בכוכב פ
   for (const g of [4, 6]) { const h = rd('grade' + g + '-learning/index.html'), all = new Set([...h.matchAll(/["']?\bid["']?: ?["']((?:tor|tz|nav|mis|mish|hal|halw|tef|heb|sci|hist|eng)-[\w-]+)["']/g)].map(m => m[1])); ['hal-weekly', 'eng-grammar', 'eng-student', 'eng-wb'].forEach(x => all.delete(x)); /* מקצועות וספרים, לא נושאים */ A.deepEqual(ids(g, 'h'), [...all].sort(), 'מרכז ' + g); }
   A.deepEqual(ids(2, 'h'), [...new Set([...rd('grade2-learning/index.html').matchAll(/"id": ?"(g2\w-\w+)"/g)].map(m => m[1]))].sort(), 'מרכז 2');
   A.deepEqual(ids(3, 'h'), [...new Set([...rd('grade3-learning/index.html').matchAll(/"id": ?"(g3\w-\w+)"/g)].map(m => m[1]))].sort(), 'מרכז 3');
+  A.deepEqual(ids(5, 'h'), [...new Set([...rd('grade5-learning/index.html').matchAll(/"id": ?"(g5\w-\w+)"/g)].map(m => m[1]))].sort(), 'מרכז 5');
   const g2 = rd('grade2-math/gen2.js') + rd('grade2-math/index.html'); ids(2, 't').forEach(i => A.ok(new RegExp(`id: ?["']${i}["']`).test(g2), i)); A.equal(ids(2, 't').length, 12);
   const g2b = [...rd('grade2-math/gen2b.js').matchAll(/\{id:"(\w+)", part/g)].map(m => m[1]).sort(); A.deepEqual(ids(2, 'tx'), g2b); A.equal(g2b.length, 8);
   const g1 = rd('grade1-learning/index.html'); ids(1, 'p').forEach(i => A.ok(g1.includes(`"${i}"`) || g1.includes(`'${i}'`), i)); A.equal(new Set(ids(1, 'p')).size, 75);
@@ -24,6 +25,7 @@ test('ההתקדמות נקראת מכל מקור', () => {
   P = L.read(store({ mathKitG2V1: { correct: { tens: Array(40).fill(1), add1: [1] }, fox: { stops: { count: 3 } } } }), 2); A.equal(P.t['num.tens'].s, 4); A.equal(P.t['calc.add1'].s, 1); A.equal(P.t['num.count'].s, 2);
   P = L.read(store({ 'hub2ProgV1:profiles': { active: 'me' }, 'hub2ProgV1:me': { prog: { 'g2h-read': { mastery: 8 }, 'g2h-words': { rounds: 1 } } } }), 2); A.equal(P.t['hebrew.g2h-read'].s, 4); A.equal(P.t['hebrew.g2h-words'].s, 1); A.equal(L.link(2, L.find(2, 'num.tens')), 'grade2-math/#t=tens'); A.equal(L.link(2, L.find(2, 'hebrew.g2h-read')), 'grade2-learning/#t=g2h-read');
   P = L.read(store({ 'hub3ProgV1:profiles': { active: 'me' }, 'hub3ProgV1:me': { prog: { 'g3n-land': { mastery: 8 } } }, path3V1: { st: { n1: { stars: [true, true, true] } } } }), 3); A.equal(P.t['navi.g3n-land'].s, 4); A.equal(P.t['num.n1'].s, 4); A.equal(L.link(3, L.find(3, 'num.n1')), 'grade3-math/#st=n1'); A.equal(L.link(3, L.find(3, 'navi.g3n-land')), 'grade3-learning/#t=g3n-land');
+  P = L.read(store({ 'hub5ProgV1:profiles': { active: 'me' }, 'hub5ProgV1:me': { prog: { 'g5n-ark': { mastery: 8 } } }, path5V1: { st: { n1: { stars: [true, true, true] } } } }), 5); A.equal(P.t['navi.g5n-ark'].s, 4); A.equal(P.t['num.n1'].s, 4); A.equal(L.link(5, L.find(5, 'num.n1')), 'grade5-math/#st=n1'); A.equal(L.link(5, L.find(5, 'navi.g5n-ark')), 'grade5-learning/#t=g5n-ark');
   P = L.read(store({ hub1ProgV1: { pages: { 'א7': { mastered: 1 }, m3: { mastered: true } } } }), 1); A.equal(P.t['calc.m3'].s, 4); A.equal(P.t['let.א7'].s, 1); A.equal(P.t['let.א7'].at, 'א1');
 });
 test('המסע: 3 מקצועות שונים, 5 שאלות בתחנה, ופרס בסוף. לא מתחלף באמצע', () => { G.forEach(g => {

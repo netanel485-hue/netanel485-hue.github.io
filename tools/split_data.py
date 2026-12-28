@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""פיצול השאלות של מרכזי כיתה ב׳, ג׳, ד׳ ו־ו׳ לקבצים נפרדים (15/11/2026).
+"""פיצול השאלות של מרכזי כיתות ב׳ עד ו׳ לקבצים נפרדים (15/11/2026).
 
 למה: כל השאלות של כל המקצועות ישבו בתוך index.html (4.3MB בכיתה ו׳), ומסך הפתיחה חיכה לכולן.
 עכשיו index.html מחזיק "שלד": לכל נושא רק id, emoji, name, desc, tips. השדות הכבדים
@@ -140,8 +140,8 @@ def split(hub):
         init = ('<script id="hub-lang-init">if(window.LH){LH.init(%s);'
                 "[['hubTopicStars',0],['mathWrap .topicbar',1]].forEach(function(x){var e=document.querySelector('#'+x[0]);if(e&&!e.querySelector('.lh-words')&&!(e.nextElementSibling&&e.nextElementSibling.classList.contains('lh-words'))){if(x[1])e.appendChild(LH.wordsButton());else e.after(LH.wordsButton());}});}</script>\n") % json.dumps({'vocab': vocab, 'data': data, 'gloss': gloss}, separators=(',', ':'))
         s = put(s, 'hub-lang-init', init)
-    # סיפורים אינטראקטיביים הכנה למבחן ומשחק הכיתה (story-*.js, tnufa*.js, nest.js, machine.js בתיקיית המרכז): גרסה בדף, ושמירה לשימוש בלי אינטרנט
-    for fn in sorted(set(re.findall(r'(?:story-[a-z0-9]+|nest|machine|tnufa(?:-text)?)\.js(?=\?v=)', s))):
+    # סיפורים אינטראקטיביים הכנה למבחן ומשחק הכיתה (story-*.js, tnufa*.js, nest.js, machine.js, paper.js בתיקיית המרכז): גרסה בדף, ושמירה לשימוש בלי אינטרנט
+    for fn in sorted(set(re.findall(r'(?:story-[a-z0-9]+|nest|machine|paper|tnufa(?:-text)?)\.js(?=\?v=)', s))):
         v = hashlib.sha1(open(os.path.join(ROOT, hub, fn), 'rb').read()).hexdigest()[:8]
         s = re.sub(re.escape(fn) + r'\?v=[0-9a-f]+', '%s?v=%s' % (fn, v), s)
         extra.append("'%s?v=%s'" % (fn, v))
@@ -164,6 +164,6 @@ def split(hub):
 
 
 if __name__ == '__main__':
-    for hub in sys.argv[1:] or ['grade6-learning', 'grade4-learning', 'grade2-learning', 'grade3-learning']:
+    for hub in sys.argv[1:] or ['grade6-learning', 'grade4-learning', 'grade2-learning', 'grade3-learning', 'grade5-learning']:
         size, files = split(hub)
         print(f'{hub}: index.html {size // 1024}KB, {len(files)} data files')

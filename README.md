@@ -17,6 +17,7 @@
 | כיתה ג׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade3-math/test/ |
 | כיתה ג׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade3-math/sheets/ |
 | כיתה ד׳ | מרכז הלמידה | https://netanel485-hue.github.io/grade4-learning/ |
+| כיתה ה׳ | מרכז הלמידה: כל המקצועות | https://netanel485-hue.github.io/grade5-learning/ |
 | כיתה ה׳ | מסלול החשבון | https://netanel485-hue.github.io/grade5-math/ |
 | כיתה ה׳ | מבחן לדוגמה בחשבון | https://netanel485-hue.github.io/grade5-math/test/ |
 | כיתה ה׳ | דפים להדפסה בחשבון | https://netanel485-hue.github.io/grade5-math/sheets/ |
