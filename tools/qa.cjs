@@ -3,6 +3,7 @@
    node tools/qa.cjs read [40]  רשימה קצרה לקריאה של Claude: קודם מה שחדש או השתנה, אחר כך חשודים, ובסוף מדגם אקראי. יש תקרה קבועה.
    node tools/qa.cjs read 60 "mishna|halacha"   אותו דבר, והמדגם רק מהמקצועות האלה.
    node tools/qa.cjs done [מספרים של שאלות שנמצאה בהן טעות]   רושם שהרשימה האחרונה נקראה.
+   node tools/qa.cjs full "כיתה ו׳ halacha" [תיקונים] [נושא]   רושם שמקצוע (או נושא אחד) נקרא כולו, וכמה שאלות תוקנו בו.
    node tools/qa.cjs base       מסמן את כל המאגר הקיים כנקודת התחלה (פעם אחת).
    הרישום: tools/qa-ledger.json. base = היה קיים, לא נקרא דרך הכלי. read = נקרא. count = כמה נקראו במדגם וכמה טעויות, לכל מקצוע.
    שאלה שמשתנה מקבלת טביעת אצבע חדשה, ולכן חוזרת לבד לרשימת הקריאה. */
@@ -102,6 +103,11 @@ if (cmd === 'run') {
   P.forEach((p, i) => { const s = setOf(L.read, p.g); if (!wrong.has(i + 1)) { s.add(p.h); L.read[p.g] = [...s].join(''); }   /* שאלה עם טעות תחזור אחרי התיקון כשאלה חדשה */
     if (p.k === 'r') { const c = L.count[p.g] = L.count[p.g] || [0, 0]; c[0]++; if (wrong.has(i + 1)) c[1]++; } });
   save(L); fs.unlinkSync(PICK); summary();
+} else if (cmd === 'full') {
+  const L = load(), [g, fixed = '0', t] = rest, mine = items().filter(x => x.g === g && (!t || x.id.startsWith(t + ' ')));
+  if (!mine.length) { console.log('אין מקצוע כזה. יש: ' + [...new Set(items().map(x => x.g))].join(', ')); process.exit(2); }
+  const s = setOf(L.read, g); mine.forEach(x => s.add(x.h)); L.read[g] = [...s].join('');
+  (L.full = L.full || {})[g + (t ? ' · ' + t : '')] = { date: new Date().toISOString().slice(0, 10), items: mine.length, fixed: +fixed }; save(L); summary();
 } else if (cmd === 'base') {
   const L = load(); L.base = {}; for (const x of items()) L.base[x.g] = (L.base[x.g] || '') + x.h; save(L); summary();
-} else { console.log('run | read [כמה] | done [מספרים] | base'); process.exit(2); }
+} else { console.log('run | read [כמה] | done [מספרים] | full [מקצוע] [תיקונים] [נושא] | base'); process.exit(2); }
