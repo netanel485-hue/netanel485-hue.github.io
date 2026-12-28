@@ -558,10 +558,10 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 #hubPickBox{position:fixed;inset:0;z-index:8000;background:rgba(20,40,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}
 .h-pick{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px;padding:20px 18px;text-align:center}.h-pick h2{margin:0;font-size:22px}.h-pick p{margin:4px 0 8px;color:var(--ink-soft)}
 .h-pick [data-do]{display:block;width:100%;min-height:54px;margin:10px 0 0;font-size:18px}
-#hubPrepHome{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 14px;min-height:76px;padding:12px 16px;border-radius:20px;text-align:right;background:#FFF3D6;color:var(--ink);border:3px solid #F59E0B;box-shadow:0 5px 0 #F59E0B}
-#hubPrepHome.h-hidden{display:none}
-#hubPrepHome b{display:block;font-size:20px;line-height:1.35}#hubPrepHome small{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
-#hubPrepHome .hx-em{font-size:34px}#hubPrepHome .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;font-style:normal;color:#B85A0A}
+#hubPrepHome,.hx-top{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 14px;min-height:76px;padding:12px 16px;border-radius:20px;text-align:right;background:#FFF3D6;color:var(--ink);border:3px solid #F59E0B;box-shadow:0 5px 0 #F59E0B}
+#hubPrepHome.h-hidden,.hx-top.h-hidden{display:none}
+:is(#hubPrepHome,.hx-top) b{display:block;font-size:20px;line-height:1.35}:is(#hubPrepHome,.hx-top) small{display:block;font-size:14.5px;font-weight:500;line-height:1.4}
+:is(#hubPrepHome,.hx-top) .hx-em{font-size:34px}:is(#hubPrepHome,.hx-top) .hx-ar{margin-inline-start:auto;font-size:22px;font-weight:900;font-style:normal;color:#B85A0A}
 .h-prep .btn-primary{margin-top:10px}
 .h-sum .h-ans summary{padding:8px 0;font-size:15px;font-weight:600;color:var(--accent-deep)}
 #hubTopicSum{scroll-margin-top:70px}
@@ -569,3 +569,7 @@ body:not(.kc-opts) #mathWrap .tabs:has(#modeTopics){display:none!important}
 .h-sum h3{margin:0;font-size:17px;line-height:1.5}
 .h-sumch{color:var(--accent-deep);white-space:nowrap}
 .h-sum ul{margin:4px 0;padding-right:20px}
+/* חזרת היום וקושי שמתאים את עצמו */
+#hubDayHome{background:#E4F3EA;border-color:#2E7D4F;box-shadow:0 5px 0 #2E7D4F}#hubDayHome.hx-top .hx-ar{color:#1E6B3E}
+.hx-adapt{margin-top:10px;font-size:16px;font-weight:700;color:var(--ink)}
+.hx-dayend [onclick^="hubAgain"]{display:none}

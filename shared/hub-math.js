@@ -265,7 +265,7 @@ function startSession(s){if(HUB_CFG.math.onSession)HUB_CFG.math.onSession();
   s.booklet=curBooklet;
   session=s;
   loadTopicProgress();
-  decks={};lvlCount=[0,0,0,0,0,0,0,0];tLocked=false;tCurrent=null;
+  decks={};lvlCount=[0,0,0,0,0,0,0,0];tLocked=false;tCurrent=null;tLike=null;tAdj=0;tRun=0;
   document.getElementById('topicPane').style.display='none';
   document.getElementById('mainPane').style.display='block';
   const d=curDef();
@@ -332,22 +332,27 @@ function confetti(n){if(hubReducedMotion())return;
   }
 }
 // טעות ראשונה: עוד ניסיון, ו"מה הטעות שלי?" למי שרוצה. לכוכבים ולרצף נחשב רק הניסיון הראשון
-let tTry=0,tLike=null,tLikes=0;
+let tTry=0,tLike=null;
+// קושי שמתאים את עצמו: tAdj = כמה רמות מעל או מתחת לרמה השמורה (S.level), רק עד סוף התרגול. שתיים נכונות ברצף מעלות, טעות מורידה.
+let tAdj=0,tRun=0;
+function trainLevel(){return Math.max(0,Math.min(NUM_LEVELS-1,S.level+tAdj));}
 function trainTryAgain(btn,pick){
-  const q=tCurrent,M=x=>dispMath(E(x),q),e=document.getElementById('tExp'),like=curBank()[S.level].filter(x=>x.gen===q.gen&&x.text!==q.text&&x.explain);
+  const q=tCurrent,M=x=>dispMath(E(x),q),e=document.getElementById('tExp'),like=curBank()[q.level].filter(x=>x.gen===q.gen&&x.text!==q.text&&x.explain);
   tTry=1;btn.classList.add('wrong');btn.disabled=true;e.style.display='block';e.innerHTML='<b>'+tr('עוד לא. נסו שוב.','Not yet. Try again.')+'</b><div></div>';
   if(window.Play&&Play.help)Play.help(e.lastChild,{text:q.text,pick,ans:q.answer,
     example:()=>{const x=like[(Math.random()*like.length)|0];return x&&{q:'<div>'+M(x.text)+'</div>',steps:[M(x.explain)]};},
     out:()=>{const w=[...document.querySelectorAll('#tQ .opt')].filter(x=>!x.disabled&&optVal(x)!==q.answer);if(w.length<2)return false;w[0].disabled=true;w[0].style.opacity=.35;return true;}});
 }
-function trainLike(q){if(tLikes>=3||q===tLike)return;const c=curBank()[S.level].filter(x=>x.gen===q.gen&&x.text!==q.text);if(c.length){tLike=c[(Math.random()*c.length)|0];tLikes++;tLike._next=1;}}
+function trainLike(q){ // תרגיל דומה, קודם רמה אחת פחות, ואם אין כזה, באותה רמה
+  for(const L of [q.level-1,q.level]){const c=(curBank()[L]||[]).filter(x=>x.gen===q.gen&&x.text!==q.text);if(c.length){tLike=c[(Math.random()*c.length)|0];tLike._next=1;return;}}
+}
 function nextTrainQ(){
   tLocked=false;tTry=0;
-  const again=tLike&&tLike._next;if(again)delete tLike._next;
-  const q=again?tLike:drawQ(S.level);tCurrent=q;lvlCount[S.level]++;
+  const again=tLike&&tLike._next,easier=again&&tCurrent&&tLike.level<tCurrent.level;if(again)delete tLike._next;
+  const q=again?tLike:drawQ(trainLevel()),lv=q.level;tCurrent=q;lvlCount[lv]++;
   document.getElementById('tNext').style.display='none';
-  const box=document.getElementById('tQ'),L=LEVELS[S.level];
-  const qhead='<div class="qnum">'+tr(`${L.e} רמה ${S.level+1}: ${L.n} · שאלה ${lvlCount[S.level]} ברמה${again?' · 🔁 שאלה דומה, בלי רמז':''}`,`${L.e} Level ${S.level+1}: ${L.n} · ${HUB_CFG.math.en.q} ${lvlCount[S.level]} in this level${again?' · 🔁 a similar one, no hint':''}`)+`</div><div class="qtext">${dispMath(q.text,q)}</div>${dispMath(q.viz||'',q)}`;
+  const box=document.getElementById('tQ'),L=LEVELS[lv];
+  const qhead='<div class="qnum">'+tr(`${L.e} רמה ${lv+1}: ${L.n} · שאלה ${lvlCount[lv]} ברמה${again?(easier?' · 🔁 שאלה דומה, קצת יותר קלה':' · 🔁 שאלה דומה, בלי רמז'):''}`,`${L.e} Level ${lv+1}: ${L.n} · ${HUB_CFG.math.en.q} ${lvlCount[lv]} in this level${again?(easier?' · 🔁 a similar one, a bit easier':' · 🔁 a similar one, no hint'):''}`)+`</div><div class="qtext">${dispMath(q.text,q)}</div>${dispMath(q.viz||'',q)}`;
   if(q.widget){renderTpWidget(box,qhead,q);}
   else{
     box.innerHTML=`<div class="card">${qhead}`+
@@ -402,7 +407,9 @@ function onTrainAnswer(btn){
   tLocked=true;finishTrainAnswer(right&&!tTry,tCurrent,btn,right);
 }
 function finishTrainAnswer(ok,q,btn,fixed){
-  if(!ok&&!q.widget)trainLike(q);
+  const easy=q.level<S.level; // תרגיל קל יותר אחרי טעות: מתחזקים, בלי כוכב ובלי רצף
+  if(ok){if(++tRun>=2){tRun=0;tAdj=Math.min(tAdj+1,NUM_LEVELS-1-S.level);}}else{tRun=0;tAdj=Math.max(tAdj-1,-2,-S.level);if(!q.widget)trainLike(q);}
+  if(window.hubReviewed&&!q.widget)hubReviewed('m:'+q.topic,q.gen+'.'+q.level,ok);
   S.answered++;
   if(window.Play)Play.answer(ok,true);
   if(window.hubMathAnswered)window.hubMathAnswered();
@@ -411,13 +418,13 @@ function finishTrainAnswer(ok,q,btn,fixed){
   btns.forEach(x=>{x.disabled=true;if(optVal(x)===q.answer)x.classList.add('right');});
   const e=document.getElementById('tExp');e.style.display='block';
   if(ok){
-    S.correct++;S.streak++;S.stars++;
+    S.correct++;if(!easy){S.streak++;S.stars++;}
     if(btn)btn.classList.add('right');
-    if(S.streak>=3||S.stars>=5){
+    if(!easy&&(S.streak>=3||S.stars>=5)){
       const fast=S.streak>=3;
       S.streak=0;S.stars=0;
       if(S.level<NUM_LEVELS-1){
-        S.level++;
+        S.level++;tAdj=0;tRun=0;
         saveS();renderStatus();
         celebrateLevelUp(fast);
         return;
@@ -429,7 +436,8 @@ function finishTrainAnswer(ok,q,btn,fixed){
       return;
     }
     let extra='';
-    if(S.streak===2)extra=tr('<br>🔥 עוד תשובה נכונה אחת ועולים רמה!','<br>🔥 One more correct answer and you move up a level!');
+    if(easy)extra=tr('<br>🌱 מתחזקים. הכוכבים והרמה שלך נשמרים.','<br>🌱 Getting stronger. Your stars and level are safe.');
+    else if(S.streak===2)extra=tr('<br>🔥 עוד תשובה נכונה אחת ועולים רמה!','<br>🔥 One more correct answer and you move up a level!');
     else if(S.stars===4)extra=tr('<br>⭐ עוד כוכב אחד ועולים רמה!','<br>⭐ One more star and you move up a level!');
     e.innerHTML=`✅ <b>${pick(PRAISE)}</b>${extra}<br>${dispMath(q.explain,q)}`;
   }else{
@@ -562,6 +570,7 @@ function grade(){
   let score=0;
   questions.forEach((q,i)=>{
     const ok = chosen[i]===q.answer; if(ok)score+=10;
+    if(window.hubReviewed)hubReviewed('m:'+q.topic,q.gen+'.'+q.level,ok);
     document.getElementById('quiz').querySelectorAll(`.opt[data-q="${i}"]`).forEach(x=>{
       if(x.dataset.v===q.answer)x.classList.add('right');
       else if(x.dataset.v===chosen[i])x.classList.add('wrong');

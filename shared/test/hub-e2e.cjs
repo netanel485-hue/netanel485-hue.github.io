@@ -7,10 +7,10 @@ const root = path.resolve(process.argv[2] || path.join(__dirname, '../..'));
 const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml' };
 const srv = http.createServer((q, r) => { let p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p += '/index.html';
   if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[p.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
-const DAY = 864e5, T0 = Date.parse('2026-11-01T14:00:00Z');   /* יום ראשון, אחר הצהריים: חיזוק נפתח ב־12:00 בצהריים, והבדיקה כולה בתוך שבוע אחד */
+const DAY = 864e5, T0 = Date.parse('2026-11-01T14:00:00Z');   /* יום ראשון, אחר הצהריים. הבדיקה כולה בתוך שבוע אחד */
 const HUBS = {
   4: { base: 'hub4ProgV1', topic: 'sci-', subj: 'science', seen: true, dup: true },
-  6: { base: 'hubProgV1', topic: 'sci-', subj: 'science', gens: 'english' }
+  6: { base: 'hubProgV1', topic: 'sci-', subj: 'science', seen: true, gens: 'english' }
 };
 let bad = 0;
 
@@ -78,7 +78,7 @@ async function hub(b, g) {
   /* ---------- חיזוק: שני ימים שונים ---------- */
   await patch(d => { d.miss = {}; }); await go(); await boot(); await open('train', t1); await round('bad'); const m0 = Object.keys((await save()).miss[t1]);
   is(await p.evaluate(() => /ממשיכים/.test(document.querySelector('.hs-go')?.textContent || '')), true, 'בדף הבית יש כפתור המשך');
-  await day(1); await go(); await boot(); is(await p.evaluate(() => /מחזקים/.test(document.querySelector('.hs-go').textContent)), true, 'למחרת הכפתור מציע חיזוק');
+  await day(1); await go(); await boot(); is(await p.evaluate(() => /חזרת היום.*10 שאלות/.test(document.getElementById('hubDayHome').innerText.replace(/\s+/g, ' '))), true, 'למחרת דף הבית פותח בחזרת היום');
   c1 = (await save()).bank.coins; await p.evaluate(() => hubStartDue()); r = await round('ok'); d = await save();
   is(r.map(x => x.q).sort(), m0.slice().sort(), 'החיזוק שואל בדיוק את מה שנשמר'); is(d.bank.coins - c1, 5, 'סבב חיזוק: 5 מטבעות'); is(Object.values(d.miss[t1]).every(v => v.st === 1), true, 'הצלחה ראשונה: שלב 1');
   is(Object.values(d.miss[t1]).every(v => Math.round((v.due - now) / DAY) === 3), true, 'חוזרת בעוד 3 ימים');
@@ -86,6 +86,37 @@ async function hub(b, g) {
   await open('review', t1); await round('bad'); is(Object.values((await save()).miss[t1]).every(v => v.st === 0), true, 'טעות בחיזוק מחזירה להתחלה');
   await day(1); await go(); await boot(); await open('review', t1); await round('ok'); await day(3); c1 = (await save()).bank.coins; await go(); await boot(); await open('review', t1); await round('ok'); d = await save();
   is([d.miss[t1], d.wk.grads], [undefined, 10], 'הצלחה ביום נוסף: השאלות סיימו חיזוק'); is(d.bank.coins - c1, 10 * 3 + 5 + (d.wk.bonus ? 20 : 0), '3 מטבעות לכל שאלה שסיימה, 5 לסבב, ובונוס שבועי ביום הרביעי'); is(d.wk.bonus, true, '4 ימי למידה בשבוע: בונוס שבועי');
+
+  /* ---------- חזרת היום ---------- */
+  const srs = () => p.evaluate(k => JSON.parse(localStorage[k] || 'null'), `${H.base}:${A}:srs`), setSrs = o => p.evaluate(([k, o]) => { localStorage[k] = JSON.stringify(o); }, [`${H.base}:${A}:srs`, o]);
+  const card = () => p.evaluate(() => { const e = document.getElementById('hubDayHome'); return e && e.offsetParent ? e.innerText.replace(/\s+/g, ' ') : ''; }), dn = () => p.evaluate(() => HubReview.day(Date.now()));
+  is(Object.keys((await srs()).t).filter(t => ids.includes(t)).length >= 4, true, 'כל שאלה שנענתה קיבלה מועד חזרה');
+  const keep = JSON.stringify(await srs()), kd = JSON.stringify(await save()), t9 = now;
+  await patch(d => { d.miss = {}; }); await setSrs({ done: 0, t: {} }); await go(); await boot(); is(await card(), '', 'אין מה לחזור: אין כרטיס');
+  now = Date.parse('2026-11-06T20:00:00Z'); await p.clock.setFixedTime(now); await go(); await boot(); await open('train', t1); await round('bad'); await open('train', t2); await round('bad'); await open('train', t3); await round('bad');
+  is(await card(), '', 'מה שנענה היום לא חוזר היום'); now = Date.parse('2026-11-07T07:00:00Z'); await p.clock.setFixedTime(now); await go(); await boot();
+  is(/10 שאלות/.test(await card()), true, 'טעות מאתמול בערב מחכה כבר בשבע בבוקר, ולא יותר מ־10 שאלות');
+  await open('train', t4); await p.evaluate(() => { ans('ok'); hubNext(); }); const rk = await p.evaluate(k => localStorage[k], `${H.base}:${A}:round`);
+  const b0 = await save(); await p.evaluate(id => { LEARN_HOME(); LEARN_GO(id); }, t1); is(await p.evaluate(() => document.getElementById('hubQuizTitle').textContent), '🔁 חזרת היום', 'הדבר הראשון מהכוכב: חזרת היום');
+  is(await p.evaluate(() => document.documentElement.scrollWidth), 375, 'מסך החזרה לא רחב מהטלפון');
+  r = await round('ok'); d = await save(); is([r.length, new Set(r.map(x => x.q)).size, d.bank.coins - b0.bank.coins - (d.wk.bonus && !b0.wk.bonus ? 20 : 0)], [10, 10, 5], 'חזרת היום: 10 שאלות שונות ו־5 מטבעות, כמו חיזוק');
+  is(d.days['2026-11-07'], 1, 'חזרת היום נחשבת יום למידה'); is([d.prog[t1], d.last], [b0.prog[t1], b0.last], 'היא לא משנה רמות ולא את הנושא האחרון'); is(await p.evaluate(k => localStorage[k], `${H.base}:${A}:round`), rk, 'ולא מוחקת סבב שנעצר');
+  is(Object.values(d.miss).flatMap(Object.values).filter(v => v.st === 1).length, 10, 'טעות שנענתה נכון מתקדמת בחיזוק'); is([(await srs()).done, await p.evaluate(() => { LEARN_HOME(); return document.getElementById('hubDayHome').offsetParent; })], [await dn(), null], 'פעם אחת ביום');
+  await p.evaluate(id => LEARN_GO(id), t1); is(await p.evaluate(() => document.getElementById('hubQuizTitle').textContent.includes('חזרת') && !document.getElementById('hubQuiz').classList.contains('h-hidden')), false, 'אחריה הכוכב פותח את הנושא');
+  await day(1); await patch(d => { d.miss = {}; }); const td = await dn();
+  await p.evaluate(([k, td]) => { const t = Object.values(BOOKLETS)[0].topics[0].id, q = getBank(t)[1].find(q => !q.widget); localStorage[k] = JSON.stringify({ done: 0, t: { ['m:' + t]: { [q.gen + '.1']: HubReview.enc(td - 9, 2) }, 'no-topic': { x: 1 } } }); }, [`${H.base}:${A}:srs`, td]);
+  await go(); is(/שאלה אחת/.test(await card()), true, 'גם חשבון חוזר, ונושא שלא קיים לא מפריע'); await p.click('#hubDayHome');
+  is(await p.evaluate(() => { const O = [...document.querySelectorAll('#hubOpts .opt')]; for (const o of O) { if (document.getElementById('hubNextBtn').classList.contains('h-hidden')) { o.click(); hubCheck(); } } return [O.length > 1, document.querySelectorAll('#hubOpts .correct').length, /undefined|<span/.test(document.getElementById('hubQuiz').innerText)]; }), [true, 1, false], 'תרגיל בחשבון מוצג ונבדק בחזרת היום');
+  await p.evaluate(() => hubNext()); is(await view(), 'hubEnd', 'החזרה מסתיימת');
+  now = t9; await p.clock.setFixedTime(now); await p.evaluate(([k, a, b]) => { localStorage[k + ':srs'] = a; localStorage[k] = b; localStorage.removeItem(k + ':round'); }, [`${H.base}:${A}`, keep, kd]); await go(); await boot();
+
+  /* ---------- קושי שמתאים את עצמו בסבב ---------- */
+  await open('', t4); await lvl(4); await p.evaluate(() => hubStart('train'));
+  /* הרמה של הסבב כתובה מעל השאלה. שאלה בודדת יכולה לבוא מרמה סמוכה, כשנגמרו החדשות */
+  const RL = `window.rl = () => +/רמה (\\d)/.exec(document.getElementById('hubQuizMode').textContent)[1]`; await p.evaluate(RL);
+  is(await p.evaluate(() => { const o = [rl()]; ans('ok'); hubNext(); ans('ok'); hubNext(); o.push(rl()); return o; }), [4, 5], 'שתיים נכונות ברצף: רמה למעלה בסבב');
+  await open('', t4); await lvl(4); const m4 = (await save()).prog[t4]?.mastery || 0, sim = await p.evaluate(() => { hubStart('train'); const a = ans('bad'), ex = document.querySelector('#hubQFb .explain')?.innerText.length > 5, o = [rl()]; hubNext(); const b = now(), hd = document.getElementById('hubQType').textContent; ans('ok'); hubNext(); const c = now(); ans('ok'); o.push(rl()); return [o, ex, b.lvl <= a.lvl, /שאלה דומה|מאותו סוג/.test(hd), c.lvl <= 3]; });
+  is(sim, [[3, 4], true, true, true, true], 'טעות: הסבר, שאלה דומה שלא קשה יותר, רמה למטה, ואחרי שתיים נכונות חוזרים'); is((await save()).prog[t4]?.mastery || 0, m4, 'שאלות קלות אחרי טעות לא מעלות את הרמה השמורה'); await round('bad');
 
   /* ---------- סבב שנעצר באמצע ---------- */
   await open('train', t3); await p.evaluate(() => { ans('ok'); hubNext(); ans('bad'); hubNext(); }); const at = await p.evaluate(() => [document.getElementById('hubQText').textContent, document.getElementById('hubQNum').textContent]);
