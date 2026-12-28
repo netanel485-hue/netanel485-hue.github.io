@@ -187,7 +187,7 @@ a:focus-visible {
     <h1>מרכז הלמידה — כיתה ד׳</h1>
     <p>כל המקצועות, לפי ספרי הלימוד של בית הספר · אימונים, מבחנים והכנה כוללת</p>
   </div>
-  <button id="hubPrepHome" class="h-hidden" onclick="hubOpenPrep()"></button>
+  <button id="hubPrepHome" class="h-hidden" onclick="hubPrepGo()"></button>
   <div id="hmWorld" data-g="4" style="min-height:560px"></div><!-- כוכב הכיתה: shared/world.js. המקום נסגר לבד אם הוא לא נטען -->
   <div id="hubHomeTop"></div>
   <div id="hubGrid" class="h-grid"></div>
@@ -255,6 +255,7 @@ a:focus-visible {
     <div id="hubSubjBook" class="h-ssub" style="font-size:14px"></div>
   <nav class="hm" id="subjTools" aria-label="עוד במקצוע הזה">
     <a href="../english/?g=4" data-s="english" class="w" style="--c:#0E7C66"><i aria-hidden="true">🔤</i><span data-en="English at your level">אנגלית לפי רמה: מילים, קריאה ושיחות</span></a>
+    <a href="#" data-s="hebrew" class="w" style="--c:#0E7C66" onclick="hubOpenExamPrep();return false"><i aria-hidden="true">📝</i><span data-en="Tnufa test prep">הכנה למבחן תנופה</span></a>
   </nav>
     <div id="hubBookTabs" class="tabs" style="margin-top:10px"></div>
     <button id="hubSumJump" class="btn-secondary h-hidden" onclick="hubOpenPrep()"></button>
@@ -720,8 +721,10 @@ window.HUB_CFG={grade:4,letter:'ד׳',base:'hub4ProgV1',url:'https://netanel485-
   daily:true,contSubj:false,weekStrip:false,parentSwitch:true,vocab:/vocab/,
   mathNote:'שבילים פלוס 10 · 11 · 12 + גאומטריה, שברים והכנה למבחנים',noRounds:'עדיין לא הושלם סבב באף נושא.',
   lvlHint:['⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף — הרמה אף פעם לא יורדת · רמות עד # פתוחות · מבחן בציון 80%+ מקפיץ קדימה','🎉 כל הרמות פתוחות · ⭐ 5 כוכבים או רצף של 3 נכונות מעלים רמה מיד · טעות מאפסת רק את הרצף'],
-  stories:{'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}}};
-</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=58ea4bed"></script>
+  stories:{'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}},
+  /* המבחן הבא: הכפתור בראש דף הבית עד until, ואחריו רק בתוך המקצוע (#subjTools) */
+  exam:{id:'tnufa',t:'הכנה למבחן תנופה בעברית',s:'קריאה ולשון · לומדים, מתרגלים ומבחן לדוגמה',until:'2026-12-30',src:['tnufa-text.js?v=7330fd72','tnufa.js?v=fb5cfff8']}};
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=a8e26e0a"></script>
 <script>
 // ================= language: Hebrew / Hebrew+English / English (24/12/2026) =================
 // tr(he,en): text in the active language; in bi mode the pair is registered for the 🇬🇧 reveal (shared/lang.js).
