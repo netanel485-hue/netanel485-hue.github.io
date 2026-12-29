@@ -145,6 +145,14 @@ async function hub(b, g) {
     return [out.includes(true), S.level, S.stars]; }), [true, 4, 0], 'חשבון: גם עם טעויות באמצע, 5 תשובות נכונות מעלות רמה');
   is(await p.evaluate(() => { showTest(); newTest(); return [questions.length, new Set(questions.map(qkey)).size]; }), [10, 10], 'מבחן בחשבון: 10 שאלות שונות');
 
+  /* נושא עם מעט שאלות, 4 כניסות של 6 שאלות עם טעויות, וסגירה של הדף באמצע: שום שאלה לא חוזרת, ואין אותו סוג פעמיים ברצף (חוץ משאלה דומה אחרי טעות) */
+  const shown = []; let twice = 0;
+  for (let n = 0; n < 4; n++) { if (n === 2) { await reload(() => location.reload()); await boot(); }
+    const r = await p.evaluate(id => { const out = []; let twice = 0, last = ''; hubMathStartTopic(id); S.level = 1;
+      for (let i = 0; i < 6; i++) { const like = !!(tLike && tLike._next); nextTrainQ(); if (!like && tCurrent.gen === last) twice++; last = tCurrent.gen; out.push(qkey(tCurrent)); tLocked = true; S.stars = S.streak = 0; finishTrainAnswer(i % 3 !== 1, tCurrent, null, false); }
+      return { out, twice }; }, g === 4 ? 'geosym' : 's18pow'); shown.push(...r.out); twice += r.twice; }
+  is([shown.length, new Set(shown).size, twice], [24, 24, 0], 'חשבון: שאלות לא חוזרות גם אחרי יציאה מהנושא וסגירת הדף');
+
   /* ---------- פרופיל שני, העברה, מחיקה ---------- */
   const a0 = JSON.stringify(await save()); await p.evaluate(() => { hubOpenProfiles(); hubProfToggleNew(); }); await p.fill('#hubProfName', 'בדיקה ב'); await reload(() => hubCreateProfile()); await boot();
   const B = (await reg()).active; is([B !== A, await save()], [true, null], 'ילד שני מתחיל נקי'); await open('train', t1); await round('ok');
