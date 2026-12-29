@@ -139,6 +139,10 @@ async function hub(b, g) {
   const mk = `mathProgV1:${H.base}:${A}`, q0 = (await save()).wk.mathQ || 0;
   await p.evaluate(async () => { for (let i = 0; i < 3; i++) { const b = [...document.querySelectorAll('#tQ .opt')].find(o => (o.dataset.v ?? o.textContent) === tCurrent.answer); b.click(); if (i < 2) nextTrainQ(); } });
   is([await p.evaluate(k => Object.keys(JSON.parse(localStorage[k])).length, mk), (await save()).wk.mathQ - q0], [1, 3], 'חשבון נשמר לפרופיל, וכל תשובה נספרת בשבוע');
+  /* שתי טעויות על כל שלוש נכונות: כל נכונה נותנת כוכב, גם על תרגיל קל יותר אחרי טעות, ולכן חמש נכונות מעלות רמה */
+  is(await p.evaluate(() => { const c = document.getElementById('celebrate'), out = []; S.level = 3; S.stars = S.streak = 0; tAdj = tRun = 0; tLike = null; nextTrainQ();
+    for (const how of 'xvxvvxvxv') { const q = tCurrent, O = [...document.querySelectorAll('#tQ .opt')], g = O.find(o => optVal(o) === q.answer); if (how === 'x') O.find(o => o !== g).click(); if (!g.disabled) g.click(); out.push(q.level < 3); if (c.style.display === 'flex') document.getElementById('celebBtn').click(); else nextTrainQ(); }
+    return [out.includes(true), S.level, S.stars]; }), [true, 4, 0], 'חשבון: גם עם טעויות באמצע, 5 תשובות נכונות מעלות רמה');
   is(await p.evaluate(() => { showTest(); newTest(); return [questions.length, new Set(questions.map(qkey)).size]; }), [10, 10], 'מבחן בחשבון: 10 שאלות שונות');
 
   /* ---------- פרופיל שני, העברה, מחיקה ---------- */
