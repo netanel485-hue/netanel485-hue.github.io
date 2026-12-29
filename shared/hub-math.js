@@ -407,7 +407,7 @@ function onTrainAnswer(btn){
   tLocked=true;finishTrainAnswer(right&&!tTry,tCurrent,btn,right);
 }
 function finishTrainAnswer(ok,q,btn,fixed){
-  const easy=q.level<S.level; // תרגיל קל יותר אחרי טעות: מתחזקים, בלי כוכב ובלי רצף
+  const easy=q.level<S.level; // תרגיל קל יותר אחרי טעות: נותן כוכב ולא נחשב לרצף. בלי הכוכב, מי שטועה מדי פעם נשאר באותה רמה בלי סוף (29/12/2026)
   if(ok){if(++tRun>=2){tRun=0;tAdj=Math.min(tAdj+1,NUM_LEVELS-1-S.level);}}else{tRun=0;tAdj=Math.max(tAdj-1,-2,-S.level);if(!q.widget)trainLike(q);}
   if(window.hubReviewed&&!q.widget)hubReviewed('m:'+q.topic,q.gen+'.'+q.level,ok);
   S.answered++;
@@ -418,9 +418,9 @@ function finishTrainAnswer(ok,q,btn,fixed){
   btns.forEach(x=>{x.disabled=true;if(optVal(x)===q.answer)x.classList.add('right');});
   const e=document.getElementById('tExp');e.style.display='block';
   if(ok){
-    S.correct++;if(!easy){S.streak++;S.stars++;}
+    S.correct++;S.stars++;if(!easy)S.streak++;
     if(btn)btn.classList.add('right');
-    if(!easy&&(S.streak>=3||S.stars>=5)){
+    if(S.streak>=3||S.stars>=5){
       const fast=S.streak>=3;
       S.streak=0;S.stars=0;
       if(S.level<NUM_LEVELS-1){
@@ -436,9 +436,9 @@ function finishTrainAnswer(ok,q,btn,fixed){
       return;
     }
     let extra='';
-    if(easy)extra=tr('<br>🌱 מתחזקים. הכוכבים והרמה שלך נשמרים.','<br>🌱 Getting stronger. Your stars and level are safe.');
-    else if(S.streak===2)extra=tr('<br>🔥 עוד תשובה נכונה אחת ועולים רמה!','<br>🔥 One more correct answer and you move up a level!');
+    if(S.streak===2&&!easy)extra=tr('<br>🔥 עוד תשובה נכונה אחת ועולים רמה!','<br>🔥 One more correct answer and you move up a level!');
     else if(S.stars===4)extra=tr('<br>⭐ עוד כוכב אחד ועולים רמה!','<br>⭐ One more star and you move up a level!');
+    else if(easy)extra=tr('<br>🌱 מתחזקים, וגם כאן קיבלת כוכב ⭐','<br>🌱 Getting stronger, and you got a star here too ⭐');
     e.innerHTML=`✅ <b>${pick(PRAISE)}</b>${extra}<br>${dispMath(q.explain,q)}`;
   }else{
     S.streak=0;
