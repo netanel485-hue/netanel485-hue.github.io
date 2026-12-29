@@ -2,7 +2,7 @@
    הדף מגדיר לפני הטעינה: BOOKLETS (חוברות, נושאים ועמודים), TIPS (טיפים להורה), המחוללים, ואת התצוגה של שאלה:
      tr(עברית, אנגלית), E, dispMath(טקסט, שאלה), optHtml(תשובה, שאלה), optAttr(תשובה), optVal(כפתור).
    HUB_CFG.math: booklet ו-topic (מה פתוח בהתחלה), en (ניסוחים באנגלית), ready ו-onSession (רישום תרגומים, כיתה ד׳).
-   השמירה: mathProgV1:<base>:<פרופיל>. אורח לא נשמר. */
+   השמירה: mathProgV1:<base>:<פרופיל>, ומה שכבר הוצג: <base>:<פרופיל>:mseen (mathPick: קודם מה שהילד לא ראה). אורח לא נשמר. */
 // Each booklet's page span is DERIVED from its own topic->page map (single source
 // of truth): validation, input limits and every label in the UI follow the map.
 for(const k of Object.keys(BOOKLETS)){
@@ -222,7 +222,7 @@ function loadTopicProgress(){
   if(!PROG[k])PROG[k]={level:0,streak:0,stars:0,correct:0,answered:0,mastered:0,introSeen:0};
   S=PROG[k];
 }
-let decks={},lvlCount=[0,0,0,0,0,0,0,0],tLocked=false,tCurrent=null;
+let lvlCount=[0,0,0,0,0,0,0,0],tLocked=false,tCurrent=null;
 // ---- topic picker ----
 function renderTopicGrid(){
   const g=document.getElementById('topicGrid');
@@ -265,7 +265,7 @@ function startSession(s){if(HUB_CFG.math.onSession)HUB_CFG.math.onSession();
   s.booklet=curBooklet;
   session=s;
   loadTopicProgress();
-  decks={};lvlCount=[0,0,0,0,0,0,0,0];tLocked=false;tCurrent=null;tLike=null;tAdj=0;tRun=0;
+  lvlCount=[0,0,0,0,0,0,0,0];tLocked=false;tCurrent=null;tLike=null;tAdj=0;tRun=0;
   document.getElementById('topicPane').style.display='none';
   document.getElementById('mainPane').style.display='block';
   const d=curDef();
@@ -305,10 +305,41 @@ function saveS(){
   try{const k=mathProfKey();localStorage.setItem(k,JSON.stringify(PROG));mathLoadedFor=k;}catch(e){}
 }
 function shuffled(n){const a=[];for(let i=0;i<n;i++)a.push(i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function drawQ(level){
-  if(!decks[level]||decks[level].length===0)decks[level]=shuffled(curBank()[level].length);
-  return curBank()[level][decks[level].pop()];
+// ---- בחירת שאלה בלי חזרות ----
+// mSeen = {נושא: {שאלה: מתי הוצגה, בשניות}}, לכל ילד. עד 29/12/2026 הבחירה התחילה מחדש בכל כניסה לנושא, ולכן אותן שאלות חזרו.
+const MSEEN_MAX=240;
+let mSeen={},mSeenFor=null,mUsed={},mUsedN=0,mLastGen='';
+function mathSeenKey(){const k=mathProfKey();return window.hubGuest||!k.startsWith('mathProgV1:')||k==='mathProgV1:solo'?'':k.slice(11)+':mseen';}
+function mathSeenLoad(){
+  const k=mathSeenKey();if(mSeenFor===k)return;
+  mSeenFor=k;mSeen={};mUsed={};mLastGen='';
+  if(k)try{const d=JSON.parse(localStorage.getItem(k)||'null');if(d&&typeof d==='object'&&!Array.isArray(d))mSeen=d;}catch(e){}
 }
+function mathHash(q){const t=qkey(q);let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36);}
+function mathSeenAt(q){mathSeenLoad();return (mSeen[q.topic]||{})[mathHash(q)]||0;}
+function mathStem(q){return q.topic+'|'+q.gen+'|'+q.text.replace(/<[^>]*>/g,'').replace(/[\d.,]+/g,'#');}
+function mathMark(qs){
+  mathSeenLoad();const now=Math.floor(Date.now()/1000);
+  for(const q of qs){
+    const t=mSeen[q.topic]=mSeen[q.topic]||{};t[mathHash(q)]=now;
+    const ks=Object.keys(t);if(ks.length>MSEEN_MAX)ks.sort((a,b)=>t[a]-t[b]).slice(0,ks.length-MSEEN_MAX).forEach(k=>delete t[k]);
+    mUsed[q.gen+'|'+q.kind]=mUsed[mathStem(q)]=++mUsedN;mLastGen=q.gen;
+  }
+  if(mSeenFor)try{localStorage.setItem(mSeenFor,JSON.stringify(mSeen));}catch(e){}
+}
+// קודם שאלות שלא הוצגו (וכשנגמרו, השליש שהוצג הכי מזמן). מתוכן: לא אותו סוג פעמיים ברצף, ואז הניסוח שלא היה הכי הרבה זמן
+function mathPick(cands){
+  if(!cands.length)return null;
+  let c=shuffled(cands.length).map(i=>cands[i]);
+  const fresh=c.filter(q=>!mathSeenAt(q));
+  if(fresh.length)c=fresh;
+  else{const at=new Map(c.map(q=>[q,mathSeenAt(q)]));c.sort((a,b)=>at.get(a)-at.get(b));c=c.slice(0,Math.ceil(c.length/3));}
+  const other=c.filter(q=>q.gen!==mLastGen);if(other.length)c=other;
+  const used=q=>mUsed[q.gen+'|'+q.kind]||0,forms=[...new Set(c.map(used))].sort((a,b)=>a-b),top=forms[Math.floor(forms.length/2)];
+  c=c.filter(q=>used(q)<=top);
+  return c.reduce((m,q)=>(mUsed[mathStem(q)]||0)<(mUsed[mathStem(m)]||0)?q:m,c[0]);
+}
+function drawQ(level){return mathPick(curBank()[level]);}
 function renderStatus(){
   const L=LEVELS[S.level];
   document.getElementById('tLevel').innerHTML=tr(`רמה ${S.level+1} מתוך ${LEVELS.length} · <b>${L.e} ${L.n}</b>`,`Level ${S.level+1} of ${LEVELS.length} · <b>${L.e} ${L.n}</b>`);
@@ -340,16 +371,17 @@ function trainTryAgain(btn,pick){
   const q=tCurrent,M=x=>dispMath(E(x),q),e=document.getElementById('tExp'),like=curBank()[q.level].filter(x=>x.gen===q.gen&&x.text!==q.text&&x.explain);
   tTry=1;btn.classList.add('wrong');btn.disabled=true;e.style.display='block';e.innerHTML='<b>'+tr('עוד לא. נסו שוב.','Not yet. Try again.')+'</b><div></div>';
   if(window.Play&&Play.help)Play.help(e.lastChild,{text:q.text,pick,ans:q.answer,
-    example:()=>{const x=like[(Math.random()*like.length)|0];return x&&{q:'<div>'+M(x.text)+'</div>',steps:[M(x.explain)]};},
+    example:()=>{const x=mathPick(like);if(x)mathMark([x]);return x&&{q:'<div>'+M(x.text)+'</div>',steps:[M(x.explain)]};},
     out:()=>{const w=[...document.querySelectorAll('#tQ .opt')].filter(x=>!x.disabled&&optVal(x)!==q.answer);if(w.length<2)return false;w[0].disabled=true;w[0].style.opacity=.35;return true;}});
 }
-function trainLike(q){ // תרגיל דומה, קודם רמה אחת פחות, ואם אין כזה, באותה רמה
-  for(const L of [q.level-1,q.level]){const c=(curBank()[L]||[]).filter(x=>x.gen===q.gen&&x.text!==q.text);if(c.length){tLike=c[(Math.random()*c.length)|0];tLike._next=1;return;}}
+function trainLike(q){ // תרגיל דומה, קודם רמה אחת פחות, ואם אין כזה, באותה רמה. מה שהוצג בחצי השעה האחרונה לא חוזר
+  const old=Date.now()/1000-1800,pools=[q.level-1,q.level].map(L=>(curBank()[L]||[]).filter(x=>x.gen===q.gen&&x.text!==q.text));
+  for(const ok of [x=>!mathSeenAt(x),x=>mathSeenAt(x)<old])for(const c of pools){const l=c.filter(ok);if(l.length){tLike=mathPick(l);tLike._next=1;return;}}
 }
 function nextTrainQ(){
   tLocked=false;tTry=0;
   const again=tLike&&tLike._next,easier=again&&tCurrent&&tLike.level<tCurrent.level;if(again)delete tLike._next;
-  const q=again?tLike:drawQ(trainLevel()),lv=q.level;tCurrent=q;lvlCount[lv]++;
+  const q=again?tLike:drawQ(trainLevel()),lv=q.level;tCurrent=q;mathMark([q]);lvlCount[lv]++;
   document.getElementById('tNext').style.display='none';
   const box=document.getElementById('tQ'),L=LEVELS[lv];
   const qhead='<div class="qnum">'+tr(`${L.e} רמה ${lv+1}: ${L.n} · שאלה ${lvlCount[lv]} ברמה${again?(easier?' · 🔁 שאלה דומה, קצת יותר קלה':' · 🔁 שאלה דומה, בלי רמז'):''}`,`${L.e} Level ${lv+1}: ${L.n} · ${HUB_CFG.math.en.q} ${lvlCount[lv]} in this level${again?(easier?' · 🔁 a similar one, a bit easier':' · 🔁 a similar one, no hint'):''}`)+`</div><div class="qtext">${dispMath(q.text,q)}</div>${dispMath(q.viz||'',q)}`;
@@ -501,7 +533,7 @@ function resetProgress(){
   PROG[k]={level:0,streak:0,stars:0,correct:0,answered:0,mastered:0,introSeen:0};
   S=PROG[k];
   saveS();
-  decks={};lvlCount=[0,0,0,0,0,0,0,0];tCurrent=null;
+  lvlCount=[0,0,0,0,0,0,0,0];tCurrent=null;
   document.getElementById('tMastery').style.display='none';
   showTrain();
   alert(session.kind==='topic'?tr('ההתקדמות בנושא אופסה 🌱 מתחילים מהתחלה!','Your progress in this topic was reset 🌱 Starting over!'):tr('ההתקדמות בטווח העמודים אופסה 🌱 מתחילים מהתחלה!','Your progress for this page range was reset 🌱 Starting over!'));
@@ -521,13 +553,14 @@ function newTest(){
   const prev=new Set(lastTestKeys[sessKey()]||[]);
   let cands=pool.filter(q=>!prev.has(qkey(q)));
   if(cands.length<10)cands=pool.slice(); // reuse only if the pool is exhausted
-  const order=shuffled(cands.length),picked=[],genCount={};
+  const order=shuffled(cands.length),picked=[],genCount={},stems=new Set(),at=cands.map(mathSeenAt);order.sort((a,b)=>at[a]-at[b]); // קודם שאלות שעוד לא הוצגו
   const nGens=new Set(cands.map(q=>q.gen||'?')).size;
   const genCap=Math.max(2,Math.ceil(10/Math.max(1,nGens))); // even spread: no generator dominates
   for(const i of order){
     if(picked.length>=10)break;
     const q=cands[i],g=q.gen||'?';
-    if((genCount[g]||0)>=genCap)continue;
+    if((genCount[g]||0)>=genCap||stems.has(mathStem(q)))continue; // כל ניסוח פעם אחת, ומשלימים רק אם חסר
+    stems.add(mathStem(q));
     genCount[g]=(genCount[g]||0)+1;
     picked.push(q);
   }
@@ -567,6 +600,7 @@ function updateBar(){
   document.getElementById('submitBtn').disabled = done<questions.length;
 }
 function grade(){
+  mathMark(questions);
   let score=0;
   questions.forEach((q,i)=>{
     const ok = chosen[i]===q.answer; if(ok)score+=10;
