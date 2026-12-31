@@ -5,6 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="../shared/grades.js?v=0f2f0bda" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- חסימה בדפדפן עצמו: הדף לא יכול לשלוח נתונים לשום מקום, ולא לטעון קוד מבחוץ -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>גיבוי ושחזור</title>
 <style>
@@ -158,14 +160,14 @@ a:focus-visible {
 }
 /* DESIGN-TOKENS-END */
 </style>
-<link rel="stylesheet" href="backup.css?v=9ae02459">
+<link rel="stylesheet" href="backup.css?v=591b3967">
 </head>
 <body>
 <main>
 <header class="top"><a href="../parents/" aria-label="חזרה לדף ההורים">🏠</a><h1>גיבוי ושחזור</h1></header>
 <section>
 <h2>💾 לשמור עותק</h2>
-<p id="here"></p>
+<div id="here"></div>
 <button type="button" id="save">לשמור את כל ההתקדמות לקובץ</button>
 <p class="msg" id="smsg" role="status" aria-live="polite"></p>
 <p class="small">באייפד: בחלון שנפתח בוחרים "שמירה בקבצים". הקובץ נשאר אצלכם ולא נשלח לשום מקום. מופיעים בו שמות הפרופילים, ולכן כדאי לשמור אותו במקום פרטי.</p>
@@ -185,6 +187,6 @@ a:focus-visible {
 <p class="small">אחרי שחזור, הסנכרון ממזג את מה ששוחזר עם מה שבענן. הוא לא מוחק מהענן התקדמות חדשה יותר.</p>
 </section>
 </main>
-<script src="backup.js?v=37cc1e72"></script>
+<script src="backup.js?v=e178e3e4"></script>
 </body>
 </html>

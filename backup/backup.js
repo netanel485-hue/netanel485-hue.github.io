@@ -27,6 +27,13 @@
     var c = collect(ls), f = { app: APP, schema: SCHEMA, created: new Date(now || Date.now()).toISOString(), count: Object.keys(c.data).length, sum: '', data: c.data };
     f.sum = await digest(f); return { file: f, text: JSON.stringify(f), left: c.left };
   }
+  /* נתון שכבר היה במכשיר (יש לו טביעה מהסנכרון) ונעלם בלי שנמחק בכוונה: סימן שהאחסון חלקי */
+  function lost(ls) { var b = parse(ls.getItem('cloud.base') || '{}'), d = parse(ls.getItem('cloud.deleted') || '{}'); return isObj(b) ? Object.keys(b).filter(function (k) { return allowed(k) && b[k] && b[k] !== '!' && ls.getItem(k) === null && !(d && d[k]); }) : []; }
+  /* יש כאן התקדמות של ילד, או רק הגדרות ופרופיל ריק? מספיק מספר אחד גדול מאפס או תשובה אחת */
+  function real(data) {
+    var some = function (x) { return typeof x === 'number' ? x > 0 : typeof x === 'boolean' ? x : Array.isArray(x) || isObj(x) ? Object.keys(x).some(function (k) { return !/^(v|t|active|level|start|wk|key|created|old|mute|goal|stop|back)$/.test(k) && some(x[k]); }) : false; };
+    return Object.keys(data).filter(function (k) { return !LIST.test(k) && !/:round$|^playSplit|^lh-/.test(k) && some(parse(data[k])) && isObj(parse(data[k])); });
+  }
   /* → {file} או {error}: not-ours, newer, broken, changed */
   async function check(text) {
     var f = parse(String(text).replace(/^\uFEFF/, '').trim());
@@ -46,18 +53,19 @@
   }
   function groups(data, ls) {
     var here = function (k) { return ls.getItem(k); }, there = function (k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; }, out = {};
-    Object.keys(data).sort().forEach(function (k) {
+    var all = Object.assign({}, collect(ls).data, data);
+    Object.keys(all).sort().forEach(function (k) {
       if (LIST.test(k)) return;
       var g = gradeOf(k), base = 'hub' + (g === 6 ? '' : g) + 'ProgV1', who = profiles(here, base).concat(profiles(there, base)).filter(function (p) { return (k + ':').indexOf(':' + p.id + ':') >= 0; })[0];
-      var id = g + (who ? ':' + who.id : ''), x = out[id] = out[id] || { id: id, grade: g, base: base, who: who ? who.id : '', name: (g ? 'כיתה ' + GR[g] : 'כללי') + (who ? ' · ' + (who.name || 'פרופיל') : g ? ' · משותף' : ''), add: [], diff: [], same: [] };
-      var v = here(k); x[v === null ? 'add' : v === data[k] ? 'same' : 'diff'].push(k);
+      var id = g + (who ? ':' + who.id : ''), x = out[id] = out[id] || { id: id, grade: g, base: base, who: who ? who.id : '', name: (g ? 'כיתה ' + GR[g] : 'כללי') + (who ? ' · ' + (who.name || 'פרופיל') : g ? ' · משותף' : ''), add: [], diff: [], same: [], only: [] };   // only: יש במכשיר ואין בקובץ
+      var v = here(k); x[there(k) === null ? 'only' : v === null ? 'add' : v === data[k] ? 'same' : 'diff'].push(k);
     });
     return Object.keys(out).sort().map(function (i) { var x = out[i]; x.now = facts(x, here); x.file = facts(x, there); return x; });
   }
   /* מספרים שהורה מזהה */
   function facts(x, get) {
     var f = { coins: null, sparks: null, stickers: null, topics: null }, h, p;
-    x.add.concat(x.diff, x.same).forEach(function (k) {
+    x.add.concat(x.diff, x.same, x.only).forEach(function (k) {
       var o = parse(get(k) || 'null'); if (!isObj(o)) return;
       if (k === x.base + ':' + x.who) { h = o; if (isObj(o.bank)) f.coins = +o.bank.coins || 0; if (isObj(o.prog)) f.topics = (f.topics || 0) + Object.keys(o.prog).length; }
       if (/^mathProgV1:/.test(k)) f.topics = (f.topics || 0) + Object.keys(o).length;
@@ -85,6 +93,8 @@
     });
     return w;
   }
+  /* האם הקובץ מכיל את כל מה שבמכשיר, בדיוק? רק אז מותר לומר "גיבוי מלא של המכשיר" */
+  function full(data, ls) { var d = collect(ls).data, n = Object.keys(d); return n.length > 0 && n.every(function (k) { return data[k] === d[k]; }); }
   /* הכול או כלום: אם משהו נכשל (למשל אין מקום), המכשיר חוזר בדיוק למה שהיה */
   function apply(ls, w, now) {
     var keys = Object.keys(w), book = ['cloud.base', 'cloud.meta', 'cloud.deleted'], old = {}; if (!keys.length) return 0;
@@ -101,7 +111,7 @@
     }
     return keys.length;
   }
-  var rules = { SCHEMA: SCHEMA, allowed: allowed, collect: collect, build: build, check: check, groups: groups, plan: plan, apply: apply };
+  var rules = { SCHEMA: SCHEMA, allowed: allowed, collect: collect, build: build, check: check, groups: groups, plan: plan, apply: apply, lost: lost, real: real, full: full };
   if (typeof module !== 'undefined' && module.exports) { module.exports = rules; return; }
 
   /* ---------- המסך ---------- */
@@ -119,12 +129,17 @@
   var ERR = { broken: 'הקובץ לא שלם או לא נקרא. לא שונה כלום.', 'not-ours': 'זה לא קובץ גיבוי של האתר. לא שונה כלום.', newer: 'הקובץ נוצר בגרסה חדשה יותר של האתר. פותחים את הדף עם אינטרנט ומנסים שוב. לא שונה כלום.', changed: 'הקובץ השתנה או נפגם מאז שנשמר, ולכן לא משחזרים ממנו. לא שונה כלום.' };
   var NONE = '<span>–</span>';
   function cell(f) { var a = []; if (f.coins !== null) a.push('🪙 ' + f.coins); if (f.sparks !== null) a.push('✨ ' + f.sparks); if (f.stickers !== null) a.push('🎟️ ' + f.stickers); if (f.topics !== null) a.push('📚 ' + f.topics); return a.length ? a.map(function (x) { return '<span>' + x + '</span>'; }).join('') : NONE; }
+  function verdict() {
+    if (!real(loaded.data).length) return '<p class="msg bad" id="verdict">⚠️ אין בקובץ הזה התקדמות של ילד. זה לא גיבוי מועיל.</p>';
+    if (!Object.keys(collect(LS).data).length) return '<p class="small" id="verdict">במכשיר הזה אין כלום להשוות אליו.</p>';
+    return full(loaded.data, LS) ? '<p class="msg ok" id="verdict">✅ כל מה ששמור במכשיר הזה נמצא בקובץ.</p>' : '<p class="msg bad" id="verdict">⚠️ הקובץ לא זהה למה שבמכשיר עכשיו. אם רציתם לגבות את המכשיר הזה, שומרים קובץ חדש.</p>';
+  }
   function preview() {
     var G = groups(loaded.data, LS), todo = Object.keys(plan(loaded.data, LS, pick)).length;
-    $('view').innerHTML = '<p>גיבוי מתאריך <b>' + when(loaded.created) + '</b>, ' + loaded.count + ' פריטים. הקובץ תקין.</p><p class="small">🪙 מטבעות · ✨ ניצוצות · 🎟️ מדבקות · 📚 נושאים</p>' + G.map(function (x) {
+    $('view').innerHTML = '<p>גיבוי מתאריך <b>' + when(loaded.created) + '</b>, ' + loaded.count + ' פריטים. הקובץ שלם ולא נפגם.</p>' + verdict() + '<p class="small">🪙 מטבעות · ✨ ניצוצות · 🎟️ מדבקות · 📚 נושאים</p>' + G.map(function (x) {
       var p = pick[x.id] || 'add', o = x.diff.length ? [['add', 'להוסיף רק מה שחסר'], ['file', 'להחליף במה שבקובץ'], ['skip', 'לא לגעת']] : x.add.length ? [['add', 'להוסיף למכשיר'], ['skip', 'לא להוסיף']] : null;
       return '<article><h3>' + esc(x.name) + '</h3>' + (cell(x.now) + cell(x.file) === NONE + NONE ? '' : '<table><tr><th>במכשיר</th><td>' + cell(x.now) + '</td></tr><tr><th>בקובץ</th><td>' + cell(x.file) + '</td></tr></table>') +
-        (o ? '<p class="small">חסרים במכשיר: ' + x.add.length + ' · שונים: ' + x.diff.length + ' · זהים: ' + x.same.length + '</p><label>מה לעשות<select data-g="' + esc(x.id) + '">' + o.map(function (y) { return '<option value="' + y[0] + '"' + (y[0] === p ? ' selected' : '') + '>' + y[1] + '</option>'; }).join('') + '</select></label>' : '<p class="small">✅ זהה למה שבמכשיר</p>') + '</article>';
+        (o ? '<p class="small">חסרים במכשיר: ' + x.add.length + ' · שונים: ' + x.diff.length + ' · זהים: ' + x.same.length + (x.only.length ? ' · חסרים בקובץ: ' + x.only.length : '') + '</p><label>מה לעשות<select data-g="' + esc(x.id) + '">' + o.map(function (y) { return '<option value="' + y[0] + '"' + (y[0] === p ? ' selected' : '') + '>' + y[1] + '</option>'; }).join('') + '</select></label>' : x.only.length ? '<p class="msg bad">⚠️ חסרים בקובץ ' + x.only.length + ' פריטים שיש במכשיר.</p>' : '<p class="small">✅ זהה למה שבמכשיר</p>') + '</article>';
     }).join('');
     $('view').querySelectorAll('select').forEach(function (s) { s.onchange = function () { pick[s.getAttribute('data-g')] = s.value; preview(); }; });
     var over = G.some(function (x) { return pick[x.id] === 'file' && x.diff.length; });
@@ -132,15 +147,33 @@
     say('rmsg', todo ? '' : 'אין מה לשחזר: כל מה שנבחר כבר נמצא במכשיר.');
   }
   async function open(text) { say('rmsg', ''); $('view').innerHTML = ''; $('go').hidden = true; loaded = null; pick = {}; safe = false; var r = await check(text); if (r.error) return say('rmsg', ERR[r.error], true); loaded = r.file; preview(); }
-  var c = collect(LS), last = +LS.getItem('cloud.lastSync') || 0, n = Object.keys(c.data).length;
-  $('here').textContent = n ? 'במכשיר הזה שמורים ' + n + ' פריטים. ' + (last ? 'סנכרון אחרון עם הענן: ' + when(last) + '.' : 'המכשיר עוד לא הסתנכרן עם הענן.') : 'במכשיר הזה עוד אין התקדמות שמורה. פותחים את הדף מאותו אייקון או דפדפן שהילד משתמש בו.';
-  $('save').disabled = !n;
-  $('save').onclick = async function () { try { var b = await save(); if (!b) return say('smsg', 'השמירה בוטלה. לא נשמר קובץ.', true); say('smsg', 'נוצר קובץ עם ' + b.file.count + ' פריטים. לבדיקה: בוחרים אותו כאן למטה, וליד כל ילד צריך להופיע "זהה".' + (b.left.length ? ' לא נכללו: ' + b.left.join(', ') : '')); } catch (e) { say('smsg', 'השמירה לא הצליחה: ' + (e && e.message || e), true); } };
+  /* מה יש כאן, לפני ששומרים: שהורה יראה אם זה הילד והמספרים הנכונים. גיבוי ריק או חלקי נאמר במפורש */
+  function here() {
+    var c = collect(LS), last = +LS.getItem('cloud.lastSync') || 0, n = Object.keys(c.data).length, w = [], ok = real(c.data).length > 0, gone = lost(LS);
+    $('save').disabled = !n;
+    if (!n) w.push('במכשיר הזה אין שום התקדמות שמורה, ולכן אין מה לגבות. פותחים את הדף מאותו אייקון או דפדפן שהילד משתמש בו.');
+    else if (!ok) w.push('נמצאו כאן רק הגדרות או פרופיל ריק, בלי התקדמות של ילד. כנראה הילד לומד מאייקון או מדפדפן אחר, וקובץ מכאן לא יגבה אותו.');
+    if (gone.length) w.push(gone.length + ' פריטים שהיו במכשיר הזה כבר לא נמצאים בו. הקובץ יהיה חלקי. כדאי לגבות גם מכשיר אחר.');
+    if (c.left.length) w.push(c.left.length + ' פריטים לא ייכנסו לקובץ, כי יש בהם פרטי חיבור.');
+    if (n && !last) w.push('המכשיר הזה עוד לא הסתנכרן עם הענן. מה שיש רק במכשירים אחרים לא נמצא כאן.');
+    var G = ok ? groups(c.data, LS).filter(function (x) { return cell(x.now) !== NONE; }) : [];
+    $('here').innerHTML = (n ? '<p>במכשיר הזה שמורים <b>' + n + '</b> פריטים.' + (last ? ' סנכרון אחרון עם הענן: ' + when(last) + '.' : '') + '</p>' : '') + w.map(function (t) { return '<p class="msg bad">⚠️ ' + esc(t) + '</p>'; }).join('') +
+      (G.length ? '<p class="small">לפני ששומרים, בודקים שאלה הילדים והמספרים שאתם מכירים:<br>🪙 מטבעות · ✨ ניצוצות · 🎟️ מדבקות · 📚 נושאים</p><table>' + G.map(function (x) { return '<tr><th>' + esc(x.name) + '</th><td>' + cell(x.now) + '</td></tr>'; }).join('') + '</table>' : '');
+    return ok;
+  }
+  here();
+  $('save').onclick = async function () {
+    try {
+      var ok = here(), b = await save(); if (!b) return say('smsg', 'השמירה בוטלה. לא נשמר קובץ.', true);
+      if (!ok) return say('smsg', 'נוצר קובץ, אבל אין בו התקדמות של ילד.', true);
+      say('smsg', 'נוצר קובץ עם ' + b.file.count + ' פריטים, רק מהמכשיר הזה. עוד לא סיימנו: בוחרים אותו כאן למטה כדי לוודא שנשמר.');
+    } catch (e) { say('smsg', 'השמירה לא הצליחה: ' + (e && e.message || e), true); }
+  };
   $('file').onchange = async function () { var f = this.files[0]; this.value = ''; if (f) await open(await f.text()); };
   $('go').onclick = async function () {
     var over = groups(loaded.data, LS).some(function (x) { return pick[x.id] === 'file' && x.diff.length; });
     if (over && !safe) { if (await save('before-restore')) { safe = true; preview(); say('rmsg', 'נוצר עותק של המצב הנוכחי. אחרי שהוא נשמר, אפשר לשחזר.'); } return; }
-    try { var m = apply(LS, plan(loaded.data, LS, pick)); preview(); say('rmsg', 'שוחזרו ' + m + ' פריטים. עכשיו פותחים את האתר כרגיל.'); $('go').hidden = true; }
+    try { var m = apply(LS, plan(loaded.data, LS, pick)); here(); preview(); say('rmsg', 'שוחזרו ' + m + ' פריטים. עכשיו פותחים את האתר כרגיל.'); $('go').hidden = true; }
     catch (e) { say('rmsg', 'השחזור לא הצליח, והמכשיר חזר למה שהיה: ' + (e && e.message || e), true); }
   };
 })();

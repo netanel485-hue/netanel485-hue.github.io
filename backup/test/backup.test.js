@@ -49,3 +49,10 @@ test('אין מקום באמצע השחזור: המכשיר חוזר למה שה
   const f = (await B.check(await make(demo()))).file, own = { 'hubProgV1:p1': hub(2), 'cloud.base': '{"a":"b"}' };
   for (const n of [0, 5, 40]) { const dst = new LS(own), w = B.plan(f.data, dst, { '6:p1': 'file' }), set = dst.setItem.bind(dst); let i = 0; dst.setItem = (k, v) => { if (i++ === n) throw new Error('QuotaExceededError'); set(k, v); }; A.throws(() => B.apply(dst, w)); A.deepEqual(dst.all(), new LS(own).all()); }
 });
+test('גיבוי ריק או חלקי מזוהה ולא נחשב מלא', async () => {
+  const d = demo(), f = (await B.check(await make(d))).file; A.equal(B.full(f.data, new LS({ ...d, ...PRIVATE })), true); A.equal(B.full(f.data, new LS()), false);
+  const more = new LS({ ...d, 'path5V1:x': '{"n":1}' }); A.equal(B.full(f.data, more), false, 'במכשיר יש יותר'); A.equal(B.groups(f.data, more).some(g => g.only.length === 1), true); A.equal(B.full(f.data, new LS({ ...d, 'hubProgV1:p1': hub(301) })), false, 'במכשיר יש חדש יותר');
+  const empty = { 'hubProgV1:profiles': R('p1', ['p1', 'x']), 'hubProgV1:p1': J({ prog: {}, miss: {}, last: null, days: {}, bank: { coins: 0, log: [], reqs: [] }, goal: null, wk: { key: '2026-12-27', rounds: 0, coins: 0 } }), 'mathProgV1:hubProgV1:p1': J({ t: { level: 0, streak: 0, stars: 0 } }), 'playV1:g6:p1': J({ stars: 0, stickers: [], old: 2, mute: true }), 'lh-taphint': '1', 'rs-key': '0' };
+  A.deepEqual(B.real(empty), []); A.deepEqual(B.real({ ...empty, 'path5V1': J({ v: 1, st: { a: { stars: [true, false] } } }) }), ['path5V1']);
+  A.deepEqual(B.lost(new LS({ a: '1', 'cloud.base': J({ a: 'h', b: 'h', c: 'h', d: '!', 'cloud.x': 'h' }), 'cloud.deleted': J({ c: 5 }) })), ['b']);
+});
