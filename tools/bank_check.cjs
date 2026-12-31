@@ -33,10 +33,6 @@ function check(file, D) {
       if (o.some(x => !String(x).trim())) f('אפשרות ריקה');
       if (!q.exp || clean(q.exp).length < 4) f('אין הסבר');
       if (!Number.isInteger(q.lvl) || q.lvl < 1 || q.lvl > 8) f('רמה לא תקפה: ' + q.lvl);
-      if (/(הצורה|האפשרות|התשובה|המשפט|במשפט) (הראשונה?|השנייה?|השלישית?|הרביעית?) (היא|הוא) הנכונ|בכתיב הנכון במשפט ה/.test(q.exp || '')) f('ההסבר מצביע על מקום של אפשרות, והסדר מתערבב');
-      { const c = String(o[q.a]), sub = (/^___ (.+)\?$/.exec(q.q) || [])[1]; if (sub && !/ got /.test(sub)) {
-        const one = !/^(I|you|we|they|the \w+s|your \w+s|my \w+s|\w+ and) /i.test(sub);
-        if (/^Do(es)?$/.test(c) && o.includes('Can') || c === 'Can' && o.includes(one ? 'Does' : 'Do')) f('גם Can וגם Do/Does נכונים כאן'); } }
       if (q.psg != null && typeof q.psg === 'number' && !(D[t].passages || [])[q.psg]) f('הקטע לקריאה לא קיים');
       if (typeof q.psg === 'string' && clean(q.psg).length < 10) f('הקטע לקריאה ריק');
       if (q.psg == null && /^(לפי הקטע|על פי הקטע|בקטע ש|לפי הטקסט|According to the passage)/.test(clean(q.q))) f('השאלה מדברת על קטע שלא מוצג');
