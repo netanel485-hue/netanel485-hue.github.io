@@ -38,5 +38,7 @@ jobs:
         run: node shared/test/day-e2e.cjs 1,4
       - name: לוח השנה — פרשה, חגים, ימי זיכרון ומדבקות
         run: node moadim/test/e2e.cjs
+      - name: הקראה בהקלטות — כיתות א׳ ו־ב׳
+        run: node shared/test/voice-e2e.cjs
       - name: כל האתר בלי אינטרנט
         run: node tools/offline-e2e.cjs
