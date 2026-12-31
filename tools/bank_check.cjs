@@ -51,6 +51,11 @@ if (require.main === module) {
   let n = 0; const bad = [], all = [];
   for (const g of fs.readdirSync('.').filter(d => /^grade\d-learning$/.test(d))) for (const d of [`${g}/data`, `${g}/data/en`]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) {
     const D = JSON.parse(fs.readFileSync(`${d}/${f}`, 'utf8')); for (const t in D) n += (D[t].questions || []).length; const r = check(`${d}/${f}`, D); bad.push(...r.bad); all.push(...r.all);
+    /* אותו מאגר באנגלית: אותן שאלות באותו מקום. תיקון בעברית (dup ושאלה חדשה) חייב להגיע גם לשם */
+    if (d.endsWith('/en') && fs.existsSync(`${g}/data/${f}`)) { const H = JSON.parse(fs.readFileSync(`${g}/data/${f}`, 'utf8'));
+      for (const t in D) if (H[t]) { const e = D[t].questions || [], h = H[t].questions || []; if (!e.length) continue;
+        if (e.length !== h.length) bad.push(`${d}/${f} · ${t}: ${e.length} שאלות באנגלית, ${h.length} בעברית`);
+        e.forEach((q, i) => { if (h[i] && ((h[i].dup && !q.dup) || q.a !== h[i].a)) bad.push(`${d}/${f} · ${t} ${i}: dup או מקום התשובה שונה מהעברית`); }); } }
   }
   if (process.argv[2] === 'list') for (const [f, t, i, j, a, b] of all) console.log(`${f} ${t} ${i}+${j} [${a.lvl},${b.lvl}] ${a.q} ‖ ${b.q} = ${a.opts[a.a]}`);
   else { bad.slice(0, 25).forEach(x => console.log('❌ ' + x)); console.log(`שאלות כתובות: ${n} נבדקו · ${bad.length} כשלים`); }
