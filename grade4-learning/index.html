@@ -724,7 +724,7 @@ window.HUB_CFG={grade:4,letter:'ד׳',base:'hub4ProgV1',url:'https://netanel485-
   stories:{'nav-gideon':{src:'story-gideon.js?v=416c7667',t:'גדעון: נכנסים לסיפור',n:10}},
   /* המבחן הבא: הכפתור בראש דף הבית עד until, ואחריו רק בתוך המקצוע (#subjTools) */
   exam:{id:'tnufa',t:'הכנה למבחן תנופה בעברית',s:'קריאה ולשון · לומדים, מתרגלים ומבחן לדוגמה',until:'2026-12-30',src:['tnufa-text.js?v=7330fd72','tnufa.js?v=fb5cfff8']}};
-</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=4fe3d519"></script>
+</script><script src="../shared/hub-review.js?v=4788898b"></script><script src="../shared/hub.js?v=b2fc0676"></script>
 <script>
 // ================= language: Hebrew / Hebrew+English / English (24/12/2026) =================
 // tr(he,en): text in the active language; in bi mode the pair is registered for the 🇬🇧 reveal (shared/lang.js).
@@ -1548,6 +1548,17 @@ const LINE_ITEMS=[
  {q:tr('זווית נוצרת משתי ___ שיוצאות מאותה נקודה.',`An angle is made by two ___ that start from the same point.`),a:tr('קרניים',`rays`),w:[tr('נקודות',`points`),tr('צלעות של מעגל',`sides of a circle`),tr('קשתות',`arcs`)],e:tr('זווית בנויה משתי קרניים היוצאות מקודקוד משותף.',`An angle is made of two rays that start from a shared vertex.`)}
 ];
 function gaLines(cfg,kind){const it=pick(LINE_ITEMS);return{text:it.q,options:makeOptions(it.a,uniqWrongs(it.a,it.w)),answer:it.a,explain:it.e};}
+// זווית ישרה או שטוחה שחולקה לשתיים (29/12/2026: בנושא היו מעט שאלות והן חזרו)
+function gaSplit(cfg,kind){
+  const flat=cfg.s>2&&Math.random()<0.5,T=flat?180:90,step=cfg.s>4?1:5,a=rnd(10/step,(T-10)/step)*step,b=T-a;
+  const nm=flat?tr('שטוחה',`straight`):tr('ישרה',`right`);
+  const text=kind==='word'
+    ?tr(`בציור של ${_nm(NAMES)} קרן מחלקת זווית ${nm} לשתי זוויות. אחת מהן היא ${a}°. מה גודל הזווית השנייה?`,`In ${_ne()}'s drawing a ray divides a ${E(nm)} angle into two angles. One of them is ${a}°. How big is the other angle?`)
+    :tr(`שתי זוויות יוצרות יחד זווית ${nm}. אחת מהן היא ${a}°. מה גודל השנייה?`,`Two angles together make a ${E(nm)} angle. One of them is ${a}°. How big is the other?`);
+  const ans=`${b}°`;
+  return{text,options:makeOptions(ans,uniqWrongs(ans,[`${flat&&a!==90?Math.abs(90-a):180-a}°`,`${b+10}°`,b>10?`${b-10}°`:`${b+20}°`,`${a}°`])),answer:ans,
+    explain:tr(`זווית ${nm} היא ${T}°. מחסרים את הזווית הידועה: ${T} - ${a} = ${b}, ולכן הזווית השנייה היא ${b}°.`,`A ${E(nm)} angle is ${T}°. Subtract the angle you know: ${T} - ${a} = ${b}, so the other angle is ${b}°.`)};
+}
 // ---- topic: משולשים ומרובעים ----
 function gsTri(cfg,kind){
   if(Math.random()<0.45){
@@ -1707,6 +1718,29 @@ const SYM_HALF_ITEMS=[
  {q:tr('סימטריה קווית נקראת גם:',`Line symmetry is also called:`),a:tr('סימטריית מראה',`mirror symmetry`),w:[tr('סימטריית סיבוב',`rotational symmetry`),tr('סימטריית צבעים',`color symmetry`),tr('סימטריית גודל',`size symmetry`)],e:tr('בסימטריה קווית, צד אחד הוא תמונת המראה של הצד השני.',`In line symmetry, one side is the mirror image of the other side.`)}
 ];
 function syHalf(cfg,kind){const it=pick(SYM_HALF_ITEMS);return{text:it.q,options:makeOptions(it.a,uniqWrongs(it.a,it.w)),answer:it.a,explain:it.e};}
+// מרחקים מקו הסימטריה: נקודה ותמונת המראה שלה נמצאות באותו מרחק מהקו (29/12/2026: בנושא היו מעט שאלות והן חזרו)
+function syDist(cfg,kind){
+  const s=cfg.s,d=rnd(2,kind==='word'?8+s:8+s*3),mode=pick(s>2?['same','both','half']:['same','both']),cm=n=>tr(`${n} ס״מ`,`${n} cm`);
+  let text,n,wrongs,explain;
+  if(mode==='same'){
+    n=d;wrongs=[cm(2*d),cm(d+1),cm(d+2),cm(d+3)];
+    text=kind==='word'?tr(`${_nm(NAMES_M)} צייר פרפר סימטרי. נקודה על הכנף הימנית נמצאת ${d} ס״מ מקו הסימטריה. באיזה מרחק מהקו נמצאת הנקודה המתאימה בכנף השמאלית?`,`${_ne()} drew a symmetric butterfly. A dot on the right wing is ${d} cm from the line of symmetry. How far from the line is the matching dot on the left wing?`)
+      :tr(`נקודה נמצאת ${d} ס״מ מקו הסימטריה. באיזה מרחק מהקו נמצאת תמונת המראה שלה?`,`A point is ${d} cm from the line of symmetry. How far from the line is its mirror image?`);
+    explain=tr(`נקודה ותמונת המראה שלה נמצאות באותו מרחק מקו הסימטריה, ולכן גם המרחק השני הוא ${d} ס״מ.`,`A point and its mirror image are the same distance from the line of symmetry, so the other distance is also ${d} cm.`);
+  }else if(mode==='both'){
+    n=2*d;wrongs=[cm(d),cm(2*d+2),cm(2*d+1),cm(3*d)];
+    text=kind==='word'?tr(`${_nm(NAMES_M)} צייר פרפר סימטרי. נקודה על כנף אחת נמצאת ${d} ס״מ מקו הסימטריה. מה המרחק בינה לבין הנקודה המתאימה בכנף השנייה?`,`${_ne()} drew a symmetric butterfly. A dot on one wing is ${d} cm from the line of symmetry. How far is it from the matching dot on the other wing?`)
+      :tr(`נקודה נמצאת ${d} ס״מ מקו הסימטריה. מה המרחק בינה לבין תמונת המראה שלה?`,`A point is ${d} cm from the line of symmetry. How far is it from its mirror image?`);
+    explain=tr(`יש ${d} ס״מ מהנקודה עד הקו, ועוד ${d} ס״מ מהקו עד תמונת המראה: ${d} + ${d} = ${2*d} ס״מ.`,`It is ${d} cm from the point to the line, and another ${d} cm from the line to the mirror image: ${d} + ${d} = ${2*d} cm.`);
+  }else{
+    n=d;wrongs=[cm(2*d),cm(d+2),cm(d+1),cm(4*d)];
+    text=kind==='word'?tr(`${_nm(NAMES_M)} קיפל דף וגזר צורה סימטרית שרוחבה ${2*d} ס״מ. קו הסימטריה עובר לאורכה, באמצע הרוחב. מה היה הרוחב של כל חצי?`,`${_ne()} folded a sheet and cut out a symmetric shape that is ${2*d} cm wide. The line of symmetry runs down the middle of the width. How wide was each half?`)
+      :tr(`המרחק בין נקודה לתמונת המראה שלה הוא ${2*d} ס״מ. מה המרחק של הנקודה מקו הסימטריה?`,`The distance between a point and its mirror image is ${2*d} cm. How far is the point from the line of symmetry?`);
+    explain=tr(`קו הסימטריה נמצא בדיוק באמצע, ולכן מחלקים ב־2: ${2*d} ÷ 2 = ${d} ס״מ.`,`The line of symmetry is exactly in the middle, so divide by 2: ${2*d} ÷ 2 = ${d} cm.`);
+  }
+  const ans=cm(n);
+  return{text,options:makeOptions(ans,uniqWrongs(ans,wrongs)),answer:ans,explain};
+}
 
 // ================= fractions generators =================
 // ---- topic: השבר כחלק משלם ----
@@ -2042,13 +2076,13 @@ const PAGE_MAP12={
 // ================= topics: geometry booklet =================
 const TOPICS_GEO=[
   {id:'geoangles',emoji:'📐',name:tr('זוויות וקווים',`Angles and lines`),desc:tr('חדה, ישרה, קהה ושטוחה · מקבילים ומאונכים · קרן וקטע',`Acute, right, obtuse and straight · parallel and perpendicular · ray and segment`),
-   gens:[gaKind,gaClock,gaLines],cfg:GEN_CFG,perSlot:12},
+   gens:[gaKind,gaClock,gaLines,gaSplit],cfg:GEN_CFG,perSlot:12},
   {id:'geoshapes',emoji:'🔷',name:tr('משולשים ומרובעים',`Triangles and quadrilaterals`),desc:tr('סוגי משולשים · ריבוע, מלבן, מקבילית וטרפז · צלעות וקודקודים',`Kinds of triangles · square, rectangle, parallelogram and trapezoid · sides and vertices`),
    gens:[gsTri,gsQuad,gsCount],cfg:GEN_CFG,perSlot:12},
   {id:'geoperim',emoji:'🧮',name:tr('היקף ושטח',`Perimeter and area`),desc:tr('היקף ושטח של מלבן וריבוע · מציאת צלע',`Perimeter and area of rectangles and squares · finding a side`),
    gens:[gpPerim,gpArea,gpSide],cfg:GEN_CFG,perSlot:12},
   {id:'geosym',emoji:'🦋',name:tr('סימטריה קווית',`Line symmetry`),desc:tr('קווי סימטריה בצורות · קיפול וחפיפה',`Lines of symmetry in shapes · folding and matching`),
-   gens:[syCount,syWhich,syHalf],cfg:GEN_CFG,perSlot:12},
+   gens:[syCount,syWhich,syHalf,syDist],cfg:GEN_CFG,perSlot:12},
 ];
 const PAGE_MAP_GEO={
   geoangles:[4,16],  // זוויות וקווים
@@ -2510,7 +2544,7 @@ HUB_CFG.math={booklet:10,topic:'g10num',en:{q:'question',upTo:n=>'Full review up
   // lang.js drops its oldest pairs in very long sessions, so the static texts are registered again
   ready(){_statDone=true;},onSession(){if(_statDone&&window.LH)_STAT.forEach(p=>LH.pair(p[0],p[1]));}};
 </script>
-<script src="../shared/hub-math.js?v=e91ab092"></script>
+<script src="../shared/hub-math.js?v=102bf841"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   var swHad=!!navigator.serviceWorker.controller,swDone=false;
   // ההתקנה מורידה עותק לשימוש בלי אינטרנט, ולכן מחכה עד שהשאלות נטענו: שלא תאט אותן
